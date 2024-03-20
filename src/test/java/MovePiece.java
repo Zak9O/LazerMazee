@@ -1,7 +1,6 @@
-import Main.Board;
-import Main.GameEngine;
-import Main.Level;
-import Main.Piece;
+import Exceptions.PieceIsFixedException;
+import Main.*;
+import com.sun.org.apache.xpath.internal.operations.Bool;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -14,6 +13,7 @@ import java.util.List;
 public class MovePiece {
     
     private final GameEngine gameEngine = new GameEngine();
+    private Boolean illegalMove = false;
     
     @Given("a level with an empty board and a piece in the inventory")
     public void aLevelWithAnEmptyBoardAndAPieceInTheInventory() {
@@ -32,62 +32,42 @@ public class MovePiece {
 
     @Then("save that piece at board position x = {int}, y = {int}")
     public void saveThatPieceAtBoardPositionXY(int arg0, int arg1) {
+        assert gameEngine.getBoard().getPiece(arg0, arg1) != null;
     }
 
     @And("a moveable piece placed at board position x = {int}, y = {int}")
     public void aMoveablePiecePlacedAtBoardPositionXY(int arg0, int arg1) {
+        gameEngine.getBoard().placePiece(new Piece(), arg0, arg1);
     }
 
     @When("player moves that piece to board position x = {int}, y = {int}")
     public void playerMovesThatPieceToBoardPositionXY(int arg0, int arg1) {
+        try {
+            gameEngine.getBoard().movePiece(0, 0, arg0, arg1);
+        } catch (PieceIsFixedException e) {
+            illegalMove = true;
+        }
     }
+    
 
     @And("a non-moveable piece on the board at position x = {int}, y = {int}")
     public void aNonMoveablePieceOnTheBoardAtPositionXY(int arg0, int arg1) {
+        gameEngine.getBoard().placeFixedPiece(new Piece(), arg0, arg1);
     }
 
-    @When("player tries to move that piece")
+    @When("Player tries to move that piece")
     public void playerTriesToMoveThatPiece() {
+        try {
+            gameEngine.getBoard().movePiece(0, 0, 1, 1);
+        } catch (PieceIsFixedException e) {
+            illegalMove = true;
+        }
     }
 
     @Then("alert the player that piece is non-moveable")
     public void alertThePlayerThatPieceIsNonMoveable() {
-    }
-
-    @When("player moves that piece to board position “out of bounds”")
-    public void playerMovesThatPieceToBoardPositionOutOfBounds() {
-    }
-
-    @Then("alert the player that piece was moved “out of bounds”")
-    public void alertThePlayerThatPieceWasMovedOutOfBounds() {
-    }
-
-    @And("a moveable piece A placed at board position x = {int}, y = {int}")
-    public void aMoveablePieceAPlacedAtBoardPositionXY(int arg0, int arg1) {
-    }
-
-    @And("a another piece B placed at board position x = {int}, y = {int}")
-    public void aAnotherPieceBPlacedAtBoardPositionXY(int arg0, int arg1) {
-    }
-
-    @When("player moves piece A to board position x = {int}, y = {int}")
-    public void playerMovesPieceAToBoardPositionXY(int arg0, int arg1) {
-    }
-
-    @Then("alert the player that piece was move to an occipied board position")
-    public void alertThePlayerThatPieceWasMoveToAnOccipiedBoardPosition() {
-    }
-
-    @And("a movable piece from the player's inventory")
-    public void aMovablePieceFromThePlayerSInventory() {
-    }
-
-    @When("player attempts to place the piece on an already occupied board position x = {int}, y = {int}")
-    public void playerAttemptsToPlaceThePieceOnAnAlreadyOccupiedBoardPositionXY(int arg0, int arg1) {
-    }
-
-    @And("a moveable piece placed from player’s inventory")
-    public void aMoveablePiecePlacedFromPlayerSInventory() {
+        assert illegalMove;
+        System.out.println("Tried to move non-movable piece");
     }
 
 }
