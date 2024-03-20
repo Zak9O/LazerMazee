@@ -10,7 +10,7 @@ Feature: As a Player I want to be able to choose a level so that the board has t
     When level is chosen
     Then give the player a board with a non-rotateable piece fixed at 1, 1
 
-  Scenario: Given player a piece in inventory
+  Scenario: Give player a piece in the inventory
     Given a level which has a piece the player can move
     When level is chosen
     Then give the player the piece in his inventory
