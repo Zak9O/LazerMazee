@@ -23,14 +23,14 @@ public class Levels {
     @Then("give the player a board with a rotateable piece fixed at {int}, {int}")
     public void giveThePlayerABoardWithARotateablePieceFixedAt(int x, int y) {
         Board board = new Board();
-        board.placePiece(new Piece(true, false), x, y);
+        board.placeFixedPiece(new Piece(), x, y);
         level = new Level(board, new ArrayList<>());
     }
 
     @Given("a level where a non-rotateable piece must be placed at {int}, {int}")
     public void aLevelWhereANonRotateablePieceMustBePlacedAt(int x, int y) {
         Board board = new Board();
-        board.placePiece(new Piece(false,false), x, y);
+        board.placeFixedAndNonRotatablePiece(new Piece(), x, y);
         level = new Level(board, new ArrayList<>());
     }
 
@@ -42,7 +42,7 @@ public class Levels {
     @Given("a level which has a piece the player can move")
     public void aLevelWhichHasAPieceThePlayerCanMove() {
         ArrayList<Piece> inventory = new ArrayList<>();
-        inventory.add(new Piece(true, true));
+        inventory.add(new Piece());
         level = new Level(new Board(), inventory);
     }
 

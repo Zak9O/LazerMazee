@@ -16,4 +16,8 @@ public class Level {
     public Board getBoard() {
         return board;
     }
+
+    public List<Piece> getInventory() {
+        return inventory;
+    }
 }
