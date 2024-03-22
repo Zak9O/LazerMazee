@@ -1,73 +1,77 @@
-import Exceptions.PieceIsFixedException;
-import Main.*;
-import com.sun.org.apache.xpath.internal.operations.Bool;
+import Main.Board;
+import Main.Level;
+import Main.MoveStatusCode;
+import Main.Pieces.MirrorPiece;
+import Main.Pieces.Piece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import io.cucumber.java.ht.Le;
+import junit.framework.Assert;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
+
 
 public class MovePiece {
     
-    private final GameEngine gameEngine = new GameEngine();
-    private Boolean illegalMove = false;
-    
-    @Given("a level with an empty board and a piece in the inventory")
-    public void aLevelWithAnEmptyBoardAndAPieceInTheInventory() {
-        Board board = new Board();
-        List<Piece> inventory = new ArrayList<>();
-        inventory.add(new Piece());
-        Level level = new Level(board, inventory);
-        gameEngine.setLevel(level);
+    private Level level;
+    private Board board;
+    private Map<String, Piece> pieceMap = new HashMap<>();
+    private MoveStatusCode response;
+
+    @Given("a level with an empty board")
+    public void aLevelWithAnEmptyBoard() {
+        level = new Level(new Board());
+        board = level.getBoard();
     }
 
-    @When("player sets that piece at board position x = {int}, y = {int}")
-    public void playerSetsThatPieceAtBoardPositionXY(int arg0, int arg1) {
-        Piece inventoryPiece = gameEngine.getInventory().get(0);        
-        gameEngine.placePiece(inventoryPiece, arg0, arg1);
+    @And("a {string} in the inventory")
+    public void aInTheInventory(String pieceKey) {
+        //TODO: Ask how to make piece a Piece object
+        pieceMap.put(pieceKey, new MirrorPiece(false));
+        level.addPieceToInventory(pieceMap.get(pieceKey));
     }
 
-    @Then("save that piece at board position x = {int}, y = {int}")
-    public void saveThatPieceAtBoardPositionXY(int arg0, int arg1) {
-        assert gameEngine.getBoard().getPiece(arg0, arg1) != null;
+    @When("player tries to place the {string} at board position x = {int}, y = {int}")
+    public void playerTriesToPlaceTheAtBoardPositionXY(String pieceStr, int x, int y) {
+        Piece piece = pieceMap.get(pieceStr);
+        response = board.placePiece(piece, x, y);
     }
 
-    @And("a moveable piece placed at board position x = {int}, y = {int}")
-    public void aMoveablePiecePlacedAtBoardPositionXY(int arg0, int arg1) {
-        gameEngine.getBoard().placePiece(new Piece(), arg0, arg1);
+    @Then("The board has the {string} at position x = {int}, y = {int}")
+    public void theBoardHasTheAtPositionXY(String pieceKey, int arg1, int arg2) {
+        Piece pieceFromBoard = board.getPiece(arg1, arg2);
+        Piece piece = pieceMap.get(pieceKey);
+        Assert.assertEquals(piece, pieceFromBoard);
     }
 
-    @When("player moves that piece to board position x = {int}, y = {int}")
-    public void playerMovesThatPieceToBoardPositionXY(int arg0, int arg1) {
-        try {
-            gameEngine.getBoard().movePiece(0, 0, arg0, arg1);
-        } catch (PieceIsFixedException e) {
-            illegalMove = true;
-        }
-    }
-    
-
-    @And("a non-moveable piece on the board at position x = {int}, y = {int}")
-    public void aNonMoveablePieceOnTheBoardAtPositionXY(int arg0, int arg1) {
-        gameEngine.getBoard().placeFixedPiece(new Piece(), arg0, arg1);
+    @And("a movable {string} placed at board position x = {int}, y = {int}")
+    public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
+        pieceMap.put(pieceKey, new MirrorPiece(false));
+        board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
-    @When("Player tries to move that piece")
-    public void playerTriesToMoveThatPiece() {
-        try {
-            gameEngine.getBoard().movePiece(0, 0, 1, 1);
-        } catch (PieceIsFixedException e) {
-            illegalMove = true;
-        }
+    @And("a non-movable {string} placed at board position x = {int}, y = {int}")
+    public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
+        pieceMap.put(pieceKey, new MirrorPiece(true));
+        board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
-    @Then("alert the player that piece is non-moveable")
-    public void alertThePlayerThatPieceIsNonMoveable() {
-        assert illegalMove;
-        System.out.println("Tried to move non-movable piece");
+    @And("The board does not have a piece at position x = {int}, y = {int}")
+    public void theBoardDoesNotHaveAPieceAtPositionXY(int x, int y) {
+        Assert.assertNull(board.getPiece(x, y));
     }
 
+    @Then("a status of {string} has been raised")
+    public void aStatusOfHasBeenRaised(String error) {
+        MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
+        Assert.assertEquals(expectedResponse, response);
+    }
+
+    @Then("a response message has been returned with the statement {string}")
+    public void aResponseMessageHasBeenReturnedWithTheStatement(String error) {
+        MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
+        Assert.assertEquals(expectedResponse, response);
+    }
 }

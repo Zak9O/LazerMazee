@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Pieces.Piece;
+
 import java.util.List;
 
 public class GameEngine {

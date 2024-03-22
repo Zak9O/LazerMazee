@@ -1,43 +1,52 @@
 package Main;
 
-import Exceptions.PieceIsFixedException;
+import Main.Pieces.Piece;
+
+import java.awt.*;
 
 public class Board {
 
     private Piece[][] board;
-    private Boolean[][] fixed;
-    private Boolean[][] rotateable;
 
     public Board() {
         board = new Piece[5][5];
-        fixed = new Boolean[5][5];
-        rotateable = new Boolean[5][5];
     }
 
-    public void placePiece(Piece piece, int x, int y) {
-        Boolean isFixed = fixed[y][x];
+    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+        boolean isOutOfBounds = x < 0 || x >= board[0].length || y < 0 || y >= board.length;
+        if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
+        
+        boolean isPositionOccupied = getPiece(x, y) != null;
+        if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
+
+        Point point = positionOfPiece(piece);
+        boolean isPieceOnBoard = point != null;
+
+        if (isPieceOnBoard) {
+            if (piece.isFixed()) return MoveStatusCode.TriedToMoveFixedPiece;
+            removePieceAt(point);
+        }
+
         board[y][x] = piece;
+        return MoveStatusCode.OK;
     }
 
-    public void placeFixedPiece(Piece piece, int x, int y) {
-        fixed[y][x] = true;
-        placePiece(piece, x, y);
+    private Point positionOfPiece(Piece piece) {
+        for (int y = 0; y < board.length; y++) {
+            for (int x = 0; x < board[y].length; x++) {
+                if (board[y][x] == piece) {
+                    return new Point(x, y);
+                }
+            }
+        }
+        return null;
     }
 
-    public void placeFixedAndNonRotatablePiece(Piece piece, int x, int y) {
-        fixed[y][x] = true;
-        rotateable[y][x] = false;
-        placePiece(piece, x, y);
+    private void removePieceAt(Point point) {
+        board[point.y][point.x] = null;
     }
 
     public Piece getPiece(int x, int y) {
         return board[y][x];
-    }
-
-    public void movePiece(int fromX, int fromY, int toX, int toY) throws PieceIsFixedException {
-        Boolean isFixed = fixed[fromY][fromX];
-        if (isFixed) throw new PieceIsFixedException();
-        board[toY][toX] = board[fromY][fromX];
-        board[fromY][fromX] = null;
     }
 }
