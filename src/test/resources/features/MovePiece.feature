@@ -1,7 +1,7 @@
 Feature: Player can move the pieces on the board so that I can configure the board to represent my solution.
 
 
-  Scenario: moveable piece from inventory → ok position
+  Scenario: movable piece from inventory → ok position
 
     Given a level with an empty board
     And  a "MirrorPiece" in the inventory
