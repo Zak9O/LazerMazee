@@ -1,16 +1,18 @@
-Feature: As a Player I want to be able to choose a level so that the board has that level configuration 
-  
-  Scenario: Placement of rotateable piece 
-    Given a level where a rotateable piece must be placed at 1, 1
-    When level is chosen
-    Then give the player a board with a rotateable piece fixed at 1, 1
-    
-  Scenario: Placement of non-rotateable piece
-    Given a level where a non-rotateable piece must be placed at 1, 1
-    When level is chosen
-    Then give the player a board with a non-rotateable piece fixed at 1, 1
+Feature: As a Player I want to be able to choose a level so that the board has that level configuration
 
-  Scenario: Give player a piece in the inventory
-    Given a level which has a piece the player can move
+  Scenario: Placement of rotatable piece
+    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
+    And the "MirrorPiece" has orientation "Up"
+    When the player choses the level
+    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"
+
+  Scenario: Placement of non-rotatable piece
+    Given a level where a non-rotatable “TargetPiece” must be placed at 1, 1
+    And the "TargetPiece" has orientation "Down"
+    When the player choses the level
+    Then the player has been given a board with a non-rotateable “TargetPiece” fixed at 1, 1 with orientation "Down"
+
+  Scenario: Give player piece in inventory
+    Given a level which has a “MirrorPiece” the player can move
     When level is chosen
-    Then give the player the piece in his inventory
+    Then the player has been given the “MirrorPiece” in their inventory
