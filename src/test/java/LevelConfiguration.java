@@ -13,10 +13,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-public class Levels {
+public class LevelConfiguration {
     Level level;
     List<Piece> inv = new ArrayList<Piece>();
-    GameEngine game = new GameEngine();
+    GameEngine gameEngine = new GameEngine();
     Board initBoard;
     Board solBoard;
 
@@ -24,26 +24,29 @@ public class Levels {
 
     @Given("a level with a levelInventory {string}")
     public void aLevelWithALevelInventory(String inventory) {
-        level = new Level();
         inv.add(new MirrorPiece());
         inv.add(new MirrorPiece());
+        initBoard = new Board();
+        solBoard = new Board();
+        level = new Level(initBoard, solBoard, inv, 1);
         level.setInventory(inv);
     }
 
     @When("the player tries to choose the level")
     public void thePlayerTriesToChooseTheLevel() {
-        game.setLevel(level);
+        gameEngine.setLevel(level);
     }
 
     @Then("the Game Engines has inventory {string}")
     public void theGameEnginesHasInventory(String inventory) {
-        Assert.assertEquals(inv,game.getLevel().getInventory());
+        Assert.assertEquals(inv,gameEngine.getLevel().getInventory());
     }
 
     @Given("a level with an initialBoard {string}")
     public void aLevelWithAnInitialBoard(String initialBoard) {
-        level = new Level();
         initBoard = new Board();
+        solBoard = new Board();
+        level = new Level(initBoard, solBoard, inv, 1);
         boardMap.put(initialBoard, initBoard);
         level.setInitialBoard(boardMap.get(initialBoard));
     }
@@ -55,8 +58,9 @@ public class Levels {
 
     @Given("a level with the solutionBoard {string}")
     public void aLevelWithTheSolutionBoard(String solutionBoard) {
-        level = new Level();
+        initBoard = new Board();
         solBoard = new Board();
+        level = new Level(initBoard, solBoard, inv, 1);
         boardMap.put(solutionBoard, solBoard);
         level.setSolutionBoard(boardMap.get(solutionBoard));
     }
@@ -68,7 +72,9 @@ public class Levels {
 
     @Given("a level with {int} pieces to hit")
     public void aLevelWithPiecesToHit(int targetPieces) {
-        level = new Level();
+        initBoard = new Board();
+        solBoard = new Board();
+        level = new Level(initBoard, solBoard, inv, 5);
         level.setTargetPiecesToHit(targetPieces);
     }
 

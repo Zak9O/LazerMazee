@@ -10,6 +10,7 @@ import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -21,7 +22,7 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        level = new Level();
+        level = new Level(new Board(), new Board(), new ArrayList<>(), 1);
         level.setInitialBoard(new Board());
         board = level.getInitialBoard();
     }
