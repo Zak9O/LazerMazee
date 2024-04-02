@@ -82,8 +82,7 @@ public class MovePiece {
         Orientation rotationCode = Orientation.valueOf(orientation);
         pieceMap.put(pieceKey, new MirrorPiece(true, false));
         Piece piece = pieceMap.get(pieceKey);
-        board.placePiece(piece, x, y);
-        board.rotatePiece(piece, rotationCode);
+        board.PlacePieceWithOrientation(piece, rotationCode, x, y);
     }
 
     @When("player tries to rotate the {string} to orientation {string}")
@@ -98,8 +97,7 @@ public class MovePiece {
         Orientation orientation = Orientation.valueOf(orientationString);
         pieceMap.put(pieceKey, new MirrorPiece(true, true));
         Piece piece = pieceMap.get(pieceKey);
-        board.placePiece(piece, x, y);
-        board.rotatePiece(piece, orientation);
+        board.PlacePieceWithOrientation(piece, orientation, x, y);
     }
 
     @When("player rotates the {string} to orientation {string}")
