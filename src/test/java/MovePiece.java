@@ -1,6 +1,7 @@
 import Main.Board;
 import Main.Level;
 import Main.MoveStatusCode;
+import Main.Orientation;
 import Main.Pieces.MirrorPiece;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.And;
@@ -65,6 +66,7 @@ public class MovePiece {
     @Then("a status of {string} has been raised")
     public void aStatusOfHasBeenRaised(String error) {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
+        System.out.println(response);
         Assert.assertEquals(expectedResponse, response);
     }
 
@@ -73,4 +75,19 @@ public class MovePiece {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
         Assert.assertEquals(expectedResponse, response);
     }
+
+    @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
+    public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        pieceMap.put(pieceKey, new MirrorPiece(true, true, rotationCode));
+        System.out.println(board);
+        board.placePiece(pieceMap.get(pieceKey), x, y);
+    }
+
+    @When("player tries to rotate the {string} to orientation {string}")
+    public void playerTriesToRotateTheToOrientation(String pieceKey, String orientation) {
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        response = board.rotatePiece(rotationCode);
+    }
+
 }

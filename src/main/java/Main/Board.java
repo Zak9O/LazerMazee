@@ -50,7 +50,7 @@ public class Board {
         return board[y][x];
     }
 
-    public Orientation rotatePiece(Orientation orientation) {
-        return orientation;
+    public Orientation rotatePiece(Piece piece, Orientation orientation) {
+        return orientation; // CHANGE ME PLEASE!
     }
 }
