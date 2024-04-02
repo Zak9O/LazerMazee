@@ -6,17 +6,19 @@ import java.awt.*;
 
 public class Board {
 
-    private Piece[][] board;
+    private final PieceOnBoard[][] board;
+    private final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
 
     public Board() {
-        board = new Piece[5][5];
+        int size = 5;
+        board = new PieceOnBoard[size][size];
     }
 
     public MoveStatusCode placePiece(Piece piece, int x, int y) {
         boolean isOutOfBounds = x < 0 || x >= board[0].length || y < 0 || y >= board.length;
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
-        
-        boolean isPositionOccupied = getPiece(x, y) != null;
+
+        boolean isPositionOccupied = getPieceOnBoard(x, y) != null;
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
 
         Point point = positionOfPiece(piece);
@@ -27,14 +29,16 @@ public class Board {
             removePieceAt(point);
         }
 
-        board[y][x] = piece;
+        board[y][x] = new PieceOnBoard(piece, DEFAULT_ORIENTATION);
         return MoveStatusCode.OK;
     }
 
     private Point positionOfPiece(Piece piece) {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
-                if (board[y][x] == piece) {
+                PieceOnBoard pieceOnBoard = board[y][x];
+                if (pieceOnBoard == null) continue;
+                if (pieceOnBoard.piece == piece) {
                     return new Point(x, y);
                 }
             }
@@ -47,10 +51,43 @@ public class Board {
     }
 
     public Piece getPiece(int x, int y) {
+        PieceOnBoard pieceOnBoard = getPieceOnBoard(x, y);
+        if (pieceOnBoard == null) return null;
+        return pieceOnBoard.piece;
+    }
+
+    private PieceOnBoard getPieceOnBoard(int x, int y) {
         return board[y][x];
     }
 
-    public Orientation rotatePiece(Piece piece, Orientation orientation) {
-        return orientation; // CHANGE ME PLEASE!
+    private PieceOnBoard getPieceOnBoard(Point point) {
+        return getPieceOnBoard(point.x, point.y);
+    }
+
+    public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
+        if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
+        
+        Point point = positionOfPiece(piece);
+        if (point == null) return MoveStatusCode.PieceNotOnBoard;
+        
+        PieceOnBoard pieceOnBoard = getPieceOnBoard(point);
+        pieceOnBoard.orientation = orientation;
+        return MoveStatusCode.OK;
+    }
+    
+    public Orientation getOrientationOf(Piece piece) {
+        Point point = positionOfPiece(piece);
+        return getPieceOnBoard(point).orientation;
+    }
+
+    private static class PieceOnBoard {
+        public PieceOnBoard(Piece piece, Orientation orientation) {
+            this.piece = piece;
+            this.orientation = orientation;
+        }
+
+        private Piece piece;
+        private Orientation orientation;
     }
 }
+
