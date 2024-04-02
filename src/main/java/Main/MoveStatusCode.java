@@ -4,5 +4,5 @@ public enum MoveStatusCode {
     OK,
     TriedToMoveFixedPiece,
     OccupiedPosition, 
-    OutOfBounds,
+    OutOfBounds
 }

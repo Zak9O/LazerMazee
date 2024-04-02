@@ -14,7 +14,6 @@ import java.util.Map;
 
 
 public class MovePiece {
-    
     private Level level;
     private Board board;
     private Map<String, Piece> pieceMap = new HashMap<>();

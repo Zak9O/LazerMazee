@@ -49,4 +49,8 @@ public class Board {
     public Piece getPiece(int x, int y) {
         return board[y][x];
     }
+
+    public Orientation rotatePiece(Orientation orientation) {
+        return orientation;
+    }
 }
