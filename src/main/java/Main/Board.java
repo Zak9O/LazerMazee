@@ -102,5 +102,9 @@ public class Board {
         private Piece piece;
         private Orientation orientation;
     }
+
+    public int getLengthOfBoard(){
+        return board.length;
+    }
 }
 

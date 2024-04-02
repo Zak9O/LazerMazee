@@ -16,7 +16,7 @@ public class LazerPiece extends Piece {
     public boolean PressButton(Board configuration) {
 
         Lazer lazer1 = new Lazer();
-        return lazer1.isSolutionCorrect(configuration);
+        return lazer1.isSolutionCorrect(configuration, this);
     }
 }
 
