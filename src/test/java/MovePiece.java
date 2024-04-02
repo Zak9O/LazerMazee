@@ -21,8 +21,9 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        level = new Level(new Board());
-        board = level.getBoard();
+        level = new Level();
+        level.setInitialBoard(new Board());
+        board = level.getInitialBoard();
     }
 
     @And("a {string} in the inventory")

@@ -6,9 +6,9 @@ Feature: As a Player I want to be able to choose a level so that I can begin to 
     Then the Game Engines has inventory "LevelInventory"
 
   Scenario: Initialisation of the Game Engines initial board
-    Given a level with an initialBoard "InitialBoardf"
+    Given a level with an initialBoard "InitialBoard"
     When the player tries to choose the level
-    Then the Game Engines has initialBoard "InitialBoardf"
+    Then the Game Engines has initialBoard "InitialBoard"
 
   Scenario: Initialisation of the Game Engines solution board
     Given a level with the solutionBoard "SolutionBoard"

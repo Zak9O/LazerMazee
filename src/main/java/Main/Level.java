@@ -10,14 +10,9 @@ public class Level {
     private Board initialBoard;
     private Board solutionBoard;
     private List<Piece> inventory;
-    
+    private int targetPiecesToHit;
+
     public Level() {
-        board = new Board();
-        inventory = new ArrayList<>();
-    }
-    
-    public Level() {
-        this();
     }
 
     public Board getInitialBoard() {
@@ -25,6 +20,13 @@ public class Level {
     }
     public void setInitialBoard(Board initBoard) {
         this.initialBoard = initBoard;
+    }
+
+    public Board getSolutionBoard() {
+        return solutionBoard;
+    }
+    public void setSolutionBoard(Board solutionBoard) {
+        this.solutionBoard = solutionBoard;
     }
 
     public List<Piece> getInventory() {
@@ -39,5 +41,13 @@ public class Level {
 
     public void addPieceToInventory(Piece piece) {
         inventory.add(piece);
+    }
+
+    public int getTargetPiecesToHit() {
+        return targetPiecesToHit;
+    }
+
+    public void setTargetPiecesToHit(int targetPiecesToHit) {
+        this.targetPiecesToHit = targetPiecesToHit;
     }
 }
