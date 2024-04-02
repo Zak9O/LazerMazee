@@ -59,13 +59,13 @@ Feature: Player can move the pieces from the board or inventory to the board so 
   Scenario: Non-Rotatable piece on the board attempts to be rotated, but fails
 
     Given a level with an empty board
-    And a non-rotatable "TargetPiece" with orientation "DOWN" at board position x = 1, y = 1
-    When player tries to rotate the "TargetPiece" to orientation "UP"
+    And a non-rotatable "MirrorPiece" with orientation "DOWN" at board position x = 1, y = 1
+    When player tries to rotate the "MirrorPiece" to orientation "UP"
     Then a status of "NonRotatablePiece" has been raised
 
   Scenario: Rotatable piece on the board which rotates succesfully
 
     Given a level with an empty board
-    And a rotatable "TargetPiece" placed atwith orientation "DOWN"
-    When player rotates the "TargetPiece" at orientation "LEFT"
-    Then "TargetPiece" has orientation "LEFT"
+    And a rotatable "MirrorPiece" placed at board position x = 1, y = 1 with orientation "DOWN"
+    When player rotates the "MirrorPiece" to orientation "LEFT"
+    Then "MirrorPiece" has orientation "LEFT"
