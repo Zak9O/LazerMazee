@@ -1,6 +1,7 @@
 import Main.Board;
 import Main.Level;
 import Main.MoveStatusCode;
+import Main.Orientation;
 import Main.Pieces.MirrorPiece;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.And;
@@ -14,10 +15,9 @@ import java.util.Map;
 
 
 public class MovePiece {
-    
     private Level level;
     private Board board;
-    private Map<String, Piece> pieceMap = new HashMap<>();
+    private final Map<String, Piece> pieceMap = new HashMap<>();
     private MoveStatusCode response;
 
     @Given("a level with an empty board")
@@ -66,6 +66,7 @@ public class MovePiece {
     @Then("a status of {string} has been raised")
     public void aStatusOfHasBeenRaised(String error) {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
+        System.out.println(response);
         Assert.assertEquals(expectedResponse, response);
     }
 
@@ -73,5 +74,44 @@ public class MovePiece {
     public void aResponseMessageHasBeenReturnedWithTheStatement(String error) {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
         Assert.assertEquals(expectedResponse, response);
+    }
+
+    @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
+    public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        pieceMap.put(pieceKey, new MirrorPiece(true, false));
+        Piece piece = pieceMap.get(pieceKey);
+        board.placePiece(piece, x, y);
+        board.rotatePiece(piece, rotationCode);
+    }
+
+    @When("player tries to rotate the {string} to orientation {string}")
+    public void playerTriesToRotateTheToOrientation(String pieceKey, String orientation) {
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        Piece piece = pieceMap.get(pieceKey);
+        response = board.rotatePiece(piece, rotationCode);
+    }
+
+    @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
+    public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
+        Orientation orientation = Orientation.valueOf(orientationString);
+        pieceMap.put(pieceKey, new MirrorPiece(true, true));
+        Piece piece = pieceMap.get(pieceKey);
+        board.placePiece(piece, x, y);
+        board.rotatePiece(piece, orientation);
+    }
+
+    @When("player rotates the {string} to orientation {string}")
+    public void playerRotatesTheToOrientation(String pieceKey, String orientationString) {
+        Orientation orientation = Orientation.valueOf(orientationString);
+        Piece piece = pieceMap.get(pieceKey);
+        response = board.rotatePiece(piece, orientation);
+    }
+
+    @Then("{string} has orientation {string}")
+    public void hasOrientation(String pieceKey, String orientationString) {
+        Piece piece = pieceMap.get(pieceKey);
+        Orientation orientation = Orientation.valueOf(orientationString);
+        Assert.assertEquals(orientation, board.getOrientationOf(piece));
     }
 }
