@@ -1,7 +1,7 @@
 package Main.Pieces;
 
 public class TargetPiece extends Piece {
-    
+
     private boolean MustBeHit;
 
     public TargetPiece() {
@@ -12,3 +12,4 @@ public class TargetPiece extends Piece {
         MustBeHit = mustBeHit;
     }
 }
+
