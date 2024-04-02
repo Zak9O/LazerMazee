@@ -18,14 +18,20 @@ public class GameEngine {
         return inventory;
     }
 
-    public void setLevel(Level level) {
-        this.level = level;
-        board = level.getBoard();
-        inventory = level.getInventory();
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
     }
     
     public void placePiece(Piece piece, int x, int y) {
         inventory.remove(piece);
         board.placePiece(piece, x, y);
+    }
+
+    public Level getLevel() {
+        return level;
+    }
+
+    public void setLevel(Level level) {
+        this.level = level;
     }
 }

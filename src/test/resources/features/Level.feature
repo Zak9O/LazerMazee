@@ -1,28 +1,21 @@
-Feature: As a Player I want to choose a level so that I can play the game
+Feature: As a Player I want to be able to choose a level so that I can begin to configure a solution
 
+  Scenario: Initialisation of the Game Engines inventory
+    Given a level with a levelInventory "LevelInventory"
+    When the player tries to choose the level
+    Then the Game Engines has inventory "LevelInventory"
 
+  Scenario: Initialisation of the Game Engines initial board
+    Given a level with an initialBoard "InitialBoard"
+    When the player tries to choose the level
+    Then the Game Engines has initialBoard "InitialBoard"
 
-  Scenario: Placement of rotatable piece
-    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
-    And the "MirrorPiece" has orientation "Up"
-    When the player choses the level
-    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"  Scenario: Placement of rotatable piece
-    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
-    And the "MirrorPiece" has orientation "Up"
-    When the player choses the level
-    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"  Scenario: Placement of rotatable piece
-    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
-    And the "MirrorPiece" has orientation "Up"
-    When the player choses the level
-    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"
+  Scenario: Initialisation of the Game Engines solution board
+    Given a level with the solutionBoard "SolutionBoard"
+    When the player tries to choose the level
+    Then the Game Engines solutionBoard is "SolutionBoard"
 
-  Scenario: Placement of non-rotatable piece
-    Given a level where a non-rotatable “TargetPiece” must be placed at 1, 1
-    And the "TargetPiece" has orientation "Down"
-    When the player choses the level
-    Then the player has been given a board with a non-rotateable “TargetPiece” fixed at 1, 1 with orientation "Down"
-
-  Scenario: Give player piece in inventory
-    Given a level which has a “MirrorPiece” the player can move
-    When level is chosen
-    Then the player has been given the “MirrorPiece” in their inventory
+  Scenario: Initialisation of the Game Engines amount of targets to hit
+    Given a level with 5 pieces to hit
+    When the player tries to choose the level
+    Then the Game Engines pieces to hit is 5

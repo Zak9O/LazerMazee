@@ -7,28 +7,47 @@ import java.util.List;
 
 public class Level {
     
-    private Board board;
+    private Board initialBoard;
+    private Board solutionBoard;
     private List<Piece> inventory;
-    
+    private int targetPiecesToHit;
+
     public Level() {
-        board = new Board();
-        inventory = new ArrayList<>();
-    }
-    
-    public Level(Board board) {
-        this();
-        this.board = board;
     }
 
-    public Board getBoard() {
-        return board;
+    public Board getInitialBoard() {
+        return initialBoard;
+    }
+    public void setInitialBoard(Board initBoard) {
+        this.initialBoard = initBoard;
+    }
+
+    public Board getSolutionBoard() {
+        return solutionBoard;
+    }
+    public void setSolutionBoard(Board solutionBoard) {
+        this.solutionBoard = solutionBoard;
     }
 
     public List<Piece> getInventory() {
         return inventory;
     }
 
+
+
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
+    }
+
     public void addPieceToInventory(Piece piece) {
         inventory.add(piece);
+    }
+
+    public int getTargetPiecesToHit() {
+        return targetPiecesToHit;
+    }
+
+    public void setTargetPiecesToHit(int targetPiecesToHit) {
+        this.targetPiecesToHit = targetPiecesToHit;
     }
 }
