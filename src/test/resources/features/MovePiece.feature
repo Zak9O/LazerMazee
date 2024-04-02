@@ -1,4 +1,4 @@
-Feature: Player can move the pieces on the board so that I can configure the board to represent my solution.
+Feature: Player can move the pieces from the board or inventory to the board so that Player can configure the board to represent the solution.
 
 
   Scenario: movable piece from inventory → ok position
@@ -10,7 +10,6 @@ Feature: Player can move the pieces on the board so that I can configure the boa
 
 
   Scenario: movable piece on board → ok board position
-
    Given a level with an empty board
     And a movable "MirrorPiece" placed at board position x = 1, y = 1
     When player tries to place the "MirrorPiece" at board position x = 0, y = 0

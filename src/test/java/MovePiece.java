@@ -29,7 +29,7 @@ public class MovePiece {
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
         //TODO: Ask how to make piece a Piece object
-        pieceMap.put(pieceKey, new MirrorPiece(false));
+        pieceMap.put(pieceKey, new MirrorPiece(true, true));
         level.addPieceToInventory(pieceMap.get(pieceKey));
     }
 
@@ -40,21 +40,21 @@ public class MovePiece {
     }
 
     @Then("The board has the {string} at position x = {int}, y = {int}")
-    public void theBoardHasTheAtPositionXY(String pieceKey, int arg1, int arg2) {
-        Piece pieceFromBoard = board.getPiece(arg1, arg2);
+    public void theBoardHasTheAtPositionXY(String pieceKey, int x, int y) {
+        Piece pieceFromBoard = board.getPiece(x, y);
         Piece piece = pieceMap.get(pieceKey);
         Assert.assertEquals(piece, pieceFromBoard);
     }
 
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        pieceMap.put(pieceKey, new MirrorPiece(false));
+        pieceMap.put(pieceKey, new MirrorPiece(true, true));
         board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
     @And("a non-movable {string} placed at board position x = {int}, y = {int}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        pieceMap.put(pieceKey, new MirrorPiece(true));
+        pieceMap.put(pieceKey, new MirrorPiece(false, true));
         board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 

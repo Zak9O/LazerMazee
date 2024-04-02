@@ -1,17 +1,23 @@
 package Main.Pieces;
 
 public abstract class Piece {
-    protected boolean isFixed;
+    protected boolean isMovable;
+    protected boolean isRotatable;
     
     public Piece() {
-        this.isFixed = false;
-    }
-    
-    public Piece(boolean isFixed) {
-        this.isFixed = isFixed;
+        this.isMovable = true;
+        this.isRotatable = true;
     }
 
-    public boolean isFixed() {
-        return isFixed;
+    public Piece(boolean isMovable, boolean isRotatable) {
+        this.isMovable = isMovable; this.isRotatable = isRotatable;
+    }
+
+    public boolean isMovable() {
+        return isMovable;
+    }
+
+    public boolean isRotatable() {
+        return isRotatable;
     }
 }

@@ -6,7 +6,7 @@ public class MirrorPiece extends Piece {
         super();
     }
     
-    public MirrorPiece(boolean isFixed) {
-        super(isFixed);
+    public MirrorPiece(boolean isMovable, boolean isRotatable) {
+        super(isMovable, isRotatable);
     }
 }
