@@ -23,7 +23,7 @@ public class Board {
         boolean isPieceOnBoard = point != null;
 
         if (isPieceOnBoard) {
-            if (piece.isFixed()) return MoveStatusCode.TriedToMoveFixedPiece;
+            if (!piece.isMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
             removePieceAt(point);
         }
 

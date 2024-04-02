@@ -1,6 +1,16 @@
-Feature: As a Player I want to be able to choose a level so that the board has that level configuration
+Feature: As a Player I want to choose a level so that I can play the game
+
+
 
   Scenario: Placement of rotatable piece
+    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
+    And the "MirrorPiece" has orientation "Up"
+    When the player choses the level
+    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"  Scenario: Placement of rotatable piece
+    Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
+    And the "MirrorPiece" has orientation "Up"
+    When the player choses the level
+    Then the player has been given a board with a rotateable “MirrorPiece” fixed at 1, 1 with orientation "up"  Scenario: Placement of rotatable piece
     Given a level where a rotateble “MirrorPiece” must be placed at 1, 1
     And the "MirrorPiece" has orientation "Up"
     When the player choses the level
