@@ -12,7 +12,6 @@ import junit.framework.Assert;
 import java.util.HashMap;
 import java.util.Map;
 
-
 public class MovePiece {
     
     private Level level;
