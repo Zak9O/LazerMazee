@@ -12,7 +12,12 @@ public class Level {
     private List<Piece> inventory;
     private int targetPiecesToHit;
 
-    public Level() {
+
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit) {
+        this.initialBoard = initialBoard;
+        this.solutionBoard = solutionBoard;
+        this.inventory = inventory;
+        this.targetPiecesToHit = targetPiecesToHit;
     }
 
     public Board getInitialBoard() {
