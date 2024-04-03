@@ -7,22 +7,36 @@ import java.awt.*;
 
 public class Laser {
 
-    public boolean isSolutionCorrect(Board configuration, Piece piece) {
+    Point coordinates;
 
-        Orientation orientation = configuration.getOrientationOf(piece);
-        Point coordinates = configuration.positionOfPiece(piece);
+    Orientation orientation;
 
-        int size = configuration.getLengthOfBoard();
+    boolean DidICrash;
 
-        if (HitWall(coordinates, size)) {
-            return false;
-        }
+    boolean DidIHitTarget;
 
-        return true;
+    //maybe new flag to count amount of targets
+
+    public void setDidICrash() {
+        this.DidICrash = true;
     }
 
+    public void setDidIHitTarget() {
+        this.DidIHitTarget = true;
+    }
 
-    private boolean HitWall(Point coordinates, int size) {
-        return (coordinates.x >= size || coordinates.x < 0 || coordinates.y >= size || coordinates.y < 0 );
+    public Orientation getOrientation() {
+        return orientation;
+    }
+    public void setOrientation(Orientation orientation) {
+        this.orientation = orientation;
+    }
+
+    public Point getCoordinates() {
+        return coordinates;
+    }
+
+    public void setCoordinates(Point coordinates) {
+        this.coordinates = coordinates;
     }
 }

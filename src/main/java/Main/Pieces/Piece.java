@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.MoveStatusCode;
+import Main.Laser;
 import Main.Orientation;
 
 public abstract class Piece {
@@ -24,5 +24,7 @@ public abstract class Piece {
     public boolean isRotatable() {
         return isRotatable;
     }
+
+    public abstract Laser isHit(Orientation OrientationOfTheHitPiece, Laser laser);
 
 }

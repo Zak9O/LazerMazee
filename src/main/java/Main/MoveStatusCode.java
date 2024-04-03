@@ -5,5 +5,6 @@ public enum MoveStatusCode {
     TriedToMoveFixedPiece,
     OccupiedPosition, 
     OutOfBounds,
-    PieceNotOnBoard, NonRotatablePiece
+    PieceNotOnBoard,
+    NonRotatablePiece
 }

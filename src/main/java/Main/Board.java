@@ -1,5 +1,6 @@
 package Main;
 
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 
 import java.awt.*;
@@ -46,6 +47,19 @@ public class Board {
                 if (pieceOnBoard == null) continue;
                 if (pieceOnBoard.piece == piece) {
                     return new Point(x, y);
+                }
+            }
+        }
+        return null;
+    }
+
+    public LaserPiece tryFindLaserPiece() {
+        for (int y = 0; y < board.length; y++) {
+            for (int x = 0; x < board[y].length; x++) {
+                PieceOnBoard pieceOnBoard = board[y][x];
+                if (pieceOnBoard == null) continue;
+                if (pieceOnBoard.piece instanceof LaserPiece) {
+                    return (LaserPiece) pieceOnBoard.piece;
                 }
             }
         }

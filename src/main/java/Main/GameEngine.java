@@ -1,8 +1,9 @@
 package Main;
 
-import Main.Level.Level;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 
+import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
@@ -27,6 +28,75 @@ public class GameEngine {
         inventory.remove(piece);
         board.placePiece(piece, x, y);
     }
+
+    private int moveXAxis(int currentX, Orientation orientation ) {
+        return currentX + (int) Math.cos(Math.toRadians(orientation.getDegrees()));
+    }
+
+    private int moveYAxis(int currentY, Orientation orientation ) {
+        return currentY + (int) Math.sin(Math.toRadians(orientation.getDegrees()));
+    }
+
+    public boolean isSolutionCorrect(Board configuration, Laser initlaser) {
+        LaserPiece laserPiece = configuration.tryFindLaserPiece();
+        Orientation orientation = configuration.getOrientationOf(laserPiece);
+        Point coordinates = configuration.positionOfPiece(laserPiece);
+        int size = configuration.getLengthOfBoard();
+
+        Laser laser;
+
+        //makes sure that laser is assigned so java doesn't complain :)
+        if (initlaser != null) {
+            laser = initlaser;
+        }
+
+        else  {
+            laser = new Laser();
+            laser.setOrientation(orientation);
+            laser.setCoordinates(new Point(
+                    moveXAxis(coordinates.x , orientation),
+                    moveYAxis(coordinates.y, orientation)));
+        }
+
+        if (DoesLaserHitWall(coordinates, size)) {
+            return false;
+        }
+
+        Piece piece = configuration.getPiece(laser.getCoordinates().x, laser.getCoordinates().y);
+
+        if (piece != null) {
+            laser = piece.isHit(configuration.getOrientationOf(piece),laser);
+
+            if (laser.DidICrash) {
+                return false;
+
+            } else if (laser.DidIHitTarget) {
+                return true;
+
+            } else {
+                laser.setCoordinates(new Point(
+                        moveXAxis(coordinates.x, orientation),
+                        moveYAxis(coordinates.y, orientation)));
+            }
+        }
+
+        else {
+            laser.setCoordinates(new Point(
+                    moveXAxis(coordinates.x, orientation),
+                    moveYAxis(coordinates.y, orientation)));
+        }
+
+
+        isSolutionCorrect(configuration,laser);
+
+        return false;
+    }
+
+
+    private boolean DoesLaserHitWall(Point coordinates, int size) {
+        return (coordinates.x >= size || coordinates.x < 0 || coordinates.y >= size || coordinates.y < 0 );
+    }
+
 
     public Level getLevel() {
         return level;
