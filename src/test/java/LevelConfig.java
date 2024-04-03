@@ -1,5 +1,5 @@
 import Main.Board;
-import Main.Level;
+import Main.Level.Level;
 import Main.Pieces.MirrorPiece;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.And;
