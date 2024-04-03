@@ -3,68 +3,68 @@ Feature: Player can move the pieces from the board or inventory to the board so 
   Scenario: movable piece from inventory → ok position
 
     Given a level with an empty board
-    And  a "MirrorPiece" in the inventory
-    When player tries to place the "MirrorPiece" at board position x = 0, y = 0
-    Then The board has the "MirrorPiece" at position x = 0, y = 0
+    And  a "TargetPiece" in the inventory
+    When player tries to place the "TargetPiece" at board position x = 0, y = 0
+    Then The board has the "TargetPiece" at position x = 0, y = 0
 
 
   Scenario: movable piece on board → ok board position
    Given a level with an empty board
-    And a movable "MirrorPiece" placed at board position x = 1, y = 1
-    When player tries to place the "MirrorPiece" at board position x = 0, y = 0
-    Then The board has the "MirrorPiece" at position x = 0, y = 0
+    And a movable "TargetPiece" placed at board position x = 1, y = 1
+    When player tries to place the "TargetPiece" at board position x = 0, y = 0
+    Then The board has the "TargetPiece" at position x = 0, y = 0
     And The board does not have a piece at position x = 1, y = 1
 
   Scenario: non-movable piece on board
 
     Given a level with an empty board
-    And a non-movable "MirrorPiece" placed at board position x = 1, y = 1
-    When player tries to place the "MirrorPiece" at board position x = 0, y = 0
+    And a non-movable "TargetPiece" placed at board position x = 1, y = 1
+    When player tries to place the "TargetPiece" at board position x = 0, y = 0
     Then a status of "TriedToMoveFixedPiece" has been raised
 
   Scenario: movable piece on board → out of bounds
 
    Given a level with an empty board
-    And a movable "MirrorPiece" placed at board position x = 1, y = 1
-    When player tries to place the "MirrorPiece" at board position x = 42, y = 42
+    And a movable "TargetPiece" placed at board position x = 1, y = 1
+    When player tries to place the "TargetPiece" at board position x = 42, y = 42
     Then a status of "OutOfBounds" has been raised
 
   Scenario: movable piece on board → occupied board position
 
     Given a level with an empty board
-    And a movable "MirrorPiece" placed at board position x = 1, y = 1
+    And a movable "TargetPiece" placed at board position x = 1, y = 1
     And a movable "TargetPiece" placed at board position x = 2, y = 2
-    When player tries to place the "MirrorPiece" at board position x = 2, y = 2
+    When player tries to place the "TargetPiece" at board position x = 2, y = 2
     Then a response message has been returned with the statement "OccupiedPosition"
-    And The board has the "MirrorPiece" at position x = 1, y = 1
+    And The board has the "TargetPiece" at position x = 1, y = 1
 
   Scenario: movable piece from inventory → occupied board position
 
     Given a level with an empty board
-    And  a "MirrorPiece" in the inventory
+    And  a "TargetPiece" in the inventory
     And a movable "TargetPiece" placed at board position x = 2, y = 2
-    When player tries to place the "MirrorPiece" at board position x = 2, y = 2
+    When player tries to place the "TargetPiece" at board position x = 2, y = 2
     Then a response message has been returned with the statement "OccupiedPosition"
-    And  a "MirrorPiece" in the inventory
+    And  a "TargetPiece" in the inventory
 
   Scenario: movable piece from inventory → out of bounds
 
     Given a level with an empty board
-    And  a "MirrorPiece" in the inventory
-    When player tries to place the "MirrorPiece" at board position x = 42, y = 42
+    And  a "TargetPiece" in the inventory
+    When player tries to place the "TargetPiece" at board position x = 42, y = 42
     Then a status of "OutOfBounds" has been raised
-    And  a "MirrorPiece" in the inventory
+    And  a "TargetPiece" in the inventory
 
   Scenario: Non-Rotatable piece on the board attempts to be rotated, but fails
 
     Given a level with an empty board
-    And a non-rotatable "MirrorPiece" with orientation "DOWN" at board position x = 1, y = 1
-    When player tries to rotate the "MirrorPiece" to orientation "UP"
+    And a non-rotatable "TargetPiece" with orientation "DOWN" at board position x = 1, y = 1
+    When player tries to rotate the "TargetPiece" to orientation "UP"
     Then a status of "NonRotatablePiece" has been raised
 
   Scenario: Rotatable piece on the board which rotates succesfully
 
     Given a level with an empty board
-    And a rotatable "MirrorPiece" placed at board position x = 1, y = 1 with orientation "DOWN"
-    When player rotates the "MirrorPiece" to orientation "LEFT"
-    Then "MirrorPiece" has orientation "LEFT"
+    And a rotatable "TargetPiece" placed at board position x = 1, y = 1 with orientation "DOWN"
+    When player rotates the "TargetPiece" to orientation "LEFT"
+    Then "TargetPiece" has orientation "LEFT"
