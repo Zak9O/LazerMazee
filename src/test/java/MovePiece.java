@@ -2,8 +2,8 @@ import Main.Board;
 import Main.Level.Level;
 import Main.MoveStatusCode;
 import Main.Orientation;
-import Main.Pieces.MirrorPiece;
 import Main.Pieces.Piece;
+import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -30,7 +30,7 @@ public class MovePiece {
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
         //TODO: Ask how to make piece a Piece object
-        pieceMap.put(pieceKey, new MirrorPiece(true, true));
+        pieceMap.put(pieceKey, new TargetPiece(true, true,true));
         level.addPieceToInventory(pieceMap.get(pieceKey));
     }
 
@@ -49,13 +49,13 @@ public class MovePiece {
 
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        pieceMap.put(pieceKey, new MirrorPiece(true, true));
+        pieceMap.put(pieceKey, new TargetPiece(true, true,true));
         board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
     @And("a non-movable {string} placed at board position x = {int}, y = {int}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        pieceMap.put(pieceKey, new MirrorPiece(false, true));
+        pieceMap.put(pieceKey, new TargetPiece(true,false, true));
         board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
@@ -80,7 +80,7 @@ public class MovePiece {
     @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
         Orientation rotationCode = Orientation.valueOf(orientation);
-        pieceMap.put(pieceKey, new MirrorPiece(true, false));
+        pieceMap.put(pieceKey, new TargetPiece(true,true, false));
         Piece piece = pieceMap.get(pieceKey);
         board.placePiece(piece, rotationCode, x, y);
     }
@@ -95,7 +95,7 @@ public class MovePiece {
     @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
         Orientation orientation = Orientation.valueOf(orientationString);
-        pieceMap.put(pieceKey, new MirrorPiece(true, true));
+        pieceMap.put(pieceKey, new TargetPiece(true,true, true));
         Piece piece = pieceMap.get(pieceKey);
         board.placePiece(piece, orientation, x, y);
     }
