@@ -7,7 +7,7 @@ import java.awt.*;
 public class Board {
 
     private final PieceOnBoard[][] board;
-    private final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
 
     public Board() {
         int size = 5;
@@ -33,7 +33,7 @@ public class Board {
         return MoveStatusCode.OK;
     }
     
-    public MoveStatusCode placePieceWithOrientation(Piece piece, Orientation orientation, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
         MoveStatusCode response = placePiece(piece, x, y);
         if (response != MoveStatusCode.OK) return response;
         return rotatePiece(piece, orientation);

@@ -1,5 +1,6 @@
-package Main;
+package Main.Level;
 
+import Main.Board;
 import Main.Pieces.Piece;
 import java.util.List;
 
