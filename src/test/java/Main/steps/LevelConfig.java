@@ -1,7 +1,9 @@
+package Main.steps;
+
 import Main.Board;
-import Main.Level.Level;
-import Main.Pieces.MirrorPiece;
+import Main.Level;
 import Main.Pieces.Piece;
+import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -18,8 +20,8 @@ public class LevelConfig {
     List<Piece> loadedInv = new ArrayList<>();
     Board initBoard = new Board();
     Board solBoard = new Board();
-    Piece p1 = new MirrorPiece();
-    Piece p2 = new MirrorPiece();
+    Piece p1 = new TargetPiece();
+    Piece p2 = new TargetPiece();
 
     @Given("the level {string} from the game, which has {string}")
     public void theLevelFromTheGameWhichHas(String arg0, String arg1) {
