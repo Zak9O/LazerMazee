@@ -1,9 +1,6 @@
 
 import Main.*;
-import Main.Pieces.LazerPiece;
-import Main.Pieces.MirrorPiece;
-import Main.Pieces.Piece;
-import Main.Pieces.TargetPiece;
+import Main.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -13,7 +10,7 @@ import junit.framework.Assert;
 
 
 
-public class ShootLazer {
+public class ShootLaser {
 
     Level level = new Level();
     Board initboard = level.getInitialBoard();
@@ -21,18 +18,16 @@ public class ShootLazer {
     int targetPiecesToHit = level.getTargetPiecesToHit();
 
 
-
     @Given("an empty initial board")
     public void anEmptyInitialBoard() {
         Board initboard;
     }
 
-    @And("a LazerPiece with orientation = {string} and with position x = {int}, y = {int}")
-    public void aLazerPieceWithOrientationAndWithPositionXY(Orientation orientation, int x, int y) {
-        Piece lazerpiece = new LazerPiece();
-        initboard.placePiece(lazerpiece, x, y);
-        initboard.rotatePiece(lazerpiece, orientation);
-
+    @And("a laserPiece with orientation = {string} and with position x = {int}, y = {int}")
+    public void aLaserPieceWithOrientationAndWithPositionXY(Orientation orientation, int x, int y) {
+        Piece laserpiece = new LaserPiece();
+        initboard.placePiece(laserpiece, x, y);
+        initboard.rotatePiece(laserpiece, orientation);
     }
 
     @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
@@ -53,15 +48,14 @@ public class ShootLazer {
         this.targetPiecesToHit = targetPiecesToHit;
     }
 
-    @When("LazerPiece is fired")
-    public void lazerpieceIsFired() {
-        Lazer lazer = new Lazer();
+    @When("laserPiece is fired")
+    public void laserPieceIsFired() {
+        Laser laser = new Laser();
     }
 
     @Then("a status of {string} has been raised")
     public void aStatusOfHasBeenRaised(String error) {
-        MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
-        Assert.assertEquals(expectedResponse, );
+
     }
 
 }
