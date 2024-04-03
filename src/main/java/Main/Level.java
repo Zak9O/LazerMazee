@@ -1,8 +1,6 @@
 package Main;
 
 import Main.Pieces.Piece;
-
-import java.util.ArrayList;
 import java.util.List;
 
 public class Level {
@@ -18,6 +16,10 @@ public class Level {
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
         this.targetPiecesToHit = targetPiecesToHit;
+    }
+
+    public Level() {
+
     }
 
     public Board getInitialBoard() {
@@ -37,8 +39,6 @@ public class Level {
     public List<Piece> getInventory() {
         return inventory;
     }
-
-
 
     public void setInventory(List<Piece> inventory) {
         this.inventory = inventory;

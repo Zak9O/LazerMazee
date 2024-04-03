@@ -1,6 +1,5 @@
 Feature: Player can move the pieces from the board or inventory to the board so that Player can configure the board to represent the solution.
 
-
   Scenario: movable piece from inventory → ok position
 
     Given a level with an empty board

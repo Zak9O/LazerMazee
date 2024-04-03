@@ -9,7 +9,6 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     When LazerPiece is fired
     Then a status of "LevelSolved" has been raised
 
-
   Scenario: Shooting lazer, but it hits itself and therefore fails
     Given a level with an empty board
     And a LazerPiece with orientation = "up" and with position x = 0, y = 0

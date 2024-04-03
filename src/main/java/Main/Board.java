@@ -3,7 +3,6 @@ package Main;
 import Main.Pieces.Piece;
 
 import java.awt.*;
-import java.net.ResponseCache;
 
 public class Board {
 
@@ -34,7 +33,7 @@ public class Board {
         return MoveStatusCode.OK;
     }
     
-    public MoveStatusCode PlacePieceWithOrientation(Piece piece, Orientation orientation, int x, int y) {
+    public MoveStatusCode placePieceWithOrientation(Piece piece, Orientation orientation, int x, int y) {
         MoveStatusCode response = placePiece(piece, x, y);
         if (response != MoveStatusCode.OK) return response;
         return rotatePiece(piece, orientation);

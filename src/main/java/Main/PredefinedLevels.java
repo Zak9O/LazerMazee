@@ -19,9 +19,9 @@ public class PredefinedLevels {
         initialBoard.placePiece(new LaserPiece(false, true), 0, 0);
         initialBoard.placePiece(new TargetPiece(false, true, false), 1, 4);
         initialBoard.placePiece(new TargetPiece(false, true, false), 4, 4);
-        initialBoard.PlacePieceWithOrientation(new TargetPiece(false, false, false), Orientation.LEFT, 4, 0);
+        initialBoard.placePieceWithOrientation(new TargetPiece(false, false, false), Orientation.LEFT, 4, 0);
         initialBoard.placePiece(new CellBlockerPiece(false, true), 1, 1);
-        initialBoard.PlacePieceWithOrientation(new BeamSplitterPiece(false, false), Orientation.RIGHT, 2, 1);
+        initialBoard.placePieceWithOrientation(new BeamSplitterPiece(false, false), Orientation.RIGHT, 2, 1);
         initialBoard.placePiece(new CheckpointPiece(false, true), 3, 1);
 
         List<Piece> inventory = new ArrayList<>();

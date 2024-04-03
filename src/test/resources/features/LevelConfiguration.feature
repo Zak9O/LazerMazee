@@ -1,21 +1,13 @@
 Feature: As a Player I want to be able to choose a level so that I can begin to configure a solution
 
-  Scenario: Initialisation of the Game Engines inventory
-    Given a level with a levelInventory "LevelInventory"
-    When the player tries to choose the level
-    Then the Game Engines has inventory "LevelInventory"
+  Scenario: Choosing a level
+    Given the level "Level1" from the game, which has "Inventory1"
+    And "Level1" has the initial board "InitialBoard1"
+    And "Level1" has the solution board "SolutionBoard1"
+    And "Level1" has 2 targets to hit
+    When the player tries to choose "Level1"
+    Then the loaded level has inventory "Inventory1"
+    And the loaded level has initial board "InitialBoard1"
+    And the loaded level has solution board "SolutionBoard1"
+    And the loaded level has 2 targets to hit
 
-  Scenario: Initialisation of the Game Engines initial board
-    Given a level with an initialBoard "InitialBoard"
-    When the player tries to choose the level
-    Then the Game Engines has initialBoard "InitialBoard"
-
-  Scenario: Initialisation of the Game Engines solution board
-    Given a level with the solutionBoard "SolutionBoard"
-    When the player tries to choose the level
-    Then the Game Engines solutionBoard is "SolutionBoard"
-
-  Scenario: Initialisation of the Game Engines amount of targets to hit
-    Given a level with 5 pieces to hit
-    When the player tries to choose the level
-    Then the Game Engines pieces to hit is 5
