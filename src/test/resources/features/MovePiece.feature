@@ -33,7 +33,7 @@ Feature: Player can move the pieces from the board or inventory to the board so 
 
     Given a level with an empty board
     And a movable "TargetPiece" placed at board position x = 1, y = 1
-    And a movable "BeamSplitterPiece" placed at board position x = 2, y = 2
+    And a movable "TargetPiece" placed at board position x = 2, y = 2
     When player tries to place the "TargetPiece" at board position x = 2, y = 2
     Then a response message has been returned with the statement "OccupiedPosition"
     And The board has the "TargetPiece" at position x = 1, y = 1

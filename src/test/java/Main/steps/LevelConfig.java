@@ -1,7 +1,5 @@
-package Main.steps;
-
 import Main.Board;
-import Main.Level.Level;
+import Main.Level;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
