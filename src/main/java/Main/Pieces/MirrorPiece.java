@@ -19,7 +19,7 @@ public class MirrorPiece extends ReflectivePiece {
     }
 
     @Override
-    public Laser Reflective() {
+    public Laser Reflect(Orientation orientationOfTheHitPiece, Laser laser) {
         return null;
     }
 }

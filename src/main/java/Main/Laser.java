@@ -1,8 +1,5 @@
 package Main;
 
-import Main.Pieces.LaserPiece;
-import Main.Pieces.Piece;
-
 import java.awt.*;
 
 public class Laser {
@@ -13,16 +10,8 @@ public class Laser {
 
     boolean DidICrash;
 
-    boolean DidIHitTarget;
-
-    //maybe new flag to count amount of targets
-
-    public void setDidICrash() {
-        this.DidICrash = true;
-    }
-
-    public void setDidIHitTarget() {
-        this.DidIHitTarget = true;
+    public void setDidICrash(boolean b) {
+        this.DidICrash = b;
     }
 
     public Orientation getOrientation() {

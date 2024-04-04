@@ -70,6 +70,12 @@ public class Board {
         board[point.y][point.x] = null;
     }
 
+    public Piece getPiece(Point coordinates) {
+        PieceOnBoard pieceOnBoard = getPieceOnBoard(coordinates.x, coordinates.y);
+        if (pieceOnBoard == null) return null;
+        return pieceOnBoard.piece;
+    }
+
     public Piece getPiece(int x, int y) {
         PieceOnBoard pieceOnBoard = getPieceOnBoard(x, y);
         if (pieceOnBoard == null) return null;

@@ -15,7 +15,14 @@ public class LaserPiece extends Piece {
 
     @Override
     public Laser isHit(Orientation OrientationOfTheHitPiece, Laser laser) {
-        return null;
+
+        laser.setDidICrash(false);
+
+
+        return laser;
+
+
+
     }
 
 }

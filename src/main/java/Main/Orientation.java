@@ -13,6 +13,38 @@ public enum Orientation {
     }
 
 
+
+    //static because you should always be able to do this one.
+    public static Orientation OrientationAdd(Orientation arg0, Orientation arg1) {
+
+        int sum = (arg0.getDegrees() + arg1.getDegrees() ) % 360;
+
+        for (Orientation orientation : Orientation.values()) {
+            if (orientation.degrees == sum) {
+                return orientation;
+            }
+        }
+
+        // This should never happen if the degrees always match predefined orientations
+        throw new IllegalArgumentException("Invalid orientation sum: " + sum);
+    }
+
+    public static Orientation OrientationSub(Orientation arg0, Orientation arg1) {
+
+        int sum = (arg0.getDegrees() - arg1.getDegrees() ) % 360;
+
+        for (Orientation orientation : Orientation.values()) {
+            if (orientation.degrees == sum) {
+                return orientation;
+            }
+        }
+
+        // This should never happen if the degrees always match predefined orientations
+        throw new IllegalArgumentException("Invalid orientation sum: " + sum);
+    }
+
+
+
     public int getDegrees() {
         return degrees;
     }
