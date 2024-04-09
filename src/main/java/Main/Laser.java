@@ -1,17 +1,26 @@
 package Main;
 
 import java.awt.*;
+import java.util.ArrayList;
 
 public class Laser {
 
-    Point coordinates;
+    private Point coordinates;
+    private Orientation orientation;
 
-    Orientation orientation;
+    private boolean DidICrash;
+    private final ArrayList<Point> laserTracker=new ArrayList<>();
 
-    boolean DidICrash;
+    public ArrayList<Point> getLaserTracker() {
+        return laserTracker;
+    }
 
     public void setDidICrash(boolean b) {
         this.DidICrash = b;
+    }
+
+    public boolean getDidICrash(){
+        return DidICrash;
     }
 
     public Orientation getOrientation() {
@@ -27,5 +36,9 @@ public class Laser {
 
     public void setCoordinates(Point coordinates) {
         this.coordinates = coordinates;
+    }
+
+    public void addPointToTracker(Point point) {
+        laserTracker.add(point);
     }
 }

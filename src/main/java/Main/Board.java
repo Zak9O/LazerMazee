@@ -33,10 +33,24 @@ public class Board {
         board[y][x] = new PieceOnBoard(piece, DEFAULT_ORIENTATION);
         return MoveStatusCode.OK;
     }
+
+    public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
+        if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
+
+        Point point = positionOfPiece(piece);
+        if (point == null) return MoveStatusCode.PieceNotOnBoard;
+
+        PieceOnBoard pieceOnBoard = getPieceOnBoard(point);
+        pieceOnBoard.orientation=orientation;
+
+        return MoveStatusCode.OK;
+    }
     
     public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
         MoveStatusCode response = placePiece(piece, x, y);
-        if (response != MoveStatusCode.OK) return response;
+        if (response != MoveStatusCode.OK)
+            return response;
+
         return rotatePiece(piece, orientation);
     }
 
@@ -96,17 +110,6 @@ public class Board {
     private PieceOnBoard getPieceOnBoard(Point point) {
         return getPieceOnBoard(point.x, point.y);
     }
-
-    public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
-        if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
-        
-        Point point = positionOfPiece(piece);
-        if (point == null) return MoveStatusCode.PieceNotOnBoard;
-        
-        PieceOnBoard pieceOnBoard = getPieceOnBoard(point);
-        pieceOnBoard.orientation = orientation;
-        return MoveStatusCode.OK;
-    }
     
     public Orientation getOrientationOf(Piece piece) {
         Point point = positionOfPiece(piece);
@@ -114,14 +117,24 @@ public class Board {
     }
 
     private static class PieceOnBoard {
+
+        private Piece piece;
+        private Orientation orientation;
+
         public PieceOnBoard(Piece piece, Orientation orientation) {
             this.piece = piece;
             this.orientation = orientation;
         }
 
-        private Piece piece;
-        private Orientation orientation;
+        public Orientation getOrientation() {
+            return orientation;
+        }
+
+        public void setOrientation(Orientation orientation) {
+            this.orientation = orientation;
+        }
     }
+
 
     public int getLengthOfBoard(){
         return board.length;

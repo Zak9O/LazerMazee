@@ -1,19 +1,15 @@
-package Main.steps;
-
 import Main.Board;
-import Main.Level.Level;
+import Main.Level;
 import Main.MoveStatusCode;
 import Main.Orientation;
+import Main.Pieces.TargetAndMirror;
 import Main.Pieces.Piece;
-import Main.Pieces.PieceFactory;
-import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
@@ -24,49 +20,43 @@ public class MovePiece {
     private final Map<String, Piece> pieceMap = new HashMap<>();
     private MoveStatusCode response;
 
-    private Piece piece;
-
-    private Orientation rotationCode;
-
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        board = new Board();
-        level = new Level(board, new Board(), new ArrayList<>(), 1);
+        level = new Level(new Board(), new Board(), new ArrayList<>(), 1);
+        level.setInitialBoard(new Board());
+        board = level.getInitialBoard();
     }
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
         //TODO: Ask how to make piece a Piece object
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
-        level.addPieceToInventory(piece);
+        pieceMap.put(pieceKey, new TargetAndMirror(true, true));
+        level.addPieceToInventory(pieceMap.get(pieceKey));
     }
 
     @When("player tries to place the {string} at board position x = {int}, y = {int}")
     public void playerTriesToPlaceTheAtBoardPositionXY(String pieceStr, int x, int y) {
-
-
-        response = level.getInitialBoard().placePiece(piece, x, y);
+        Piece piece = pieceMap.get(pieceStr);
+        response = board.placePiece(piece, x, y);
     }
 
     @Then("The board has the {string} at position x = {int}, y = {int}")
     public void theBoardHasTheAtPositionXY(String pieceKey, int x, int y) {
         Piece pieceFromBoard = board.getPiece(x, y);
-
-        Assert.assertEquals(pieceMap.get(pieceKey), pieceFromBoard);
+        Piece piece = pieceMap.get(pieceKey);
+        Assert.assertEquals(piece, pieceFromBoard);
     }
 
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
-        board.placePiece(piece, x, y);
+        pieceMap.put(pieceKey, new TargetAndMirror(true, true));
+        board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
     @And("a non-movable {string} placed at board position x = {int}, y = {int}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        piece = PieceFactory.StringToPiece(pieceKey, false, true, true);
-        board.placePiece(piece, x, y);
+        pieceMap.put(pieceKey, new TargetAndMirror(false, true));
+        board.placePiece(pieceMap.get(pieceKey), x, y);
     }
 
     @And("The board does not have a piece at position x = {int}, y = {int}")
@@ -89,32 +79,37 @@ public class MovePiece {
 
     @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
-        rotationCode = Orientation.valueOf(orientation);
-        piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
-        board.placePiece(piece, rotationCode, x, y);
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        pieceMap.put(pieceKey, new TargetAndMirror(true, false));
+        Piece piece = pieceMap.get(pieceKey);
+        board.PlacePieceWithOrientation(piece, rotationCode, x, y);
     }
 
     @When("player tries to rotate the {string} to orientation {string}")
     public void playerTriesToRotateTheToOrientation(String pieceKey, String orientation) {
-        rotationCode = Orientation.valueOf(orientation);
+        Orientation rotationCode = Orientation.valueOf(orientation);
+        Piece piece = pieceMap.get(pieceKey);
         response = board.rotatePiece(piece, rotationCode);
     }
 
     @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
         Orientation orientation = Orientation.valueOf(orientationString);
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        board.placePiece(piece, orientation, x, y);
+        pieceMap.put(pieceKey, new TargetAndMirror(true, true));
+        Piece piece = pieceMap.get(pieceKey);
+        board.PlacePieceWithOrientation(piece, orientation, x, y);
     }
 
     @When("player rotates the {string} to orientation {string}")
     public void playerRotatesTheToOrientation(String pieceKey, String orientationString) {
         Orientation orientation = Orientation.valueOf(orientationString);
+        Piece piece = pieceMap.get(pieceKey);
         response = board.rotatePiece(piece, orientation);
     }
 
     @Then("{string} has orientation {string}")
     public void hasOrientation(String pieceKey, String orientationString) {
+        Piece piece = pieceMap.get(pieceKey);
         Orientation orientation = Orientation.valueOf(orientationString);
         Assert.assertEquals(orientation, board.getOrientationOf(piece));
     }
