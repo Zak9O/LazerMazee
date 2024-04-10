@@ -1,0 +1,160 @@
+THIS JAVASCRIPT CODE RUNS IN APPS SCRIPT. CAN BE USED TO AUTOGENERATE LEVELS.
+PLEASE VISIT: https://docs.google.com/spreadsheets/d/1CxPofuHoZEMyoQP-I5NKUZhh00Z8dk4kXNQfFWVC_YE/edit?usp=sharing
+
+function onOpen() {
+    var ui = SpreadsheetApp.getUi();
+    ui.createMenu('Menu')
+        .addItem('Create My Game', 'gameMaker')
+        .addItem('Clear board', 'clearBoard')
+        .addToUi();
+}
+
+function readBoard() {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('game-maker');
+    var range = sheet.getRange('B2:F6');
+    var values = range.getValues();
+    return values.flat();
+}
+
+function readInventory() {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('game-maker');
+    var range = sheet.getRange('B9:F13');
+    var values = range.getValues();
+    return values.flat();
+}
+
+function generatePiecePlacementStrings() {
+    var pieces = readBoard();
+    var placementStrings = [];
+    var boardSize = 5;
+
+    for (var i = 0; i < pieces.length; i++) {
+        var piece = pieces[i];
+
+        if (piece === "EMPTY") {
+            continue;
+        }
+
+        var splitPiece = piece.split(' ');
+        var pieceType = splitPiece[0];
+        var rotatability = null;
+
+        if (splitPiece.length > 1) {
+            orientation = splitPiece[1];
+            rotatability = splitPiece[2];
+        }
+
+        if (pieceType.includes(':')) {
+            pieceType = pieceType.replace(':', '');
+        }
+
+        var orientation = piece.includes('UP') ? 'UP' :
+            piece.includes('DOWN') ? 'DOWN' :
+                piece.includes('LEFT') ? 'LEFT' :
+                    piece.includes('RIGHT') ? 'RIGHT' :
+                        null;
+        var isRotatable = !piece.includes('NON-ROTATABLE');
+
+        var placementString = "builder.place";
+        placementString += isRotatable ? "RotatablePiece" : "NonRotatablePiece";
+        placementString += "OnInitialBoard(" + pieceType + ".class";
+
+        if (!isRotatable && orientation !== null) {
+            placementString += ", Orientation." + orientation;
+        }
+
+        if (isRotatable && orientation !== null) {
+            placementString += ", Orientation." + orientation;
+        }
+
+        var row = Math.floor(i / boardSize);
+        var col = i % boardSize;
+
+        placementString += ", " + row + ", " + col + ");";
+
+        placementStrings.push(placementString);
+    }
+
+    return placementStrings;
+}
+
+function generateInventoryStrings() {
+
+    pieces = readInventory();
+    var inventoryStrings = "";
+
+    for (var i = 0; i < pieces.length; i++) {
+        var piece = pieces[i];
+
+        if (piece === "EMPTY") {
+            continue;
+        }
+
+        var splitPiece = piece.split(' ');
+        var pieceType = splitPiece[0];
+
+        if (pieceType.includes(':')) {
+            pieceType = pieceType.replace(':', '');
+        }
+
+        inventoryStrings += "builder.addPieceToInventory(" + pieceType + ".class);\n";
+
+    }
+
+    return inventoryStrings;
+}
+
+function gameMaker() {
+    var numberOfTargetsResponse;
+    var numberOfTargets;
+
+    do {
+        numberOfTargetsResponse = SpreadsheetApp.getUi().prompt('Enter Number of Targets', SpreadsheetApp.getUi().ButtonSet.OK_CANCEL);
+
+        if (numberOfTargetsResponse.getSelectedButton() === SpreadsheetApp.getUi().Button.CANCEL) {
+            return; // Exit function if user cancels
+        }
+
+        numberOfTargets = parseInt(numberOfTargetsResponse.getResponseText());
+
+        if (isNaN(numberOfTargets)) {
+            SpreadsheetApp.getUi().alert('Invalid input. Please enter a valid number.');
+        }
+    } while (isNaN(numberOfTargets)); // Repeat prompt until a valid number is entered
+
+    var placementStrings = generatePiecePlacementStrings();
+    var inventoryStrings = generateInventoryStrings();
+    let intro = "private static Level createLevel#ChangeMe() {\n LevelBuilder builder = new LevelBuilder(" + numberOfTargets + "); \n \n";
+    let boardStrings = "";
+    let outro = "\n return builder.build();\n }";
+
+    for (var i = 0; i < placementStrings.length; i++) {
+        boardStrings += placementStrings[i] + "\n";
+    }
+
+    if (boardStrings == "") {
+      SpreadsheetApp.getUi().alert('Please enter some Pieces!', "You can do this on the UI of the sheets using the dropdowns", SpreadsheetApp.getUi().ButtonSet.OK);
+    }
+    else {
+      SpreadsheetApp.getUi().alert('Please add this level to src/main/java/Main/Level/PredefinedLevels.java', intro + boardStrings + "\n" + inventoryStrings + outro, SpreadsheetApp.getUi().ButtonSet.OK);
+    }
+
+}
+
+function clearBoard() {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('game-maker');
+    var range = sheet.getRange('B2:F6');
+    var emptyValue = "EMPTY";
+    var numRows = range.getNumRows();
+    var numCols = range.getNumColumns();
+    var emptyValues = [];
+
+    for (var i = 0; i < numRows; i++) {
+        var row = [];
+        for (var j = 0; j < numCols; j++) {
+            row.push(emptyValue);
+        }
+        emptyValues.push(row);
+    }
+    range.setValues(emptyValues);
+}
