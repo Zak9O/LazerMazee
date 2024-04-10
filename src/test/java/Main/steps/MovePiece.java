@@ -88,7 +88,7 @@ public class MovePiece {
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
         rotationCode = Orientation.valueOf(orientation);
         piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
-        board.placePiece(piece, rotationCode, x, y);
+        board.placePiece(piece, x,y,rotationCode);
     }
 
     @When("player tries to rotate the {string} to orientation {string}")
@@ -101,7 +101,7 @@ public class MovePiece {
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
         Orientation orientation = Orientation.valueOf(orientationString);
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        board.placePiece(piece, orientation, x, y);
+        board.placePiece(piece, x,y,orientation);
     }
 
     @When("player rotates the {string} to orientation {string}")
@@ -114,5 +114,6 @@ public class MovePiece {
     public void hasOrientation(String pieceKey, String orientationString) {
         Orientation orientation = Orientation.valueOf(orientationString);
         Assert.assertEquals(orientation, board.getOrientationOf(piece));
+
     }
 }

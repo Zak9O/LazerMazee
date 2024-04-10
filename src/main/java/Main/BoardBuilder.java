@@ -41,7 +41,7 @@ public class BoardBuilder {
     }
 
     private void placePiece(Piece piece, Orientation orientation, int x, int y) {
-        board.placePiece(piece, orientation, x, y);
+        board.placePiece(piece, x,y,orientation);
     }
     
     public Board build() {
