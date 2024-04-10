@@ -22,7 +22,7 @@ public class Board {
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
 
         Point point = positionOfPiece(piece);
-        boolean isPieceOnBoard = point != null;
+        boolean isPieceOnBoard = (point != null);
 
         if (isPieceOnBoard) {
             if (!piece.isMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
@@ -39,7 +39,7 @@ public class Board {
         return rotatePiece(piece, orientation);
     }
 
-    private Point positionOfPiece(Piece piece) {
+    public Point positionOfPiece(Piece piece) {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
                 PieceOnBoard pieceOnBoard = board[y][x];
@@ -61,6 +61,13 @@ public class Board {
         if (pieceOnBoard == null) return null;
         return pieceOnBoard.piece;
     }
+
+    public Piece getPiece(Point point) {
+        return getPiece(point.x, point.y);
+    }
+
+
+
 
     private PieceOnBoard getPieceOnBoard(int x, int y) {
         return board[y][x];
