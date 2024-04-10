@@ -48,4 +48,28 @@ public class PredefinedLevels {
     public static Level[] values() {
         return new Level[] {level1, level2};
     }
+
+
+    public static Level stringToLevel (String stringLevel) {
+
+        Level level;
+
+        switch (stringLevel){
+            default:
+                level = null;
+            case "Level 1":
+                level = level1;
+                break;
+            case "Level 2":
+                level = level2;
+                break;
+
+        }
+
+        return level;
+
+    }
+
+
+
 }
