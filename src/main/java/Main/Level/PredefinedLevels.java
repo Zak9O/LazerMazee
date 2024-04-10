@@ -3,10 +3,12 @@ package Main.Level;
 import Main.Orientation;
 import Main.Pieces.*;
 
+import java.lang.reflect.Field;
+
 public class PredefinedLevels {
     public final static Level level1;
     public final static Level level2;
-   
+
     static {
         level1 = createLevel1();
         level2 = createLevel2();
@@ -43,5 +45,9 @@ public class PredefinedLevels {
         builder.addPieceToInventory(TargetPiece.class);
 
         return builder.build();
+    }
+    
+    public static Level[] values() {
+        return new Level[] {level1, level2};
     }
 }
