@@ -6,14 +6,12 @@ import Main.MoveStatusCode;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
-import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
