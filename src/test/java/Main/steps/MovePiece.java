@@ -1,5 +1,7 @@
+package Main.steps;
+
 import Main.Board;
-import Main.Level;
+import Main.Level.Level;
 import Main.MoveStatusCode;
 import Main.Orientation;
 import Main.Pieces.TargetAndMirror;
@@ -82,7 +84,7 @@ public class MovePiece {
         Orientation rotationCode = Orientation.valueOf(orientation);
         pieceMap.put(pieceKey, new TargetAndMirror(true, false));
         Piece piece = pieceMap.get(pieceKey);
-        board.PlacePieceWithOrientation(piece, rotationCode, x, y);
+        board.placePiece(piece, rotationCode, x, y);
     }
 
     @When("player tries to rotate the {string} to orientation {string}")
@@ -97,7 +99,7 @@ public class MovePiece {
         Orientation orientation = Orientation.valueOf(orientationString);
         pieceMap.put(pieceKey, new TargetAndMirror(true, true));
         Piece piece = pieceMap.get(pieceKey);
-        board.PlacePieceWithOrientation(piece, orientation, x, y);
+        board.placePiece(piece, orientation, x, y);
     }
 
     @When("player rotates the {string} to orientation {string}")

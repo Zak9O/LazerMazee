@@ -10,30 +10,30 @@ public class PieceFactory {
             default:
                 piece = null;
                 break;
-            case "TargetPiece":
-                piece = new TargetPiece(isMovable, isRotatable, MustBeHit);
+            case "TargetAndMirror":
+                piece = new TargetAndMirror(isMovable, isRotatable, MustBeHit);
                 break;
-            case "BeamSplitterPiece":
-                piece = new BeamSplitterPiece(isMovable, isRotatable);
+            case "BeamSplitter":
+                piece = new BeamSplitter(isMovable, isRotatable);
                 break;
-            case "CellBlockerPiece":
-                piece = new CellBlockerPiece(isMovable, isRotatable);
+            case "CellBlocker":
+                piece = new CellBlocker(isMovable, isRotatable);
                 break;
             case "LaserPiece":
                 piece = new LaserPiece(isMovable, isRotatable);
                 break;
             case "DoubleMirrorPiece":
-                piece = new DoubleMirrorPiece(isMovable, isRotatable);
+                piece = new DoubleMirror(isMovable, isRotatable);
                 break;
-            case "CheckpointPiece":
-                piece = new CheckpointPiece(isMovable, isRotatable);
+            case "Checkpoint":
+                piece = new Checkpoint(isMovable, isRotatable);
                 break;
         }
         return piece;
     }
 
     public static void main(String[] args) {
-        Piece piece = StringToPiece("TargetPiece", true, true, true);
+        Piece piece = StringToPiece("TargetAndMirror", true, true, true);
         System.out.println(piece);
     }
 

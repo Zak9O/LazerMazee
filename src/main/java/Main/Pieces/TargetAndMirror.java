@@ -16,10 +16,7 @@ public class TargetAndMirror extends Piece implements Reflective,Crashable {
     public TargetAndMirror(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
         setAmIATarget(false);
-
     }
-
-
 
     public TargetAndMirror(boolean isMovable, boolean isRotatable, boolean AmIATarget) {
         super(isMovable, isRotatable);

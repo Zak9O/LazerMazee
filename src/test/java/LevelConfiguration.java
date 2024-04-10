@@ -1,6 +1,6 @@
 import Main.Board;
 import Main.GameEngine;
-import Main.Level;
+import Main.Level.Level;
 import Main.Pieces.TargetAndMirror;
 import Main.Pieces.Piece;
 import io.cucumber.java.en.Given;

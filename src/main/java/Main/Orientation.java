@@ -43,8 +43,6 @@ public enum Orientation {
         throw new IllegalArgumentException("Invalid orientation sum: " + sum);
     }
 
-
-
     public int getDegrees() {
         return degrees;
     }

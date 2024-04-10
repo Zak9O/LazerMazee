@@ -3,7 +3,7 @@ package Main.steps;
 import Main.Board;
 import Main.Level.Level;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetPiece;
+import Main.Pieces.TargetAndMirror;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -20,8 +20,8 @@ public class LevelConfig {
     List<Piece> loadedInv = new ArrayList<>();
     Board initBoard = new Board();
     Board solBoard = new Board();
-    Piece p1 = new TargetPiece();
-    Piece p2 = new TargetPiece();
+    Piece p1 = new TargetAndMirror();
+    Piece p2 = new TargetAndMirror();
 
     @Given("the level {string} from the game, which has {string}")
     public void theLevelFromTheGameWhichHas(String arg0, String arg1) {
@@ -42,7 +42,7 @@ public class LevelConfig {
 
     @And("{string} has {int} targets to hit")
     public void hasTargetsToHit(String arg0, int targets) {
-        level1.setTargetPiecesToHit(targets);
+        level1.setTargetAndMirrorsToHit(targets);
     }
 
     @When("the player tries to choose {string}")
@@ -73,7 +73,7 @@ public class LevelConfig {
 
     @And("the loaded level has {int} targets to hit")
     public void theLoadedLevelHasTargetsToHit(int targets) {
-        loadedLevel.setTargetPiecesToHit(targets);
-        Assert.assertEquals(level1.getTargetPiecesToHit(), loadedLevel.getTargetPiecesToHit());
+        loadedLevel.setTargetAndMirrorsToHit(targets);
+        Assert.assertEquals(level1.getTargetAndMirrorsToHit(), loadedLevel.getTargetAndMirrorsToHit());
     }
 }
