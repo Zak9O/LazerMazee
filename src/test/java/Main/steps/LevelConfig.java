@@ -3,7 +3,6 @@ package Main.steps;
 import Main.Board;
 import Main.GameEngine;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
@@ -17,12 +16,6 @@ import java.util.List;
 public class LevelConfig {
     Level l1;
     GameEngine g1 = new GameEngine();
-    List<Piece> inv1 = new ArrayList<>();
-    List<Piece> loadedInv = new ArrayList<>();
-    Board initBoard = new Board();
-    Board solBoard = new Board();
-    Piece p1 = new TargetPiece();
-    Piece p2 = new TargetPiece();
 
     @Given("level{int} from the game")
     public void levelFromTheGame(int level) {
