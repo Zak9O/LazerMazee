@@ -4,8 +4,6 @@ import Main.Board;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetPiece;
-import com.sun.org.apache.xpath.internal.functions.FuncFalse;
-import com.sun.org.apache.xpath.internal.operations.Or;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;

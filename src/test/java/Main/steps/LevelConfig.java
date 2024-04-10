@@ -15,31 +15,29 @@ public class LevelConfig {
 
     @Given("level{int} from the game")
     public void levelFromTheGame(int level) {
-        l1 = PredefinedLevels.level1;
+        l1 = PredefinedLevels.values()[level-1];
     }
-
-    @When("the player tries to choose level{int}")
-    public void thePlayerTriesToChooseLevel(int level) {
+    @When("the player tries to choose the level")
+    public void thePlayerTriesToChooseTheLevel() {
         g1.setLevel(l1);
     }
-
-    @Then("the game engines level has level{int}s inventory")
-    public void theGameEnginesLevelHasLevelSInventory(int level) {
+    @Then("the game engines level has the levels inventory")
+    public void theGameEnginesLevelHasTheLevelsInventory() {
         Assert.assertEquals(g1.getLevel().getInventory(),l1.getInventory());
     }
 
-    @And("the game engines level has level{int}s initial board")
-    public void theGameEnginesLevelHasLevelSInitialBoard(int level) {
+    @And("the game engines level has the levels initial board")
+    public void theGameEnginesLevelHasTheLevelsInitialBoard() {
         Assert.assertEquals(g1.getLevel().getInitialBoard(),l1.getInitialBoard());
     }
 
-    @And("the game engines level has level{int}s solution board")
-    public void theGameEnginesLevelHasLevelSSolutinoBoard(int level) {
+    @And("the game engines level has the levels solution board")
+    public void theGameEnginesLevelHasTheLevelsSolutionBoard() {
         Assert.assertEquals(g1.getLevel().getSolutionBoard(),l1.getSolutionBoard());
     }
 
-    @And("the game engines level has the same amount of target pieces as level{int}")
-    public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsLevel(int level) {
+    @And("the game engines level has the same amount of target pieces as the level")
+    public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsTheLevel() {
         Assert.assertEquals(g1.getLevel().getTargetPiecesToHit(),l1.getTargetPiecesToHit());
     }
 }
