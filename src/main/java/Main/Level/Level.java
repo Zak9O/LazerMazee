@@ -20,7 +20,6 @@ public class Level {
     }
 
     public Level() {
-
     }
 
     public Board getInitialBoard() {
