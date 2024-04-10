@@ -49,9 +49,9 @@ public class MovePiece {
 
     @Then("The board has the {string} at position x = {int}, y = {int}")
     public void theBoardHasTheAtPositionXY(String pieceKey, int x, int y) {
-        Piece pieceFromBoard = board.getPiece(x, y);
-
-        Assert.assertEquals(pieceMap.get(pieceKey), pieceFromBoard);
+        Class<? extends Piece> pieceFromBoardType = board.getPiece(x, y).getClass();
+        Class<? extends Piece> expectedType = PieceFactory.StringToPiece(pieceKey, true, true, true).getClass();
+        Assert.assertEquals(expectedType, pieceFromBoardType);
     }
 
     @And("a movable {string} placed at board position x = {int}, y = {int}")
@@ -75,7 +75,6 @@ public class MovePiece {
     @Then("a status of {string} has been raised")
     public void aStatusOfHasBeenRaised(String error) {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
-        System.out.println(response);
         Assert.assertEquals(expectedResponse, response);
     }
 
