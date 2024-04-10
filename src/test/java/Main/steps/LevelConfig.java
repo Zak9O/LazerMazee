@@ -3,15 +3,12 @@ package Main.steps;
 import Main.Board;
 import Main.GameEngine;
 import Main.Level.Level;
-import Main.Pieces.Piece;
-import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
 import java.util.ArrayList;
-import java.util.List;
 
 public class LevelConfig {
     Level l1;
