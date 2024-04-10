@@ -1,79 +1,43 @@
 package Main.steps;
 
-import Main.Board;
+import Main.GameEngine;
 import Main.Level.Level;
-import Main.Pieces.Piece;
-import Main.Pieces.TargetPiece;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
-
-import java.util.ArrayList;
-import java.util.List;
+import Main.Level.PredefinedLevels;
 
 public class LevelConfig {
-    Level level1 = new Level();
-    Level loadedLevel = new Level();
-    List<Piece> inv1 = new ArrayList<>();
-    List<Piece> loadedInv = new ArrayList<>();
-    Board initBoard = new Board();
-    Board solBoard = new Board();
-    Piece p1 = new TargetPiece();
-    Piece p2 = new TargetPiece();
+    Level l1;
+    GameEngine g1 = new GameEngine();
 
-    @Given("the level {string} from the game, which has {string}")
-    public void theLevelFromTheGameWhichHas(String arg0, String arg1) {
-        inv1.add(p1);
-        inv1.add(p2);
-        level1.setInventory(inv1);
+    @Given("level{int} from the game")
+    public void levelFromTheGame(int level) {
+        l1 = PredefinedLevels.values()[level-1];
+    }
+    @When("the player tries to choose the level")
+    public void thePlayerTriesToChooseTheLevel() {
+        g1.setLevel(l1);
+    }
+    @Then("the game engines level has the levels inventory")
+    public void theGameEnginesLevelHasTheLevelsInventory() {
+        Assert.assertEquals(g1.getLevel().getInventory(),l1.getInventory());
     }
 
-    @And("{string} has the initial board {string}")
-    public void hasTheInitialBoard(String arg0, String arg1) {
-        level1.setInitialBoard(initBoard);
+    @And("the game engines level has the levels initial board")
+    public void theGameEnginesLevelHasTheLevelsInitialBoard() {
+        Assert.assertEquals(g1.getLevel().getInitialBoard(),l1.getInitialBoard());
     }
 
-    @And("{string} has the solution board {string}")
-    public void hasTheSolutionBoard(String arg0, String arg1) {
-        level1.setSolutionBoard(solBoard);
+    @And("the game engines level has the levels solution board")
+    public void theGameEnginesLevelHasTheLevelsSolutionBoard() {
+        Assert.assertEquals(g1.getLevel().getSolutionBoard(),l1.getSolutionBoard());
     }
 
-    @And("{string} has {int} targets to hit")
-    public void hasTargetsToHit(String arg0, int targets) {
-        level1.setTargetPiecesToHit(targets);
-    }
-
-    @When("the player tries to choose {string}")
-    public void thePlayerTriesToChoose(String arg0) {
-
-    }
-
-
-    @Then("the loaded level has inventory {string}")
-    public void theLoadedLevelHasInventory(String arg0) {
-        loadedInv.add(p1);
-        loadedInv.add(p2);
-        loadedLevel.setInventory(loadedInv);
-        Assert.assertEquals(loadedLevel.getInventory(),level1.getInventory());
-    }
-
-    @And("the loaded level has initial board {string}")
-    public void theLoadedLevelHasInitialBoard(String arg0) {
-        loadedLevel.setInitialBoard(initBoard);
-        Assert.assertEquals(loadedLevel.getInitialBoard(),level1.getInitialBoard());
-    }
-
-    @And("the loaded level has solution board {string}")
-    public void theLoadedLevelHasSolutionBoard(String arg0) {
-        loadedLevel.setSolutionBoard(solBoard);
-        Assert.assertEquals(loadedLevel.getSolutionBoard(),level1.getSolutionBoard());
-    }
-
-    @And("the loaded level has {int} targets to hit")
-    public void theLoadedLevelHasTargetsToHit(int targets) {
-        loadedLevel.setTargetPiecesToHit(targets);
-        Assert.assertEquals(level1.getTargetPiecesToHit(), loadedLevel.getTargetPiecesToHit());
+    @And("the game engines level has the same amount of target pieces as the level")
+    public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsTheLevel() {
+        Assert.assertEquals(g1.getLevel().getTargetPiecesToHit(),l1.getTargetPiecesToHit());
     }
 }
