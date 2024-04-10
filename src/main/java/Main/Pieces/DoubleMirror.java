@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 import static Main.Orientation.OrientationAdd;
@@ -15,13 +15,13 @@ public class DoubleMirror extends Piece implements Reflective {
     }
 
     @Override
-    public Laser isHitResult(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         return Reflect(orientationOfTheHitPiece, laser);
     }
 
     @Override
-    public Laser Reflect(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece.isSameAs(laser.getOrientation()))
             laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));

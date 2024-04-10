@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 import static Main.Orientation.OrientationAdd;
@@ -15,7 +15,7 @@ public class Checkpoint extends Piece implements Crashable {
     }
 
     @Override
-    public Laser isHitResult(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece.isSameAs(laser.getOrientation()))
             laser.setDidICrash(false);
@@ -27,7 +27,7 @@ public class Checkpoint extends Piece implements Crashable {
     }
 
     @Override
-    public void crash(Laser laser) {
+    public void crash(LaserShot laser) {
         laser.setDidICrash(true);
 
     }

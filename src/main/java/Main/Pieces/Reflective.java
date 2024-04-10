@@ -1,11 +1,11 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 public interface Reflective {
 
-    public abstract Laser Reflect(Orientation orientationOfTheHitPiece, Laser laser);
+    public abstract LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser);
 
     }
 

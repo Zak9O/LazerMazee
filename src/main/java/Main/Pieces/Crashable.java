@@ -1,10 +1,10 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 
 public interface Crashable {
 
-    public void crash(Laser laser);
+    public void crash(LaserShot laser);
 
 
 }

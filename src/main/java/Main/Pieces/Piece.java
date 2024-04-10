@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 public abstract class Piece {
@@ -21,9 +21,9 @@ public abstract class Piece {
     }
     
 
-    public abstract Laser isHitResult(Orientation orientationOfTheHitPiece, Laser laser);
+    public abstract LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser);
     
-    public Laser isHit(Orientation orientation, Laser laser) {
+    public LaserShot isHit(Orientation orientation, LaserShot laser) {
 
         markAsHit();
         

@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 public class CellBlocker extends Piece {
@@ -12,7 +12,7 @@ public class CellBlocker extends Piece {
     }
 
     @Override
-    public Laser isHitResult(Orientation OrientationOfTheHitPiece, Laser laser) {
+    public LaserShot isHitResult(Orientation OrientationOfTheHitPiece, LaserShot laser) {
         return null;
     }
 }

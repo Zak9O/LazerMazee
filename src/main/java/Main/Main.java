@@ -7,15 +7,14 @@ import java.util.ArrayList;
 
 public class Main {
 
-
     public static void main(String[] args) {
 
         GameEngine dab = new GameEngine();
         boolean didWeWin;
         Board configuration;
 
-        //Scenario 1 - Laser moves and hits wall
-        System.out.println("\nScenario 1 - Laser moves and hits wall");
+        //Scenario 1 - LaserShot moves and hits wall
+        System.out.println("\nScenario 1 - LaserShot moves and hits wall");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 
@@ -51,8 +50,8 @@ public class Main {
         System.out.println(didWeWin);
 
 
-//Scenario 4 - Laser crashes on a crashable (LaserPiece, Checkpoint etc.)
-        System.out.println("\n Scenario 4 - Laser crashes on a crashable (LaserPiece, Checkpoint etc.)");
+//Scenario 4 - LaserShot crashes on a crashable (LaserPiece, Checkpoint etc.)
+        System.out.println("\n Scenario 4 - LaserShot crashes on a crashable (LaserPiece, Checkpoint etc.)");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 
@@ -63,8 +62,8 @@ public class Main {
         dab.printLaserTracker();
         System.out.println(didWeWin);
 
-        //Scenario 5 - Laser hits target
-        System.out.println("\n //Scenario 5 - Laser hits target");
+        //Scenario 5 - LaserShot hits target
+        System.out.println("\n //Scenario 5 - LaserShot hits target");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 
@@ -77,8 +76,8 @@ public class Main {
 
 
 
-//Scenario 6 - Laser does not hit all targets
-        System.out.println("\n //Scenario 6 - Laser does not hit all targets");
+//Scenario 6 - LaserShot does not hit all targets
+        System.out.println("\n //Scenario 6 - LaserShot does not hit all tokens nor targets");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 
@@ -90,8 +89,8 @@ public class Main {
         System.out.println(didWeWin);
 
 
-//Scenario 7 - Laser does hit all targets, but not all tokens
-        System.out.println("\n Scenario 7 - Laser does hit all targets, but not all tokens");
+//Scenario 7 - LaserShot does hit all targets, but not all tokens
+        System.out.println("\n Scenario 7 - LaserShot hits all targets, but not all tokens");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 
@@ -103,9 +102,9 @@ public class Main {
         System.out.println(didWeWin);
 
 
-//Scenario 8 - Laser hits all tokens, but not all targets
+//Scenario 8 - LaserShot hits all tokens, but not all targets
 
-        System.out.println("\n //Scenario 8 - Laser hits all tokens, but not all targets");
+        System.out.println("\n //Scenario 8 - LaserShot hits all tokens, but not all targets");
         configuration = new Board();
         configuration.PlacePieceWithOrientation(new LaserPiece(), Orientation.UP, 0, 0);
 

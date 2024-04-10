@@ -1,5 +1,5 @@
 package Main.Pieces;
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 import static Main.Orientation.OrientationAdd;
 import static Main.Orientation.OrientationSub;
@@ -28,7 +28,7 @@ public class TargetAndMirror extends Piece implements Reflective,Crashable {
     }
 
     @Override
-    public Laser isHitResult(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isSameAs(laser.getOrientation())) {
             laser.setDidICrash(false);
@@ -46,7 +46,7 @@ public class TargetAndMirror extends Piece implements Reflective,Crashable {
     }
 
     @Override
-    public Laser Reflect(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()))
             laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
@@ -58,7 +58,7 @@ public class TargetAndMirror extends Piece implements Reflective,Crashable {
     }
 
     @Override
-    public void crash(Laser laser) {
+    public void crash(LaserShot laser) {
         laser.setDidICrash(true);
     }
 

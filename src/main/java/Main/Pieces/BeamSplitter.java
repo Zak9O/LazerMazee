@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Laser;
+import Main.LaserShot;
 import Main.Orientation;
 
 import static Main.Orientation.OrientationAdd;
@@ -15,9 +15,9 @@ public class BeamSplitter extends Piece implements Reflective {
     }
 
     @Override
-    public Laser isHitResult(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
-        Laser laser_second = new Laser();
+        LaserShot laser_second = new LaserShot();
         laser_second.setCoordinates(laser.getCoordinates());
         laser_second.setOrientation(laser.getOrientation());
 
@@ -25,7 +25,7 @@ public class BeamSplitter extends Piece implements Reflective {
     }
 
     @Override
-    public Laser Reflect(Orientation orientationOfTheHitPiece, Laser laser) {
+    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece.isSameAs(laser.getOrientation()))
             laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));

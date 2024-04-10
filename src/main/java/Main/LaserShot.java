@@ -3,7 +3,7 @@ package Main;
 import java.awt.*;
 import java.util.ArrayList;
 
-public class Laser {
+public class LaserShot {
 
     private Point coordinates;
     private Orientation orientation;

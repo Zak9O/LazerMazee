@@ -17,7 +17,7 @@ public class GameEngine {
     private Board board;
     private List<Piece> inventory;
 
-    private final ArrayList<Laser> laserTracker=new ArrayList<>();
+    private final ArrayList<LaserShot> laserTracker=new ArrayList<>();
 
     private int tokensHit=0;
     private int targetsHit=0;
@@ -25,7 +25,7 @@ public class GameEngine {
     public void printLaserTracker() {
 
         for (int i = 0; i < getLaserTracker().size(); i++) {
-            System.out.println("Laser" + (i + 1) );
+            System.out.println("LaserShot" + (i + 1) );
             printArrayList(getLaserTracker().get(i).getLaserTracker());
         }
         resetTracker();
@@ -37,22 +37,22 @@ public class GameEngine {
 
 
 
-    private ArrayList<Laser> getLaserTracker() {
+    private ArrayList<LaserShot> getLaserTracker() {
         return laserTracker;
     }
-    public void addlaserTolaserTracker (Laser laser){
+    public void addlaserTolaserTracker (LaserShot laser){
         laserTracker.add(laser);
     }
 
-    public boolean isSolutionCorrect(Board configuration, Laser initlaser) {
+    public boolean isSolutionCorrect(Board configuration, LaserShot initlaser) {
 
         return shootLaser(configuration, initlaser) & wereAllTargetsAndTokensHit(configuration);
 
     }
 
-    private boolean shootLaser(Board configuration, Laser initlaser) {
+    private boolean shootLaser(Board configuration, LaserShot initlaser) {
 
-        Laser laser = initlaser;
+        LaserShot laser = initlaser;
 
         if (initlaser == null) {
             //change laser init, so the laser piece and its coordinate is in the game engine class.
@@ -92,7 +92,7 @@ public class GameEngine {
 
         if (piece instanceof BeamSplitter) {
 
-            Laser laser_second = piece.isHit(configuration.getOrientationOf(piece),laser);
+            LaserShot laser_second = piece.isHit(configuration.getOrientationOf(piece),laser);
 
             laser.setCoordinates(calculateNextLaserPosition(laser));
             laser_second.setCoordinates(calculateNextLaserPosition(laser_second));
@@ -168,7 +168,7 @@ public class GameEngine {
         return (coordinates.x >= size || coordinates.x < 0 || coordinates.y >= size || coordinates.y < 0 );
     }
 
-    private Laser initializeLaser(Board configuration) {
+    private LaserShot initializeLaser(Board configuration) {
 
         LaserPiece LaserPiece = configuration.tryFindLaserPiece();
 
@@ -179,7 +179,7 @@ public class GameEngine {
         Orientation orientation = configuration.getOrientationOf(LaserPiece);
         Point coordinates = configuration.positionOfPiece(LaserPiece);
 
-        Laser laser = new Laser();
+        LaserShot laser = new LaserShot();
         laser.setOrientation(orientation);
         laser.setCoordinates(coordinates);
         laser.setCoordinates(calculateNextLaserPosition(laser));
@@ -189,7 +189,7 @@ public class GameEngine {
     }
 
 
-    private Point calculateNextLaserPosition(Laser laser) {
+    private Point calculateNextLaserPosition(LaserShot laser) {
 
         int x = laser.getCoordinates().x + (int) Math.cos(Math.toRadians(laser.getOrientation().getDegrees()));
         int y =  laser.getCoordinates().y + (int) Math.sin(Math.toRadians(laser.getOrientation().getDegrees()));
