@@ -1,6 +1,5 @@
 package Main.steps;
 
-import Main.Board;
 import Main.GameEngine;
 import Main.Level.Level;
 import io.cucumber.java.en.And;
