@@ -16,7 +16,8 @@ public class SceneLevelChoose {
 
     private Stage primaryStage;
     private Scene levelScene;
-    public SceneLevelChoose() {
+    public SceneLevelChoose(Stage primaryStage) {
+        this.primaryStage = primaryStage;
         levelScene = createLevelScene();
     }
 
@@ -36,10 +37,10 @@ public class SceneLevelChoose {
             Button levelButton = new Button("Level " + i);
             levelButton.setOnMouseClicked(event -> {
                 Level level = PredefinedLevels.stringToLevel(levelButton.getText());
-
-                ScenePlayGame scenePlayGame = new ScenePlayGame(level);
+                System.out.println(level);
+                System.out.println(level.getInitialBoard());
+                ScenePlayGame scenePlayGame = new ScenePlayGame(level, primaryStage);
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
-
             });
             levelButtons.getChildren().add(levelButton);
         }

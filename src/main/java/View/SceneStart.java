@@ -16,6 +16,9 @@ public class SceneStart {
         startScene = createStartScene();
     }
 
+
+
+
     private Scene createStartScene() {
         GridPane grid = new GridPane();
         grid.setHgap(10);
@@ -28,7 +31,7 @@ public class SceneStart {
 
         startButton.setOnMouseClicked(event -> {
 
-            SceneLevelChoose sceneLevel = new SceneLevelChoose();
+            SceneLevelChoose sceneLevel = new SceneLevelChoose(primaryStage);
             primaryStage.setScene(sceneLevel.getLevelScene());
 
         });
