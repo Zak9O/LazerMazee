@@ -3,8 +3,6 @@ package Main.Pieces;
 import java.lang.reflect.InvocationTargetException;
 
 public class PieceFactory {
-
-
     public static Piece StringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
         Piece piece;
 

@@ -24,4 +24,7 @@ public abstract class Piece {
     public boolean isRotatable() {
         return isRotatable;
     }
+
+
+
 }

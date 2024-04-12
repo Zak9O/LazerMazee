@@ -2,6 +2,8 @@ package View;
 
 import Main.GameEngine;
 import Main.Level.Level;
+import Main.Pieces.Piece;
+import Main.Pieces.classToPNGPiecesFactory;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
@@ -14,6 +16,10 @@ import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+
+import java.io.File;
 
 
 public class ScenePlayGame {
@@ -35,7 +41,7 @@ public class ScenePlayGame {
 
         BorderPane grid = new BorderPane();
         GridPane laserGameBoard = createBoardPane();
-        HBox cards = insertPiecesFromInventory();
+        HBox cards = insertPiecesToInventory();
 
         grid.setCenter(laserGameBoard);
         grid.setBottom(cards);
@@ -66,18 +72,26 @@ public class ScenePlayGame {
                 root.add(square, col, row);
                 square.widthProperty().bind(root.widthProperty().divide(size));
                 square.heightProperty().bind(root.heightProperty().divide(size));
+
+
             }
+        }
+        for (int i = 0; i < gameEngine.getLevel().getInventory().size(); i++) {
+            Image image = classToPNGPiecesFactory.pieceClassToPNG(gameEngine.getLevel().getInventory().get(i).getClass());
+            ImageView imageView = new ImageView(image);
+            root.getChildren().add(imageView);
         }
         return root;
     }
 
 
-    public HBox insertPiecesFromInventory() {
+    public HBox insertPiecesToInventory() {
         HBox root = new HBox();
 
         for (int i = 0; i < gameEngine.getLevel().getInventory().size(); i++) {
-            Label piece = new Label(gameEngine.getLevel().getInventory().get(i).toString());
-            root.getChildren().add(piece);
+            Image image = classToPNGPiecesFactory.pieceClassToPNG(gameEngine.getLevel().getInventory().get(i).getClass());
+            ImageView imageView = new ImageView(image);
+            root.getChildren().add(imageView);
         }
         return root;
     }

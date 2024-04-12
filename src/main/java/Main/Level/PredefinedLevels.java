@@ -25,6 +25,7 @@ public class PredefinedLevels {
 
         builder.addPieceToInventory(TargetPiece.class);
         builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(LaserPiece.class);
         builder.addPieceToInventory(DoubleMirrorPiece.class);
         builder.addPieceToInventory(BeamSplitterPiece.class);
 
@@ -41,6 +42,7 @@ public class PredefinedLevels {
 
         builder.addPieceToInventory(TargetPiece.class);
         builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(LaserPiece.class);
 
         return builder.build();
     }
