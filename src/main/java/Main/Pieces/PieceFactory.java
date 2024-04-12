@@ -13,7 +13,7 @@ public class PieceFactory {
             case "TargetPiece":
                 piece = new TargetPiece(isMovable, isRotatable, MustBeHit);
                 break;
-            case "BeamSplitterPiece":
+            case "BeamSplitterTest":
                 piece = new BeamSplitterPiece(isMovable, isRotatable);
                 break;
             case "CellBlockerPiece":

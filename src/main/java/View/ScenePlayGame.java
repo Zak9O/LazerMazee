@@ -27,6 +27,7 @@ public class ScenePlayGame {
     private Stage primaryStage;
     private GameEngine gameEngine;
     private Scene scenePlayGame;
+    private Image image;
 
     public ScenePlayGame(Level level, Stage primaryStage) {
         this.primaryStage = primaryStage;
@@ -53,7 +54,7 @@ public class ScenePlayGame {
         primaryStage.setScene(new Scene(grid, 800, 600)); // Adjust the size as needed
         primaryStage.show();
 
-        return new Scene(grid, 800, 600); // Adjust the size as needed
+        return new Scene(grid, 400, 400); // Adjust the size as needed
 
 
     }
@@ -73,13 +74,15 @@ public class ScenePlayGame {
                 square.widthProperty().bind(root.widthProperty().divide(size));
                 square.heightProperty().bind(root.heightProperty().divide(size));
 
+                if ((gameEngine.getLevel().getInitialBoard().getPiece(row,col)) != null) {
+                    image = classToPNGPiecesFactory.pieceClassToPNG(gameEngine.getLevel().getInitialBoard().getPiece(row, col).getClass());
+                    ImageView imageView = new ImageView(image);
+                    root.getChildren().add(imageView);
+                    GridPane.setRowIndex(imageView, row); // Set row index
+                    GridPane.setColumnIndex(imageView, col); // set colum index
+                }
 
             }
-        }
-        for (int i = 0; i < gameEngine.getLevel().getInventory().size(); i++) {
-            Image image = classToPNGPiecesFactory.pieceClassToPNG(gameEngine.getLevel().getInventory().get(i).getClass());
-            ImageView imageView = new ImageView(image);
-            root.getChildren().add(imageView);
         }
         return root;
     }

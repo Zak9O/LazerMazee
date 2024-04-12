@@ -14,7 +14,7 @@ public class Board {
         board = new PieceOnBoard[size][size];
     }
 
-    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, int x, int y, Orientation orientation) {
         boolean isOutOfBounds = x < 0 || x >= board[0].length || y < 0 || y >= board.length;
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
@@ -29,14 +29,11 @@ public class Board {
             removePieceAt(point);
         }
 
-        board[y][x] = new PieceOnBoard(piece, DEFAULT_ORIENTATION);
+        board[y][x] = new PieceOnBoard(piece, orientation);
         return MoveStatusCode.OK;
     }
-    
-    public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
-        MoveStatusCode response = placePiece(piece, x, y);
-        if (response != MoveStatusCode.OK) return response;
-        return rotatePiece(piece, orientation);
+    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+        return placePiece(piece,x,y,DEFAULT_ORIENTATION);
     }
 
     public Point positionOfPiece(Piece piece) {
@@ -65,9 +62,6 @@ public class Board {
     public Piece getPiece(Point point) {
         return getPiece(point.x, point.y);
     }
-
-
-
 
     private PieceOnBoard getPieceOnBoard(int x, int y) {
         return board[y][x];
