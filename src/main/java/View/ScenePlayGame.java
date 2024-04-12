@@ -16,14 +16,13 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 
-
 public class ScenePlayGame {
     Level level;
     private Stage primaryStage;
     private GameEngine gameEngine;
     private Scene scenePlayGame;
 
-    public ScenePlayGame (Level level, Stage primaryStage) {
+    public ScenePlayGame(Level level, Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.level = level;
         gameEngine = new GameEngine();
@@ -34,32 +33,24 @@ public class ScenePlayGame {
 
     private Scene createScenePlayGame() {
 
-            BorderPane grid = new BorderPane();
-            GridPane LaserGameBoard = createBoardPane();
+        BorderPane grid = new BorderPane();
+        GridPane laserGameBoard = createBoardPane();
+        HBox cards = insertPiecesFromInventory();
 
-            HBox Cards = new HBox();
-            Cards = insertPiecesFromInventory();
+        grid.setCenter(laserGameBoard);
+        grid.setBottom(cards);
 
-            grid.setCenter(LaserGameBoard);
+        // Apply CSS styling
+        laserGameBoard.setStyle("-fx-background-color: #333;");
+        cards.setStyle("-fx-spacing: 10;");
 
-            grid.setBottom(Cards);
+        primaryStage.setScene(new Scene(grid, 800, 600)); // Adjust the size as needed
+        primaryStage.show();
 
-
-
-
-
-
-            primaryStage.setScene(new Scene(grid, 400, 400));
-            primaryStage.show();
-
-        return new Scene (grid, 300, 275);
-
-
+        return new Scene(grid, 800, 600); // Adjust the size as needed
 
 
     }
-
-
 
 
     public GridPane createBoardPane() {
@@ -90,11 +81,6 @@ public class ScenePlayGame {
         }
         return root;
     }
-
-
-
-
-
 
 
     public Scene getScenePlayGame() {
