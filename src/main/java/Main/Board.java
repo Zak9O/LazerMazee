@@ -3,12 +3,35 @@ package Main;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 
+import javax.net.ssl.ExtendedSSLSession;
 import java.awt.*;
+import java.sql.Array;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Board {
 
     private final PieceOnBoard[][] board;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    
+    public boolean isOutOfBounds(int x, int y) {
+        return x < 0 || x >= board[0].length || y < 0 || y >= board.length;
+    }
+    
+    public boolean isOutOfBounds(Point point) {
+        return isOutOfBounds(point.x, point.y);
+    }
+    
+    public List<Piece> getPiecesOnBoard() {
+        List<Piece> pieces = new ArrayList<>();
+        for (int y = 0; y < board.length; y++) {
+            for (int x = 0; x < board[y].length; x++) {
+                Piece piece = getPiece(x, y);
+                if (piece != null) pieces.add(piece);
+            }
+        }
+        return pieces;
+    }
 
     public Board() {
         int size = 5;
@@ -16,7 +39,7 @@ public class Board {
     }
 
     public MoveStatusCode placePiece(Piece piece, int x, int y) {
-        boolean isOutOfBounds = x < 0 || x >= board[0].length || y < 0 || y >= board.length;
+        boolean isOutOfBounds = isOutOfBounds(x, y);
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
         boolean isPositionOccupied = getPieceOnBoard(x, y) != null;
@@ -67,14 +90,11 @@ public class Board {
         return null;
     }
 
-    public LaserPiece tryFindLaserPiece() {
+    public Piece findFirstPiece(Class<? extends Piece> PieceType) {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
-                PieceOnBoard pieceOnBoard = board[y][x];
-                if (pieceOnBoard == null) continue;
-                if (pieceOnBoard.piece instanceof LaserPiece) {
-                    return (LaserPiece) pieceOnBoard.piece;
-                }
+                Piece piece = getPiece(x, y);
+                if (piece != null) return piece;
             }
         }
         return null;
@@ -83,8 +103,6 @@ public class Board {
     private void removePieceAt(Point point) {
         board[point.y][point.x] = null;
     }
-
-
 
     public Piece getPiece(int x, int y) {
         PieceOnBoard pieceOnBoard = getPieceOnBoard(x, y);
@@ -117,14 +135,6 @@ public class Board {
 
         public PieceOnBoard(Piece piece, Orientation orientation) {
             this.piece = piece;
-            this.orientation = orientation;
-        }
-
-        public Orientation getOrientation() {
-            return orientation;
-        }
-
-        public void setOrientation(Orientation orientation) {
             this.orientation = orientation;
         }
     }

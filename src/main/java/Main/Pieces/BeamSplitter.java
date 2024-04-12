@@ -6,7 +6,7 @@ import Main.Orientation;
 import static Main.Orientation.OrientationAdd;
 import static Main.Orientation.OrientationSub;
 
-public class BeamSplitter extends Piece implements Reflective {
+public class BeamSplitter extends Token implements Reflective {
     public BeamSplitter() {
     }
 
@@ -15,13 +15,13 @@ public class BeamSplitter extends Piece implements Reflective {
     }
 
     @Override
-    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
         LaserShot laser_second = new LaserShot();
         laser_second.setCoordinates(laser.getCoordinates());
         laser_second.setOrientation(laser.getOrientation());
 
-        return Reflect(orientationOfTheHitPiece, laser_second);
+        return Reflect(pieceOrientation, laser_second);
     }
 
     @Override

@@ -19,29 +19,26 @@ public class ShootLaser {
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
         configuration = new Board();
-
     }
 
     @And("a laserPiece with orientation = {string} and with position x = {int}, y = {int}")
     public void aLaserPieceWithOrientationAndWithPositionXY(String str_orientation, int x, int y) {
-
-        Orientation orientation = OrientationFactory.stringToOrientation(str_orientation);
+        Orientation orientation = Orientation.valueOf(str_orientation);
         LaserPiece laserPiece = new LaserPiece();
         configuration.placePiece(laserPiece,orientation, x, y);
     }
 
     @And("a TargetAndMirror with orientation = {string}, with position x = {int}, y = {int} and AmITarget = {string}")
     public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, int x, int y, String bool) {
-
-        Orientation orientation = OrientationFactory.stringToOrientation(str_orientation);
-        TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.valueOf(bool));
+        Orientation orientation = Orientation.valueOf(str_orientation);
+        TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.parseBoolean(bool));
         configuration.placePiece(targetAndMirror,orientation, x, y);
     }
 
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
         gameEngine = new GameEngine();
-        gameEngine.isSolutionCorrect(configuration, null);
+        gameEngine.isSolutionCorrect(null);
     }
 
 

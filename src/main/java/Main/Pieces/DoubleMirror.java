@@ -6,18 +6,16 @@ import Main.Orientation;
 import static Main.Orientation.OrientationAdd;
 import static Main.Orientation.OrientationSub;
 
-public class DoubleMirror extends Piece implements Reflective {
-    public DoubleMirror() {
-    }
+public class DoubleMirror extends Token implements Reflective {
 
     public DoubleMirror(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
     @Override
-    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
-        return Reflect(orientationOfTheHitPiece, laser);
+        return Reflect(pieceOrientation, laser);
     }
 
     @Override

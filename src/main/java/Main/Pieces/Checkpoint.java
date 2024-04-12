@@ -6,18 +6,16 @@ import Main.Orientation;
 import static Main.Orientation.OrientationAdd;
 import static Main.Orientation.OrientationSub;
 
-public class Checkpoint extends Piece implements Crashable {
-    public Checkpoint() {
-    }
+public class Checkpoint extends Token implements Crashable {
 
     public Checkpoint(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
     @Override
-    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
-        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece.isSameAs(laser.getOrientation()))
+        if (pieceOrientation.isOppositeTo(laser.getOrientation()) | pieceOrientation.isSameAs(laser.getOrientation()))
             laser.setDidICrash(false);
 
         else {

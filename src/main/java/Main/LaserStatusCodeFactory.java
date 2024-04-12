@@ -14,7 +14,7 @@ public class LaserStatusCodeFactory {
                 break;
 
             case "LaserHitsWall":
-                laserStatusCode = LaserStatusCode.LaserHitsWall;
+                laserStatusCode = LaserStatusCode.OutOfBounds;
                 break;
 
 

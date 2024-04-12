@@ -1,163 +1,78 @@
 package Main;
 
 import Main.Level.Level;
-import Main.Pieces.BeamSplitter;
-import Main.Pieces.LaserPiece;
-import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
+import Main.Pieces.*;
 
 import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 import static Main.LaserTracker.addLaserTrackers;
-import static Main.Main.printArrayList;
 
 public class GameEngine {
-    
+
     private Level level;
-    private Board board;
+    private Board configuration;
     private List<Piece> inventory;
 
-    private final ArrayList<LaserShot> laserTracker=new ArrayList<>();
+    private int targetsHit = 0;
 
-    private int tokensHit=0;
-    private int targetsHit=0;
+    public LaserStatusCode isSolutionCorrect(LaserShot initlaser) {
 
-    public void printLaserTracker() {
+        LaserStatusCode statusCode = shootLaser(initlaser);
+        LaserStatusCode statusCode1 = wereAllTargetsAndTokensHit();
 
-        for (int i = 0; i < getLaserTracker().size(); i++) {
-            System.out.println("LaserShot" + (i + 1) );
-            printArrayList(getLaserTracker().get(i).getLaserTracker());
+        targetsHit = 0;
+
+        return LaserStatusCode.ReturnNonOkay(statusCode, statusCode1);
+    }
+
+    private LaserShot initializeLaserIfNull(LaserShot laser) {
+        if (laser == null) {
+            laser = initializeLaser();
         }
-        resetTracker();
+        return laser;
     }
 
-    public void resetTracker() {
-        laserTracker.clear();
-    }
+    private LaserStatusCode shootLaser(LaserShot laser) {
+        laser = initializeLaserIfNull(laser);
+        if (laser == null) return LaserStatusCode.NotSpawned;
 
+        boolean isOutOfBounds = configuration.isOutOfBounds(laser.getCoordinates());
+        if (isOutOfBounds) return LaserStatusCode.OutOfBounds;
 
-
-    private ArrayList<LaserShot> getLaserTracker() {
-        return laserTracker;
-    }
-    public void addlaserTolaserTracker (LaserShot laser){
-        laserTracker.add(laser);
-    }
-
-
-    public LaserStatusCode isSolutionCorrect(Board configuration, LaserShot initlaser) {
-
-
-        LaserTracker lasertracker = shootLaser(configuration, initlaser);
-
-        LaserTracker lasertracker1 = wereAllTargetsAndTokensHit(configuration, lasertracker);
-
-
-        return findStatusCodeFromTracker(lasertracker1);
-
-    }
-
-    private LaserStatusCode findStatusCodeFromTracker(LaserTracker laserTracker) {
-
-        LaserStatusCode statusCode;
-
-        if (laserTracker.DidINotSpawn()) {
-            statusCode = LaserStatusCode.BroINeverSpawned;
-
-        } else if (laserTracker.DidIHitwall()) {
-            statusCode = LaserStatusCode.LaserHitsWall;
-
-        } else if (laserTracker.DidICrash()) {
-            statusCode = LaserStatusCode.LaserHitsCrashableSideOfPiece;
-
-        } else if (!laserTracker.WereAllTargetsHit()) {
-            statusCode = LaserStatusCode.NotAllTargetsWasHit;
-
-        } else if (!laserTracker.WereAllTokensHit()) {
-            statusCode = LaserStatusCode.NotAllTokensWasHit;
-        } else {
-            statusCode = LaserStatusCode.LevelSolved;
-        }
-
-        return statusCode;
-    }
-
-    private LaserTracker shootLaser(Board configuration, LaserShot initlaser) {
-
-        LaserShot laser = initlaser;
-
-        LaserTracker lasertracker = new LaserTracker();
-
-        if (initlaser == null) {
-            //change laser init, so the laser piece and its coordinate is in the game engine class.
-            laser = initializeLaser(configuration);
-
-            if (laser==null) {
-
-                lasertracker.setDidINotSpawn(true);
-
-                return lasertracker;
-            }
-        }
-
-        //add laser movement to tracker
-        laser.addPointToTracker(laser.getCoordinates());
-
-        //testing walls
-        int walls = configuration.getLengthOfBoard();
-        if (DoesLaserHitWall(laser.getCoordinates(), walls)) {
-            System.out.println("I hit a wall");
-            addlaserTolaserTracker (laser);
-
-            lasertracker.setDidIHitwall(true);
-            return lasertracker;
-        }
-
-
-        //testing pieces
         Piece piece = configuration.getPiece(laser.getCoordinates());
 
         if (piece == null) {
-            laser.setCoordinates(calculateNextLaserPosition(laser));
-            return shootLaser(configuration, laser);
+            laser.moveToNextPosition();
+            return shootLaser(laser);
         }
 
-
-        System.out.println("I hit a piece");
-        //same piece can be hit multiple times, so this is guarded
-        if (piece.notHitByLaserYet) {
-            this.tokensHit +=1;
-        }
+        Orientation pieceOrientation = configuration.getOrientationOf(piece);
 
         if (piece instanceof BeamSplitter) {
 
-            LaserShot laser_second = piece.isHit(configuration.getOrientationOf(piece),laser);
+            LaserShot laser_second = ((Token) piece).isHit(pieceOrientation, laser);
 
-            laser.setCoordinates(calculateNextLaserPosition(laser));
-            laser_second.setCoordinates(calculateNextLaserPosition(laser_second));
+            laser.moveToNextPosition();
+            laser_second.moveToNextPosition();
 
-            return addLaserTrackers(shootLaser(configuration,laser), shootLaser(configuration,laser_second));
+            return LaserStatusCode.ReturnNonOkay(shootLaser(laser), shootLaser(laser_second));
         }
 
-
-        laser = piece.isHit(configuration.getOrientationOf(piece),laser);
+        //TODO: breaks because non token pieces can be hit
+        laser = ((Token) piece).isHit(pieceOrientation, laser);
 
         if (laser.getDidICrash()) {
             System.out.println("crashed");
-            addlaserTolaserTracker (laser);
+            addlaserTolaserTracker(laser);
 
-            lasertracker.setDidICrash(true);
+            lasertracker.setHasCrashed(true);
             return lasertracker;
         }
 
-        System.out.println("hit acceptable side");
-
-
         if (piece instanceof TargetAndMirror && ((TargetAndMirror) piece).AmIATarget && ((TargetAndMirror) piece).WasMyTargetHitByLaser) {
             this.targetsHit += 1;
-            addlaserTolaserTracker (laser);
+            addlaserTolaserTracker(laser);
             return lasertracker;
         }
 
@@ -166,91 +81,51 @@ public class GameEngine {
     }
 
 
+    private LaserStatusCode wereAllTargetsAndTokensHit() {
+        int TargetsToBeHit = 0;
 
+        List<Piece> pieces = configuration.getPiecesOnBoard();
 
-    private LaserTracker wereAllTargetsAndTokensHit (Board configuration,LaserTracker laserTracker) {
-
-        int TokensToBeHit=0;
-        int TargetsToBeHit=0;
-
-        for (int i = 0; i < configuration.getLengthOfBoard(); i++) {
-            for (int j = 0; j < configuration.getLengthOfBoard(); j++) {
-                Piece piece = configuration.getPiece(j, i);
-
-                if (piece != null) {
-                    TokensToBeHit += 1;
-
-                    if (piece instanceof TargetAndMirror && (((TargetAndMirror) piece).AmIATarget))
-                        TargetsToBeHit += 1;
-                }
+        for (Piece piece : pieces) {
+            if (piece instanceof TargetAndMirror) {
+                TargetsToBeHit += 1;
+            }
+            if (piece instanceof Token) {
+                if (!((Token) piece).isHitByLaser()) return LaserStatusCode.NotAllTokensWasHit;
             }
         }
-        
-        if (TokensToBeHit==this.tokensHit+1) {
-            laserTracker.setWereAllTokensHit(true);
 
-        }
+        if (TargetsToBeHit != this.targetsHit) return LaserStatusCode.NotAllTargetsWasHit;
 
-        if (TargetsToBeHit==this.targetsHit) {
-            laserTracker.setWereAllTargetsHit(true);
-        }
-
-        System.out.println("\ntargets that was hit: " + targetsHit);
-        System.out.println("tokens that was hit: " + (tokensHit+1));
-
-        System.out.println("targets expected to be hit "+TargetsToBeHit);
-        System.out.println("tokens expected to be hit "+TokensToBeHit);
-
-        System.out.println("\n");
-
-
-        targetsHit=0;
-        tokensHit=0;
-
-        return laserTracker;
+        return LaserStatusCode.LevelSolved;
     }
 
-    
-    private boolean DoesLaserHitWall(Point coordinates, int size) {
-        return (coordinates.x >= size || coordinates.x < 0 || coordinates.y >= size || coordinates.y < 0 );
+
+    private boolean DoesLaserHitWall(Point coordinates) {
+        int size = configuration.getLengthOfBoard();
+        return (coordinates.x >= size || coordinates.x < 0 || coordinates.y >= size || coordinates.y < 0);
     }
 
-    private LaserShot initializeLaser(Board configuration) {
+    private LaserShot initializeLaser() {
+        LaserPiece laserPiece = (LaserPiece) configuration.findFirstPiece(LaserPiece.class);
 
-        LaserPiece LaserPiece = configuration.tryFindLaserPiece();
+        if (laserPiece == null) return null;
 
-        if ( LaserPiece == null) {
-            return null;
-        }
+        return configureLaserShot(laserPiece);
+    }
 
-        Orientation orientation = configuration.getOrientationOf(LaserPiece);
-        Point coordinates = configuration.positionOfPiece(LaserPiece);
-
+    private LaserShot configureLaserShot(LaserPiece laserPiece) {
         LaserShot laser = new LaserShot();
+
+        Orientation orientation = configuration.getOrientationOf(laserPiece);
+        Point coordinates = configuration.positionOfPiece(laserPiece);
+
         laser.setOrientation(orientation);
         laser.setCoordinates(coordinates);
-        laser.setCoordinates(calculateNextLaserPosition(laser));
+        laser.moveToNextPosition();
 
         return laser;
-
     }
-
-
-    private Point calculateNextLaserPosition(LaserShot laser) {
-
-        int x = laser.getCoordinates().x + (int) Math.cos(Math.toRadians(laser.getOrientation().getDegrees()));
-        int y =  laser.getCoordinates().y + (int) Math.sin(Math.toRadians(laser.getOrientation().getDegrees()));
-
-        return new Point(x,y);
-
-    }
-
-
-
-
-
-
-
 
     public Level getLevel() {
         return level;
@@ -258,18 +133,6 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
-    }
-
-    public Board getBoard() {
-        return board;
-    }
-
-    public List<Piece> getInventory() {
-        return inventory;
-    }
-
-    public void setInventory(List<Piece> inventory) {
-        this.inventory = inventory;
     }
 
 }

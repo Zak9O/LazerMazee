@@ -2,11 +2,17 @@ package Main;
 
 public enum LaserStatusCode {
     LevelSolved,
-    LaserHitsWall,
+    OutOfBounds,
 
-    BroINeverSpawned,
+    NotSpawned,
     LaserHitsCrashableSideOfPiece,
     NotAllTokensWasHit,
-    NotAllTargetsWasHit,
-
+    NotAllTargetsWasHit;
+    
+    public static LaserStatusCode ReturnNonOkay(LaserStatusCode statusCode, LaserStatusCode statusCode1) {
+        if (statusCode != LaserStatusCode.LevelSolved) return statusCode;
+        if (statusCode1 != LaserStatusCode.LevelSolved) return statusCode1;
+        return LaserStatusCode.LevelSolved;
+    }
+    
 }

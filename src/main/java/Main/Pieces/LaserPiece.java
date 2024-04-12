@@ -14,12 +14,9 @@ public class LaserPiece extends Piece implements Crashable {
     }
 
     @Override
-    public LaserShot isHitResult(Orientation OrientationOfTheHitPiece, LaserShot laser) {
-
+    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
         crash(laser);
-
         return laser;
-
     }
 
     @Override

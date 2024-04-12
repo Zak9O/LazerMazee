@@ -1,70 +1,70 @@
 package Main;
 
 public class LaserTracker {
-
-    private boolean DidIHitwall;
-    private boolean DidICrash;
-    private boolean DidINotSpawn;
-
-    private boolean WereAllTargetsHit;
-
-    private boolean WereAllTokensHit;
+    private boolean isWallHit;
+    
+    private boolean hasCrashed;
+    
+    private boolean hasNotSpawned;
+    
+    private boolean wereAllTargetsHit;
+    
+    private boolean wereAllTokensHit;
 
     LaserTracker() {
-        DidICrash=false;
-        DidIHitwall=false;
-        DidINotSpawn=false;
+        hasCrashed = false;
+        isWallHit = false;
+        hasNotSpawned = false;
     }
-
 
     public static LaserTracker addLaserTrackers (LaserTracker lt1, LaserTracker lt2) {
 
         LaserTracker lasertracker = new LaserTracker();
 
-        lasertracker.DidIHitwall = lt1.DidIHitwall & lt2.DidIHitwall;
-        lasertracker.DidICrash = lt1.DidICrash & lt2.DidICrash;
-        lasertracker.DidINotSpawn = lt1.DidINotSpawn & lt2.DidINotSpawn;
+        lasertracker.isWallHit = lt1.isWallHit & lt2.isWallHit;
+        lasertracker.hasCrashed = lt1.hasCrashed & lt2.hasCrashed;
+        lasertracker.hasNotSpawned = lt1.hasNotSpawned & lt2.hasNotSpawned;
 
         return lasertracker;
     }
 
-    public void setDidICrash(boolean didICrash) {
-        DidICrash = didICrash;
+    public void setHasCrashed(boolean hasCrashed) {
+        this.hasCrashed = hasCrashed;
     }
 
-    public void setDidIHitwall(boolean didIHitwall) {
-        DidIHitwall = didIHitwall;
+    public void setWallHit(boolean wallHit) {
+        isWallHit = wallHit;
     }
 
-    public void setDidINotSpawn(boolean didINotSpawn) {
-        DidINotSpawn = didINotSpawn;
+    public void setHasNotSpawned(boolean hasNotSpawned) {
+        this.hasNotSpawned = hasNotSpawned;
     }
 
     public void setWereAllTargetsHit(boolean wereAllTargetsHit) {
-        WereAllTargetsHit = wereAllTargetsHit;
+        this.wereAllTargetsHit = wereAllTargetsHit;
     }
 
     public void setWereAllTokensHit(boolean wereAllTokensHit) {
-        WereAllTokensHit = wereAllTokensHit;
+        this.wereAllTokensHit = wereAllTokensHit;
     }
 
     public boolean DidICrash() {
-        return DidICrash;
+        return hasCrashed;
     }
 
     public boolean DidIHitwall() {
-        return DidIHitwall;
+        return isWallHit;
     }
 
     public boolean DidINotSpawn() {
-        return DidINotSpawn;
+        return hasNotSpawned;
     }
 
     public boolean WereAllTargetsHit() {
-        return WereAllTargetsHit;
+        return wereAllTargetsHit;
     }
 
     public boolean WereAllTokensHit() {
-        return WereAllTokensHit;
+        return wereAllTokensHit;
     }
 }

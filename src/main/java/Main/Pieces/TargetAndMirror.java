@@ -4,7 +4,7 @@ import Main.Orientation;
 import static Main.Orientation.OrientationAdd;
 import static Main.Orientation.OrientationSub;
 
-public class TargetAndMirror extends Piece implements Reflective,Crashable {
+public class TargetAndMirror extends Token implements Reflective,Crashable {
 
     public boolean AmIATarget;
     public boolean WasMyTargetHitByLaser;
@@ -25,18 +25,18 @@ public class TargetAndMirror extends Piece implements Reflective,Crashable {
     }
 
     @Override
-    public LaserShot isHitResult(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
-        if (orientationOfTheHitPiece.isSameAs(laser.getOrientation())) {
+        if (pieceOrientation.isSameAs(laser.getOrientation())) {
             laser.setDidICrash(false);
             this.setWasMyTargetHitByLaser(true);
 
 
-        } else if (orientationOfTheHitPiece.Plus90degrees(laser.getOrientation())) {
+        } else if (pieceOrientation.isMaybe(laser.getOrientation())) {
             crash(laser);
 
         } else {
-            laser = Reflect(orientationOfTheHitPiece,laser);
+            laser = Reflect(pieceOrientation,laser);
         }
 
         return laser;
