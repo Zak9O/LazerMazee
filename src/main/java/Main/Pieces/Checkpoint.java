@@ -15,7 +15,7 @@ public class Checkpoint extends Token implements Crashable {
     @Override
     public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
-        if (pieceOrientation.isOppositeTo(laser.getOrientation()) | pieceOrientation.isSameAs(laser.getOrientation()))
+        if (pieceOrientation.isOppositeTo(laser.getOrientation()) | pieceOrientation==laser.getOrientation())
             laser.setDidICrash(false);
 
         else {

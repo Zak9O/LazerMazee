@@ -47,6 +47,11 @@ public class GameEngine {
             return shootLaser(laser);
         }
 
+        //TODO: breaks because non token pieces can be hit
+        //DONE??
+        if (piece instanceof LaserPiece)
+            return LaserStatusCode.LaserHitsCrashableSideOfPiece;
+
         Orientation pieceOrientation = configuration.getOrientationOf(piece);
 
         if (piece instanceof BeamSplitter) {
@@ -59,27 +64,20 @@ public class GameEngine {
             return LaserStatusCode.ReturnNonOkay(shootLaser(laser), shootLaser(laser_second));
         }
 
-        //TODO: breaks because non token pieces can be hit
         laser = ((Token) piece).isHit(pieceOrientation, laser);
 
         if (laser.getDidICrash()) {
-            System.out.println("crashed");
-            addlaserTolaserTracker(laser);
-
-            lasertracker.setHasCrashed(true);
-            return lasertracker;
+            return LaserStatusCode.LaserHitsCrashableSideOfPiece;
         }
 
         if (piece instanceof TargetAndMirror && ((TargetAndMirror) piece).AmIATarget && ((TargetAndMirror) piece).WasMyTargetHitByLaser) {
             this.targetsHit += 1;
-            addlaserTolaserTracker(laser);
-            return lasertracker;
+            return LaserStatusCode.TargetHit;
         }
 
-        laser.setCoordinates(calculateNextLaserPosition(laser));
-        return shootLaser(configuration, laser);
+        laser.moveToNextPosition();
+        return shootLaser(laser);
     }
-
 
     private LaserStatusCode wereAllTargetsAndTokensHit() {
         int TargetsToBeHit = 0;
@@ -135,4 +133,7 @@ public class GameEngine {
         this.level = level;
     }
 
+    public void setConfiguration(Board configuration) {
+        this.configuration = configuration;
+    }
 }

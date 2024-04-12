@@ -21,7 +21,7 @@ public class DoubleMirror extends Token implements Reflective {
     @Override
     public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
-        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece.isSameAs(laser.getOrientation()))
+        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece==laser.getOrientation())
             laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
 
         else {

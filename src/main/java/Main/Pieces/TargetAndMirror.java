@@ -27,7 +27,7 @@ public class TargetAndMirror extends Token implements Reflective,Crashable {
     @Override
     public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
 
-        if (pieceOrientation.isSameAs(laser.getOrientation())) {
+        if (pieceOrientation==laser.getOrientation()) {
             laser.setDidICrash(false);
             this.setWasMyTargetHitByLaser(true);
 

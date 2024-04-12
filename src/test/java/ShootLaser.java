@@ -27,25 +27,32 @@ public class ShootLaser {
         LaserPiece laserPiece = new LaserPiece();
         configuration.placePiece(laserPiece,orientation, x, y);
     }
-
     @And("a TargetAndMirror with orientation = {string}, with position x = {int}, y = {int} and AmITarget = {string}")
     public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, int x, int y, String bool) {
         Orientation orientation = Orientation.valueOf(str_orientation);
         TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.parseBoolean(bool));
         configuration.placePiece(targetAndMirror,orientation, x, y);
+
     }
+
+    @And("a GameEngine that knows the board")
+    public void aGameEngineThatKnowsTheBoard() {
+        gameEngine = new GameEngine();
+        gameEngine.setConfiguration(configuration);
+
+    }
+
 
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
-        gameEngine = new GameEngine();
         gameEngine.isSolutionCorrect(null);
     }
 
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
-        gameEngine = new GameEngine();
-        Assert.assertEquals(stringToLaserStatusCode(arg0), gameEngine.isSolutionCorrect(configuration,null));
+        Assert.assertEquals(stringToLaserStatusCode(arg0), gameEngine.isSolutionCorrect(null));
 
     }
+
 }
