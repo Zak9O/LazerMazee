@@ -1,8 +1,9 @@
 package Main;
 
 import Main.Level.Level;
+import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
-
+import java.util.Random;
 import java.util.List;
 
 public class GameEngine {
@@ -10,6 +11,7 @@ public class GameEngine {
     private Level level;
     private Board board;
     private List<Piece> inventory;
+    private String gameMode;
 
     public Board getBoard() {
         return board;
@@ -34,5 +36,35 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
+    }
+
+    public void setGameMode(String gameMode) {
+        this.gameMode = gameMode;
+    }
+    public void selectGameMode(String gameMode) {
+        this.setGameMode(gameMode);
+        this.level = PredefinedLevels.level1;
+    }
+    public void selectGameMode(String gameMode, String difficulty) {
+        this.setGameMode(gameMode);
+        this.setLevel(chooseRandomLevel(difficulty));
+    }
+
+    public Level chooseRandomLevel(String difficulty) {
+        Random random = new Random();
+        if (difficulty.equals("EASY")) {
+            int range = PredefinedLevels.getSizeEasy();
+            int randomNumber = random.nextInt(range);
+            return PredefinedLevels.getEasyLevel(randomNumber);
+        }
+        else if (difficulty.equals("MEDIUM")) {
+            int range = PredefinedLevels.getSizeMedium();
+            int randomNumber = random.nextInt(range);
+            return PredefinedLevels.getMediumLevel(randomNumber);
+        } else {
+            int range = PredefinedLevels.getSizeHard();
+            int randomNumber = random.nextInt(range);
+            return PredefinedLevels.getHardLevel(randomNumber);
+        }
     }
 }

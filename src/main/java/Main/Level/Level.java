@@ -10,13 +10,15 @@ public class Level {
     private Board solutionBoard;
     private List<Piece> inventory;
     private int targetPiecesToHit;
+    private String difficulty;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit) {
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit, String difficulty) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
         this.targetPiecesToHit = targetPiecesToHit;
+        this.difficulty = difficulty;
     }
 
     public Board getInitialBoard() {
@@ -51,5 +53,9 @@ public class Level {
 
     public void setTargetPiecesToHit(int targetPiecesToHit) {
         this.targetPiecesToHit = targetPiecesToHit;
+    }
+
+    public String getDifficulty() {
+        return difficulty;
     }
 }

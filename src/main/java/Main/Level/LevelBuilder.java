@@ -14,11 +14,13 @@ public class LevelBuilder {
     private final List<Piece> inventory;
 
     private final int piecesToHit;
+    private final String difficulty;
 
-    public LevelBuilder(int targetPiecesToHit) {
+    public LevelBuilder(int targetPiecesToHit, String difficulty) {
         this.piecesToHit = targetPiecesToHit;
         initialBoard = new BoardBuilder();
         inventory = new ArrayList<>();
+        this.difficulty = difficulty;
     }
 
 
@@ -29,6 +31,6 @@ public class LevelBuilder {
 
     public Level build() {
         //TODO: Create functionality for creating solution board
-        return new Level(initialBoard.build(), new Board(), inventory, piecesToHit);
+        return new Level(initialBoard.build(), new Board(), inventory, piecesToHit, difficulty);
     }
 }
