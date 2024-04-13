@@ -8,9 +8,9 @@ import java.util.ArrayList;
 public class PredefinedLevels {
     public final static Level level1;
     public final static Level level2;
-    private static ArrayList<Level> predefinedEasyLevels = new ArrayList<>();
-    private static ArrayList<Level> predefinedMediumLevels = new ArrayList<>();
-    private static ArrayList<Level> predefinedHardLevels = new ArrayList<>();
+    private static final ArrayList<Level> predefinedEasyLevels = new ArrayList<>();
+    private static final ArrayList<Level> predefinedMediumLevels = new ArrayList<>();
+    private static final ArrayList<Level> predefinedHardLevels = new ArrayList<>();
 
     static {
         level1 = createLevel1();

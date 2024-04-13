@@ -46,7 +46,7 @@ public class GameMode {
 
     @And("the game engines board is equal to the solution board of level {int}")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel(int level) {
-        g1.setBoard(PredefinedLevels.level2.getSolutionBoard());
+        g1.setBoard(PredefinedLevels.values()[level-1].getSolutionBoard());
     }
 
     @When("the solution is checked")

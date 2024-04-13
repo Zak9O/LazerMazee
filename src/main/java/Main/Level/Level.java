@@ -10,7 +10,7 @@ public class Level {
     private Board solutionBoard;
     private List<Piece> inventory;
     private int targetPiecesToHit;
-    private String difficulty;
+    private final String difficulty;
 
 
     public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit, String difficulty) {
