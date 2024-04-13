@@ -16,6 +16,8 @@ public class GameEngine {
     public Board getBoard() {
         return board;
     }
+    private int currentLevel;
+    private int lives;
 
     public List<Piece> getInventory() {
         return inventory;
@@ -44,6 +46,8 @@ public class GameEngine {
     public void selectGameMode(String gameMode) {
         this.setGameMode(gameMode);
         this.level = PredefinedLevels.level1;
+        this.currentLevel = 1;
+        this.lives = 3;
     }
     public void selectGameMode(String gameMode, String difficulty) {
         this.setGameMode(gameMode);
@@ -66,5 +70,19 @@ public class GameEngine {
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getHardLevel(randomNumber);
         }
+    }
+    public void loadNextLevel() {
+        this.level = PredefinedLevels.values()[currentLevel];
+    }
+    public void setBoard(Board board) {
+        this.board = board;
+    }
+
+    public void setLives(int lives) {
+        this.lives = lives;
+    }
+
+    public int getLives() {
+        return this.lives;
     }
 }

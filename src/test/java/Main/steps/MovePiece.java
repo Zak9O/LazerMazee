@@ -42,8 +42,6 @@ public class MovePiece {
 
     @When("player tries to place the {string} at board position x = {int}, y = {int}")
     public void playerTriesToPlaceTheAtBoardPositionXY(String pieceStr, int x, int y) {
-
-
         response = level.getInitialBoard().placePiece(piece, x, y);
     }
 
