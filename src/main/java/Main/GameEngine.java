@@ -5,6 +5,8 @@ import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 import java.util.Random;
 import java.util.List;
+import static Main.Difficulty.EASY;
+import static Main.Difficulty.MEDIUM;
 
 public class GameEngine {
     
@@ -49,19 +51,19 @@ public class GameEngine {
         this.currentLevel = 1;
         this.lives = 3;
     }
-    public void selectGameMode(String gameMode, String difficulty) {
+    public void selectGameMode(String gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
         this.setLevel(chooseRandomLevel(difficulty));
     }
 
-    public Level chooseRandomLevel(String difficulty) {
+    public Level chooseRandomLevel(Difficulty difficulty) {
         Random random = new Random();
-        if (difficulty.equals("EASY")) {
+        if (difficulty.equals(EASY)) {
             int range = PredefinedLevels.getSizeEasy();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getEasyLevel(randomNumber);
         }
-        else if (difficulty.equals("MEDIUM")) {
+        else if (difficulty.equals(MEDIUM)) {
             int range = PredefinedLevels.getSizeMedium();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getMediumLevel(randomNumber);

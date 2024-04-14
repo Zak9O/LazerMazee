@@ -1,6 +1,7 @@
 package Main.Level;
 
 import Main.Board;
+import Main.Difficulty;
 import Main.Pieces.Piece;
 import java.util.List;
 
@@ -10,10 +11,10 @@ public class Level {
     private Board solutionBoard;
     private List<Piece> inventory;
     private int targetPiecesToHit;
-    private final String difficulty;
+    private final Difficulty difficulty;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit, String difficulty) {
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit, Difficulty difficulty) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
@@ -55,7 +56,7 @@ public class Level {
         this.targetPiecesToHit = targetPiecesToHit;
     }
 
-    public String getDifficulty() {
+    public Difficulty getDifficulty() {
         return difficulty;
     }
 }

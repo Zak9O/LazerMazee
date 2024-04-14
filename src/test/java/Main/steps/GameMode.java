@@ -1,9 +1,9 @@
 package Main.steps;
 
 import Main.Board;
+import Main.Difficulty;
 import Main.GameEngine;
 import Main.GameModeStatusCode;
-import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -30,11 +30,11 @@ public class GameMode {
 
     @When("{string} is selected with {string} difficulty")
     public void isSelectedWithDifficulty(String mode, String difficulty) {
-        g1.selectGameMode(mode,difficulty);
+        g1.selectGameMode(mode,Difficulty.valueOf(difficulty));
     }
     @Then("a random level of {string} difficulty has been loaded")
     public void aRandomLevelOfDifficultyHasBeenLoaded(String difficulty) {
-        Assert.assertEquals(g1.getLevel().getDifficulty(),difficulty);
+        Assert.assertEquals(g1.getLevel().getDifficulty(),Difficulty.valueOf(difficulty));
     }
 
     @Given("a game in {string} on level {int}")

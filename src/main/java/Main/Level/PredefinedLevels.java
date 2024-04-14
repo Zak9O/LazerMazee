@@ -5,6 +5,9 @@ import Main.Pieces.*;
 
 import java.util.ArrayList;
 
+import static Main.Difficulty.EASY;
+import static Main.Difficulty.HARD;
+
 public class PredefinedLevels {
     public final static Level level1;
     public final static Level level2;
@@ -21,7 +24,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel1() {
-        LevelBuilder builder = new LevelBuilder(3, "EASY");
+        LevelBuilder builder = new LevelBuilder(3, EASY);
         
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
         builder.initialBoard.placeRotatablePiece(TargetPiece.class, 1, 4);
@@ -40,7 +43,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel2() {
-        LevelBuilder builder = new LevelBuilder(3, "HARD");
+        LevelBuilder builder = new LevelBuilder(3, HARD);
         
         builder.initialBoard.placeRotatablePiece(CellBlockerPiece.class, 0, 2);
         builder.initialBoard.placeRotatablePiece(DoubleMirrorPiece.class, 2, 2);
