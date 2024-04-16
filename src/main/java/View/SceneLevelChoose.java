@@ -53,7 +53,6 @@ public class SceneLevelChoose {
         grid.add(scrollPane, 0, 1);
 
         return new Scene(grid, 300, 275);
-
     }
 
     public Scene getLevelScene() {

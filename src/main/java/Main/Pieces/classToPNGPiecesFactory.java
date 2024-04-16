@@ -20,7 +20,7 @@ public class classToPNGPiecesFactory {
                 imagePath = "file:src/main/java/Main/Resources/LaserPiece.png";
                 break;
             case "BeamSplitterPiece" :
-                imagePath = "file:src/main/java/Main/Resources/BeamSplitterTest.png";
+                imagePath = "file:src/main/java/Main/Resources/BeamSplitterPiece.png";
                 break;
             case "DoubleMirrorPiece" :
                 imagePath = "file:src/main/java/Main/Resources/DoubleMirrorPiece.png";

@@ -1,6 +1,7 @@
 package Main;
 
 import Main.Level.Level;
+import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 
 import java.util.List;
@@ -34,5 +35,18 @@ public class GameEngine {
 
     public void setLevel(Level level) {
         this.level = level;
+    }
+
+    public int getLevelNumber() {
+        Level currentLevel = getLevel();
+
+        Level[] predefinedLevels = PredefinedLevels.values();
+
+        for (int i = 0; i < predefinedLevels.length; i++) {
+            if (predefinedLevels[i] == currentLevel) {
+                return i + 1;
+            }
+        }
+        return -1;
     }
 }
