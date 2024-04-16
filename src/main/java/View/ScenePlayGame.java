@@ -30,7 +30,6 @@ public class ScenePlayGame {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         scenePlayGame = createScenePlayGame();
-
     }
 
     private Scene createScenePlayGame() {
@@ -125,11 +124,9 @@ public class ScenePlayGame {
 
         Button backButton = new Button("Return");
         backButton.setOnAction(e -> {
-
+            SceneLevelChoose sceneLevel = new SceneLevelChoose(primaryStage);
+            primaryStage.setScene(sceneLevel.getLevelScene());
         });
-
-
-
 
         int levelNum = gameEngine.getLevelNumber();
         String levelString = "Level " + levelNum;

@@ -3,6 +3,8 @@ package Main.Level;
 import Main.Orientation;
 import Main.Pieces.*;
 
+import java.util.Random;
+
 public class PredefinedLevels {
     public final static Level levelOwn1;
     public final static Level levelOwn2;
@@ -21,6 +23,7 @@ public class PredefinedLevels {
     public final static Level level13;
     public final static Level level14;
     public final static Level level15;
+
     static {
         levelOwn1 = createLevelOwn1();
         levelOwn2 = createLevelOwn2();
@@ -333,7 +336,7 @@ public class PredefinedLevels {
     public static Level stringToLevel (String stringLevel) {
 
         Level level;
-
+        // TODO: Make this smarter :-) Maybe add levels to a hasmap to map each level string to its corresponding Level object
         switch (stringLevel){
             default:
                 level = null;
@@ -343,10 +346,46 @@ public class PredefinedLevels {
             case "Level 2":
                 level = level2;
                 break;
-
+            case "Level 3":
+                level = level3;
+                break;
+            case "Level 4":
+                level = level4;
+                break;
+            case "Level 5":
+                level = level5;
+                break;
+            case "Level 6":
+                level = level6;
+                break;
+            case "Level 7":
+                level = level7;
+                break;
+            case "Level 8":
+                level = level8;
+                break;
+            case "Level 9":
+                level = level9;
+                break;
+            case "Level 10":
+                level = level10;
+                break;
+            case "Level 11":
+                level = level11;
+                break;
+            case "Level 12":
+                level = level12;
+                break;
+            case "Level 13":
+                level = level13;
+                break;
+            case "Level 14":
+                level = level14;
+                break;
+            case "Level 15":
+                level = level15;
+                break;
         }
-
         return level;
-
     }
 }

@@ -33,7 +33,7 @@ public class classToPNGPiecesFactory {
                 break;
             default:
                 // Default image path or handle unknown piece types
-                imagePath = ""; // You can provide a default image path or handle this case appropriately
+                imagePath = ""; // We could provide a default image path or handle this case appropriately
                 break;
         }
 
