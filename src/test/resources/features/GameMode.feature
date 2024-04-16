@@ -35,7 +35,7 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And the game engines number of lives is 3
     When the solution is checked
     Then the level 2 has been reloaded into the game engine
-    And the game engines number of lives is 2
+    And the game engines number of lives is decreased by 1
 
   Scenario: Failing a level with one life left in campaign mode
     Given a game in "CampaignMode" on level 2

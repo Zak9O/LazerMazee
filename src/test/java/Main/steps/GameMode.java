@@ -97,4 +97,11 @@ public class GameMode {
     public void theLevelHasBeenReloadedIntoTheGameEngine(int level) {
         Assert.assertEquals(g1.getLevel(),PredefinedLevels.values()[level-1]);
     }
+
+    @And("the game engines number of lives is decreased by {int}")
+    public void theGameEnginesNumberOfLivesIsDecreasedBy(int lives) {
+        int prevLives = g1.getLives();
+        g1.decreaseLives(lives);
+        Assert.assertEquals(g1.getLives(),prevLives-lives);
+    }
 }

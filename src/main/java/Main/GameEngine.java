@@ -87,4 +87,8 @@ public class GameEngine {
     public int getLives() {
         return this.lives;
     }
+
+    public void decreaseLives(int lives) {
+        this.lives = this.lives - lives;
+    }
 }
