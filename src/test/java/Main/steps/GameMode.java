@@ -1,9 +1,6 @@
 package Main.steps;
 
-import Main.Board;
-import Main.Difficulty;
-import Main.GameEngine;
-import Main.GameModeStatusCode;
+import Main.*;
 import Main.Level.PredefinedLevels;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -20,7 +17,7 @@ public class GameMode {
 
     @When("{string} is selected")
     public void isSelected(String mode) {
-        g1.selectGameMode(mode);
+        g1.selectGameMode(GameModes.valueOf(mode));
     }
 
     @Then("the first level has been loaded into the game engine")
@@ -30,7 +27,7 @@ public class GameMode {
 
     @When("{string} is selected with {string} difficulty")
     public void isSelectedWithDifficulty(String mode, String difficulty) {
-        g1.selectGameMode(mode,Difficulty.valueOf(difficulty));
+        g1.selectGameMode(GameModes.valueOf(mode),Difficulty.valueOf(difficulty));
     }
     @Then("a random level of {string} difficulty has been loaded")
     public void aRandomLevelOfDifficultyHasBeenLoaded(String difficulty) {
@@ -40,7 +37,7 @@ public class GameMode {
     @Given("a game in {string} on level {int}")
     public void aGameInOnLevel(String mode, int level) {
         g1 = new GameEngine();
-        g1.setGameMode(mode);
+        g1.setGameMode(GameModes.valueOf(mode));
         g1.setLevel(PredefinedLevels.values()[level-1]);
     }
 
@@ -68,7 +65,7 @@ public class GameMode {
     @Given("a game in {string} on the final level")
     public void aGameInOnTheFinalLevel(String mode) {
         g1 = new GameEngine();
-        g1.setGameMode(mode);
+        g1.setGameMode(GameModes.valueOf(mode));
         g1.setLevel(PredefinedLevels.values()[PredefinedLevels.values().length-1]);
     }
 

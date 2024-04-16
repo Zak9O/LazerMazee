@@ -13,7 +13,7 @@ public class GameEngine {
     private Level level;
     private Board board;
     private List<Piece> inventory;
-    private String gameMode;
+    private GameModes gameMode;
 
     public Board getBoard() {
         return board;
@@ -42,16 +42,16 @@ public class GameEngine {
         this.level = level;
     }
 
-    public void setGameMode(String gameMode) {
+    public void setGameMode(GameModes gameMode) {
         this.gameMode = gameMode;
     }
-    public void selectGameMode(String gameMode) {
+    public void selectGameMode(GameModes gameMode) {
         this.setGameMode(gameMode);
         this.level = PredefinedLevels.level1;
         this.currentLevel = 1;
         this.lives = 3;
     }
-    public void selectGameMode(String gameMode, Difficulty difficulty) {
+    public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
         this.setLevel(chooseRandomLevel(difficulty));
     }
