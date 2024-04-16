@@ -3,6 +3,8 @@ package Main.Pieces;
 import java.lang.reflect.InvocationTargetException;
 
 public class PieceFactory {
+
+
     public static Piece StringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
         Piece piece;
 
@@ -10,40 +12,39 @@ public class PieceFactory {
             default:
                 piece = null;
                 break;
-            case "TargetPiece":
-                piece = new TargetPiece(isMovable, isRotatable, MustBeHit);
+            case "TargetAndMirror":
+                piece = new TargetAndMirror(isMovable, isRotatable, MustBeHit);
                 break;
-            case "BeamSplitterTest":
-                piece = new BeamSplitterPiece(isMovable, isRotatable);
+            case "BeamSplitter":
+                piece = new BeamSplitter(isMovable, isRotatable);
                 break;
-            case "CellBlockerPiece":
-                piece = new CellBlockerPiece(isMovable, isRotatable);
+            case "CellBlocker":
+                piece = new CellBlocker(isMovable, isRotatable);
                 break;
             case "LaserPiece":
                 piece = new LaserPiece(isMovable, isRotatable);
                 break;
             case "DoubleMirrorPiece":
-                piece = new DoubleMirrorPiece(isMovable, isRotatable);
+                piece = new DoubleMirror(isMovable, isRotatable);
                 break;
-            case "CheckpointPiece":
-                piece = new CheckpointPiece(isMovable, isRotatable);
+            case "Checkpoint":
+                piece = new Checkpoint(isMovable, isRotatable);
                 break;
         }
         return piece;
     }
-    
-    public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean mustBeHit) {
+
+    public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean isATarget) {
         try {
-            // Only the TargetPiece has the mustBeHit attribute
-            if (PieceType == TargetPiece.class) {
-                return PieceType.getConstructor(boolean.class, boolean.class, boolean.class).newInstance(isMovable, isRotatable, mustBeHit);
+            if (PieceType == TargetAndMirror.class) {
+                return PieceType.getConstructor(boolean.class, boolean.class, boolean.class).newInstance(isMovable, isRotatable, isATarget);
             } else {
                 return PieceType.getConstructor(boolean.class, boolean.class).newInstance(isMovable, isRotatable);
             }
-        } catch (InvocationTargetException | InstantiationException | IllegalAccessException | NoSuchMethodException e) {
+        } catch (InvocationTargetException | InstantiationException | IllegalAccessException |
+                 NoSuchMethodException e) {
             throw new RuntimeException(e);
         }
-
     }
 
     public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable) {

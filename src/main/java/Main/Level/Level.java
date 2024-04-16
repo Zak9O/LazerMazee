@@ -5,18 +5,18 @@ import Main.Pieces.Piece;
 import java.util.List;
 
 public class Level {
-    
+
     private Board initialBoard;
     private Board solutionBoard;
     private List<Piece> inventory;
-    private int targetPiecesToHit;
+    private int targetsToHit;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit) {
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetsToHit) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
-        this.targetPiecesToHit = targetPiecesToHit;
+        this.targetsToHit = targetsToHit;
     }
 
     public Board getInitialBoard() {
@@ -45,11 +45,11 @@ public class Level {
         inventory.add(piece);
     }
 
-    public int getTargetPiecesToHit() {
-        return targetPiecesToHit;
+    public int getTargetsToHit() {
+        return targetsToHit;
     }
 
-    public void setTargetPiecesToHit(int targetPiecesToHit) {
-        this.targetPiecesToHit = targetPiecesToHit;
+    public void setTargetsToHit(int TargetAndMirrorsToHit) {
+        this.targetsToHit = TargetAndMirrorsToHit;
     }
 }
