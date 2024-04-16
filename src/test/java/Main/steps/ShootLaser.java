@@ -1,7 +1,7 @@
+package Main.steps;
+
 import Main.*;
-import Main.Pieces.DoubleMirror;
 import Main.Pieces.LaserPiece;
-import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;

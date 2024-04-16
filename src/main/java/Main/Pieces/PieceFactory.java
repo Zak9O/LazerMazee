@@ -1,5 +1,7 @@
 package Main.Pieces;
 
+import java.lang.reflect.InvocationTargetException;
+
 public class PieceFactory {
 
 
@@ -32,11 +34,10 @@ public class PieceFactory {
         return piece;
     }
 
-    public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean mustBeHit) {
+    public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean isATarget) {
         try {
-            // Only the TargetPiece has the mustBeHit attribute
-            if (PieceType == TargetPiece.class) {
-                return PieceType.getConstructor(boolean.class, boolean.class, boolean.class).newInstance(isMovable, isRotatable, mustBeHit);
+            if (PieceType == TargetAndMirror.class) {
+                return PieceType.getConstructor(boolean.class, boolean.class, boolean.class).newInstance(isMovable, isRotatable, isATarget);
             } else {
                 return PieceType.getConstructor(boolean.class, boolean.class).newInstance(isMovable, isRotatable);
             }

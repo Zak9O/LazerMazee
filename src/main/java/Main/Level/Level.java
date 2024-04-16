@@ -9,14 +9,14 @@ public class Level {
     private Board initialBoard;
     private Board solutionBoard;
     private List<Piece> inventory;
-    private int TargetAndMirrorsToHit;
+    private int targetsToHit;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int TargetAndMirrorsToHit) {
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetsToHit) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
-        this.TargetAndMirrorsToHit = TargetAndMirrorsToHit;
+        this.targetsToHit = targetsToHit;
     }
 
     public Board getInitialBoard() {
@@ -45,11 +45,11 @@ public class Level {
         inventory.add(piece);
     }
 
-    public int getTargetAndMirrorsToHit() {
-        return TargetAndMirrorsToHit;
+    public int getTargetsToHit() {
+        return targetsToHit;
     }
 
-    public void setTargetAndMirrorsToHit(int TargetAndMirrorsToHit) {
-        this.TargetAndMirrorsToHit = TargetAndMirrorsToHit;
+    public void setTargetsToHit(int TargetAndMirrorsToHit) {
+        this.targetsToHit = TargetAndMirrorsToHit;
     }
 }
