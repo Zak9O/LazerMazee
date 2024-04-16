@@ -77,13 +77,13 @@ public class PredefinedLevels {
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(1);
 
-        builder.initialBoard.placeNonRotatablePiece(BeamSplitterPiece.class, Orientation.DOWN, 1, 4);
-        builder.initialBoard.placeNonRotatablePiece(BeamSplitterPiece.class, Orientation.DOWN, 1, 0);
-        builder.initialBoard.placeNonRotatablePiece(BeamSplitterPiece.class, Orientation.DOWN, 0, 0);
+        builder.initialBoard.placeNonRotatablePiece(BeamSplitter.class, Orientation.DOWN, 1, 4);
+        builder.initialBoard.placeNonRotatablePiece(BeamSplitter.class, Orientation.DOWN, 1, 0);
+        builder.initialBoard.placeNonRotatablePiece(BeamSplitter.class, Orientation.DOWN, 0, 0);
 
-        builder.addPieceToInventory(BeamSplitterPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
+        builder.addPieceToInventory(BeamSplitter.class);
+        builder.addPieceToInventory(BeamSplitter.class);
+        builder.addPieceToInventory(BeamSplitter.class);
 
         return  builder.build();
     }
@@ -94,10 +94,10 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
 
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.RIGHT, 1, 0);
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.DOWN, 4, 4);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 1, 0);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 4, 4);
 
-        builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
 
         return  builder.build();
     }
@@ -105,10 +105,10 @@ public class PredefinedLevels {
     private static Level createLevel3() {
         LevelBuilder builder = new LevelBuilder(1);
 
-        builder.initialBoard.placeRotatableTargetPiece(false, 0, 0);
-        builder.initialBoard.placeRotatableTargetPiece(true, 1, 0);
-        builder.initialBoard.placeRotatableTargetPiece(false, 0, 1);
-        builder.initialBoard.placeNonRotatableTargetPiece(false, Orientation.UP, 4, 1);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 0);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 1, 0);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 1);
 
         builder.addPieceToInventory(LaserPiece.class);
 
@@ -120,11 +120,11 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
 
-        builder.initialBoard.placeNonRotatablePiece(CheckpointPiece.class, Orientation.UP,0, 3);
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 0, 0);
+        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, Orientation.UP,0, 3);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0, 0);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
 
         return  builder.build();
     }
@@ -134,15 +134,15 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 4, 2);
 
-        builder.initialBoard.placeNonRotatablePiece(CellBlockerPiece.class, Orientation.UP,3, 3);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirrorPiece.class, Orientation.UP,2, 2);
-        builder.initialBoard.placeNonRotatablePiece(TargetPiece.class, Orientation.LEFT, 3, 1);
-        builder.initialBoard.placeNonRotatablePiece(TargetPiece.class, Orientation.LEFT, 1,2 );
+        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, Orientation.UP,3, 3);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.UP,2, 2);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.LEFT, 3, 1);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.LEFT, 1,2 );
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(CheckpointPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(Checkpoint.class);
 
         return  builder.build();
     }
@@ -150,15 +150,15 @@ public class PredefinedLevels {
     private static Level createLevel6() {
         LevelBuilder builder = new LevelBuilder(2);
 
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class,2, 0);
-        builder.initialBoard.placeRotatablePiece(BeamSplitterPiece.class,1, 2);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 0);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class,1, 2);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3,1 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 1,3 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3,3 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 2,4 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3,1 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1,3 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3,3 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 2,4 );
 
-        builder.initialBoard.placeRotatableTargetPiece(true, 1,1 );
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 1,1 );
 
         builder.addPieceToInventory(LaserPiece.class);
 
@@ -170,11 +170,11 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 4);
 
-        builder.initialBoard.placeRotatableTargetPiece(true, 4, 4);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirrorPiece.class, Orientation.DOWN, 3, 3);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4, 4);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.DOWN, 3, 3);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(BeamSplitter.class);
 
         return  builder.build();
     }
@@ -182,15 +182,15 @@ public class PredefinedLevels {
     private static Level createLevel8() {
         LevelBuilder builder = new LevelBuilder(1);
 
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class,2, 3);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 3);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 1,0 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3,0 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 1,1 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3,1 );
-        builder.initialBoard.placeRotatableTargetPiece(true, 2, 0);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1,0 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3,0 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1,1 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3,1 );
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 2, 0);
 
-        builder.initialBoard.placeRotatableTargetPiece(true, 1,1 );
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 1,1 );
 
         builder.addPieceToInventory(LaserPiece.class);
 
@@ -201,17 +201,17 @@ public class PredefinedLevels {
         LevelBuilder builder = new LevelBuilder(2);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 3, 3);
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class,1, 3);
-        builder.initialBoard.placeRotatablePiece(BeamSplitterPiece.class, 2, 2);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class,1, 3);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 2, 2);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 0,1 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 0,3 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 2,1 );
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 1,2 );
-        builder.initialBoard.placeRotatableTargetPiece(true, 2, 4);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0,1 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0,3 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 2,1 );
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1,2 );
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 2, 4);
 
 
-        builder.addPieceToInventory(DoubleMirrorPiece.class);
+        builder.addPieceToInventory(DoubleMirror.class);
 
         return  builder.build();
     }
@@ -220,16 +220,16 @@ public class PredefinedLevels {
         LevelBuilder builder = new LevelBuilder(2);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 4);
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class,2, 3);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirrorPiece.class, Orientation.DOWN, 1, 2);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 3);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.DOWN, 1, 2);
 
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.DOWN, 3, 0);
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.RIGHT, 4, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 3, 0);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 4, 1);
 
-        builder.addPieceToInventory(BeamSplitterPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(BeamSplitter.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
 
         return  builder.build();
     }
@@ -238,14 +238,14 @@ public class PredefinedLevels {
         LevelBuilder builder = new LevelBuilder(1);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 2, 4);
-        builder.initialBoard.placeNonRotatableTargetPiece(true,Orientation.RIGHT, 3, 3);
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class, 3, 2);
-        builder.initialBoard.placeRotatablePiece(DoubleMirrorPiece.class, 0, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true,Orientation.RIGHT, 3, 3);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class, 3, 2);
+        builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 0, 1);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
 
         return  builder.build();
     }
@@ -254,14 +254,14 @@ public class PredefinedLevels {
         LevelBuilder builder = new LevelBuilder(2);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 1);
-        builder.initialBoard.placeRotatableTargetPiece(true, 3, 0);
-        builder.initialBoard.placeRotatableTargetPiece(true, 4, 3);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 3, 0);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4, 3);
 
-        builder.initialBoard.placeRotatablePiece(CellBlockerPiece.class, 2, 1);
-        builder.initialBoard.placeRotatablePiece(DoubleMirrorPiece.class, 2, 3);
+        builder.initialBoard.placeRotatablePiece(CellBlocker.class, 2, 1);
+        builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 2, 3);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(BeamSplitter.class);
 
         return  builder.build();
     }
@@ -271,16 +271,16 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 2, 1);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3, 0);
-        builder.initialBoard.placeNonRotatablePiece(TargetPiece.class, Orientation.UP,0, 0);
-        builder.initialBoard.placeNonRotatablePiece(TargetPiece.class, Orientation.UP,0, 2);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3, 0);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.UP,0, 0);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.UP,0, 2);
 
-        builder.initialBoard.placeNonRotatablePiece(CellBlockerPiece.class, Orientation.UP, 4, 0);
-        builder.initialBoard.placeRotatablePiece(CheckpointPiece.class, 2, 3);
+        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, Orientation.UP, 4, 0);
+        builder.initialBoard.placeRotatablePiece(Checkpoint.class, 2, 3);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(BeamSplitter.class);
 
         return  builder.build();
     }
@@ -290,14 +290,14 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.LEFT, 4, 2);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 4, 3);
-        builder.initialBoard.placeRotatablePiece(BeamSplitterPiece.class,1, 0);
-        builder.initialBoard.placeRotatablePiece(BeamSplitterPiece.class,2, 3);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 4, 3);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class,1, 0);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class,2, 3);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(TargetPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
 
         return  builder.build();
     }
@@ -305,17 +305,17 @@ public class PredefinedLevels {
     private static Level createLevel15() {
         LevelBuilder builder = new LevelBuilder(3);
 
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.DOWN, 1, 1);
-        builder.initialBoard.placeNonRotatableTargetPiece(true, Orientation.UP, 2, 2);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 1, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.UP, 2, 2);
 
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 3, 0);
-        builder.initialBoard.placeRotatablePiece(TargetPiece.class, 4, 4);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 3, 0);
+        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 4, 4);
 
-        builder.initialBoard.placeRotatablePiece(BeamSplitterPiece.class,1, 4);
-        builder.initialBoard.placeRotatablePiece(DoubleMirrorPiece.class,3, 3);
+        builder.initialBoard.placeRotatablePiece(BeamSplitter.class,1, 4);
+        builder.initialBoard.placeRotatablePiece(DoubleMirror.class,3, 3);
 
-        builder.addPieceToInventory(TargetPiece.class);
-        builder.addPieceToInventory(BeamSplitterPiece.class);
+        builder.addPieceToInventory(TargetAndMirror.class);
+        builder.addPieceToInventory(BeamSplitter.class);
 
         builder.addPieceToInventory(LaserPiece.class);
 
