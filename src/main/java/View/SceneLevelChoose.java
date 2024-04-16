@@ -33,7 +33,7 @@ public class SceneLevelChoose {
         levelButtons.setAlignment(Pos.CENTER);
         levelButtons.setPrefWidth(200);
 
-        for (int i = 1; i <= 100; i++) {
+        for (int i = 1; i <= 15; i++) {
             Button levelButton = new Button("Level " + i);
             levelButton.setOnMouseClicked(event -> {
                 Level level = PredefinedLevels.stringToLevel(levelButton.getText());
