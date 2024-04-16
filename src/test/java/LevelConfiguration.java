@@ -20,6 +20,10 @@ public class LevelConfiguration {
     Board initBoard;
     Board solBoard;
 
+    public void setLevel(Level level) {
+        this.level = level;
+    }
+
     private Map<String, Board> boardMap = new HashMap<>();
 
     @Given("a level with a levelInventory {string}")

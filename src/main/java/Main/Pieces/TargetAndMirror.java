@@ -1,81 +1,67 @@
 package Main.Pieces;
+
 import Main.LaserShot;
 import Main.Orientation;
-import static Main.Orientation.OrientationAdd;
-import static Main.Orientation.OrientationSub;
 
-public class TargetAndMirror extends Token implements Reflective,Crashable {
+import static Main.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientation.Rotate90DegreesClockWise;
 
-    public boolean AmIATarget;
-    public boolean WasMyTargetHitByLaser;
+public class TargetAndMirror extends ReflectivePiece {
+
+    private boolean isATarget;
+
+    public boolean isTargetHitByLaser() {
+        return isTargetHitByLaser;
+    }
+
+    public boolean isATarget() {
+        return isATarget;
+    }
+
+    private boolean isTargetHitByLaser;
 
     public TargetAndMirror() {
         super();
     }
 
     public TargetAndMirror(boolean isMovable, boolean isRotatable) {
-        super(isMovable, isRotatable);
-        setAmIATarget(false);
+        this(isMovable, isRotatable, false);
     }
 
-    public TargetAndMirror(boolean isMovable, boolean isRotatable, boolean AmIATarget) {
+    public TargetAndMirror(boolean isMovable, boolean isRotatable, boolean isATarget) {
         super(isMovable, isRotatable);
-        setAmIATarget(AmIATarget);
-
+        this.isATarget = isATarget;
+        isTargetHitByLaser = false;
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
+    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        isHitByLaser = true;
+        isTargetHitByLaser = pieceOrientation == laser.getOrientation();
+        
+        boolean laserHitCrashSite = pieceOrientation.degrees == laser.getOrientation().degrees + 90;
 
-        if (pieceOrientation==laser.getOrientation()) {
-            laser.setDidICrash(false);
-            this.setWasMyTargetHitByLaser(true);
-
-
-        } else if (pieceOrientation.isMaybe(laser.getOrientation())) {
-            crash(laser);
-
+        if (laserHitCrashSite) {
+            laser.setHasCrashed(true);
         } else {
-            laser = Reflect(pieceOrientation,laser);
+            laser = Reflect(pieceOrientation, laser);
         }
 
-        return laser;
+        return new LaserShot[]{laser};
     }
 
     @Override
     public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
-
-        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()))
-            laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
-
+        boolean rotateAntiClockWise = orientationOfTheHitPiece.isOppositeTo(laser.getOrientation());
+        
+        if (rotateAntiClockWise)
+            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
         else {
-            laser.setOrientation(OrientationSub(laser.getOrientation(), Orientation.UP));
+            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
         }
+        
         return laser;
     }
 
-    @Override
-    public void crash(LaserShot laser) {
-        laser.setDidICrash(true);
-    }
-
-
-    public void setAmIATarget(boolean amIATarget) {
-        AmIATarget = amIATarget;
-    }
-
-
-    public void setWasMyTargetHitByLaser(boolean wasMyTargetHitByLaser) {
-        WasMyTargetHitByLaser = wasMyTargetHitByLaser;
-    }
-
-
-    public boolean isAmIATarget() {
-        return AmIATarget;
-    }
-
-    public boolean isWasMyTargetHitByLaser() {
-        return WasMyTargetHitByLaser;
-    }
 }
 

@@ -3,19 +3,24 @@ package Main;
 import java.awt.*;
 
 public class LaserShot {
+    public LaserShot(Point coordinates, Orientation orientation) {
+        this.coordinates = coordinates;
+        this.orientation = orientation;
+        hasCrashed = false;
+    }
 
     private Point coordinates;
     
     private Orientation orientation;
 
-    private boolean DidICrash;
+    private boolean hasCrashed;
 
-    public void setDidICrash(boolean b) {
-        this.DidICrash = b;
+    public void setHasCrashed(boolean b) {
+        this.hasCrashed = b;
     }
 
-    public boolean getDidICrash(){
-        return DidICrash;
+    public boolean getHasCrashed(){
+        return hasCrashed;
     }
 
     public Orientation getOrientation() {

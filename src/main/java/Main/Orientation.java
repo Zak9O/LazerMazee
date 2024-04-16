@@ -11,10 +11,11 @@ public enum Orientation {
     Orientation(int degrees) {
         this.degrees = degrees;
     }
-    
-    private static Orientation getValueOf(int degrees){
+
+    private static Orientation getValueOf(int degrees) {
         switch (degrees) {
             case 90:
+            case -90:
                 return UP;
             case 270:
                 return DOWN;
@@ -27,13 +28,14 @@ public enum Orientation {
         }
     }
 
-    public static Orientation OrientationAdd(Orientation orientation1, Orientation orientation2) {
-        int sum = (orientation1.degrees + orientation2.degrees ) % 360;
-        return getValueOf(sum);
+    public static Orientation Rotate90DegreesAntiClockWise(Orientation orientation) {
+        int rotatedDegrees = (orientation.degrees + 90) % 360;
+        return getValueOf(rotatedDegrees);
     }
 
-    public static Orientation OrientationSub(Orientation arg0, Orientation arg1) {
-        int sum = (arg0.degrees - arg1.degrees ) % 360;
+    public static Orientation Rotate90DegreesClockWise(Orientation orientation) {
+        //TODO: figure out why the below can result in -90 (happens when orientation is RIGHT)
+        int sum = (orientation.degrees - 90) % 360;
         return getValueOf(sum);
     }
 
@@ -41,7 +43,4 @@ public enum Orientation {
         return degrees == orientation.degrees + 180;
     }
 
-    public boolean isMaybe(Orientation orientation) {
-        return this.degrees == orientation.degrees + 90;
-    }
 }

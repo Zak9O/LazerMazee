@@ -13,8 +13,9 @@ import static Main.LaserStatusCodeFactory.stringToLaserStatusCode;
 
 public class ShootLaser {
 
-    Board configuration;
-    GameEngine gameEngine;
+    private Board configuration;
+    private GameEngine gameEngine;
+    private LaserStatusCode statusCode;
 
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
@@ -45,13 +46,13 @@ public class ShootLaser {
 
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
-        gameEngine.isSolutionCorrect(null);
+        statusCode = gameEngine.isSolutionCorrect(null);
     }
 
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
-        Assert.assertEquals(stringToLaserStatusCode(arg0), gameEngine.isSolutionCorrect(null));
+        Assert.assertEquals(stringToLaserStatusCode(arg0), statusCode);
 
     }
 

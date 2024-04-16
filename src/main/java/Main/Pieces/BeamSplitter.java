@@ -3,35 +3,35 @@ package Main.Pieces;
 import Main.LaserShot;
 import Main.Orientation;
 
-import static Main.Orientation.OrientationAdd;
-import static Main.Orientation.OrientationSub;
+import java.util.ArrayList;
+import java.util.List;
 
-public class BeamSplitter extends Token implements Reflective {
-    public BeamSplitter() {
-    }
+import static Main.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientation.Rotate90DegreesClockWise;
+
+public class BeamSplitter extends ReflectivePiece {
 
     public BeamSplitter(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
+    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        isHitByLaser = true;
+        
+        LaserShot laserShot2 = new LaserShot(laser.getCoordinates(), laser.getOrientation());
 
-        LaserShot laser_second = new LaserShot();
-        laser_second.setCoordinates(laser.getCoordinates());
-        laser_second.setOrientation(laser.getOrientation());
+        LaserShot reflectedLaser = Reflect(pieceOrientation, laserShot2);
 
-        return Reflect(pieceOrientation, laser_second);
+        return new LaserShot[]{laser, reflectedLaser};
     }
 
     @Override
-    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
-
+    protected LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
         if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece==laser.getOrientation())
-            laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
-
+            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
         else {
-            laser.setOrientation(OrientationSub(laser.getOrientation(), Orientation.UP));
+            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
         }
         return laser;
     }

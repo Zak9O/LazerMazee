@@ -3,25 +3,19 @@ package Main.Pieces;
 import Main.LaserShot;
 import Main.Orientation;
 
-public class LaserPiece extends Piece implements Crashable {
-    
-    public LaserPiece() {
-
-    }
+public class LaserPiece extends NotATokenPiece {
 
     public LaserPiece(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
-    @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
-        crash(laser);
-        return laser;
+    public LaserPiece() {
+        super();
     }
 
     @Override
-    public void crash(LaserShot laser) {
-        laser.setDidICrash(true);
-
+    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        laser.setHasCrashed(true);
+        return new LaserShot[] {laser};
     }
 }

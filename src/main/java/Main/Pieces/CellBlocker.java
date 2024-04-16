@@ -3,14 +3,18 @@ package Main.Pieces;
 import Main.LaserShot;
 import Main.Orientation;
 
-public class CellBlocker extends Piece {
+import java.util.ArrayList;
+import java.util.List;
+
+public class CellBlocker extends NotATokenPiece {
 
     public CellBlocker(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
-        return null;
+    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        isHitByLaser = true;
+        return new LaserShot[] {laser};
     }
 }

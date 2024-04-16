@@ -69,7 +69,6 @@ public class MovePiece {
     @Then("a status of {string} has been raised")
     public void aStatusOfHasBeenRaised(String error) {
         MoveStatusCode expectedResponse = MoveStatusCode.valueOf(error);
-        System.out.println(response);
         Assert.assertEquals(expectedResponse, response);
     }
 

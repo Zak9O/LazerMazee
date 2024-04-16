@@ -10,7 +10,7 @@ public class LaserStatusCodeFactory {
         switch (str_laserStatusCode) {
 
             case "LevelSolved":
-                laserStatusCode = LaserStatusCode.LevelSolved;
+                laserStatusCode = LaserStatusCode.LevelIsSolved;
                 break;
 
             case "LaserHitsWall":
@@ -19,7 +19,7 @@ public class LaserStatusCodeFactory {
 
 
             case "LaserHitsCrashableSideOfPiece":
-                laserStatusCode = LaserStatusCode.LaserHitsCrashableSideOfPiece;
+                laserStatusCode = LaserStatusCode.LaserCrashed;
                 break;
 
             case "NotAllTokensWasHit":

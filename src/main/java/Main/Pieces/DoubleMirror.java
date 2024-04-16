@@ -3,30 +3,31 @@ package Main.Pieces;
 import Main.LaserShot;
 import Main.Orientation;
 
-import static Main.Orientation.OrientationAdd;
-import static Main.Orientation.OrientationSub;
+import static Main.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientation.Rotate90DegreesClockWise;
 
-public class DoubleMirror extends Token implements Reflective {
+public class DoubleMirror extends ReflectivePiece {
 
     public DoubleMirror(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
     @Override
-    public LaserShot isHitResult(Orientation pieceOrientation, LaserShot laser) {
-
-        return Reflect(pieceOrientation, laser);
+    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        LaserShot reflectedLaserShot = Reflect(pieceOrientation, laser);
+        return new LaserShot[]{reflectedLaserShot};
     }
 
     @Override
     public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
 
-        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece==laser.getOrientation())
-            laser.setOrientation(OrientationAdd(laser.getOrientation(), Orientation.UP));
+        boolean shouldReflectAntiClockwise = orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece == laser.getOrientation();
 
-        else {
-            laser.setOrientation(OrientationSub(laser.getOrientation(), Orientation.UP));
-        }
+        if (shouldReflectAntiClockwise)
+            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
+        else
+            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
+       
         return laser;
     }
 }

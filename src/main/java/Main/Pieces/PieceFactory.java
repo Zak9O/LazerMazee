@@ -34,7 +34,6 @@ public class PieceFactory {
 
     public static void main(String[] args) {
         Piece piece = StringToPiece("TargetAndMirror", true, true, true);
-        System.out.println(piece);
     }
 
 
