@@ -16,9 +16,6 @@ public class SceneStart {
         startScene = createStartScene();
     }
 
-
-
-
     private Scene createStartScene() {
         GridPane grid = new GridPane();
         grid.setHgap(10);

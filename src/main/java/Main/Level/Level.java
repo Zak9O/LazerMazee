@@ -52,4 +52,14 @@ public class Level {
     public void setTargetsToHit(int TargetAndMirrorsToHit) {
         this.targetsToHit = TargetAndMirrorsToHit;
     }
+
+    public static Level getLevel(int index) {
+        Level[] levels = PredefinedLevels.values();
+        if (index >= 0 && index < levels.length) {
+            System.out.println("Level: " + levels[index]);
+            return levels[index];
+        } else {
+            return null;
+        }
+    }
 }
