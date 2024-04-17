@@ -29,22 +29,22 @@ import javafx.animation.AnimationTimer;
 
 public class ScenePlayGame {
     Level level;
-    private Stage primaryStage;
-    private GameEngine gameEngine;
+    private final Stage primaryStage;
+    private final GameEngine gameEngine;
     private Scene scenePlayGame;
     private Image image;
     private GridPane laserGameBoard;
-    private Board board;
+    private final Board board;
 
     public ScenePlayGame(Level level, Stage primaryStage) {
         this.primaryStage = primaryStage;
         this.level = level;
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
+        board = gameEngine.getLevel().getInitialBoard();
         scenePlayGame = createScenePlayGame();
         updateBoard();
     }
-
 
     private Scene createScenePlayGame() {
         BorderPane root = new BorderPane();
@@ -92,7 +92,6 @@ public class ScenePlayGame {
     // CENTER PANE
     public GridPane createBoardPane() {
         GridPane root = new GridPane();
-        board = new Board();
         final int size = 5;
 
         Rectangle[][] squares = new Rectangle[size][size];
@@ -106,9 +105,6 @@ public class ScenePlayGame {
                 squares[row][col] = square;
 
                 if ((gameEngine.getLevel().getInitialBoard().getPiece(row,col)) != null) {
-                    // ask if this is correct :(
-                    board.placePiece(gameEngine.getLevel().getInitialBoard().getPiece(row, col),row, col);
-
                     image = classToPNGPiecesFactory.pieceClassToPNG(gameEngine.getLevel().getInitialBoard().getPiece(row, col).getClass());
                     ImageView imageView = new ImageView(image);
 

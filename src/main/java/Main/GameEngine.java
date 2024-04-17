@@ -140,6 +140,11 @@ public class GameEngine {
     public void setLevel(Level level) {
         this.level = level;
     }
+
+    public Board getConfiguration() {
+        return configuration;
+    }
+
     public int getLevelNumber() {
         Level currentLevel = getLevel();
 
