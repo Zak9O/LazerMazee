@@ -6,20 +6,20 @@ import Main.Pieces.Piece;
 import java.util.List;
 
 public class Level {
-    
+
     private Board initialBoard;
     private Board solutionBoard;
     private List<Piece> inventory;
-    private int targetPiecesToHit;
     private final Difficulty difficulty;
+    private int targetsToHit;
 
 
-    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetPiecesToHit, Difficulty difficulty) {
+    public Level(Board initialBoard, Board solutionBoard, List<Piece> inventory, int targetsToHit, Difficulty difficulty) {
         this.initialBoard = initialBoard;
         this.solutionBoard = solutionBoard;
         this.inventory = inventory;
-        this.targetPiecesToHit = targetPiecesToHit;
         this.difficulty = difficulty;
+        this.targetsToHit = targetsToHit;
     }
 
     public Board getInitialBoard() {
@@ -48,12 +48,22 @@ public class Level {
         inventory.add(piece);
     }
 
-    public int getTargetPiecesToHit() {
-        return targetPiecesToHit;
+    public int getTargetsToHit() {
+        return targetsToHit;
     }
 
-    public void setTargetPiecesToHit(int targetPiecesToHit) {
-        this.targetPiecesToHit = targetPiecesToHit;
+    public void setTargetsToHit(int TargetAndMirrorsToHit) {
+        this.targetsToHit = TargetAndMirrorsToHit;
+    }
+
+    public static Level getLevel(int index) {
+        Level[] levels = PredefinedLevels.values();
+        if (index >= 0 && index < levels.length) {
+            System.out.println("Level: " + levels[index]);
+            return levels[index];
+        } else {
+            return null;
+        }
     }
 
     public Difficulty getDifficulty() {

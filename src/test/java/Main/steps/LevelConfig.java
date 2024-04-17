@@ -38,6 +38,6 @@ public class LevelConfig {
 
     @And("the game engines level has the same amount of target pieces as the level")
     public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsTheLevel() {
-        Assert.assertEquals(g1.getLevel().getTargetPiecesToHit(),l1.getTargetPiecesToHit());
+        Assert.assertEquals(g1.getLevel().getTargetsToHit(),l1.getTargetsToHit());
     }
 }
