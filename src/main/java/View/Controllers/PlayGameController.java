@@ -6,6 +6,7 @@ import Main.GameEngine;
 import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
+import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -33,9 +34,9 @@ public class PlayGameController {
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
                 setBorderForRotatablePiece(imageView);
-                imageView.setOnMouseClicked(event1 -> {
-                    rotatePieceOnMouseClick(dragPiece, imageView);
-                });
+                //imageView.setOnMouseClicked(event1 -> {
+                //    rotatePieceOnMouseClick(dragPiece, imageView);
+                //});
                 imageView.setFitWidth(square.getWidth() * 0.9);
                 imageView.setFitHeight(square.getHeight() * 0.9);
                 board.placePiece(dragPiece, finalRow, finalCol);
@@ -47,16 +48,6 @@ public class PlayGameController {
         event.consume();
     }
 
-    public void pieceMoveOnBoard(MouseEvent event, int finalRow, int finalCol,javafx.scene.shape.Rectangle square, ImageView imageView) {
-        Dragboard db = square.startDragAndDrop(TransferMode.MOVE);
-        Piece piece = board.getPiece(finalRow, finalCol);
-        if (piece != null) {
-            ClipboardContent content = new ClipboardContent();
-            content.putImage(imageView.getImage());
-            db.setContent(content);
-            event.consume();
-        }
-    }
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
@@ -73,6 +64,14 @@ public class PlayGameController {
         borderEffect.setWidth(20);
         borderEffect.setHeight(20);
         imageView.setEffect(borderEffect);
+    }
+
+    public void setBorderForBoard(GridPane root) {
+        DropShadow borderEffect = new DropShadow();
+        borderEffect.setColor(Color.DARKGRAY);
+        borderEffect.setWidth(100);
+        borderEffect.setHeight(100);
+        root.setEffect(borderEffect);
     }
 
     public boolean isThereAPieceAt(int row, int col) {

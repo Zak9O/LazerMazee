@@ -20,6 +20,7 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
+import jdk.internal.icu.impl.UBiDiProps;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
@@ -102,6 +103,7 @@ public class ScenePlayGame {
                 Color color = Color.WHITE;
                 square.setFill(color);
                 square.setStroke(Color.LIGHTGRAY);
+                square.setStrokeWidth(4);
                 root.add(square, row, col);
                 squares[row][col] = square;
 
@@ -109,12 +111,6 @@ public class ScenePlayGame {
                 final int finalCol = col;
                 square.setOnDragDropped(event -> {
                     controller.pieceDroppedOnSquare(event, finalRow, finalCol, square, root);
-                });
-
-                square.setOnDragDetected(event-> {
-                    Piece piece = controller.getBoard().getPiece(finalRow, finalCol);
-                    // imageView imageView = new ImageView(piece);
-                    controller.pieceMoveOnBoard(event, finalRow, finalCol, square, controller.);
                 });
 
                 square.setOnDragOver(event -> {
@@ -132,16 +128,12 @@ public class ScenePlayGame {
                         controller.setBorderForRotatablePiece(imageView);
                     }
 
-                    Orientation orientation = controller.getBoard().getOrientationOf(piece);
-                    double rotation = orientation.degrees;
-
                     imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
 
-                    imageView.setOnMouseClicked(event -> {
-                        controller.rotatePieceOnMouseClick(piece, imageView);
-                    });
-                    imageView.setRotate(rotation);
+                    //imageView.setOnMouseClicked(event -> {
+                    //    controller.rotatePieceOnMouseClick(piece, imageView);
+                    //});
 
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
