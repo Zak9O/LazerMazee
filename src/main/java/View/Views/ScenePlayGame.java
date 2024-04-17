@@ -144,13 +144,11 @@ public class ScenePlayGame {
                     });
 
                     imageView.setOnDragDetected(event -> {
-                        if (piece.isMovable()) {
                             Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
                             ClipboardContent content = new ClipboardContent();
                             content.putImage(imageView.getImage());
                             db.setContent(content);
                             event.consume();
-                        }
                     });
 
                     root.add(imageView, row, col);
