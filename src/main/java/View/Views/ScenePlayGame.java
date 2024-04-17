@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
 import View.Controllers.PlayGameController;
@@ -131,9 +132,10 @@ public class ScenePlayGame {
                     imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
 
-                    //imageView.setOnMouseClicked(event -> {
-                    //    controller.rotatePieceOnMouseClick(piece, imageView);
-                    //});
+                    imageView.setOnMouseClicked(event -> {
+                        controller.rotatePieceOnMouseClick(piece, imageView);
+                    });
+                    removePieceOnHover(imageView, root, row, col);
 
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
@@ -143,6 +145,24 @@ public class ScenePlayGame {
         }
         return root;
     }
+
+    public void removePieceOnHover(ImageView imageView, GridPane root, int row, int col) {
+        imageView.setOnMouseEntered(event -> {
+            if (controller.isThereAPieceAt(row, col)) {
+                root.getChildren().remove(imageView);
+                controller.getBoard().removePiece(row, col); // Remove the piece from the board
+            }
+        });
+
+        imageView.setOnMouseExited(event -> {
+            if (!controller.isThereAPieceAt(row, col)) {
+                root.add(imageView, col, row); // Note: col, row instead of row, col
+                controller.getBoard().placePiece(controller.getBoard().getPiece(row, col), row, col); // Add the piece back to the board
+            }
+        });
+    }
+
+
 
 
     public HBox topPane() {

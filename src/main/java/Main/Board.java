@@ -123,6 +123,10 @@ public class Board {
         return getPieceOnBoard(point).orientation;
     }
 
+    public void removePiece(int row, int col) {
+        board[row][col] = null;
+    }
+
     private static class PieceOnBoard {
 
         private Piece piece;

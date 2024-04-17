@@ -34,9 +34,9 @@ public class PlayGameController {
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
                 setBorderForRotatablePiece(imageView);
-                //imageView.setOnMouseClicked(event1 -> {
-                //    rotatePieceOnMouseClick(dragPiece, imageView);
-                //});
+                imageView.setOnMouseClicked(event1 -> {
+                    rotatePieceOnMouseClick(dragPiece, imageView);
+                });
                 imageView.setFitWidth(square.getWidth() * 0.9);
                 imageView.setFitHeight(square.getHeight() * 0.9);
                 board.placePiece(dragPiece, finalRow, finalCol);
@@ -47,6 +47,11 @@ public class PlayGameController {
         event.setDropCompleted(success);
         event.consume();
     }
+
+    public void pieceMoveOnBoard(ImageView imageView, MouseEvent event, int row, int col) {
+
+    }
+
 
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
