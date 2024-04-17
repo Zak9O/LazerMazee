@@ -13,6 +13,8 @@ import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.input.ClipboardContent;
+import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -22,6 +24,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
 import jdk.internal.icu.impl.UBiDiProps;
+import javafx.scene.transform.Rotate;
+import javafx.scene.transform.Translate;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
@@ -48,6 +52,7 @@ public class ScenePlayGame {
             scenePlayGame = new Scene(new BorderPane(), 800, 700);
             primaryStage.setScene(scenePlayGame);
         }
+
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
         laserGameBoard = createCenterPane();
         HBox cards = bottomPane();
@@ -105,6 +110,7 @@ public class ScenePlayGame {
                 square.setFill(color);
                 square.setStroke(Color.LIGHTGRAY);
                 square.setStrokeWidth(4);
+                square.setEffect(new DropShadow(10, Color.BLACK));
                 root.add(square, row, col);
                 squares[row][col] = square;
 
@@ -113,6 +119,7 @@ public class ScenePlayGame {
                 square.setOnDragDropped(event -> {
                     controller.pieceDroppedOnSquare(event, finalRow, finalCol, square, root);
                 });
+
 
                 square.setOnDragOver(event -> {
                     if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
@@ -135,7 +142,16 @@ public class ScenePlayGame {
                     imageView.setOnMouseClicked(event -> {
                         controller.rotatePieceOnMouseClick(piece, imageView);
                     });
-                    removePieceOnHover(imageView, root, row, col);
+
+                    imageView.setOnDragDetected(event -> {
+                        if (piece.isMovable()) {
+                            Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
+                            ClipboardContent content = new ClipboardContent();
+                            content.putImage(imageView.getImage());
+                            db.setContent(content);
+                            event.consume();
+                        }
+                    });
 
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
@@ -145,24 +161,6 @@ public class ScenePlayGame {
         }
         return root;
     }
-
-    public void removePieceOnHover(ImageView imageView, GridPane root, int row, int col) {
-        imageView.setOnMouseEntered(event -> {
-            if (controller.isThereAPieceAt(row, col)) {
-                root.getChildren().remove(imageView);
-                controller.getBoard().removePiece(row, col); // Remove the piece from the board
-            }
-        });
-
-        imageView.setOnMouseExited(event -> {
-            if (!controller.isThereAPieceAt(row, col)) {
-                root.add(imageView, col, row); // Note: col, row instead of row, col
-                controller.getBoard().placePiece(controller.getBoard().getPiece(row, col), row, col); // Add the piece back to the board
-            }
-        });
-    }
-
-
 
 
     public HBox topPane() {

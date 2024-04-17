@@ -28,7 +28,7 @@ public class PlayGameController {
     public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, javafx.scene.shape.Rectangle square, GridPane root) {
         Dragboard db = event.getDragboard();
         boolean success = false;
-        if (db.hasImage()) {
+        if (db.hasImage() && dragPiece != null) {
             Piece piece = board.getPiece(finalRow, finalCol);
             if (piece == null) {
                 Image image = db.getImage();
@@ -48,10 +48,18 @@ public class PlayGameController {
         event.consume();
     }
 
-    public void pieceMoveOnBoard(ImageView imageView, MouseEvent event, int row, int col) {
+    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        // Get the piece from its current location
+        Piece piece = board.getPiece(fromRow, fromCol);
 
+        if (piece != null) {
+            // Remove the piece from its current location
+            board.removePiece(fromRow, fromCol);
+
+            // Place the piece in the new location
+            board.placePiece(piece, toRow, toCol);
+        }
     }
-
 
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
