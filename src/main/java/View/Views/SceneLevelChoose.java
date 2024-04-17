@@ -1,8 +1,9 @@
-package View;
+package View.Views;
 
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
+import View.Controllers.PlayGameController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -72,7 +73,7 @@ public class SceneLevelChoose {
         Button levelButton = new Button("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText());
-            ScenePlayGame scenePlayGame = new ScenePlayGame(level, primaryStage);
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new PlayGameController(level));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -97,7 +98,7 @@ public class SceneLevelChoose {
         randomButton.setOnMouseClicked(event -> {
             Level randomLevel = createRandomLevelScene();
             System.out.println("The random level is: " + randomLevel);
-            ScenePlayGame scenePlayGame = new ScenePlayGame(randomLevel, primaryStage);
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new PlayGameController(randomLevel));
             System.out.println("The scenePlayGame is: " + scenePlayGame);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });

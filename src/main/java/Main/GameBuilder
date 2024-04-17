@@ -133,7 +133,7 @@ function gameMaker() {
     }
 
     if (boardStrings == "") {
-      SpreadsheetApp.getUi().alert('Please enter some Pieces!', "You can do this on the UI of the sheets using the dropdowns", SpreadsheetApp.getUi().ButtonSet.OK);
+      SpreadsheetApp.getUi().alert('Please enter some Pieces!', "You can do this on the View of the sheets using the dropdowns", SpreadsheetApp.getUi().ButtonSet.OK);
     }
     else {
       SpreadsheetApp.getUi().alert('Please add this level to src/main/java/Main/Level/PredefinedLevels.java', intro + boardStrings + "\n" + inventoryStrings + outro, SpreadsheetApp.getUi().ButtonSet.OK);
