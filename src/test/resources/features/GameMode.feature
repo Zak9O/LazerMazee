@@ -8,8 +8,8 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
 
   Scenario: Choosing random level mode
     Given a game where a game mode has not been chosen
-    When "RandomLevelMode" is selected with "HARD" difficulty
-    Then a random level of "HARD" difficulty has been loaded
+    When "RandomLevelMode" is selected with "EASY" difficulty
+    Then a random level of "EASY" difficulty has been loaded
 
   Scenario: Finishing a level in campaign mode
     Given a game in "CampaignMode" on level 1

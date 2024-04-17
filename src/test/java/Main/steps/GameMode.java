@@ -43,7 +43,7 @@ public class GameMode {
 
     @And("the game engines board is equal to the solution board of level {int}")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel(int level) {
-        gameEngine.setBoard(PredefinedLevels.values()[level-1].getSolutionBoard());
+        gameEngine.setConfiguration(PredefinedLevels.values()[level-1].getSolutionBoard());
     }
 
     @When("the solution is checked")
@@ -71,13 +71,13 @@ public class GameMode {
 
     @And("the game engines board is equal to the solution board of the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        gameEngine.setBoard(PredefinedLevels.values()[PredefinedLevels.values().length-1].getSolutionBoard());
+        gameEngine.setConfiguration(PredefinedLevels.values()[PredefinedLevels.values().length-1].getSolutionBoard());
     }
 
 
     @And("the game engines board is not equal to the solution board of level {int}")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel(int level) {
-        gameEngine.setBoard(new Board());
+        gameEngine.setConfiguration(new Board());
     }
 
     @And("the game engines number of lives is {int}")

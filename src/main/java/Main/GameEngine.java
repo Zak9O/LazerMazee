@@ -10,7 +10,7 @@ import Main.Pieces.*;
 import java.awt.*;
 import java.util.List;
 import static Main.Difficulty.EASY;
-import static Main.Difficulty.MEDIUM;
+import static Main.Difficulty.INTERMEDIATE;
 
 public class GameEngine {
 
@@ -170,7 +170,7 @@ public class GameEngine {
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getEasyLevel(randomNumber);
         }
-        else if (difficulty.equals(MEDIUM)) {
+        else if (difficulty.equals(INTERMEDIATE)) {
             int range = PredefinedLevels.getSizeMedium();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getMediumLevel(randomNumber);
@@ -183,9 +183,7 @@ public class GameEngine {
     public void loadNextLevel() {
         this.level = PredefinedLevels.values()[currentLevel];
     }
-    public void setBoard(Board board) {
-        this.board = board;
-    }
+
 
     public void setLives(int lives) {
         this.lives = lives;

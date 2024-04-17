@@ -2,6 +2,7 @@ package Main;
 
 public enum Difficulty {
     EASY,
-    MEDIUM,
-    HARD
+    INTERMEDIATE,
+    ADVANCED,
+    EXPERT
 }
