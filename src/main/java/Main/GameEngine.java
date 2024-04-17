@@ -8,7 +8,7 @@ import Main.Pieces.TargetAndMirror;
 
 import java.awt.*;
 import java.util.List;
-import java.util.Random;
+
 public class GameEngine {
 
     private Level level;
@@ -19,9 +19,50 @@ public class GameEngine {
     private int lives;
     private int targetsHit = 0;
 
-    public LaserStatusCode isSolutionCorrect(LaserShot initlaser) {
+    public GameModeStatusCode checkLevel(GameModes mode) {
+        if (mode == GameModes.CampaignMode) {
+            return checkLevelCampaignMode();
+        }
+        else {
+            return checkLevelRandomMode();
+        }
+    }
 
-        LaserStatusCode statusCode = shootLaser(initlaser);
+    public GameModeStatusCode checkLevelCampaignMode() {
+        LaserStatusCode response = isSolutionCorrect(null);
+        System.out.println(response);
+        GameModeStatusCode response1;
+        if ((response == LaserStatusCode.LevelIsSolved) & (this.level != PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1))) {
+            loadNextLevel();
+            response1 =  GameModeStatusCode.CampaignLevelSolved;
+        }
+        else if ((response == LaserStatusCode.LevelIsSolved) & (this.level == PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1))) {
+            System.out.println("test");
+            response1 =  GameModeStatusCode.CampaignModeCompleted;
+        }
+        else if ((response != LaserStatusCode.LevelIsSolved) & (lives != 1)) {
+            this.lives -= 1;
+            response1 =  GameModeStatusCode.CampaignLevelFailed;
+        }
+        else {
+            response1 = GameModeStatusCode.CampaignModeFailed;
+        }
+        return response1;
+    }
+
+    public GameModeStatusCode checkLevelRandomMode() {
+        LaserStatusCode response = isSolutionCorrect(null);
+        if (response == LaserStatusCode.LevelIsSolved) {
+            return GameModeStatusCode.RandomLevelCompleted;
+        }
+        else {
+            return GameModeStatusCode.RandomLevelFailed;
+        }
+    }
+
+    public LaserStatusCode isSolutionCorrect(LaserShot initLaser) {
+
+        LaserStatusCode statusCode = shootLaser(initLaser);
         LaserStatusCode statusCode1 = wereAllTargetsAndTokensHit();
 
         targetsHit = 0;
@@ -38,6 +79,7 @@ public class GameEngine {
 
     private LaserStatusCode shootLaser(LaserShot laser) {
         laser = initializeLaserIfNull(laser);
+        System.out.println(laser.getCoordinates());
         if (laser == null) return LaserStatusCode.NotSpawned;
 
         boolean isOutOfBounds = configuration.isOutOfBounds(laser.getCoordinates());
@@ -159,34 +201,10 @@ public class GameEngine {
         this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
     }
 
-    /*public Level chooseRandomLevel(Difficulty difficulty) {
-
-
-
-        Random random = new Random();
-
-        if (difficulty.equals(Difficulty.EASY)) {
-            int range = PredefinedLevels.getSizeEasy();
-            int randomNumber = random.nextInt(range);
-            return PredefinedLevels.getEasyLevel(randomNumber);
-        }
-        else if (difficulty.equals(Difficulty.INTERMEDIATE)) {
-            int range = PredefinedLevels.getSizeMedium();
-            int randomNumber = random.nextInt(range);
-            return PredefinedLevels.getMediumLevel(randomNumber);
-        }
-        else if (difficulty.equals(Difficulty.ADVANCED)) {
-
-        }
-        else {
-            int range = PredefinedLevels.getSizeHard();
-            int randomNumber = random.nextInt(range);
-            return PredefinedLevels.getHardLevel(randomNumber);
-        }
-    }*/
 
     public void loadNextLevel() {
-        this.level = PredefinedLevels.getPredefinedLevels().get(currentLevel);
+        this.level = PredefinedLevels.getPredefinedLevels().get(currentLevel+1);
+        this.currentLevel += 1;
     }
 
 
@@ -196,6 +214,10 @@ public class GameEngine {
 
     public int getLives() {
         return this.lives;
+    }
+
+    public GameModes getGameMode() {
+        return gameMode;
     }
 
     public void decreaseLives(int lives) {
@@ -214,4 +236,9 @@ public class GameEngine {
         }
         return -1;
     }
+
+    public Board getConfiguration () {
+        return this.configuration;
+    }
+
 }

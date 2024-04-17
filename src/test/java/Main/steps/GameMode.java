@@ -2,6 +2,7 @@ package Main.steps;
 
 import Main.*;
 import Main.Level.PredefinedLevels;
+import Main.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -43,12 +44,17 @@ public class GameMode {
 
     @And("the game engines board is equal to the solution board of level {int}")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel(int level) {
-        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(level-1).getSolutionBoard());
+        BoardBuilder builder = new BoardBuilder();
+        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
+        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
+        Board board = builder.build();
+        gameEngine.setConfiguration(board);
     }
 
     @When("the solution is checked")
     public void theSolutionIsChecked() {
-        //response = g1.checkSolution();
+        GameModeStatusCode response = gameEngine.checkLevel(gameEngine.getGameMode());
     }
 
     @Then("the level after level {int} has been loaded")
@@ -59,7 +65,7 @@ public class GameMode {
     @Then("a state of {string} has been raised")
     public void aStateOfHasBeenRaised(String state) {
         GameModeStatusCode expected = GameModeStatusCode.valueOf(state);
-        //Assert.assertEquals(expected,response);
+        Assert.assertEquals(expected,response);
     }
 
     @Given("a game in {string} on the final level")
@@ -71,7 +77,20 @@ public class GameMode {
 
     @And("the game engines board is equal to the solution board of the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1).getSolutionBoard());
+        BoardBuilder builder = new BoardBuilder();
+        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 1, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.UP, 2, 2);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 2, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.LEFT, 3, 5);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 4, 0);
+
+        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.RIGHT, 0, 0);
+        builder.placeNonRotatablePiece(BeamSplitter.class,Orientation.RIGHT,1, 1);
+        builder.placeNonRotatablePiece(BeamSplitter.class,Orientation.RIGHT,1, 0);
+        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,3, 3);
+
+        Board board = builder.build();
+        gameEngine.setConfiguration(board);
     }
 
 
@@ -100,5 +119,10 @@ public class GameMode {
         int prevLives = gameEngine.getLives();
         gameEngine.decreaseLives(lives);
         Assert.assertEquals(gameEngine.getLives(),prevLives-lives);
+    }
+
+    @And("the level is not the final level")
+    public void theLevelIsNotTheFinalLevel() {
+        Assert.assertNotSame(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1));
     }
 }

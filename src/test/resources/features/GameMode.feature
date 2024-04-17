@@ -13,7 +13,8 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
 
   Scenario: Finishing a level in campaign mode
     Given a game in "CampaignMode" on level 1
-    And the game engines board is equal to the solution board of level 2
+    And the level is not the final level
+    And the game engines board is equal to the solution board of level 1
     When the solution is checked
     Then the level after level 1 has been loaded
 
@@ -30,16 +31,16 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     Then a state of "RandomLevelCompleted" has been raised
 
   Scenario: Failing a level with lives left in campaign mode
-    Given a game in "CampaignMode" on level 2
-    And the game engines board is not equal to the solution board of level 2
+    Given a game in "CampaignMode" on level 1
+    And the game engines board is not equal to the solution board of level 1
     And the game engines number of lives is 3
     When the solution is checked
     Then the level 2 has been reloaded into the game engine
     And the game engines number of lives is decreased by 1
 
   Scenario: Failing a level with one life left in campaign mode
-    Given a game in "CampaignMode" on level 2
-    And the game engines board is not equal to the solution board of level 2
+    Given a game in "CampaignMode" on level 1
+    And the game engines board is not equal to the solution board of level 1
     And the game engines number of lives is 1
     When the solution is checked
     Then a state of "CampaignModeFailed" has been raised
