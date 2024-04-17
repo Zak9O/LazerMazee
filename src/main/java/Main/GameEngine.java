@@ -2,14 +2,13 @@ package Main;
 
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import java.util.Random;
-import Main.Level.PredefinedLevels;
-import Main.Pieces.*;
+import Main.Pieces.TargetAndMirror;
 
 import java.awt.*;
 import java.util.List;
-import static Main.Difficulty;
+import java.util.Random;
 public class GameEngine {
 
     private Level level;
@@ -98,7 +97,6 @@ public class GameEngine {
         return shootLaser(laserShot);
     }
 
-
     private LaserStatusCode wereAllTargetsAndTokensHit() {
         int TargetsToBeHit = 0;
 
@@ -152,19 +150,20 @@ public class GameEngine {
     }
     public void selectGameMode(GameModes gameMode) {
         this.setGameMode(gameMode);
-        this.level = PredefinedLevels.level1;
+        this.level = PredefinedLevels.getPredefinedLevels().get(0);
         this.currentLevel = 1;
         this.lives = 3;
     }
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
-        this.setLevel(chooseRandomLevel(difficulty));
+        this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
     }
 
-    public Level chooseRandomLevel(Difficulty difficulty) {
+    /*public Level chooseRandomLevel(Difficulty difficulty) {
+
+
+
         Random random = new Random();
-        List<Level> levels;
-        levels.sort(); // sot for difficulity
 
         if (difficulty.equals(Difficulty.EASY)) {
             int range = PredefinedLevels.getSizeEasy();
@@ -184,9 +183,10 @@ public class GameEngine {
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getHardLevel(randomNumber);
         }
-    }
+    }*/
+
     public void loadNextLevel() {
-        this.level = PredefinedLevels.values()[currentLevel];
+        this.level = PredefinedLevels.getPredefinedLevels().get(currentLevel);
     }
 
 
@@ -201,13 +201,14 @@ public class GameEngine {
     public void decreaseLives(int lives) {
         this.lives = this.lives - lives;
     }
+
     public int getLevelNumber() {
         Level currentLevel = getLevel();
 
-        Level[] predefinedLevels = PredefinedLevels.values();
+        List<Level> predefinedLevels = PredefinedLevels.getPredefinedLevels();
 
-        for (int i = 0; i < predefinedLevels.length; i++) {
-            if (predefinedLevels[i] == currentLevel) {
+        for (int i = 0; i < predefinedLevels.size(); i++) {
+            if (predefinedLevels.get(i) == currentLevel) {
                 return i + 1;
             }
         }

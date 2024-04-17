@@ -22,7 +22,7 @@ public class GameMode {
 
     @Then("the first level has been loaded into the game engine")
     public void theFirstLevelHasBeenLoadedIntoTheGameEngine() {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.level1);
+        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(0));
     }
 
     @When("{string} is selected with {string} difficulty")
@@ -38,12 +38,12 @@ public class GameMode {
     public void aGameInOnLevel(String mode, int level) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setLevel(PredefinedLevels.values()[level-1]);
+        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
     }
 
     @And("the game engines board is equal to the solution board of level {int}")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel(int level) {
-        gameEngine.setConfiguration(PredefinedLevels.values()[level-1].getSolutionBoard());
+        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(level-1).getSolutionBoard());
     }
 
     @When("the solution is checked")
@@ -53,7 +53,7 @@ public class GameMode {
 
     @Then("the level after level {int} has been loaded")
     public void theLevelAfterLevelHasBeenLoaded(int level) {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.values()[level]);
+        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(level));
     }
 
     @Then("a state of {string} has been raised")
@@ -66,12 +66,12 @@ public class GameMode {
     public void aGameInOnTheFinalLevel(String mode) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setLevel(PredefinedLevels.values()[PredefinedLevels.values().length-1]);
+        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1));
     }
 
     @And("the game engines board is equal to the solution board of the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        gameEngine.setConfiguration(PredefinedLevels.values()[PredefinedLevels.values().length-1].getSolutionBoard());
+        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1).getSolutionBoard());
     }
 
 
@@ -92,7 +92,7 @@ public class GameMode {
 
     @Then("the level {int} has been reloaded into the game engine")
     public void theLevelHasBeenReloadedIntoTheGameEngine(int level) {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.values()[level-1]);
+        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(level-1));
     }
 
     @And("the game engines number of lives is decreased by {int}")
