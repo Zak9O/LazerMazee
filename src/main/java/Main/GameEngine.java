@@ -9,9 +9,7 @@ import Main.Pieces.*;
 
 import java.awt.*;
 import java.util.List;
-import static Main.Difficulty.EASY;
-import static Main.Difficulty.INTERMEDIATE;
-
+import static Main.Difficulty;
 public class GameEngine {
 
     private Level level;
@@ -165,16 +163,23 @@ public class GameEngine {
 
     public Level chooseRandomLevel(Difficulty difficulty) {
         Random random = new Random();
-        if (difficulty.equals(EASY)) {
+        List<Level> levels;
+        levels.sort(); // sot for difficulity
+
+        if (difficulty.equals(Difficulty.EASY)) {
             int range = PredefinedLevels.getSizeEasy();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getEasyLevel(randomNumber);
         }
-        else if (difficulty.equals(INTERMEDIATE)) {
+        else if (difficulty.equals(Difficulty.INTERMEDIATE)) {
             int range = PredefinedLevels.getSizeMedium();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getMediumLevel(randomNumber);
-        } else {
+        }
+        else if (difficulty.equals(Difficulty.ADVANCED)) {
+
+        }
+        else {
             int range = PredefinedLevels.getSizeHard();
             int randomNumber = random.nextInt(range);
             return PredefinedLevels.getHardLevel(randomNumber);
