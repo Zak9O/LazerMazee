@@ -11,19 +11,21 @@ import junit.framework.Assert;
 
 public class GameMode {
     GameEngine gameEngine;
+    GameModeStatusCode response;
+    int prevLives;
     @Given("a game where a game mode has not been chosen")
     public void aGameWhereAGameModeHasNotBeenChosen() {
         gameEngine = new GameEngine();
     }
 
-    @When("{string} is selected")
-    public void isSelected(String mode) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode));
+    @When("{string} is selected with campaign{int}")
+    public void isSelected(String mode, int campaign) {
+        gameEngine.selectGameMode(GameModes.valueOf(mode), campaign);
     }
 
-    @Then("the first level has been loaded into the game engine")
-    public void theFirstLevelHasBeenLoadedIntoTheGameEngine() {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(0));
+    @Then("the first level of campaign{int} has been loaded into the game engine")
+    public void theFirstLevelHasBeenLoadedIntoTheGameEngine(int campaign) {
+        Assert.assertEquals(gameEngine.getLevel(),PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1).getLevel(1));
     }
 
     @When("{string} is selected with {string} difficulty")
@@ -35,15 +37,16 @@ public class GameMode {
         Assert.assertEquals(gameEngine.getLevel().getDifficulty(),Difficulty.valueOf(difficulty));
     }
 
-    @Given("a game in {string} on level {int}")
-    public void aGameInOnLevel(String mode, int level) {
+    @Given("a game in {string} on level {int} of campaign{int}")
+    public void aGameInOnLevel(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
+        gameEngine.setCampaign(campaign);
+        gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
     }
 
-    @And("the game engines board is equal to the solution board of level {int}")
-    public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel(int level) {
+    @And("the game engines configuration is a valid solution to this level")
+    public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
         builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
         builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
@@ -54,7 +57,7 @@ public class GameMode {
 
     @When("the solution is checked")
     public void theSolutionIsChecked() {
-        GameModeStatusCode response = gameEngine.checkLevel(gameEngine.getGameMode());
+        response = gameEngine.checkLevel(gameEngine.getGameMode());
     }
 
     @Then("the level after level {int} has been loaded")
@@ -68,40 +71,42 @@ public class GameMode {
         Assert.assertEquals(expected,response);
     }
 
-    @Given("a game in {string} on the final level")
-    public void aGameInOnTheFinalLevel(String mode) {
+    @Given("a game in {string} on the final level of campaign{int}")
+    public void aGameInOnTheFinalLevel(String mode, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1));
+        gameEngine.setCampaign(campaign);
+        gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()-1));
     }
 
-    @And("the game engines board is equal to the solution board of the final level")
+    @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 1, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.UP, 2, 2);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 2, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.LEFT, 3, 5);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 4, 0);
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.RIGHT, 0, 0);
-        builder.placeNonRotatablePiece(BeamSplitter.class,Orientation.RIGHT,1, 1);
-        builder.placeNonRotatablePiece(BeamSplitter.class,Orientation.RIGHT,1, 0);
-        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,3, 3);
+        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.RIGHT,1, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(true,Orientation.LEFT ,0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
+    @And("the game engines configuration is not a valid solution")
+    public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
+        BoardBuilder builder = new BoardBuilder();
 
-    @And("the game engines board is not equal to the solution board of level {int}")
-    public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel(int level) {
-        gameEngine.setConfiguration(new Board());
+        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+
+        Board board = builder.build();
+        gameEngine.setConfiguration(board);
     }
 
     @And("the game engines number of lives is {int}")
     public void theGameEnginesNumberOfLivesIs(int lives) {
-        gameEngine.setLives(lives);
+        gameEngine.getCampaign().setLives(lives);
+        prevLives = gameEngine.getCampaign().getLives();
     }
 
     @And("the game engine has {int} lives")
@@ -109,20 +114,32 @@ public class GameMode {
         Assert.assertEquals(gameEngine.getLives(),lives);
     }
 
-    @Then("the level {int} has been reloaded into the game engine")
-    public void theLevelHasBeenReloadedIntoTheGameEngine(int level) {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(level-1));
+    @Then("the current level has been reloaded into the game engine")
+    public void theLevelHasBeenReloadedIntoTheGameEngine() {
+        Assert.assertEquals(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getCurrentLevel()));
     }
 
-    @And("the game engines number of lives is decreased by {int}")
+    @And("the game engines number of lives has been decreased by {int}")
     public void theGameEnginesNumberOfLivesIsDecreasedBy(int lives) {
-        int prevLives = gameEngine.getLives();
-        gameEngine.decreaseLives(lives);
-        Assert.assertEquals(gameEngine.getLives(),prevLives-lives);
+        Assert.assertEquals(gameEngine.getCampaign().getLives(),prevLives-lives);
     }
 
     @And("the level is not the final level")
     public void theLevelIsNotTheFinalLevel() {
-        Assert.assertNotSame(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1));
+        System.out.println(gameEngine.getLevel());
+        System.out.println(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
+        Assert.assertNotSame(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
+    }
+
+    @And("the game engine has loaded campaign{int}")
+    public void theGameEngineHasLoadedCampaign(int campaign) {
+        Assert.assertEquals(gameEngine.getCampaign(),PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
+    }
+
+    @Given("a game in {string} on level {int}")
+    public void aGameInOnLevel(String gameMode, int level) {
+        gameEngine = new GameEngine();
+        gameEngine.setGameMode(GameModes.valueOf(gameMode));
+        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
     }
 }

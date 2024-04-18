@@ -18,6 +18,7 @@ public class GameEngine {
     private int currentLevel;
     private int lives;
     private int targetsHit = 0;
+    private Campaign campaign;
 
     public GameModeStatusCode checkLevel(GameModes mode) {
         if (mode == GameModes.CampaignMode) {
@@ -32,16 +33,18 @@ public class GameEngine {
         LaserStatusCode response = isSolutionCorrect(null);
         System.out.println(response);
         GameModeStatusCode response1;
-        if ((response == LaserStatusCode.LevelIsSolved) & (this.level != PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1))) {
+        if ((response == LaserStatusCode.LevelIsSolved) & (this.level != campaign.getLevel(campaign.getNumberOfLevels()-1))) {
             loadNextLevel();
             response1 =  GameModeStatusCode.CampaignLevelSolved;
         }
-        else if ((response == LaserStatusCode.LevelIsSolved) & (this.level == PredefinedLevels.getPredefinedLevels().get(PredefinedLevels.getPredefinedLevels().size()-1))) {
+        else if ((response == LaserStatusCode.LevelIsSolved) & (this.level == campaign.getLevel(campaign.getNumberOfLevels()-1))) {
             System.out.println("test");
             response1 =  GameModeStatusCode.CampaignModeCompleted;
         }
-        else if ((response != LaserStatusCode.LevelIsSolved) & (lives != 1)) {
-            this.lives -= 1;
+        else if ((response != LaserStatusCode.LevelIsSolved) & (campaign.getLives() != 1)) {
+            System.out.println(campaign.getCurrentLevel());
+            campaign.decreaseLives(1);
+            System.out.println("test");
             response1 =  GameModeStatusCode.CampaignLevelFailed;
         }
         else {
@@ -190,11 +193,10 @@ public class GameEngine {
     public void setGameMode(GameModes gameMode) {
         this.gameMode = gameMode;
     }
-    public void selectGameMode(GameModes gameMode) {
+    public void selectGameMode(GameModes gameMode, int campaign) {
         this.setGameMode(gameMode);
-        this.level = PredefinedLevels.getPredefinedLevels().get(0);
-        this.currentLevel = 1;
-        this.lives = 3;
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        this.level = this.campaign.getLevel(1);
     }
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
@@ -203,11 +205,12 @@ public class GameEngine {
 
 
     public void loadNextLevel() {
-        this.level = PredefinedLevels.getPredefinedLevels().get(currentLevel+1);
-        this.currentLevel += 1;
+        this.level = this.campaign.nextLevel();
     }
 
-
+    public void setCampaign(int campaign) {
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+    }
     public void setLives(int lives) {
         this.lives = lives;
     }
@@ -223,7 +226,9 @@ public class GameEngine {
     public void decreaseLives(int lives) {
         this.lives = this.lives - lives;
     }
-
+    public Campaign getCampaign() {
+        return this.campaign;
+    }
     public int getLevelNumber() {
         Level currentLevel = getLevel();
 
