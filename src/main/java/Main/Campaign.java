@@ -2,7 +2,6 @@ package Main;
 
 import Main.Level.Level;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class Campaign {

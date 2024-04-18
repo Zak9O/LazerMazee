@@ -1,6 +1,5 @@
 package Main;
 
-import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
 import java.util.ArrayList;
