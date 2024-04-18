@@ -39,16 +39,15 @@ public class ScenePlayGame {
         this.primaryStage = primaryStage;
         this.controller = controller;
         scenePlayGame = createScenePlayGame();
+        updateCenterPane();
         updateBoard();
     }
 
     private Scene createScenePlayGame() {
         if (scenePlayGame != null) {
-            // If the scene already exists, remove all children from the root
             BorderPane root = (BorderPane) scenePlayGame.getRoot();
             root.getChildren().clear();
         } else {
-            // If the scene doesn't exist, create a new one
             scenePlayGame = new Scene(new BorderPane(), 800, 700);
             primaryStage.setScene(scenePlayGame);
         }
@@ -98,13 +97,19 @@ public class ScenePlayGame {
         }
     }
 
+    public GridPane updateCenterPane() {
+
+        return root;
+    }
+
     public GridPane createCenterPane() {
         GridPane root = new GridPane();
         final int size = 5;
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
-            for (int col = 0; col < size; col++) {
+            for (int j = 0;  j < size; j++) {
+                int col = size - 1 - j;
                 Rectangle square = new Rectangle();
                 Color color = Color.WHITE;
                 square.setFill(color);
@@ -114,10 +119,14 @@ public class ScenePlayGame {
                 root.add(square, row, col);
                 squares[row][col] = square;
 
-                final int finalRow = row;
-                final int finalCol = col;
+                int finalRow = row;
+                int finalCol = col;
+
                 square.setOnDragDropped(event -> {
                     controller.pieceDroppedOnSquare(event, finalRow, finalCol, square, root);
+                    if (event.isDropCompleted()) {
+                        controller.removePiece(finalRow, finalCol, root);
+                    }
                 });
 
 
@@ -151,7 +160,8 @@ public class ScenePlayGame {
                             event.consume();
                     });
 
-                    root.add(imageView, row, col);
+
+                    root.add(imageView, row, size - 1 - col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
                     GridPane.setValignment(imageView, VPos.CENTER);
                 }
@@ -159,6 +169,8 @@ public class ScenePlayGame {
         }
         return root;
     }
+
+
 
 
     public HBox topPane() {
@@ -215,6 +227,7 @@ public class ScenePlayGame {
         root.setAlignment(Pos.CENTER);
         return root;
     }
+
 
 
     public Scene getScenePlayGame() {

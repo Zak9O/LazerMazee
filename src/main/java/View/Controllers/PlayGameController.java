@@ -13,6 +13,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 
 public class PlayGameController {
     private GameEngine gameEngine;
@@ -25,7 +26,7 @@ public class PlayGameController {
         board = gameEngine.getLevel().getInitialBoard();
     }
 
-    public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, javafx.scene.shape.Rectangle square, GridPane root) {
+    public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, Rectangle square, GridPane root) {
         Dragboard db = event.getDragboard();
         boolean success = false;
         if (db.hasImage() && dragPiece != null) {
@@ -48,17 +49,15 @@ public class PlayGameController {
         event.consume();
     }
 
-    public void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
-        // Get the piece from its current location
-        Piece piece = board.getPiece(fromRow, fromCol);
-
-        if (piece != null) {
-            // Remove the piece from its current location
-            board.removePiece(fromRow, fromCol);
-
-            // Place the piece in the new location
-            board.placePiece(piece, toRow, toCol);
+    public void removePiece(int row, int col, GridPane root) {
+        for (Node node : root.getChildren()) {
+            if (node instanceof ImageView && GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col) {
+                root.getChildren().remove(node);
+                break;
+            }
         }
+        // Remove the piece from the board
+        board.removePiece(row, col);
     }
 
 

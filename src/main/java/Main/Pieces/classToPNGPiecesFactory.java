@@ -14,26 +14,25 @@ public class classToPNGPiecesFactory {
 
         switch (piece.getSimpleName()) {
             case "TargetAndMirror" :
-                imagePath = "file:src/main/java/Main/Resources/TargetAndMirrorPiece.png";
+                imagePath = "file:src/Main/Resources/TargetAndMirrorPiece.png";
                 break;
             case "LaserPiece":
-                imagePath = "file:src/main/java/Main/Resources/LaserPiece.png";
+                imagePath = "file:src/Main/Resources/LaserPiece.png";
                 break;
             case "BeamSplitter" :
-                imagePath = "file:src/main/java/Main/Resources/BeamSplitterPiece.png";
+                imagePath = "file:src/Main/Resources/BeamSplitterPiece.png";
                 break;
             case "DoubleMirror" :
-                imagePath = "file:src/main/java/Main/Resources/DoubleMirrorPiece.png";
+                imagePath = "file:src/Main/Resources/DoubleMirrorPiece.png";
                 break;
             case "Checkpoint" :
-                imagePath = "file:src/main/java/Main/Resources/CheckpointPiece.png";
+                imagePath = "file:src/Main/Resources/CheckpointPiece.png";
                 break;
             case "CellBlocker" :
-                imagePath = "file:src/main/java/Main/Resources/CellBlockerPiece.png";
+                imagePath = "file:src/Main/Resources/CellBlockerPiece.png";
                 break;
             default:
-                // Default image path or handle unknown piece types
-                imagePath = ""; // We could provide a default image path or handle this case appropriately
+                imagePath = "";
                 break;
         }
 
