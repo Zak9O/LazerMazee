@@ -6,8 +6,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Campaign {
-    private List<Level> levels;
-    private int numberOfLevels;
+    private final List<Level> levels;
+    private final int numberOfLevels;
     private int currentLevel = 1;
     private int lives = 3;
 
@@ -40,5 +40,8 @@ public class Campaign {
     }
     public int getCurrentLevel() {
         return this.currentLevel;
+    }
+    public void setCurrentLevel(int level) {
+        this.currentLevel = level;
     }
 }

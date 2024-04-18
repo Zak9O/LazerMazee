@@ -42,6 +42,7 @@ public class GameMode {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
         gameEngine.setCampaign(campaign);
+        gameEngine.getCampaign().setCurrentLevel(level);
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
     }
 
@@ -107,11 +108,6 @@ public class GameMode {
     public void theGameEnginesNumberOfLivesIs(int lives) {
         gameEngine.getCampaign().setLives(lives);
         prevLives = gameEngine.getCampaign().getLives();
-    }
-
-    @And("the game engine has {int} lives")
-    public void theGameEngineHasLives(int lives) {
-        Assert.assertEquals(gameEngine.getLives(),lives);
     }
 
     @Then("the current level has been reloaded into the game engine")

@@ -15,8 +15,6 @@ public class GameEngine {
     private Board configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
-    private int currentLevel;
-    private int lives;
     private int targetsHit = 0;
     private Campaign campaign;
 
@@ -211,21 +209,12 @@ public class GameEngine {
     public void setCampaign(int campaign) {
         this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
     }
-    public void setLives(int lives) {
-        this.lives = lives;
-    }
 
-    public int getLives() {
-        return this.lives;
-    }
 
     public GameModes getGameMode() {
         return gameMode;
     }
 
-    public void decreaseLives(int lives) {
-        this.lives = this.lives - lives;
-    }
     public Campaign getCampaign() {
         return this.campaign;
     }
@@ -240,10 +229,6 @@ public class GameEngine {
             }
         }
         return -1;
-    }
-
-    public Board getConfiguration () {
-        return this.configuration;
     }
 
 }

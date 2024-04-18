@@ -11,14 +11,6 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     When "RandomLevelMode" is selected with "EASY" difficulty
     Then a random level of "EASY" difficulty has been loaded
 
-  Scenario: Failing a level with lives left in campaign mode
-    Given a game in "CampaignMode" on level 1 of campaign1
-    And the game engines configuration is not a valid solution
-    And the game engines number of lives is 3
-    When the solution is checked
-    Then the current level has been reloaded into the game engine
-    And the game engines number of lives has been decreased by 1
-
   Scenario: Finishing a level in campaign mode
     Given a game in "CampaignMode" on level 1 of campaign1
     And the level is not the final level
@@ -37,6 +29,14 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And the game engines configuration is a valid solution to this level
     When the solution is checked
     Then a state of "RandomLevelCompleted" has been raised
+
+  Scenario: Failing a level with lives left in campaign mode
+    Given a game in "CampaignMode" on level 2 of campaign1
+    And the game engines configuration is not a valid solution
+    And the game engines number of lives is 3
+    When the solution is checked
+    Then the current level has been reloaded into the game engine
+    And the game engines number of lives has been decreased by 1
 
   Scenario: Failing a level with one life left in campaign mode
     Given a game in "CampaignMode" on level 1 of campaign1
