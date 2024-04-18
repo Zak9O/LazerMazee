@@ -15,10 +15,15 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+import java.awt.*;
+
 public class PlayGameController {
     private GameEngine gameEngine;
     private final Board board;
     private Piece dragPiece;
+
+    private int initRow;
+    private int initCol;
 
     public PlayGameController(Level level) {
         gameEngine = new GameEngine();
@@ -58,13 +63,13 @@ public class PlayGameController {
         }
     }
 
-
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
+        gameEngine.getLevel().getInventory().remove(dragPiece);
         event.consume();
     }
 
@@ -74,14 +79,6 @@ public class PlayGameController {
         borderEffect.setWidth(20);
         borderEffect.setHeight(20);
         imageView.setEffect(borderEffect);
-    }
-
-    public void setBorderForBoard(GridPane root) {
-        DropShadow borderEffect = new DropShadow();
-        borderEffect.setColor(Color.DARKGRAY);
-        borderEffect.setWidth(100);
-        borderEffect.setHeight(100);
-        root.setEffect(borderEffect);
     }
 
     public boolean isThereAPieceAt(int row, int col) {
@@ -96,13 +93,24 @@ public class PlayGameController {
     }
 
 
-
-
     public Board getBoard() {
         return board;
     }
 
     public GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+
+    public void returnPiecesToInventory() {
+        final int size = 5;
+
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                if (isThereAPieceAt(row, col)) {
+                    board.removePiece(row, col);
+                }
+            }
+        }
     }
 }

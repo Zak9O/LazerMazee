@@ -1,5 +1,6 @@
 package View.Views;
 
+import Main.Board;
 import Main.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
@@ -30,13 +31,15 @@ import javafx.scene.transform.Rotate;
 import javafx.scene.transform.Translate;
 
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
     private Scene scenePlayGame;
-    private Image image;
     private GridPane laserGameBoard;
     private final PlayGameController controller;
+    private ImageView imageView;
 
     public ScenePlayGame(Stage primaryStage, PlayGameController controller) {
         this.primaryStage = primaryStage;
@@ -58,10 +61,12 @@ public class ScenePlayGame {
         laserGameBoard = createCenterPane();
         HBox cards = bottomPane();
         HBox info = topPane();
+        VBox actions = rightPane();
 
         root.setTop(info);
         root.setCenter(laserGameBoard);
         root.setBottom(cards);
+        root.setRight(actions);
 
         configureSizeOfWindow();
         applyCSSStyling(cards);
@@ -79,14 +84,15 @@ public class ScenePlayGame {
     private void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
         laserGameBoard.setMaxWidth(400);
-        primaryStage.setMinWidth(800);
-        primaryStage.setMinHeight(700);
+        primaryStage.setMinWidth(900);
+        primaryStage.setMinHeight(900);
     }
 
     private void updateBoard() {
-        int inventoryHeight = 200;
+        int inventoryHeight = 300;
+        int actionBarWidth = 100;
         int size = 5;
-        double maxWidth = primaryStage.getWidth();
+        double maxWidth = primaryStage.getWidth() - actionBarWidth;
         double maxHeight = primaryStage.getHeight() - inventoryHeight;
         double tileSize = Math.min(maxWidth / size, maxHeight / size);
 
@@ -111,15 +117,16 @@ public class ScenePlayGame {
                 root.add(square, row, col);
                 squares[row][col] = square;
 
-                checkForDragAndDropFromInventory(row, col, square, root);
+                checkForDragAndDropFromInventory(row, col, square, root, controller.getGameEngine().getLevel().getInventory());
+
 
                 if (controller.isThereAPieceAt(row, col)) {
                     Piece piece = controller.getBoard().getPiece(row, col);
-                    image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
+                    Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
+
                     imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-
 
                     if (piece.isRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
@@ -127,6 +134,7 @@ public class ScenePlayGame {
                             controller.rotatePieceOnMouseClick(piece, imageView);
                         });
                     }
+
 
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
@@ -137,55 +145,19 @@ public class ScenePlayGame {
         return root;
     }
 
-    private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
+    private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root, List<Piece> inventory) {
         square.setOnDragDropped(event -> {
             controller.pieceDroppedOnSquare(event, row, col, square, root);
+            if (event.isDropCompleted()) {
+
+            }
         });
+
 
         square.setOnDragOver(event -> {
             if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
                 event.acceptTransferModes(TransferMode.MOVE);
             }
-            event.consume();
-        });
-    }
-
-
-    private void checkForDragAndDropOnTheBoard(int row, int col, Rectangle square, GridPane root) {
-        square.setOnDragDetected(event -> {
-            Dragboard db = square.startDragAndDrop(TransferMode.MOVE);
-            ClipboardContent content = new ClipboardContent();
-            content.putImage(image); // You need to define 'image' in the class
-            db.setContent(content);
-            event.consume();
-        });
-
-        square.setOnDragOver(event -> {
-            if (event.getGestureSource() != square &&
-                    event.getDragboard().hasImage()) {
-                event.acceptTransferModes(TransferMode.MOVE);
-            }
-            event.consume();
-        });
-
-        square.setOnDragDropped(event -> {
-            Dragboard db = event.getDragboard();
-            boolean success = false;
-            if (db.hasImage()) {
-                ImageView imageView = new ImageView(db.getImage());
-                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-
-                // Remove the piece from its previous position on the board
-                int previousRow = GridPane.getRowIndex(imageView);
-                int previousCol = GridPane.getColumnIndex(imageView);
-                controller.removePiece(previousRow, previousCol, root);
-
-                // Place the piece in the new position on the board
-                root.add(imageView, row, col);
-                success = true;
-            }
-            event.setDropCompleted(success);
             event.consume();
         });
     }
@@ -199,7 +171,7 @@ public class ScenePlayGame {
     }
 
 
-    public HBox topPane() {
+    private HBox topPane() {
         HBox hb = new HBox();
 
         Button backButton = createReturnButton();
@@ -249,7 +221,7 @@ public class ScenePlayGame {
     }
 
 
-    public HBox bottomPane() {
+    private HBox bottomPane() {
         HBox inventory = new HBox();
         double maxHeight = 75.0;
         double maxWidth = 75.0;
@@ -264,12 +236,38 @@ public class ScenePlayGame {
             int finalI = i;
             imageView.setOnDragDetected(event -> {
                 controller.pieceMoveFromInventory(imageView, event, finalI);
+                inventory.getChildren().remove(imageView);
             });
 
             inventory.getChildren().add(imageView);
         }
         inventory.setAlignment(Pos.CENTER);
+        BorderPane.setMargin(inventory, new Insets(10, 0, 10,0));
         return inventory;
+    }
+
+    private VBox rightPane() {
+        VBox actions = new VBox();
+
+        Button returnToInventory = new Button("Return pieces to Inventory");
+        returnToInventory.setOnAction(event -> {
+            controller.returnPiecesToInventory();
+        });
+        VBox.setMargin(returnToInventory, new Insets(20));
+
+        Button shootLaser = new Button("Shoot laser!");
+        shootLaser.setOnAction(event -> {
+
+        });
+        VBox.setMargin(shootLaser, new Insets(20));
+
+        actions.setAlignment(Pos.CENTER);
+        actions.getChildren().addAll(returnToInventory, shootLaser);
+
+        BorderPane.setAlignment(actions, Pos.CENTER_RIGHT);
+        BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
+
+        return actions;
     }
 
 
