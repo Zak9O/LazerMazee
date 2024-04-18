@@ -38,6 +38,8 @@ public class PlayGameController {
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
                 });
+                imageView.setFitWidth(square.getWidth() * 0.9);
+                imageView.setFitHeight(square.getHeight() * 0.9);
                 board.placePiece(dragPiece, finalRow, finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
@@ -54,10 +56,7 @@ public class PlayGameController {
                 break;
             }
         }
-        board.removePiece(row, col);
     }
-
-
 
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
@@ -90,11 +89,13 @@ public class PlayGameController {
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
-        if ( piece != null && piece.isRotatable() ) {
+        if (piece != null && piece.isRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
     }
+
+
 
 
     public Board getBoard() {

@@ -83,7 +83,7 @@ public class PredefinedLevels {
         LevelBuilder builder = new LevelBuilder(1);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 1);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
 
         builder.addPieceToInventory(DoubleMirror.class);
 

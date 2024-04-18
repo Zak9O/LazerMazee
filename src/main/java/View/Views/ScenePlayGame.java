@@ -36,8 +36,6 @@ public class ScenePlayGame {
     private Scene scenePlayGame;
     private Image image;
     private GridPane laserGameBoard;
-    private Piece piece;
-    private ImageView imageView;
     private final PlayGameController controller;
 
     public ScenePlayGame(Stage primaryStage, PlayGameController controller) {
@@ -45,7 +43,6 @@ public class ScenePlayGame {
         this.controller = controller;
         scenePlayGame = createScenePlayGame();
         updateBoard();
-        // updateCenterPane(laserGameBoard);
     }
 
     private Scene createScenePlayGame() {
@@ -102,21 +99,6 @@ public class ScenePlayGame {
         }
     }
 
-
-//    public void updateCenterPane(GridPane root) {
-//        for (Node node : root.getChildren()) {
-//            if (node instanceof ImageView) {
-//                ImageView imageView = (ImageView) node;
-//                Point p = controller.getGameEngine().getLevel().getInitialBoard().positionOfPiece(piece);
-//                if (piece.isRotatable()) {
-//                imageView.setOnMouseClicked(event -> {
-//                    controller.rotatePieceOnMouseClick(piece, imageView);
-//                });
-//            }
-//        }
-//    }
-
-
     public GridPane createCenterPane() {
         GridPane root = new GridPane();
         final int size = 5;
@@ -129,38 +111,22 @@ public class ScenePlayGame {
                 root.add(square, row, col);
                 squares[row][col] = square;
 
-                int finalRow = row;
-                int finalCol = col;
-
-                square.setOnDragDropped(event -> {
-                    controller.pieceDroppedOnSquare(event, finalRow, finalCol, square, root);
-                    if (event.isDropCompleted()) {
-                        controller.removePiece(finalRow, finalCol, root);
-                    }
-                });
-
-
-                square.setOnDragOver(event -> {
-                    if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
-                        event.acceptTransferModes(TransferMode.MOVE);
-                    }
-                    event.consume();
-                });
-
+                checkForDragAndDropFromInventory(row, col, square, root);
 
                 if (controller.isThereAPieceAt(row, col)) {
-                    piece = controller.getBoard().getPiece(row, col);
+                    Piece piece = controller.getBoard().getPiece(row, col);
                     image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
-                    imageView = new ImageView(image);
+                    ImageView imageView = new ImageView(image);
                     imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+
+
                     if (piece.isRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
+                        imageView.setOnMouseClicked(event -> {
+                            controller.rotatePieceOnMouseClick(piece, imageView);
+                        });
                     }
-
-                    imageView.setOnMouseClicked(event -> {
-                        controller.rotatePieceOnMouseClick(piece, imageView);
-                    });
 
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
@@ -169,6 +135,59 @@ public class ScenePlayGame {
             }
         }
         return root;
+    }
+
+    private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
+        square.setOnDragDropped(event -> {
+            controller.pieceDroppedOnSquare(event, row, col, square, root);
+        });
+
+        square.setOnDragOver(event -> {
+            if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
+                event.acceptTransferModes(TransferMode.MOVE);
+            }
+            event.consume();
+        });
+    }
+
+
+    private void checkForDragAndDropOnTheBoard(int row, int col, Rectangle square, GridPane root) {
+        square.setOnDragDetected(event -> {
+            Dragboard db = square.startDragAndDrop(TransferMode.MOVE);
+            ClipboardContent content = new ClipboardContent();
+            content.putImage(image); // You need to define 'image' in the class
+            db.setContent(content);
+            event.consume();
+        });
+
+        square.setOnDragOver(event -> {
+            if (event.getGestureSource() != square &&
+                    event.getDragboard().hasImage()) {
+                event.acceptTransferModes(TransferMode.MOVE);
+            }
+            event.consume();
+        });
+
+        square.setOnDragDropped(event -> {
+            Dragboard db = event.getDragboard();
+            boolean success = false;
+            if (db.hasImage()) {
+                ImageView imageView = new ImageView(db.getImage());
+                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+
+                // Remove the piece from its previous position on the board
+                int previousRow = GridPane.getRowIndex(imageView);
+                int previousCol = GridPane.getColumnIndex(imageView);
+                controller.removePiece(previousRow, previousCol, root);
+
+                // Place the piece in the new position on the board
+                root.add(imageView, row, col);
+                success = true;
+            }
+            event.setDropCompleted(success);
+            event.consume();
+        });
     }
 
 
