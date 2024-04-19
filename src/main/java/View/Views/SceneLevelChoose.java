@@ -1,68 +1,72 @@
 package View.Views;
 
+import Main.Difficulty;
+import Main.GameEngine;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
-import View.Controllers.PlayGameController;
-import View.Views.ScenePlayGame;
+import View.Controllers.ScenePlayGameController;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.control.*;
+import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.util.Random;
 
-import static Main.Difficulty.EASY;
-
 public class SceneLevelChoose {
 
     private Stage primaryStage;
     private Scene levelScene;
+
     public SceneLevelChoose(Stage primaryStage) {
         this.primaryStage = primaryStage;
+
         levelScene = createLevelScene();
+
+        applyStyling();
+
     }
 
     public Scene createLevelScene() {
-        GridPane grid = createGridPane();
-        Label headerLabel = createHeaderLabel(); // Create the header label
-        HBox modeButtons = createModeButtons();
-        VBox levelButtons = createLevelButtons();
-        ScrollPane scrollPane = createScrollPane(levelButtons);
+        AnchorPane root = new AnchorPane();
 
-        grid.add(headerLabel, 0, 0, GridPane.REMAINING, 1); // Add the header label at the top
-        grid.add(modeButtons, 0, 1); // Add mode buttons below the header label
-        grid.add(scrollPane, 0, 2); // Add the scroll pane below the mode buttons
+        Label headerLabel = createHeaderLabel();
+        headerLabel.setAlignment(Pos.CENTER);
+        AnchorPane.setTopAnchor(headerLabel, 20.0);
+        AnchorPane.setLeftAnchor(headerLabel, 0.0);
+        AnchorPane.setRightAnchor(headerLabel, 0.0);
 
-        return new Scene(grid, 300, 275);
-    }
+        VBox vb = createModeButtons();
+        vb.setAlignment(Pos.CENTER);
+        AnchorPane.setLeftAnchor(vb,0.0);
+        AnchorPane.setTopAnchor(vb,0.0);
+        AnchorPane.setBottomAnchor(vb,0.0);
+        AnchorPane.setRightAnchor(vb,0.0);
+        root.getChildren().addAll(headerLabel, vb);
 
-    private GridPane createGridPane() {
-        GridPane grid = new GridPane();
-        grid.setHgap(10);
-        grid.setVgap(10);
-        grid.setAlignment(Pos.CENTER);
-        return grid;
+
+        levelScene = new Scene(root, 800, 600);
+        return levelScene;
     }
 
     private Label createHeaderLabel() {
         Label headerLabel = new Label("Levels");
-        headerLabel.setAlignment(Pos.CENTER);
-        headerLabel.setFont(Font.font(Font.getDefault().getName(), FontWeight.BOLD, 80));
+        headerLabel.setFont(Font.font("Arial", FontWeight.BOLD, 30));
         return headerLabel;
     }
+
 
     private VBox createLevelButtons() {
         VBox levelButtons = new VBox(10);
         levelButtons.setAlignment(Pos.CENTER);
         levelButtons.setPrefWidth(200);
+        levelButtons.setStyle("-fx-background-color: rgba(0,0,0,0.27)");
+
 
         for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
             Button levelButton = createLevelButton(i);
@@ -74,9 +78,10 @@ public class SceneLevelChoose {
 
     private Button createLevelButton(int levelNumber) {
         Button levelButton = new Button("Level " + levelNumber);
-        levelButton.setOnMouseClicked(event -> {
+        levelButton.setOnAction(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText());
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new PlayGameController(level));
+            Level levelReset = level;
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(level, levelReset));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -88,28 +93,67 @@ public class SceneLevelChoose {
         return scrollPane;
     }
 
-    private HBox createModeButtons() {
-        HBox modeButtons = new HBox(10); // Horizontal box to hold mode buttons
-        modeButtons.setAlignment(Pos.CENTER);
+    private VBox createModeButtons() {
+        Button campaignButton = createCampaignButton();
+        Button randomButton = createRandomLevelButton();
+        MenuButton selectLevelMenuButton = createLevelMenuButton();
 
+        campaignButton.setPrefSize(200,50);
+        randomButton.setPrefSize(200,50);
+        selectLevelMenuButton.setPrefSize(200,50);
+
+        VBox vb = new VBox(3);
+        vb.getChildren().addAll(campaignButton,randomButton,selectLevelMenuButton);
+
+        return vb;
+
+    }
+
+
+    private Button createCampaignButton() {
         Button campaignButton = new Button("Campaign");
         campaignButton.setOnAction(event -> {
-            // TODO: Make this action
+            // TODO: Implement action for campaign button
         });
+        return campaignButton;
+    }
 
+    private Button createRandomLevelButton() {
         Button randomButton = new Button("Random");
-        randomButton.setOnMouseClicked(event -> {
-            Level randomLevel = PredefinedLevels.getRandomLevelOfDifficulty(EASY);
-            System.out.println("The random level is: " + randomLevel);
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new PlayGameController(randomLevel));
+        randomButton.setOnAction(event -> {
+            Level randomLevel = createRandomLevelScene();
+            Level levelReset = randomLevel;
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(randomLevel, levelReset));
             System.out.println("The scenePlayGame is: " + scenePlayGame);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
-
-        modeButtons.getChildren().addAll(campaignButton, randomButton);
-        return modeButtons;
+        return randomButton;
     }
 
+
+    private MenuButton createLevelMenuButton() {
+        MenuButton levelMenuButton = new MenuButton("Any Level");
+        levelMenuButton.getStyleClass().add("Menu-button");
+        for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
+            MenuItem menuItem = new MenuItem("Level " + i);
+            int finalI = i;
+            menuItem.setOnAction(event -> {
+                Level level = PredefinedLevels.stringToLevel("Level " + finalI);
+                Level levelReset = level;
+                ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(level, levelReset));
+                primaryStage.setScene(scenePlayGame.getScenePlayGame());
+            });
+            levelMenuButton.getItems().add(menuItem);
+        }
+        return levelMenuButton;
+    }
+
+
+    private Level createRandomLevelScene() {
+        Random random = new Random();
+        int randomIndex = random.nextInt(PredefinedLevels.getPredefinedLevels().size());
+        return PredefinedLevels.getRandomLevelOfDifficulty(Difficulty.EASY);
+    }
 
     public Scene getLevelScene() {
         return levelScene;
@@ -126,8 +170,9 @@ public class SceneLevelChoose {
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
     }
+
+    public void applyStyling() {
+        levelScene.getStylesheets().add(getClass().getResource("/styling.css").toString());
+    }
+
 }
-
-
-
-

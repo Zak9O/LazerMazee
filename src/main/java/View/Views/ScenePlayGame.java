@@ -1,21 +1,16 @@
 package View.Views;
 
-import Main.Board;
-import Main.Orientation;
 import Main.Pieces.*;
-import View.Controllers.PlayGameController;
+import View.Controllers.ScenePlayGameController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
-import javafx.scene.input.ClipboardContent;
-import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -24,25 +19,21 @@ import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
-import jdk.internal.icu.impl.UBiDiProps;
-import javafx.scene.transform.Rotate;
-import javafx.scene.transform.Translate;
 
-import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
     private Scene scenePlayGame;
     private GridPane laserGameBoard;
-    private final PlayGameController controller;
+    private final ScenePlayGameController controller;
     private ImageView imageView;
 
-    public ScenePlayGame(Stage primaryStage, PlayGameController controller) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
         scenePlayGame = createScenePlayGame();
+
         updateBoard();
     }
 
@@ -56,6 +47,7 @@ public class ScenePlayGame {
         }
 
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
+
         laserGameBoard = createCenterPane();
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -115,8 +107,7 @@ public class ScenePlayGame {
                 root.add(square, row, col);
                 squares[row][col] = square;
 
-                checkForDragAndDropFromInventory(row, col, square, root, controller.getGameEngine().getLevel().getInventory());
-
+                checkForDragAndDropFromInventory(row, col, square, root);
 
                 if (controller.isThereAPieceAt(row, col)) {
                     Piece piece = controller.getBoard().getPiece(row, col);
@@ -133,7 +124,6 @@ public class ScenePlayGame {
                         });
                     }
 
-
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
                     GridPane.setValignment(imageView, VPos.CENTER);
@@ -143,14 +133,10 @@ public class ScenePlayGame {
         return root;
     }
 
-    private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root, List<Piece> inventory) {
+    private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
             controller.pieceDroppedOnSquare(event, row, col, square, root);
-            if (event.isDropCompleted()) {
-
-            }
         });
-
 
         square.setOnDragOver(event -> {
             if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
@@ -250,6 +236,11 @@ public class ScenePlayGame {
 
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
+            // ADD METHOD HERE TO RESET BOARD STATE
+            scenePlayGame.setRoot(createScenePlayGame().getRoot());
+            scenePlayGame.setRoot(createScenePlayGame().getRoot());
+            updateBoard();
+
         });
 
         VBox.setMargin(returnToInventory, new Insets(20));
@@ -269,7 +260,6 @@ public class ScenePlayGame {
 
         return actions;
     }
-
 
 
     public Scene getScenePlayGame() {

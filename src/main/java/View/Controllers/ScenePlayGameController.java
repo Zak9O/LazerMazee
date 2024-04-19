@@ -1,9 +1,9 @@
 package View.Controllers;
 
-
 import Main.Board;
 import Main.GameEngine;
 import Main.Level.Level;
+import Main.Level.PredefinedLevels;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import javafx.scene.Node;
@@ -15,20 +15,20 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
-
-public class PlayGameController {
+public class ScenePlayGameController {
     private GameEngine gameEngine;
-    private final Board board;
+    private Board board;
     private Piece dragPiece;
+    private Level level;
 
-    private int initRow;
-    private int initCol;
+    private Level levelReset;
 
-    public PlayGameController(Level level) {
+
+    public ScenePlayGameController(Level level, Level levelReset) {
+        this.levelReset = levelReset;
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
-        board = gameEngine.getLevel().getInitialBoard();
+        board = level.getInitialBoard();
     }
 
     public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, Rectangle square, GridPane root) {
@@ -50,6 +50,9 @@ public class PlayGameController {
                 success = true;
             }
         }
+        if  ( event.isDropCompleted() ) {
+            gameEngine.getLevel().getInventory().remove(dragPiece);
+        }
         event.setDropCompleted(success);
         event.consume();
     }
@@ -69,7 +72,6 @@ public class PlayGameController {
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
-        gameEngine.getLevel().getInventory().remove(dragPiece);
         event.consume();
     }
 
@@ -101,7 +103,15 @@ public class PlayGameController {
         return gameEngine;
     }
 
+    public void resetBoardState() {
+        level = PredefinedLevels.createNewLevel(gameEngine.getLevelNumber());
+        board = level.getInitialBoard();
+    }
 
     public void returnPiecesToInventory() {
+    }
+
+    public Level getLevelReset() {
+        return levelReset;
     }
 }
