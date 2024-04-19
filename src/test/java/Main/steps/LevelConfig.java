@@ -15,7 +15,7 @@ public class LevelConfig {
 
     @Given("level{int} from the game")
     public void levelFromTheGame(int level) {
-        l1 = PredefinedLevels.values()[level-1];
+        l1 = PredefinedLevels.getPredefinedLevels().get(level-1);
     }
     @When("the player tries to choose the level")
     public void thePlayerTriesToChooseTheLevel() {

@@ -17,6 +17,8 @@ import javafx.stage.Stage;
 
 import java.util.Random;
 
+import static Main.Difficulty.EASY;
+
 public class SceneLevelChoose {
 
     private Stage primaryStage;
@@ -60,7 +62,7 @@ public class SceneLevelChoose {
         levelButtons.setAlignment(Pos.CENTER);
         levelButtons.setPrefWidth(200);
 
-        for (int i = 1; i <= PredefinedLevels.values().length; i++) {
+        for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
             Button levelButton = createLevelButton(i);
             levelButtons.getChildren().add(levelButton);
         }
@@ -95,7 +97,7 @@ public class SceneLevelChoose {
 
         Button randomButton = new Button("Random");
         randomButton.setOnMouseClicked(event -> {
-            Level randomLevel = createRandomLevelScene();
+            Level randomLevel = PredefinedLevels.getRandomLevelOfDifficulty(EASY);
             System.out.println("The random level is: " + randomLevel);
             ScenePlayGame scenePlayGame = new ScenePlayGame(randomLevel, primaryStage);
             System.out.println("The scenePlayGame is: " + scenePlayGame);
@@ -106,11 +108,6 @@ public class SceneLevelChoose {
         return modeButtons;
     }
 
-    private Level createRandomLevelScene() {
-        Random random = new Random();
-        int randomIndex = random.nextInt(PredefinedLevels.values().length);
-        return Level.getLevel(randomIndex);
-    }
 
     public Scene getLevelScene() {
         return levelScene;

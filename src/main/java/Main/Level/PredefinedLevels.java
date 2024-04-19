@@ -1,86 +1,39 @@
 package Main.Level;
 
+import Main.Difficulty;
 import Main.Orientation;
 import Main.Pieces.*;
-
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.Random;
+
+import static Main.Difficulty.*;
 
 public class PredefinedLevels {
-    public final static Level levelOwn1;
-    public final static Level levelOwn2;
-    public final static Level level1;
-    public final static Level level2;
-    public final static Level level3;
-    public final static Level level4;
-    public final static Level level5;
-    public final static Level level6;
-    public final static Level level7;
-    public final static Level level8;
-    public final static Level level9;
-    public final static Level level10;
-    public final static Level level11;
-    public final static Level level12;
-    public final static Level level13;
-    public final static Level level14;
-    public final static Level level15;
 
-    static {levelOwn1 = createLevelOwn1();
-            levelOwn2 = createLevelOwn2();
-    }
+    private static final List<Level> predefinedLevels = new ArrayList<>();
 
     static {
-        level1 = createLevel1();
-        level2 = createLevel2();
-        level3 = createLevel3();
-        level4 = createLevel4();
-        level5 = createLevel5();
-        level6 = createLevel6();
-        level7 = createLevel7();
-        level8 = createLevel8();
-        level9 = createLevel9();
-        level10 = createLevel10();
-        level11 = createLevel11();
-        level12 = createLevel12();
-        level13 = createLevel13();
-        level14 = createLevel14();
-        level15 = createLevel15();
-    }
-
-    private static Level createLevelOwn1() {
-        LevelBuilder builder = new LevelBuilder(3);
-        
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 1, 4);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 4, 4);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, Orientation.LEFT, 4, 0);
-        builder.initialBoard.placeRotatablePiece(CellBlocker.class, 1, 1);
-        builder.initialBoard.placeNonRotatablePiece(BeamSplitter.class, Orientation.RIGHT, 2, 1);
-        builder.initialBoard.placeRotatablePiece(Checkpoint.class, 3, 1);
-
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(DoubleMirror.class);
-        builder.addPieceToInventory(BeamSplitter.class);
-
-        return builder.build();
-    }
-
-    private static Level createLevelOwn2() {
-        LevelBuilder builder = new LevelBuilder(3);
-        
-        builder.initialBoard.placeRotatablePiece(CellBlocker.class, 0, 2);
-        builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 2, 2);
-        builder.initialBoard.placeRotatablePiece(LaserPiece.class, 4, 0);
-        builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0, 4);
-
-        builder.addPieceToInventory(TargetAndMirror.class);
-        builder.addPieceToInventory(TargetAndMirror.class);
-
-        return builder.build();
+        predefinedLevels.add(createLevel1());
+        predefinedLevels.add(createLevel2());
+        predefinedLevels.add(createLevel3());
+        predefinedLevels.add(createLevel4());
+        predefinedLevels.add(createLevel5());
+        predefinedLevels.add(createLevel6());
+        predefinedLevels.add(createLevel7());
+        predefinedLevels.add(createLevel8());
+        predefinedLevels.add(createLevel9());
+        predefinedLevels.add(createLevel10());
+        predefinedLevels.add(createLevel11());
+        predefinedLevels.add(createLevel12());
+        predefinedLevels.add(createLevel13());
+        predefinedLevels.add(createLevel14());
+        predefinedLevels.add(createLevel15());
     }
 
     private static Level createLevel1() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1, EASY);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 3);
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 1);
@@ -89,10 +42,8 @@ public class PredefinedLevels {
 
         return builder.build();
     }
-
-
     private static Level createLevel2() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1, EASY);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
 
@@ -105,7 +56,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel3() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1,EASY);
 
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 0);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 1, 0);
@@ -118,7 +69,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel4() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1,EASY);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
 
@@ -132,7 +83,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel5() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1,INTERMEDIATE);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 4, 2);
 
@@ -150,7 +101,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel6() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,INTERMEDIATE);
 
         builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 0);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class,1, 2);
@@ -168,7 +119,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel7() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,INTERMEDIATE);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 4);
 
@@ -182,7 +133,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel8() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1,INTERMEDIATE);
 
         builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 3);
 
@@ -200,7 +151,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel9() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,ADVANCED);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 3, 3);
         builder.initialBoard.placeRotatablePiece(Checkpoint.class,1, 3);
@@ -219,7 +170,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel10() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,ADVANCED);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 4);
         builder.initialBoard.placeRotatablePiece(Checkpoint.class,2, 3);
@@ -237,7 +188,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel11() {
-        LevelBuilder builder = new LevelBuilder(1);
+        LevelBuilder builder = new LevelBuilder(1,ADVANCED);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 2, 4);
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true,Orientation.RIGHT, 3, 3);
@@ -253,7 +204,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel12() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,ADVANCED);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 1);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 3, 0);
@@ -269,7 +220,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel13() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,EXPERT);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 2, 1);
 
@@ -288,7 +239,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel14() {
-        LevelBuilder builder = new LevelBuilder(2);
+        LevelBuilder builder = new LevelBuilder(2,EXPERT);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.LEFT, 4, 2);
 
@@ -305,7 +256,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel15() {
-        LevelBuilder builder = new LevelBuilder(3);
+        LevelBuilder builder = new LevelBuilder(3,EXPERT);
 
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.DOWN, 1, 1);
         builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.UP, 2, 2);
@@ -324,12 +275,22 @@ public class PredefinedLevels {
         return  builder.build();
     }
 
-    public static Level[] values() {
-        return new Level[] {
-                level1, level2, level3, level4, // easy
-                level5, level6, level7, level8, // intermediate
-                level9, level10, level11, level12, // advanced
-                level13, level14, level15}; // expert
+    public static List<Level> getPredefinedLevels() {
+        return predefinedLevels;
+    }
+    public static Level getRandomLevelOfDifficulty(Difficulty difficulty) {
+        ArrayList<Level> levelsOfDifficulty = new ArrayList<>();
+
+        for (Level predefinedLevel : predefinedLevels) {
+            if (predefinedLevel.getDifficulty() == difficulty) {
+                levelsOfDifficulty.add(predefinedLevel);
+            }
+        }
+
+        Random random = new Random();
+        int range = levelsOfDifficulty.size();
+        int randomNumber = random.nextInt(range);
+        return levelsOfDifficulty.get(randomNumber);
     }
 
     public static Level stringToLevel(String stringLevel) {
@@ -340,54 +301,53 @@ public class PredefinedLevels {
                 level = null;
                 break;
             case "Level 1":
-                level = level1;
+                level = predefinedLevels.get(0);
                 break;
             case "Level 2":
-                level = level2;
+                level = predefinedLevels.get(1);
                 break;
             case "Level 3":
-                level = level3;
+                level = predefinedLevels.get(2);
                 break;
             case "Level 4":
-                level = level4;
+                level = predefinedLevels.get(3);
                 break;
             case "Level 5":
-                level = level5;
+                level = predefinedLevels.get(4);
                 break;
             case "Level 6":
-                level = level6;
+                level = predefinedLevels.get(5);
                 break;
             case "Level 7":
-                level = level7;
+                level = predefinedLevels.get(6);
                 break;
             case "Level 8":
-                level = level8;
+                level = predefinedLevels.get(7);
                 break;
             case "Level 9":
-                level = level9;
+                level = predefinedLevels.get(8);
                 break;
             case "Level 10":
-                level = level10;
+                level = predefinedLevels.get(9);
                 break;
             case "Level 11":
-                level = level11;
+                level = predefinedLevels.get(10);
                 break;
             case "Level 12":
-                level = level12;
+                level = predefinedLevels.get(11);
                 break;
             case "Level 13":
-                level = level13;
+                level = predefinedLevels.get(12);
                 break;
             case "Level 14":
-                level = level14;
+                level = predefinedLevels.get(13);
                 break;
             case "Level 15":
-                level = level15;
+                level = predefinedLevels.get(14);
                 break;
         }
 
         return level;
     }
-
 
 }

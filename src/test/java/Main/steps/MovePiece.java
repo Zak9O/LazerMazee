@@ -16,6 +16,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
+import static Main.Difficulty.EASY;
+
 public class MovePiece {
     private Level level;
     private Board board;
@@ -29,7 +31,7 @@ public class MovePiece {
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
         board = new Board();
-        level = new Level(board, new Board(), new ArrayList<>(), 1);
+        level = new Level(board, new Board(), new ArrayList<>(), 1, EASY);
     }
 
     @And("a {string} in the inventory")
@@ -42,8 +44,6 @@ public class MovePiece {
 
     @When("player tries to place the {string} at board position x = {int}, y = {int}")
     public void playerTriesToPlaceTheAtBoardPositionXY(String pieceStr, int x, int y) {
-
-
         response = level.getInitialBoard().placePiece(piece, x, y);
     }
 
