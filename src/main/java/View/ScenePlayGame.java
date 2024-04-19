@@ -7,6 +7,7 @@ import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.classToPNGPiecesFactory;
 import Main.RotationStatusCode;
+import View.Controllers.SceneLevelChooseController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -179,7 +180,7 @@ public class ScenePlayGame {
 
         Button backButton = new Button("Return");
         backButton.setOnAction(event -> {
-            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
+            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
         });
         HBox.setMargin(backButton, new Insets(10));

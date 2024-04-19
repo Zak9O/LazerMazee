@@ -1,11 +1,16 @@
 package View;
 
+import Main.Difficulty;
+import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
+import View.Controllers.SceneLevelChooseController;
+import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.GridPane;
@@ -14,30 +19,30 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
-
-import java.util.Random;
-
-import static Main.Difficulty.EASY;
+import jdk.internal.org.jline.utils.DiffHelper;
 
 public class SceneLevelChoose {
 
     private Stage primaryStage;
     private Scene levelScene;
-    public SceneLevelChoose(Stage primaryStage) {
+    private final SceneLevelChooseController controller;
+
+    public SceneLevelChoose(Stage primaryStage, SceneLevelChooseController controller) {
+        this.controller = controller;
         this.primaryStage = primaryStage;
         levelScene = createLevelScene();
     }
 
     public Scene createLevelScene() {
         GridPane grid = createGridPane();
-        Label headerLabel = createHeaderLabel(); // Create the header label
-        HBox modeButtons = createModeButtons();
+        Label headerLabel = createHeaderLabel();
+        HBox modeButtons = createModeDropdowns();
         VBox levelButtons = createLevelButtons();
-        ScrollPane scrollPane = createScrollPane(levelButtons);
+        ScrollPane levelScrollPane = createScrollPane(levelButtons);
 
         grid.add(headerLabel, 0, 0, GridPane.REMAINING, 1); // Add the header label at the top
         grid.add(modeButtons, 0, 1); // Add mode buttons below the header label
-        grid.add(scrollPane, 0, 2); // Add the scroll pane below the mode buttons
+        grid.add(levelScrollPane, 0, 2); // Add the scroll pane below the mode buttons
 
         return new Scene(grid, 300, 275);
     }
@@ -54,6 +59,7 @@ public class SceneLevelChoose {
         Label headerLabel = new Label("Levels");
         headerLabel.setAlignment(Pos.CENTER);
         headerLabel.setFont(Font.font(Font.getDefault().getName(), FontWeight.BOLD, 80));
+        GridPane.setHalignment(headerLabel, Pos.CENTER.getHpos());
         return headerLabel;
     }
 
@@ -73,7 +79,7 @@ public class SceneLevelChoose {
     private Button createLevelButton(int levelNumber) {
         Button levelButton = new Button("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText());
+            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
             ScenePlayGame scenePlayGame = new ScenePlayGame(level, primaryStage);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
@@ -86,26 +92,29 @@ public class SceneLevelChoose {
         return scrollPane;
     }
 
-    private HBox createModeButtons() {
-        HBox modeButtons = new HBox(10); // Horizontal box to hold mode buttons
-        modeButtons.setAlignment(Pos.CENTER);
+    private HBox createModeDropdowns() {
+        HBox modeDropdowns = new HBox(10); // Horizontal box to hold mode buttons
+        modeDropdowns.setAlignment(Pos.CENTER);
 
-        Button campaignButton = new Button("Campaign");
-        campaignButton.setOnAction(event -> {
-            // TODO: Make this action
-        });
+        ComboBox<Difficulty> difficultyComboBox = new ComboBox<>();
+        difficultyComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
+        difficultyComboBox.setPromptText("RANDOM");
 
-        Button randomButton = new Button("Random");
-        randomButton.setOnMouseClicked(event -> {
-            Level randomLevel = PredefinedLevels.getRandomLevelOfDifficulty(EASY);
-            System.out.println("The random level is: " + randomLevel);
+        difficultyComboBox.setOnAction(event -> {
+            Difficulty selectedDifficulty = difficultyComboBox.getValue();
+            controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
+            Level randomLevel = controller.getGameEngine().getLevel();
             ScenePlayGame scenePlayGame = new ScenePlayGame(randomLevel, primaryStage);
-            System.out.println("The scenePlayGame is: " + scenePlayGame);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
 
-        modeButtons.getChildren().addAll(campaignButton, randomButton);
-        return modeButtons;
+        ComboBox<String> campaignComboBox = new ComboBox<>();
+        campaignComboBox.setItems(FXCollections.observableArrayList("CAMPAIGN 1"));
+        campaignComboBox.setPromptText("CAMPAIGN");
+        // TODO: LINUS: ADD FUNCTIONALITY FOR CAMPAIGN MODE
+
+        modeDropdowns.getChildren().addAll(campaignComboBox, difficultyComboBox);
+        return modeDropdowns;
     }
 
 
