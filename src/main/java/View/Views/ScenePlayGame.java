@@ -2,9 +2,7 @@ package View.Views;
 
 import Main.Board;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
-import Main.Pieces.Piece;
-import Main.Pieces.classToPNGPiecesFactory;
+import Main.Pieces.*;
 import View.Controllers.PlayGameController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -84,8 +82,8 @@ public class ScenePlayGame {
     private void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
         laserGameBoard.setMaxWidth(400);
-        primaryStage.setMinWidth(900);
-        primaryStage.setMinHeight(900);
+        primaryStage.setMinWidth(800);
+        primaryStage.setMinHeight(800);
     }
 
     private void updateBoard() {
@@ -226,7 +224,7 @@ public class ScenePlayGame {
         double maxHeight = 75.0;
         double maxWidth = 75.0;
 
-        for (int i = 0; i < controller.getGameEngine().getLevel().getInventory().size(); i++) {
+        for (int i = 0; i < controller.getGameEngine().getLevel().getInventory().size() ; i++) {
             Piece piece = controller.getGameEngine().getLevel().getInventory().get(i);
             ImageView imageView = new ImageView(classToPNGPiecesFactory.pieceClassToPNG(piece.getClass()));
 
@@ -241,6 +239,7 @@ public class ScenePlayGame {
 
             inventory.getChildren().add(imageView);
         }
+
         inventory.setAlignment(Pos.CENTER);
         BorderPane.setMargin(inventory, new Insets(10, 0, 10,0));
         return inventory;
@@ -251,9 +250,10 @@ public class ScenePlayGame {
 
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
-            controller.returnPiecesToInventory();
         });
+
         VBox.setMargin(returnToInventory, new Insets(20));
+
 
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
