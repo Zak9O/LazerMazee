@@ -5,7 +5,6 @@ import Main.Orientation;
 import Main.Pieces.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 import static Main.Difficulty.*;
@@ -348,6 +347,43 @@ public class PredefinedLevels {
         }
 
         return level;
+    }
+    
+    public static Level createNewLevel(int levelNumber) {
+        switch (levelNumber) {
+            default:
+                throw  new RuntimeException("Level not found");
+            case 1:
+                return createLevel1();
+            case 2:
+                return createLevel2();
+            case 3:
+                return createLevel3();
+            case 4:
+                return createLevel4();
+            case 5:
+                return createLevel5();
+            case 6:
+                return createLevel6();
+            case 7:
+                return createLevel7();
+            case 8:
+                return createLevel8();
+            case 9:
+                return createLevel9();
+            case 10:
+                return createLevel10();
+            case 11:
+                return createLevel11();
+            case 12:
+                return createLevel12();
+            case 13:
+                return createLevel13();
+            case 14:
+                return createLevel14();
+            case 15:
+                return createLevel15();
+        }
     }
 
 }
