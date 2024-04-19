@@ -1,4 +1,4 @@
-package Main;
+package Main.Campaign;
 
 import Main.Level.Level;
 
@@ -32,9 +32,6 @@ public class Campaign {
         return this.lives;
     }
     public void decreaseLives(int lives) {
-        System.out.println(levels.get(0));
-        System.out.println(levels.get(1));
-        System.out.println(levels.get(2));
         this.lives -= lives;
     }
     public int getCurrentLevel() {

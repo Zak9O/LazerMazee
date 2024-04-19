@@ -1,4 +1,4 @@
-package Main;
+package Main.Campaign;
 
 import Main.Level.PredefinedLevels;
 

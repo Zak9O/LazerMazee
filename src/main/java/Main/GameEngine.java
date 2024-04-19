@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Campaign.Campaign;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.LaserPiece;
@@ -36,13 +38,10 @@ public class GameEngine {
             response1 =  GameModeStatusCode.CampaignLevelSolved;
         }
         else if ((response == LaserStatusCode.LevelIsSolved) & (this.level == campaign.getLevel(campaign.getNumberOfLevels()-1))) {
-            System.out.println("test");
             response1 =  GameModeStatusCode.CampaignModeCompleted;
         }
         else if ((response != LaserStatusCode.LevelIsSolved) & (campaign.getLives() != 1)) {
-            System.out.println(campaign.getCurrentLevel());
             campaign.decreaseLives(1);
-            System.out.println("test");
             response1 =  GameModeStatusCode.CampaignLevelFailed;
         }
         else {
@@ -146,11 +145,12 @@ public class GameEngine {
         List<Piece> pieces = configuration.getPiecesOnBoard();
 
         for (Piece piece : pieces) {
-            if (piece instanceof TargetAndMirror) {
+            if (piece instanceof TargetAndMirror && ((TargetAndMirror) piece).isATarget()) {
                 TargetsToBeHit += 1;
             }
             if (!piece.isHitByLaser()) return LaserStatusCode.NotAllTokensWasHit;
         }
+        System.out.println(TargetsToBeHit);
 
         if (TargetsToBeHit != targetsHit) return LaserStatusCode.NotAllTargetsWasHit;
 

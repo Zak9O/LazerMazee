@@ -1,6 +1,7 @@
 package Main.steps;
 
 import Main.*;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.*;
 import io.cucumber.java.en.And;
@@ -25,7 +26,7 @@ public class GameMode {
 
     @Then("the first level of campaign{int} has been loaded into the game engine")
     public void theFirstLevelHasBeenLoadedIntoTheGameEngine(int campaign) {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1).getLevel(1));
+        Assert.assertEquals(gameEngine.getLevel(), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1).getLevel(1));
     }
 
     @When("{string} is selected with {string} difficulty")
@@ -63,7 +64,7 @@ public class GameMode {
 
     @Then("the level after level {int} has been loaded")
     public void theLevelAfterLevelHasBeenLoaded(int level) {
-        Assert.assertEquals(gameEngine.getLevel(),PredefinedLevels.getPredefinedLevels().get(level));
+        Assert.assertEquals(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(level+1));
     }
 
     @Then("a state of {string} has been raised")
@@ -86,8 +87,8 @@ public class GameMode {
 
         builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
         builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.RIGHT,1, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(true,Orientation.LEFT ,0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT,1, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
 
         Board board = builder.build();
@@ -122,8 +123,6 @@ public class GameMode {
 
     @And("the level is not the final level")
     public void theLevelIsNotTheFinalLevel() {
-        System.out.println(gameEngine.getLevel());
-        System.out.println(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
         Assert.assertNotSame(gameEngine.getLevel(),gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
     }
 
