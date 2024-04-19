@@ -26,10 +26,6 @@ public class SceneStart {
     }
 
 
-
-
-
-
     public Scene createStartScene() {
         AnchorPane anchorPane = new AnchorPane();
         Label headerLabel = createHeaderLabel(); // Create the header label

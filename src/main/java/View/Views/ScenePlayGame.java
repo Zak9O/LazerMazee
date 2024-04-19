@@ -238,11 +238,8 @@ public class ScenePlayGame {
         returnToInventory.setOnAction(event -> {
             // ADD METHOD HERE TO RESET BOARD STATE
             scenePlayGame.setRoot(createScenePlayGame().getRoot());
-            scenePlayGame.setRoot(createScenePlayGame().getRoot());
             updateBoard();
-
         });
-
         VBox.setMargin(returnToInventory, new Insets(20));
 
 
