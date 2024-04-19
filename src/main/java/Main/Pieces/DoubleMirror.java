@@ -14,6 +14,7 @@ public class DoubleMirror extends ReflectivePiece {
 
     @Override
     public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
+        isHitByLaser = true;
         LaserShot reflectedLaserShot = Reflect(pieceOrientation, laser);
         return new LaserShot[]{reflectedLaserShot};
     }

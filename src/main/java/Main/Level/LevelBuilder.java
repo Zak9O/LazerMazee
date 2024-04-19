@@ -2,6 +2,7 @@ package Main.Level;
 
 import Main.Board;
 import Main.BoardBuilder;
+import Main.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 
@@ -14,11 +15,13 @@ public class LevelBuilder {
     private final List<Piece> inventory;
 
     private final int piecesToHit;
+    private final Difficulty difficulty;
 
-    public LevelBuilder(int targetPiecesToHit) {
+    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty) {
         this.piecesToHit = targetPiecesToHit;
         initialBoard = new BoardBuilder();
         inventory = new ArrayList<>();
+        this.difficulty = difficulty;
     }
 
 
@@ -29,6 +32,6 @@ public class LevelBuilder {
 
     public Level build() {
         //TODO: Create functionality for creating solution board
-        return new Level(initialBoard.build(), new Board(), inventory, piecesToHit);
+        return new Level(initialBoard.build(), new Board(), inventory, piecesToHit, difficulty);
     }
 }

@@ -1,8 +1,12 @@
 package Main;
 
+import Main.Campaign.Campaign;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
-import Main.Pieces.*;
+import Main.Pieces.LaserPiece;
+import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
 
 import java.awt.*;
 import java.util.List;
@@ -12,12 +16,53 @@ public class GameEngine {
     private Level level;
     private Board configuration;
     private List<Piece> inventory;
-
+    private GameModes gameMode;
     private int targetsHit = 0;
+    private Campaign campaign;
 
-    public LaserStatusCode isSolutionCorrect(LaserShot initlaser) {
+    public GameModeStatusCode checkLevel(GameModes mode) {
+        if (mode == GameModes.CampaignMode) {
+            return checkLevelCampaignMode();
+        }
+        else {
+            return checkLevelRandomMode();
+        }
+    }
 
-        LaserStatusCode statusCode = shootLaser(initlaser);
+    public GameModeStatusCode checkLevelCampaignMode() {
+        LaserStatusCode response = isSolutionCorrect(null);
+        System.out.println(response);
+        GameModeStatusCode response1;
+        if ((response == LaserStatusCode.LevelIsSolved) & (this.level != campaign.getLevel(campaign.getNumberOfLevels()-1))) {
+            loadNextLevel();
+            response1 =  GameModeStatusCode.CampaignLevelSolved;
+        }
+        else if ((response == LaserStatusCode.LevelIsSolved) & (this.level == campaign.getLevel(campaign.getNumberOfLevels()-1))) {
+            response1 =  GameModeStatusCode.CampaignModeCompleted;
+        }
+        else if ((response != LaserStatusCode.LevelIsSolved) & (campaign.getLives() != 1)) {
+            campaign.decreaseLives(1);
+            response1 =  GameModeStatusCode.CampaignLevelFailed;
+        }
+        else {
+            response1 = GameModeStatusCode.CampaignModeFailed;
+        }
+        return response1;
+    }
+
+    public GameModeStatusCode checkLevelRandomMode() {
+        LaserStatusCode response = isSolutionCorrect(null);
+        if (response == LaserStatusCode.LevelIsSolved) {
+            return GameModeStatusCode.RandomLevelCompleted;
+        }
+        else {
+            return GameModeStatusCode.RandomLevelFailed;
+        }
+    }
+
+    public LaserStatusCode isSolutionCorrect(LaserShot initLaser) {
+
+        LaserStatusCode statusCode = shootLaser(initLaser);
         LaserStatusCode statusCode1 = wereAllTargetsAndTokensHit();
 
         targetsHit = 0;
@@ -34,6 +79,7 @@ public class GameEngine {
 
     private LaserStatusCode shootLaser(LaserShot laser) {
         laser = initializeLaserIfNull(laser);
+        System.out.println(laser.getCoordinates());
         if (laser == null) return LaserStatusCode.NotSpawned;
 
         boolean isOutOfBounds = configuration.isOutOfBounds(laser.getCoordinates());
@@ -57,9 +103,9 @@ public class GameEngine {
 
         for (int i = 0; i < laserShots.length; i++) {
             LaserShot laserShot = laserShots[i];
-            
+
             LaserStatusCode statusCode = handleLaser(laserShot, piece);
-            
+
             statusCodes[i] = statusCode;
         }
 
@@ -99,11 +145,12 @@ public class GameEngine {
         List<Piece> pieces = configuration.getPiecesOnBoard();
 
         for (Piece piece : pieces) {
-            if (piece instanceof TargetAndMirror) {
+            if (piece instanceof TargetAndMirror && ((TargetAndMirror) piece).isATarget()) {
                 TargetsToBeHit += 1;
             }
             if (!piece.isHitByLaser()) return LaserStatusCode.NotAllTokensWasHit;
         }
+        System.out.println(TargetsToBeHit);
 
         if (TargetsToBeHit != targetsHit) return LaserStatusCode.NotAllTargetsWasHit;
 
@@ -141,6 +188,37 @@ public class GameEngine {
         this.level = level;
     }
 
+    public void setGameMode(GameModes gameMode) {
+        this.gameMode = gameMode;
+    }
+    public void selectGameMode(GameModes gameMode, int campaign) {
+        this.setGameMode(gameMode);
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        this.level = this.campaign.getLevel(1);
+    }
+    public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
+        this.setGameMode(gameMode);
+        this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
+    }
+
+
+    public void loadNextLevel() {
+        this.level = this.campaign.nextLevel();
+    }
+
+    public void setCampaign(int campaign) {
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+    }
+
+
+    public GameModes getGameMode() {
+        return gameMode;
+    }
+
+    public Campaign getCampaign() {
+        return this.campaign;
+    }
+
     public Board getConfiguration() {
         return configuration;
     }
@@ -148,13 +226,14 @@ public class GameEngine {
     public int getLevelNumber() {
         Level currentLevel = getLevel();
 
-        Level[] predefinedLevels = PredefinedLevels.values();
+        List<Level> predefinedLevels = PredefinedLevels.getPredefinedLevels();
 
-        for (int i = 0; i < predefinedLevels.length; i++) {
-            if (predefinedLevels[i] == currentLevel) {
+        for (int i = 0; i < predefinedLevels.size(); i++) {
+            if (predefinedLevels.get(i) == currentLevel) {
                 return i + 1;
             }
         }
         return -1;
     }
+
 }

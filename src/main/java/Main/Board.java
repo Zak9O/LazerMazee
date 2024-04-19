@@ -86,15 +86,11 @@ public class Board {
         return null;
     }
 
-
-
-
-
-    public Piece findFirstPiece(Class<? extends Piece> PieceType) {
+    public Piece findFirstPiece(Class<? extends Piece> pieceType) {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
                 Piece piece = getPiece(x, y);
-                if (piece != null) return piece;
+                if (piece!= null && piece.getClass() == pieceType) return piece;
             }
         }
         return null;
@@ -125,10 +121,6 @@ public class Board {
     public Orientation getOrientationOf(Piece piece) {
         Point point = positionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
-    }
-
-    public void removePiece(int row, int col) {
-        board[row][col] = null;
     }
 
     private static class PieceOnBoard {
