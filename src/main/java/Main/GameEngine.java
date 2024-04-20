@@ -2,13 +2,10 @@ package Main;
 
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
+import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
-
-import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
@@ -23,154 +20,42 @@ public class GameEngine {
     public GameModeStatusCode checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
-        }
-        else {
+        } else {
             return checkLevelRandomMode();
         }
     }
 
     public GameModeStatusCode checkLevelCampaignMode() {
-        LaserStatusCode laserResponse = isSolutionCorrect(null);
+        VerificationResult laserResponse = checkConfiguration();
         GameModeStatusCode gameModeResponse;
-        if ((laserResponse == LaserStatusCode.LevelIsSolved) & (this.level != campaign.getLevel(campaign.getNumberOfLevels()-1))) {
+        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level != campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
             loadNextLevel();
-            gameModeResponse =  GameModeStatusCode.CampaignLevelSolved;
-        }
-        else if ((laserResponse == LaserStatusCode.LevelIsSolved) & (this.level == campaign.getLevel(campaign.getNumberOfLevels()-1))) {
-            gameModeResponse =  GameModeStatusCode.CampaignModeCompleted;
-        }
-        else if ((laserResponse != LaserStatusCode.LevelIsSolved) & (campaign.getLives() != 1)) {
+            gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
+        } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level == campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
+            gameModeResponse = GameModeStatusCode.CampaignModeCompleted;
+        } else if ((laserResponse.statusCode != VerificationStatusCode.Ok) & (campaign.getLives() != 1)) {
             campaign.decreaseLives(1);
-            gameModeResponse =  GameModeStatusCode.CampaignLevelFailed;
-        }
-        else {
+            gameModeResponse = GameModeStatusCode.CampaignLevelFailed;
+        } else {
             gameModeResponse = GameModeStatusCode.CampaignModeFailed;
         }
         return gameModeResponse;
     }
 
     public GameModeStatusCode checkLevelRandomMode() {
-        LaserStatusCode response = isSolutionCorrect(null);
-        if (response == LaserStatusCode.LevelIsSolved) {
+        VerificationResult response = checkConfiguration();
+        if (response.statusCode == VerificationStatusCode.Ok) {
             return GameModeStatusCode.RandomLevelCompleted;
-        }
-        else {
+        } else {
             return GameModeStatusCode.RandomLevelFailed;
         }
     }
 
-    public LaserStatusCode isSolutionCorrect(LaserShot initLaser) {
+    public VerificationResult checkConfiguration() {
 
-        LaserStatusCode statusCode = shootLaser(initLaser);
-        LaserStatusCode statusCode1 = wereAllTargetsAndTokensHit();
+        BoardVerifier verifier = new BoardVerifier(configuration, level.getTargetsToHit());
 
-        targetsHit = 0;
-
-        return LaserStatusCode.ReturnNonOkay(statusCode, statusCode1);
-    }
-
-    private LaserShot initializeLaserIfNull(LaserShot laser) {
-        if (laser == null) {
-            laser = initializeLaser();
-        }
-        return laser;
-    }
-
-    private LaserStatusCode shootLaser(LaserShot laser) {
-        laser = initializeLaserIfNull(laser);
-        if (laser == null) return LaserStatusCode.NotSpawned;
-
-        boolean isOutOfBounds = configuration.isOutOfBounds(laser.getCoordinates());
-        if (isOutOfBounds) return LaserStatusCode.OutOfBounds;
-
-        Piece pieceAtLaserShotPosition = configuration.getPiece(laser.getCoordinates());
-
-        if (pieceAtLaserShotPosition != null)
-            return laserShotCollidesWithPiece(laser, pieceAtLaserShotPosition);
-
-        laser.moveToNextPosition();
-        return shootLaser(laser);
-    }
-
-    private LaserStatusCode laserShotCollidesWithPiece(LaserShot laser, Piece piece) {
-        Orientation pieceOrientation = configuration.getOrientationOf(piece);
-
-        LaserShot[] laserShots = piece.hitByLaser(pieceOrientation, laser);
-
-        LaserStatusCode[] statusCodes = new LaserStatusCode[laserShots.length];
-
-        for (int i = 0; i < laserShots.length; i++) {
-            LaserShot laserShot = laserShots[i];
-
-            LaserStatusCode statusCode = handleLaser(laserShot, piece);
-
-            statusCodes[i] = statusCode;
-        }
-
-        return considerStatusCodes(statusCodes);
-    }
-
-    private static LaserStatusCode considerStatusCodes(LaserStatusCode[] statusCodes) {
-        for (LaserStatusCode statusCode : statusCodes) {
-            boolean isStatusCodeBad = statusCode != LaserStatusCode.TargetHit;
-            if (isStatusCodeBad) {
-                return statusCode;
-            }
-        }
-        return LaserStatusCode.OK;
-    }
-
-    private LaserStatusCode handleLaser(LaserShot laserShot, Piece piece) {
-        if (laserShot.getHasCrashed()) {
-            return LaserStatusCode.LaserCrashed;
-        }
-
-        if (piece instanceof TargetAndMirror) {
-            TargetAndMirror targetAndMirrorPiece = (TargetAndMirror) piece;
-            if (targetAndMirrorPiece.isATarget() && targetAndMirrorPiece.isTargetHitByLaser()) {
-                targetsHit += 1;
-                return LaserStatusCode.TargetHit;
-            }
-        }
-
-        laserShot.moveToNextPosition();
-        return shootLaser(laserShot);
-    }
-
-    private LaserStatusCode wereAllTargetsAndTokensHit() {
-        int TargetsToBeHit = 0;
-
-        List<Piece> pieces = configuration.getPiecesOnBoard();
-
-        for (Piece piece : pieces) {
-            if (piece instanceof TargetAndMirror && ((TargetAndMirror) piece).isATarget()) {
-                TargetsToBeHit += 1;
-            }
-            if (!piece.isHitByLaser()) return LaserStatusCode.NotAllTokensWasHit;
-        }
-
-        if (TargetsToBeHit != targetsHit) return LaserStatusCode.NotAllTargetsWasHit;
-
-        return LaserStatusCode.LevelIsSolved;
-    }
-
-    private LaserShot initializeLaser() {
-        LaserPiece laserPiece = (LaserPiece) configuration.findFirstPiece(LaserPiece.class);
-
-        if (laserPiece == null) return null;
-
-        return configureLaserShot(laserPiece);
-    }
-
-    private LaserShot configureLaserShot(LaserPiece laserPiece) {
-
-        Orientation orientation = configuration.getOrientationOf(laserPiece);
-        Point coordinates = configuration.positionOfPiece(laserPiece);
-        LaserShot laser = new LaserShot(coordinates, orientation);
-
-        laser.moveToNextPosition();
-
-        return laser;
+        return verifier.verifyConfiguration();
     }
 
     public Level getLevel() {
@@ -191,7 +76,7 @@ public class GameEngine {
 
     public void selectGameMode(GameModes gameMode, int campaign) {
         this.setGameMode(gameMode);
-        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1);
         this.level = this.campaign.getLevel(1);
     }
 
@@ -206,12 +91,13 @@ public class GameEngine {
     }
 
     public void setCampaign(int campaign) {
-        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1);
     }
 
     public Campaign getCampaign() {
         return this.campaign;
     }
+
     public int getLevelNumber() {
         Level currentLevel = getLevel();
 

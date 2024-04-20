@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 
 public class Checkpoint extends Piece {
@@ -10,12 +9,11 @@ public class Checkpoint extends Piece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        isHitByLaser = true;
-        boolean isAligned = pieceOrientation.isOppositeTo(laser.getOrientation()) | pieceOrientation==laser.getOrientation();
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+        boolean isAligned = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation;
 
-        laser.setHasCrashed(!isAligned);
-        
-        return new LaserShot[]{laser};
+        if (!isAligned) return null;
+
+        return new Orientation[]{laserOrientation};
     }
 }

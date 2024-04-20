@@ -8,9 +8,4 @@ public abstract class NotATokenPiece extends Piece {
     public NotATokenPiece() {
         super();
     }
-
-    @Override
-    public boolean isHitByLaser() {
-        return true;
-    }
 }
