@@ -1,5 +1,6 @@
 package View;
 
+import View.Controllers.SceneLevelChooseController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
@@ -28,7 +29,7 @@ public class SceneStart {
 
         startButton.setOnMouseClicked(event -> {
 
-            SceneLevelChoose sceneLevel = new SceneLevelChoose(primaryStage);
+            SceneLevelChoose sceneLevel = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
             primaryStage.setScene(sceneLevel.getLevelScene());
 
         });
