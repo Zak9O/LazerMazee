@@ -52,7 +52,7 @@ public class SceneStart {
         AnchorPane.setTopAnchor(vb,0.0);
         AnchorPane.setBottomAnchor(vb,0.0);
         AnchorPane.setRightAnchor(vb,0.0);
-        Scene scene = new Scene(anchorPane, 800, 600); // Set preferred width and height of the scene
+        Scene scene = new Scene(anchorPane, 800, 800); // Set preferred width and height of the scene
 
         return scene;
     }

@@ -90,7 +90,7 @@ public class Board {
         for (int y = 0; y < board.length; y++) {
             for (int x = 0; x < board[y].length; x++) {
                 Piece piece = getPiece(x, y);
-                if (piece!= null && piece.getClass() == pieceType) return piece;
+                if (piece != null && piece.getClass() == pieceType) return piece;
             }
         }
         return null;
@@ -98,6 +98,10 @@ public class Board {
 
     private void removePieceAt(Point point) {
         board[point.y][point.x] = null;
+    }
+
+    public void removePiece(int row, int col) {
+        board[row][col] = null;
     }
 
     public Piece getPiece(int x, int y) {

@@ -20,6 +20,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
 
+import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ScenePlayGame {
@@ -33,7 +35,8 @@ public class ScenePlayGame {
         this.primaryStage = primaryStage;
         this.controller = controller;
         scenePlayGame = createScenePlayGame();
-
+        controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
+        updateCenterPane(laserGameBoard);
         updateBoard();
     }
 
@@ -109,13 +112,22 @@ public class ScenePlayGame {
 
                 checkForDragAndDropFromInventory(row, col, square, root);
 
+                }
+            }
+        return root;
+    }
+
+
+    private void updateCenterPane(GridPane root) {
+        for (int row = 0; row < 5; row++) {
+            for (int col = 0; col < 5; col++) {
                 if (controller.isThereAPieceAt(row, col)) {
                     Piece piece = controller.getBoard().getPiece(row, col);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
 
-                    imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                    imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                    imageView.setFitWidth(80);
+                    imageView.setFitHeight(80);
 
                     if (piece.isRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
@@ -123,15 +135,15 @@ public class ScenePlayGame {
                             controller.rotatePieceOnMouseClick(piece, imageView);
                         });
                     }
-
                     root.add(imageView, row, col);
                     GridPane.setHalignment(imageView, HPos.CENTER);
                     GridPane.setValignment(imageView, VPos.CENTER);
                 }
             }
         }
-        return root;
     }
+
+
 
     private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
@@ -197,6 +209,7 @@ public class ScenePlayGame {
     private Button createReturnButton() {
         Button backButton = new Button("Return");
         backButton.setOnAction(event -> {
+            controller.setOriginalPiecesOnBoard(controller.getOriginalPiecesOnBoard());
             SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
         });
@@ -220,7 +233,6 @@ public class ScenePlayGame {
             int finalI = i;
             imageView.setOnDragDetected(event -> {
                 controller.pieceMoveFromInventory(imageView, event, finalI);
-                inventory.getChildren().remove(imageView);
             });
 
             inventory.getChildren().add(imageView);
@@ -236,12 +248,56 @@ public class ScenePlayGame {
 
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
-            // ADD METHOD HERE TO RESET BOARD STATE
-            scenePlayGame.setRoot(createScenePlayGame().getRoot());
-            updateBoard();
-        });
-        VBox.setMargin(returnToInventory, new Insets(20));
+            List<Piece> currentPiecesOnBoard = controller.getBoard().getPiecesOnBoard();
+            List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
+            piecesFromInventory.removeAll(controller.getOriginalPiecesOnBoard());
 
+            // Retrieve the images added to the board and their corresponding positions
+            List<Node> imagesToRemove = new ArrayList<>();
+            List<Point> positionsToRemove = new ArrayList<>();
+            for (Node node : laserGameBoard.getChildren()) {
+                if (node instanceof ImageView) {
+                    int row = GridPane.getRowIndex(node);
+                    int col = GridPane.getColumnIndex(node);
+                    Piece piece = controller.getBoard().getPiece(col, row); // Adjusted row and column order
+                    if (piecesFromInventory.contains(piece)) {
+                        positionsToRemove.add(new Point(col, row)); // Adjusted row and column order
+                        imagesToRemove.add(node);
+                    }
+                }
+            }
+
+            // Remove the images from the board
+            laserGameBoard.getChildren().removeAll(imagesToRemove);
+
+            // Remove the pieces from the board
+            for (Point position : positionsToRemove) {
+                Piece pieceToRemove = controller.getBoard().getPiece(position.y, position.x); // Adjusted row and column order
+                controller.getBoard().removePiece(position.y, position.x); // Adjusted row and column order
+                // Remove the piece from the original list of pieces on the board
+                controller.getOriginalPiecesOnBoard().remove(pieceToRemove);
+                System.out.println(pieceToRemove + " was removed at row " + position.y + " col " + position.x);
+            }
+
+            // Refresh the inventory display
+            HBox inventory = bottomPane();
+            BorderPane root = (BorderPane) scenePlayGame.getRoot();
+            root.setBottom(inventory);
+
+            // Print out the added pieces
+            System.out.println("Added pieces:");
+            for (Piece piece : piecesFromInventory) {
+                System.out.println("Piece: " + piece);
+            }
+            System.out.println("Inventory after reset");
+            System.out.println(controller.getGameEngine().getLevel().getInventory());
+            System.out.println("Board after reset");
+            System.out.println(controller.getBoard().getPiecesOnBoard());
+        });
+
+
+
+        VBox.setMargin(returnToInventory, new Insets(20));
 
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
@@ -257,6 +313,8 @@ public class ScenePlayGame {
 
         return actions;
     }
+
+
 
 
     public Scene getScenePlayGame() {

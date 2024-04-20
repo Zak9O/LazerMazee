@@ -35,7 +35,7 @@ public enum Orientation {
 
     public static Orientation Rotate90DegreesClockWise(Orientation orientation) {
         //TODO: figure out why the below can result in -90 (happens when orientation is RIGHT)
-        int sum = (orientation.degrees - 90) % 360;
+        int sum = (orientation.degrees + 90) % 360;
         return getValueOf(sum);
     }
 

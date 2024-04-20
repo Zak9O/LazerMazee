@@ -50,7 +50,7 @@ public class SceneLevelChoose {
         root.getChildren().addAll(headerLabel, vb);
 
 
-        levelScene = new Scene(root, 800, 600);
+        levelScene = new Scene(root, 800, 800);
         return levelScene;
     }
 
