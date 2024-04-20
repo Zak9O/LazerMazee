@@ -8,7 +8,11 @@ public class Laser {
         this.fragments = fragments;
     }
 
-    public final LaserFragment[] fragments;
+    private final LaserFragment[] fragments;
+
+    public LaserFragment[] getFragments() {
+        return fragments;
+    }
 
     @Override
     public String toString() {
