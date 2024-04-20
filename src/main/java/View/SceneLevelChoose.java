@@ -22,8 +22,6 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
-import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 public class SceneLevelChoose {
