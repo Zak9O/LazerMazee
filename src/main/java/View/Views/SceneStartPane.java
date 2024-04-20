@@ -14,20 +14,22 @@ import javafx.stage.Stage;
 
 import java.net.URL;
 
-public class SceneStart {
+public class SceneStart extends AnchorPane {
 
     private Stage primaryStage;
     private Scene startScene;
+    private AnchorPane anchorPane;
 
     public SceneStart(Stage primarystage) {
         this.primaryStage = primarystage;
-        startScene = createStartScene();
+        anchorPane = createStartScene();
+        primarystage.getScene().setRoot(anchorPane);
         applyStyling();
     }
 
 
-    public Scene createStartScene() {
-        AnchorPane anchorPane = new AnchorPane();
+    public AnchorPane createStartScene() {
+        AnchorPane anchorPaneRoot = new AnchorPane();
         Label headerLabel = createHeaderLabel(); // Create the header label
         AnchorPane.setTopAnchor(headerLabel, 20.0);
         AnchorPane.setLeftAnchor(headerLabel, 0.0);
@@ -45,16 +47,15 @@ public class SceneStart {
         vb.setAlignment(Pos.CENTER); // Align the VBox to the center
 
         // Add the VBox to the AnchorPane
-        anchorPane.getChildren().addAll(headerLabel, vb);
+        anchorPaneRoot.getChildren().addAll(headerLabel, vb);
 
         // Bind the VBox layout properties to the center of the AnchorPane
         AnchorPane.setLeftAnchor(vb,0.0);
         AnchorPane.setTopAnchor(vb,0.0);
         AnchorPane.setBottomAnchor(vb,0.0);
         AnchorPane.setRightAnchor(vb,0.0);
-        Scene scene = new Scene(anchorPane, 800, 600); // Set preferred width and height of the scene
 
-        return scene;
+        return anchorPaneRoot;
     }
 
     private Button createHelpButton() {
