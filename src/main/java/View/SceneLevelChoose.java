@@ -1,5 +1,7 @@
 package View;
 
+import Main.Campaign.Campaign;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
 import Main.GameModes;
 import Main.Level.Level;
@@ -20,6 +22,10 @@ import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import jdk.internal.org.jline.utils.DiffHelper;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SceneLevelChoose {
 
@@ -108,15 +114,22 @@ public class SceneLevelChoose {
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
 
-        ComboBox<String> campaignComboBox = new ComboBox<>();
-        campaignComboBox.setItems(FXCollections.observableArrayList("CAMPAIGN 1"));
+        ComboBox<Campaign> campaignComboBox = new ComboBox<>();
+        List<Campaign> predefinedCampaigns = PredefinedCampaigns.getPredefinedCampaigns();
+        campaignComboBox.setItems(FXCollections.observableArrayList(predefinedCampaigns));
         campaignComboBox.setPromptText("CAMPAIGN");
-        // TODO: LINUS: ADD FUNCTIONALITY FOR CAMPAIGN MODE
+
+        campaignComboBox.setOnAction(event -> {
+            Campaign selectedCampaign = campaignComboBox.getValue();
+            controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
+            Level firstCampaignLevel = controller.getGameEngine().getLevel();
+            ScenePlayGame scenePlayGame = new ScenePlayGame(firstCampaignLevel, primaryStage);
+            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+        });
 
         modeDropdowns.getChildren().addAll(campaignComboBox, difficultyComboBox);
         return modeDropdowns;
     }
-
 
     public Scene getLevelScene() {
         return levelScene;

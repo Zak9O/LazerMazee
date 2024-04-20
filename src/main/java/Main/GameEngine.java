@@ -189,9 +189,9 @@ public class GameEngine {
         this.gameMode = gameMode;
     }
 
-    public void selectGameMode(GameModes gameMode, int campaign) {
+    public void selectGameMode(GameModes gameMode, Campaign campaign) {
         this.setGameMode(gameMode);
-        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1);
+        this.campaign = campaign;
         this.level = this.campaign.getLevel(1);
     }
 
