@@ -12,10 +12,14 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
+import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ScenePlayGameController {
@@ -84,6 +88,53 @@ public class ScenePlayGameController {
         event.consume();
     }
 
+
+    public void resetBoard(GridPane laserGameBoard) {
+        List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
+        List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
+        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
+
+        // Retrieve the images added to the board and their corresponding positions
+        List<Node> imagesToRemove = new ArrayList<>();
+        List<Point> positionsToRemove = new ArrayList<>();
+
+        for (Node node : laserGameBoard.getChildren()) {
+            if (node instanceof ImageView) {
+                int row = GridPane.getRowIndex(node);
+                int col = GridPane.getColumnIndex(node);
+                Piece piece = board.getPiece(col, row); // Adjusted row and column order
+                if (piecesFromInventory.contains(piece)) {
+                    positionsToRemove.add(new Point(col, row)); // Adjusted row and column order
+                    imagesToRemove.add(node);
+                }
+            }
+        }
+
+        // Remove the images from the board
+        laserGameBoard.getChildren().removeAll(imagesToRemove);
+
+        // Remove the pieces from the board
+        for (Point position : positionsToRemove) {
+            Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
+            board.removePiece(position.y, position.x); // Adjusted row and column order
+            System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
+        }
+
+
+        // TESTING
+        // Print out the added pieces
+        System.out.println("Added pieces:");
+        for (Piece piece : piecesFromInventory) {
+            System.out.println("Piece: " + piece);
+        }
+        System.out.println("Inventory after reset");
+        System.out.println(gameEngine.getLevel().getInventory());
+        System.out.println("Board after reset");
+        System.out.println(board.getPiecesOnBoard());
+    }
+
+
+
     public void setBorderForRotatablePiece(ImageView imageView) {
         DropShadow borderEffect = new DropShadow();
         borderEffect.setColor(Color.BLUE);
@@ -102,6 +153,9 @@ public class ScenePlayGameController {
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
     }
+
+
+
 
     public Board getBoard() {
         return board;
