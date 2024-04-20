@@ -10,8 +10,6 @@ import javafx.scene.control.Button;
 public class SceneLevelChooseController {
     private final GameEngine gameEngine;
 
-    private ComboBox<Difficulty> difficultyComboBox;
-
     public SceneLevelChooseController() {
         gameEngine = new GameEngine();
     }
@@ -20,7 +18,4 @@ public class SceneLevelChooseController {
         return gameEngine;
     }
 
-    public ComboBox<Difficulty> getCampaign() {
-        return new ComboBox<>();
-    }
 }
