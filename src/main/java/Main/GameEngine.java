@@ -1,15 +1,12 @@
 package Main;
 
 import Main.Campaign.Campaign;
-import Main.Campaign.PredefinedCampaigns;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
 import View.GameState;
 
-import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
@@ -22,7 +19,7 @@ public class GameEngine {
     private Campaign campaign;
     private GameState gameState;
 
-    public GameModeStatusCode checkLevel() {
+    public GameModeResult checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
         } else {
@@ -30,7 +27,7 @@ public class GameEngine {
         }
     }
 
-    public GameModeStatusCode checkLevelCampaignMode() {
+    private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
         GameModeStatusCode gameModeResponse;
         if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level != campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
@@ -44,19 +41,21 @@ public class GameEngine {
         } else {
             gameModeResponse = GameModeStatusCode.CampaignModeFailed;
         }
-        return gameModeResponse;
+        return new GameModeResult(gameModeResponse, laserResponse.laser);
     }
 
-    public GameModeStatusCode checkLevelRandomMode() {
+    private GameModeResult checkLevelRandomMode() {
         VerificationResult response = checkConfiguration();
+        GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
-            return GameModeStatusCode.RandomLevelCompleted;
+            statusCode =  GameModeStatusCode.RandomLevelCompleted;
         } else {
-            return GameModeStatusCode.RandomLevelFailed;
+            statusCode = GameModeStatusCode.RandomLevelFailed;
         }
+        return new GameModeResult(statusCode, response.laser);
     }
 
-    public VerificationResult checkConfiguration() {
+    private VerificationResult checkConfiguration() {
 
         BoardVerifier verifier = new BoardVerifier(configuration, level.getTargetsToHit());
 

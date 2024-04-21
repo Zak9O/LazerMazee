@@ -60,7 +60,7 @@ public class GameMode {
 
     @When("the solution is checked")
     public void theSolutionIsChecked() {
-        response = gameEngine.checkLevel();
+        response = gameEngine.checkLevel().statusCode;
     }
 
     @Then("the level after level {int} has been loaded")
