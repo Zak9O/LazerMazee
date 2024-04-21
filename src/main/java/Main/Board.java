@@ -120,33 +120,11 @@ public class Board {
 
     @Override
     public String toString() {
-        return arrayString();
-    }
-
-//    private String notarray() {
-//        StringBuilder sb = new StringBuilder();
-//        sb.append("Board:\n");
-//        for (int y = 0; y < board.length; y++) {
-//            for (int x = 0; x < board[y].length; x++) {
-//                PieceOnBoard pieceOnBoard = board[y][x];
-//                if (pieceOnBoard == null) continue;
-//                sb.append(pieceOnBoard.piece.getClass().getSimpleName());
-//                sb.append(" ");
-//                sb.append("(").append(x).append(", ").append(y).append(")");
-//                sb.append(" ");
-//                sb.append(pieceOnBoard.orientation);
-//                sb.append("\n");
-//            }
-//        }
-//        return sb.toString();
-//    }
-
-    private String arrayString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
         for (PieceOnBoard pieceOnBoard : board) {
             boardArray[4-pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
         }
-        
+
         StringBuilder sb = new StringBuilder();
         sb.append("Board:\n");
         for (int y = 0; y < size; y++) {
