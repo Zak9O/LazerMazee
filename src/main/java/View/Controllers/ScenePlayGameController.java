@@ -59,6 +59,7 @@ public class ScenePlayGameController {
                 setBorderForRotatablePiece(imageView);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
+                    System.out.println(getBoard().getOrientationOf(dragPiece));
                 });
                 imageView.setFitWidth(square.getWidth() * 0.9);
                 imageView.setFitHeight(square.getHeight() * 0.9);
