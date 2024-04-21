@@ -277,6 +277,12 @@ public class ScenePlayGame {
         return actions;
     }
 
+
+
+
+
+
+
     public Scene getScenePlayGame() {
         return scenePlayGame;
     }

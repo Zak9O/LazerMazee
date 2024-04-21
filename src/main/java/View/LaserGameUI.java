@@ -18,10 +18,18 @@ import javafx.scene.media.MediaPlayer;
 import java.io.File;
 
 public class LaserGameUI extends Application {
+
     @Override
     public void start(Stage primaryStage) {
 
-        Scene scene = new Scene(new AnchorPane(), 800, 800);
+
+
+        Scene scene;
+        int HEIGHT = 800;
+        int WIDTH = 1000;
+        scene = new Scene(new AnchorPane(),
+                WIDTH,
+                HEIGHT);
         AnchorPane root = (new SceneStartPane(primaryStage)).getAnchorPaneRoot();
         scene.setRoot(root);
         String style = this.getClass().getResource("/styling.css").toExternalForm();
@@ -31,7 +39,7 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
-        PlaySummoningSound();
+        // PlaySummoningSound();
         primaryStage.show();
     }
 

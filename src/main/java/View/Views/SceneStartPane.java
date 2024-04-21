@@ -1,112 +1,164 @@
 package View.Views;
 
-import javafx.geometry.Pos;
-import javafx.scene.Scene;
-import javafx.scene.control.Button;
+import View.Controllers.LaserGameButtons;
+import View.Controllers.LaserMazeSubScenes;
+import View.Controllers.SceneLevelChooseController;
+import View.Controllers.TextForSubScenes;
 import javafx.scene.control.Label;
+import javafx.scene.effect.Effect;
 import javafx.scene.layout.AnchorPane;
-import javafx.scene.layout.VBox;
-import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
+import java.util.ArrayList;
+import java.util.List;
 
 public class SceneStartPane extends AnchorPane {
 
+    private static final int MENU_BUTTOM_START_X = 50;
+    private static final int MENU_BUTTOM_START_Y = 200;
     private Stage primarystage;
-    private Scene startScene;
+
+    private List<LaserGameButtons> buttons;
 
     private AnchorPane anchorPaneRoot;
+
+    private LaserMazeSubScenes creditsSubScene;
+    private LaserMazeSubScenes scoresSubscene;
+    private LaserMazeSubScenes loadGameSubScene;
+    private LaserMazeSubScenes helpSubScene;
+
+    private LaserMazeSubScenes subSceneToHide;
 
 
     public SceneStartPane(Stage primarystage) {
         this.primarystage = primarystage;
-        anchorPaneRoot = createStartScenePane();
-    }
+        buttons = new ArrayList<>();
+        anchorPaneRoot = new AnchorPane();
 
 
-    public AnchorPane createStartScenePane() {
-        AnchorPane anchorPaneRoot = new AnchorPane();
-        Label headerLabel = createHeaderLabel();// Create the header label
-        AnchorPane.setTopAnchor(headerLabel, 20.0);
-        AnchorPane.setLeftAnchor(headerLabel, 0.0);
-        AnchorPane.setRightAnchor(headerLabel, 0.0);
-
-        Button startButton = createStartButton();
-        Button helpButton = createHelpButton();
-
-        startButton.setPrefSize(200, 50);
-        helpButton.setPrefSize(200, 50);
-
-        VBox vb = new VBox(2);
-        vb.getChildren().addAll(startButton, helpButton);
-
-        vb.setAlignment(Pos.CENTER); // Align the VBox to the center
-
-        // Add the VBox to the AnchorPane
-        anchorPaneRoot.getChildren().addAll(headerLabel, vb);
-
-        // Bind the VBox layout properties to the center of the AnchorPane
-        AnchorPane.setLeftAnchor(vb, 0.0);
-        AnchorPane.setTopAnchor(vb, 0.0);
-        AnchorPane.setBottomAnchor(vb, 0.0);
-        AnchorPane.setRightAnchor(vb, 0.0);
-
-        return anchorPaneRoot;
-    }
-
-    private Button createHelpButton() {
-
-        Button helpButton = new Button("Help");
-        helpButton.getStyleClass().add("button");
-
-        return helpButton;
+        createSubsScenes();
+        createHeaderLabel();
+        createButtons();
 
     }
 
-    private Button createStartButton() {
-        Button startButton = new Button("Start Game");
-        startButton.getStyleClass().add("button");
+    private void createSubsScenes() {
+        creditsSubScene = new LaserMazeSubScenes();
+        TextForSubScenes creditsText = new TextForSubScenes("Goblin Laser Maze was created by: \n" +
+                "Mathias Markvardsen (s225182) \n" +
+                "Mikkel Tokkesdal (s225181) \n" +
+                "Linus Juni (s225181) \n" +
+                "Felipe Bahamondes (s225181) \n" +
+                "Caspar Sonne (s225181) \n" +
+                "Oscar Wohlfarht (s225181) \n");
+        creditsSubScene.getPaneChildren().add(creditsText.getLabel());
 
-        startButton.setOnMouseClicked(event -> {
+        scoresSubscene = new LaserMazeSubScenes();
+        loadGameSubScene = new LaserMazeSubScenes();
+        helpSubScene = new LaserMazeSubScenes();
+        anchorPaneRoot.getChildren().addAll(creditsSubScene, scoresSubscene, loadGameSubScene, helpSubScene);
+    }
 
-            SceneLevelChoose sceneLevel = new SceneLevelChoose(primarystage);
+    public void showSubScene(LaserMazeSubScenes subScene) {
+        if (subSceneToHide != null) {
+            subSceneToHide.moveSubScene();
+        }
+        subScene.moveSubScene();
+        subSceneToHide = subScene;
+
+    }
+
+    private void addMenuButton(LaserGameButtons button) {
+        button.setLayoutX(MENU_BUTTOM_START_X);
+        button.setLayoutY(MENU_BUTTOM_START_Y + buttons.size() * 100);
+        buttons.add(button);
+        anchorPaneRoot.getChildren().add(button);
+    }
+
+    private void createButtons() {
+        createNewButton();
+        createLoadGame();
+        createScoresButton();
+        createHelpButton();
+        createCreditsButton();
+        createExitButton();
+
+    }
+
+    private void createHelpButton() {
+        LaserGameButtons helpButton = new LaserGameButtons("Help");
+        addMenuButton(helpButton);
+
+        helpButton.setOnAction(event -> {
+            showSubScene(helpSubScene);
+        });
+    }
+
+    private void createNewButton() {
+        LaserGameButtons newGameButton = new LaserGameButtons("New Game");
+        addMenuButton(newGameButton);
+
+        newGameButton.setOnMouseClicked(event -> {
+            SceneLevelChoose sceneLevel = new SceneLevelChoose(primarystage, new SceneLevelChooseController());
             primarystage.setScene(sceneLevel.getLevelScene());
         });
 
-        return startButton;
+    }
+
+    private void createLoadGame() {
+        LaserGameButtons loadGameButton = new LaserGameButtons("Load Game");
+        addMenuButton(loadGameButton);
+
+        loadGameButton.setOnMouseClicked(event -> {
+            showSubScene(loadGameSubScene);
+        });
 
     }
 
-    private Label createHeaderLabel() {
+    private void createExitButton() {
+        LaserGameButtons exitButton = new LaserGameButtons("Exit");
+        addMenuButton(exitButton);
+        exitButton.setOnMouseClicked(event -> {
+            primarystage.close();
+        });
+    }
+
+    private void createCreditsButton() {
+        LaserGameButtons creditsButton = new LaserGameButtons("Credits");
+        addMenuButton(creditsButton);
+
+        creditsButton.setOnAction(event -> {
+            showSubScene(creditsSubScene);
+        });
+
+    }
+
+    private void createScoresButton() {
+        LaserGameButtons scoresButton = new LaserGameButtons("Scores");
+        addMenuButton(scoresButton);
+
+        scoresButton.setOnAction(event -> {
+            showSubScene(scoresSubscene);
+        });
+    }
+
+
+    private void createHeaderLabel() {
         Label headerLabel = new Label("LASER GAME");
         headerLabel.getStyleClass().add("label-heading");
         headerLabel.getStylesheets().add(getClass().getResource("/HeaderLabel.css").toExternalForm());
         headerLabel.getStyleClass().add("label-header");
-        return headerLabel;
-    }
+        Effect effect = headerLabel.getEffect();
+        AnchorPane.setTopAnchor(headerLabel, 10.0);
+        AnchorPane.setLeftAnchor(headerLabel, 0.0);
+        AnchorPane.setRightAnchor(headerLabel, 0.0);
 
+        anchorPaneRoot.getChildren().add(headerLabel);
 
-    public Scene getStartScene() {
-        return startScene;
-    }
-
-    public void setStartScene(Scene startScene) {
-        this.startScene = startScene;
-    }
-
-    public void applyStyling() {
-        startScene.getStylesheets().add(getClass().getResource("/styling.css").toString());
     }
 
     public AnchorPane getAnchorPaneRoot() {
         return anchorPaneRoot;
-    }
-
-    public void setAnchorPaneRoot(AnchorPane anchorPaneRoot) {
-        this.anchorPaneRoot = anchorPaneRoot;
     }
 }
 
