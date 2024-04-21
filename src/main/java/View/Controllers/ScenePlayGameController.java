@@ -7,6 +7,8 @@ import Main.Level.PredefinedLevels;
 import Main.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import javafx.geometry.HPos;
+import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -41,7 +43,6 @@ public class ScenePlayGameController {
         return originalPiecesOnBoard;
     }
 
-    // Method to set the original pieces on the board
     public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
         this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
@@ -58,8 +59,12 @@ public class ScenePlayGameController {
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
                 });
-                imageView.setFitWidth(square.getWidth() * 0.9);
-                imageView.setFitHeight(square.getHeight() * 0.9);
+
+                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                GridPane.setHalignment(imageView, HPos.CENTER);
+                GridPane.setValignment(imageView, VPos.CENTER);
+
                 board.placePiece(dragPiece, finalRow, finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
@@ -108,8 +113,7 @@ public class ScenePlayGameController {
         laserGameBoard.getChildren().removeAll(imagesToRemove);
 
         for (Point position : positionsToRemove) {
-            Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
-            board.removePiece(position.y, position.x); // Adjusted row and column order
+            board.removePiece(position.y, position.x);
             // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
@@ -131,8 +135,8 @@ public class ScenePlayGameController {
     public void setBorderForRotatablePiece(ImageView imageView) {
         DropShadow borderEffect = new DropShadow();
         borderEffect.setColor(Color.BLUE);
-        borderEffect.setWidth(20);
-        borderEffect.setHeight(20);
+        borderEffect.setWidth(30);
+        borderEffect.setHeight(30);
         imageView.setEffect(borderEffect);
     }
 
@@ -142,9 +146,9 @@ public class ScenePlayGameController {
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.isRotatable()) {
-            board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
+            board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
-            System.out.println(board.getOrientationOf(piece));
+            // System.out.println(board.getOrientationOf(piece));
         }
     }
 
@@ -165,9 +169,6 @@ public class ScenePlayGameController {
                 imageView.setRotate(imageView.getRotate());
                 break;
         }
-
-
-
     }
 
 
