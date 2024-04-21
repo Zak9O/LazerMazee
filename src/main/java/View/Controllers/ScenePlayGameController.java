@@ -7,6 +7,8 @@ import Main.Level.PredefinedLevels;
 import Main.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
+import View.Views.ScenePlayGame;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
@@ -55,15 +57,14 @@ public class ScenePlayGameController {
             if (piece == null) {
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
-                setBorderForRotatablePiece(imageView);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
                 });
 
-                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                GridPane.setHalignment(imageView, HPos.CENTER);
-                GridPane.setValignment(imageView, VPos.CENTER);
+                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                 imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                 GridPane.setHalignment(imageView, HPos.CENTER);
+                 GridPane.setValignment(imageView, VPos.CENTER);
 
                 board.placePiece(dragPiece, finalRow, finalCol);
                 root.add(imageView, finalRow, finalCol);
@@ -74,13 +75,13 @@ public class ScenePlayGameController {
         event.consume();
     }
 
+
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
-
             imageView.setOnDragDone(event2 -> {
                 if (event2.getTransferMode() == TransferMode.MOVE) {
                     imageView.setImage(null);
@@ -131,19 +132,6 @@ public class ScenePlayGameController {
     }
 
 
-
-    public void setBorderForRotatablePiece(ImageView imageView) {
-        DropShadow borderEffect = new DropShadow();
-        borderEffect.setColor(Color.BLUE);
-        borderEffect.setWidth(30);
-        borderEffect.setHeight(30);
-        imageView.setEffect(borderEffect);
-    }
-
-    public boolean isThereAPieceAt(int row, int col) {
-        return board.getPiece(row, col) != null;
-    }
-
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.isRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
@@ -154,7 +142,6 @@ public class ScenePlayGameController {
 
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
-
         switch (board.getOrientationOf(piece)) {
             case LEFT:
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
@@ -172,7 +159,18 @@ public class ScenePlayGameController {
     }
 
 
+    public boolean isThereAPieceAt(int row, int col) {
+        return board.getPiece(row, col) != null;
+    }
 
+    public boolean isTargetMustBeHit(TargetAndMirror piece) {
+        boolean isTargetMustBeHit = piece.isTarget();
+        return isTargetMustBeHit;
+    }
+
+    public boolean isATargetAndMirrorPiece(Piece piece) {
+        return piece instanceof TargetAndMirror;
+    }
 
     public Board getBoard() {
         return board;

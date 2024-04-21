@@ -107,55 +107,51 @@ public class ScenePlayGame {
                     Piece piece = controller.getBoard().getPiece(row, col);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
-
                     controller.matchPictureWithPieceOrientation(imageView, piece);
 
                     if (piece.isRotatable()) {
-                        controller.setBorderForRotatablePiece(imageView);
+                        setBorderForRotatablePiece(imageView);
                         imageView.setOnMouseClicked(event -> {
                             controller.rotatePieceOnMouseClick(piece, imageView);
                         });
                     }
 
-                    if ( piece instanceof TargetAndMirror ) {
-                        boolean isTargetMustBeHit = ((TargetAndMirror) piece).isTarget();
+                    if (controller.isATargetAndMirrorPiece(piece)) {
+                        boolean isTargetMustBeHit = controller.isTargetMustBeHit((TargetAndMirror) piece);
                         if (isTargetMustBeHit){
-                            StackPane stackPane = new StackPane();
-                            Circle redDot = new Circle(10);
-                            Circle whiteDot = new Circle(5);
-                            redDot.setFill(Color.RED);
-                            whiteDot.setFill(Color.WHITE);
-                            stackPane.getChildren().addAll(imageView, redDot, whiteDot);
+                            StackPane stackPane = makeIndicatorForTargetAndMirrorPieces(imageView);
 
                             alignStackPane(stackPane);
-                            imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                            imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-
+                            fitImagesToSquares(square, imageView);
                             root.add(stackPane, row, col);
 
                         } else {
                             alignImageView(imageView);
-                            imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                            imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                            fitImagesToSquares(square, imageView);
                             root.add(imageView, row, col);
-                            GridPane.setHalignment(imageView, HPos.CENTER);
-                            GridPane.setValignment(imageView, VPos.CENTER);
                         }
 
                     } else {
                         alignImageView(imageView);
-                        imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                        imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                        fitImagesToSquares(square, imageView);
                         root.add(imageView, row, col);
-                        GridPane.setHalignment(imageView, HPos.CENTER);
-                        GridPane.setValignment(imageView, VPos.CENTER);
                     }
                 }
+                checkForDragAndDropFromInventory(row, col, square, root);
             }
         }
         return root;
     }
 
+    private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
+        StackPane stackPane = new StackPane();
+        Circle redDot = new Circle(10);
+        Circle whiteDot = new Circle(5);
+        redDot.setFill(Color.RED);
+        whiteDot.setFill(Color.WHITE);
+        stackPane.getChildren().addAll(imageView, redDot, whiteDot);
+        return stackPane;
+    }
 
     private void alignImageView(ImageView imageView) {
         GridPane.setHalignment(imageView, HPos.CENTER);
@@ -167,12 +163,18 @@ public class ScenePlayGame {
         GridPane.setValignment(stackPane, VPos.CENTER);
     }
 
-    private void fitImagesToSquares(Rectangle square) {
+    private void fitImagesToSquares(Rectangle square, ImageView imageView) {
         imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
         imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
     }
 
-
+    public void setBorderForRotatablePiece(ImageView imageView) {
+        DropShadow borderEffect = new DropShadow();
+        borderEffect.setColor(Color.BLUE);
+        borderEffect.setWidth(30);
+        borderEffect.setHeight(30);
+        imageView.setEffect(borderEffect);
+    }
 
     private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
@@ -187,14 +189,12 @@ public class ScenePlayGame {
         });
     }
 
-
     private static void styleOfSquares(Rectangle square) {
         square.setFill(Color.WHITE);
         square.setStroke(Color.LIGHTGRAY);
         square.setStrokeWidth(4);
         square.setEffect(new DropShadow(10, Color.BLACK));
     }
-
 
     private HBox topPane() {
         HBox hb = new HBox();
