@@ -1,10 +1,6 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
-
-import java.util.ArrayList;
-import java.util.List;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
@@ -16,23 +12,21 @@ public class BeamSplitter extends ReflectivePiece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        isHitByLaser = true;
-        
-        LaserShot laserShot2 = new LaserShot(laser.getCoordinates(), laser.getOrientation());
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
 
-        LaserShot reflectedLaser = Reflect(pieceOrientation, laserShot2);
+        Orientation reflectedOrientation = Reflect(pieceOrientation, laserOrientation);
 
-        return new LaserShot[]{laser, reflectedLaser};
+        return new Orientation[]{laserOrientation, reflectedOrientation};
     }
 
     @Override
-    protected LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
-        if (orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece==laser.getOrientation())
-            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
+    protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
+        Orientation orientation;
+        if (pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation)
+            orientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else {
-            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
+            orientation = Rotate90DegreesClockWise(laserOrientation);
         }
-        return laser;
+        return orientation;
     }
 }

@@ -1,7 +1,10 @@
 package View.Views;
 
+import Main.Campaign.Campaign;
 import Main.Pieces.*;
+import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
+import View.GameState;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -20,20 +23,20 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
 
-import java.util.List;
-
 public class ScenePlayGame {
     private final Stage primaryStage;
     private Scene scenePlayGame;
     private GridPane laserGameBoard;
     private final ScenePlayGameController controller;
+    private final GameState gameState;
     private ImageView imageView;
 
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller, GameState gameState) {
         this.primaryStage = primaryStage;
         this.controller = controller;
+        this.gameState = gameState;
         scenePlayGame = createScenePlayGame();
-
+        controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
         updateBoard();
     }
 
@@ -133,6 +136,9 @@ public class ScenePlayGame {
         return root;
     }
 
+
+
+
     private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
             controller.pieceDroppedOnSquare(event, row, col, square, root);
@@ -195,10 +201,12 @@ public class ScenePlayGame {
     }
 
     private Button createReturnButton() {
-        Button backButton = new Button("Return");
+        Button backButton = new Button("Back");
         backButton.setOnAction(event -> {
-            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
+            controller.resetBoard(laserGameBoard);
+            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
+            // gameState.resetCampaign();
         });
         HBox.setMargin(backButton, new Insets(20));
         return backButton;
@@ -220,7 +228,6 @@ public class ScenePlayGame {
             int finalI = i;
             imageView.setOnDragDetected(event -> {
                 controller.pieceMoveFromInventory(imageView, event, finalI);
-                inventory.getChildren().remove(imageView);
             });
 
             inventory.getChildren().add(imageView);
@@ -236,18 +243,30 @@ public class ScenePlayGame {
 
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
-            // ADD METHOD HERE TO RESET BOARD STATE
-            scenePlayGame.setRoot(createScenePlayGame().getRoot());
-            updateBoard();
-        });
-        VBox.setMargin(returnToInventory, new Insets(20));
+            controller.resetBoard(laserGameBoard);
 
+            HBox inventory = bottomPane();
+            BorderPane root = (BorderPane) scenePlayGame.getRoot();
+            root.setBottom(inventory);
+
+        });
+
+
+        VBox.setMargin(returnToInventory, new Insets(20));
 
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
 
         });
         VBox.setMargin(shootLaser, new Insets(20));
+
+        Campaign campaign = gameState.getCampaign();
+        if (campaign != null) {
+            int currentLives = campaign.getLives();
+            Label livesLabel = new Label("Lives: " + currentLives);
+            VBox.setMargin(livesLabel, new Insets(20));
+            actions.getChildren().add(livesLabel);
+        }
 
         actions.setAlignment(Pos.CENTER);
         actions.getChildren().addAll(returnToInventory, shootLaser);
@@ -258,7 +277,6 @@ public class ScenePlayGame {
         return actions;
     }
 
-
     public Scene getScenePlayGame() {
         return scenePlayGame;
     }
@@ -267,4 +285,3 @@ public class ScenePlayGame {
         this.scenePlayGame = scenePlayGame;
     }
 }
-

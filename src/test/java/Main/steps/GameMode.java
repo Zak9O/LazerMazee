@@ -1,6 +1,7 @@
 package Main.steps;
 
 import Main.*;
+import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.*;
@@ -21,7 +22,7 @@ public class GameMode {
 
     @When("{string} is selected with campaign{int}")
     public void isSelected(String mode, int campaign) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), campaign);
+        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
     }
 
     @Then("the first level of campaign{int} has been loaded into the game engine")
@@ -39,7 +40,7 @@ public class GameMode {
     }
 
     @Given("a game in {string} on level {int} of campaign{int}")
-    public void aGameInOnLevel(String mode, int level, int campaign) {
+    public void aGameInOnLevel(String mode, int level, Campaign campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
         gameEngine.setCampaign(campaign);
@@ -59,7 +60,7 @@ public class GameMode {
 
     @When("the solution is checked")
     public void theSolutionIsChecked() {
-        response = gameEngine.checkLevel(gameEngine.getGameMode());
+        response = gameEngine.checkLevel();
     }
 
     @Then("the level after level {int} has been loaded")
@@ -74,7 +75,7 @@ public class GameMode {
     }
 
     @Given("a game in {string} on the final level of campaign{int}")
-    public void aGameInOnTheFinalLevel(String mode, int campaign) {
+    public void aGameInOnTheFinalLevel(String mode, Campaign campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
         gameEngine.setCampaign(campaign);

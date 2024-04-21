@@ -1,6 +1,8 @@
 package Main.steps;
 
 import Main.*;
+import Main.Pieces.BeamSplitter;
+import Main.Verifier.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
 import io.cucumber.java.en.And;
@@ -9,13 +11,13 @@ import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import junit.framework.Assert;
 
-import static Main.LaserStatusCodeFactory.stringToLaserStatusCode;
+import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 
 public class ShootLaser {
 
     private Board configuration;
-    private GameEngine gameEngine;
-    private LaserStatusCode statusCode;
+    private VerificationResult result;
+    private int targetsToHit;
 
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
@@ -26,34 +28,29 @@ public class ShootLaser {
     public void aLaserPieceWithOrientationAndWithPositionXY(String str_orientation, int x, int y) {
         Orientation orientation = Orientation.valueOf(str_orientation);
         LaserPiece laserPiece = new LaserPiece();
-        configuration.placePiece(laserPiece,orientation, x, y);
+        configuration.placePiece(laserPiece, orientation, x, y);
     }
+
     @And("a TargetAndMirror with orientation = {string}, with position x = {int}, y = {int} and AmITarget = {string}")
     public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, int x, int y, String bool) {
         Orientation orientation = Orientation.valueOf(str_orientation);
         TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.parseBoolean(bool));
-        configuration.placePiece(targetAndMirror,orientation, x, y);
-
+        configuration.placePiece(targetAndMirror, orientation, x, y);
     }
 
-    @And("a GameEngine that knows the board")
-    public void aGameEngineThatKnowsTheBoard() {
-        gameEngine = new GameEngine();
-        gameEngine.setConfiguration(configuration);
-
+    @And("a level where {int} target must be hit")
+    public void aLevelWhereTargetMustBeHit(int targetsToHit) {
+        this.targetsToHit = targetsToHit;
     }
-
 
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
-        statusCode = gameEngine.isSolutionCorrect(null);
+        BoardVerifier boardVerifier = new BoardVerifier(configuration, targetsToHit);
+        result = boardVerifier.verifyConfiguration();
     }
-
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
-        Assert.assertEquals(stringToLaserStatusCode(arg0), statusCode);
-
+        Assert.assertEquals(stringToLaserStatusCode(arg0), result.statusCode);
     }
-
 }

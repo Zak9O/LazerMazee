@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 
 public abstract class ReflectivePiece extends Piece {
@@ -12,5 +11,5 @@ public abstract class ReflectivePiece extends Piece {
         super();
     }
 
-    protected abstract LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser);
+    protected abstract Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation);
 }

@@ -8,11 +8,13 @@ public class Campaign {
     private final List<Level> levels;
     private final int numberOfLevels;
     private int currentLevel = 1;
-    private int lives = 3;
+    private int lives = 5;
+    private final String campaignName;
 
-    public Campaign(List<Level> levels) {
+    public Campaign(List<Level> levels, String campaignName) {
         this.levels = levels;
         this.numberOfLevels = levels.size();
+        this.campaignName = campaignName;
     }
 
     public Level getLevel (int level) {
@@ -39,5 +41,12 @@ public class Campaign {
     }
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
+    }
+    public String getName() {
+        return campaignName;
+    }
+    @Override
+    public String toString() {
+        return campaignName;
     }
 }

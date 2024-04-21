@@ -5,15 +5,22 @@ import Main.GameEngine;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+
+import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ScenePlayGameController {
     private GameEngine gameEngine;
@@ -21,14 +28,22 @@ public class ScenePlayGameController {
     private Piece dragPiece;
     private Level level;
 
-    private Level levelReset;
+    private List<Piece> originalPiecesOnBoard;
 
 
-    public ScenePlayGameController(Level level, Level levelReset) {
-        this.levelReset = levelReset;
+    public ScenePlayGameController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
+    }
+
+    public List<Piece> getOriginalPiecesOnBoard() {
+        return originalPiecesOnBoard;
+    }
+
+    // Method to set the original pieces on the board
+    public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
+        this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
 
     public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, Rectangle square, GridPane root) {
@@ -50,20 +65,8 @@ public class ScenePlayGameController {
                 success = true;
             }
         }
-        if  ( event.isDropCompleted() ) {
-            gameEngine.getLevel().getInventory().remove(dragPiece);
-        }
         event.setDropCompleted(success);
         event.consume();
-    }
-
-    public void removePiece(int row, int col, GridPane root) {
-        for (Node node : root.getChildren()) {
-            if (node instanceof ImageView && GridPane.getRowIndex(node) == row && GridPane.getColumnIndex(node) == col) {
-                root.getChildren().remove(node);
-                break;
-            }
-        }
     }
 
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
@@ -72,8 +75,58 @@ public class ScenePlayGameController {
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
+
+            imageView.setOnDragDone(event2 -> {
+                if (event2.getTransferMode() == TransferMode.MOVE) {
+                    imageView.setImage(null);
+                }
+            });
         event.consume();
     }
+
+
+    public void resetBoard(GridPane laserGameBoard) {
+        List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
+        List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
+        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
+
+        List<Node> imagesToRemove = new ArrayList<>();
+        List<Point> positionsToRemove = new ArrayList<>();
+
+        for (Node node : laserGameBoard.getChildren()) {
+            if (node instanceof ImageView) {
+                int row = GridPane.getRowIndex(node);
+                int col = GridPane.getColumnIndex(node);
+                Piece piece = board.getPiece(col, row);
+                if (piecesFromInventory.contains(piece)) {
+                    positionsToRemove.add(new Point(col, row));
+                    imagesToRemove.add(node);
+                }
+            }
+        }
+
+        laserGameBoard.getChildren().removeAll(imagesToRemove);
+
+        for (Point position : positionsToRemove) {
+            Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
+            board.removePiece(position.y, position.x); // Adjusted row and column order
+            // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
+        }
+
+
+//        // TESTING
+//        // Print out the added pieces
+//        System.out.println("Added pieces:");
+//        for (Piece piece : piecesFromInventory) {
+//            System.out.println("Piece: " + piece);
+//        }
+//        System.out.println("Inventory after reset");
+//        System.out.println(gameEngine.getLevel().getInventory());
+//        System.out.println("Board after reset");
+//        System.out.println(board.getPiecesOnBoard());
+    }
+
+
 
     public void setBorderForRotatablePiece(ImageView imageView) {
         DropShadow borderEffect = new DropShadow();
@@ -95,23 +148,13 @@ public class ScenePlayGameController {
     }
 
 
+
+
     public Board getBoard() {
         return board;
     }
 
     public GameEngine getGameEngine() {
         return gameEngine;
-    }
-
-    public void resetBoardState() {
-        level = PredefinedLevels.createNewLevel(gameEngine.getLevelNumber());
-        board = level.getInitialBoard();
-    }
-
-    public void returnPiecesToInventory() {
-    }
-
-    public Level getLevelReset() {
-        return levelReset;
     }
 }
