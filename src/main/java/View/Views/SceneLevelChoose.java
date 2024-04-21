@@ -48,7 +48,7 @@ public class SceneLevelChoose {
         grid.add(modeButtons, 0, 1); // Add mode buttons below the header label
         grid.add(levelScrollPane, 0, 2); // Add the scroll pane below the mode buttons
 
-        return new Scene(grid, 300, 275);
+        return new Scene(grid, 800, 700);
     }
 
     private GridPane createGridPane() {
