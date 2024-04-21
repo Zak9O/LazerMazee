@@ -244,13 +244,11 @@ public class ScenePlayGame {
         returnToInventory.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
 
-            // Refresh the inventory display
             HBox inventory = bottomPane();
             BorderPane root = (BorderPane) scenePlayGame.getRoot();
             root.setBottom(inventory);
 
         });
-
 
 
         VBox.setMargin(returnToInventory, new Insets(20));

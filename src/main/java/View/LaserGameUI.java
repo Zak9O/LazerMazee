@@ -28,7 +28,8 @@ public class LaserGameUI extends Application {
             }
         });
 
-        scene.getStylesheets().add(style);
+        // insert styling later Mathias >:(
+        //scene.getStylesheets().add(style);
         primaryStage.setScene(scene);
         primaryStage.setResizable(false);
         primaryStage.setTitle("Laser Maze");

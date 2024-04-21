@@ -57,13 +57,10 @@ public class ScenePlayGameController {
                 setBorderForRotatablePiece(imageView);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
-                    System.out.println(getBoard().getOrientationOf(dragPiece));
                 });
                 imageView.setFitWidth(square.getWidth() * 0.9);
                 imageView.setFitHeight(square.getHeight() * 0.9);
                 board.placePiece(dragPiece, finalRow, finalCol);
-                System.out.println(dragPiece + "was PLACED");
-                System.out.println(dragPiece + "was placed at row "+finalRow +" col " + finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
             }
@@ -81,7 +78,7 @@ public class ScenePlayGameController {
 
             imageView.setOnDragDone(event2 -> {
                 if (event2.getTransferMode() == TransferMode.MOVE) {
-                    imageView.setImage(null); // Remove the image
+                    imageView.setImage(null);
                 }
             });
         event.consume();
@@ -93,7 +90,6 @@ public class ScenePlayGameController {
         List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
         piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
 
-        // Retrieve the images added to the board and their corresponding positions
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> positionsToRemove = new ArrayList<>();
 
@@ -101,35 +97,33 @@ public class ScenePlayGameController {
             if (node instanceof ImageView) {
                 int row = GridPane.getRowIndex(node);
                 int col = GridPane.getColumnIndex(node);
-                Piece piece = board.getPiece(col, row); // Adjusted row and column order
+                Piece piece = board.getPiece(col, row);
                 if (piecesFromInventory.contains(piece)) {
-                    positionsToRemove.add(new Point(col, row)); // Adjusted row and column order
+                    positionsToRemove.add(new Point(col, row));
                     imagesToRemove.add(node);
                 }
             }
         }
 
-        // Remove the images from the board
         laserGameBoard.getChildren().removeAll(imagesToRemove);
 
-        // Remove the pieces from the board
         for (Point position : positionsToRemove) {
             Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
             board.removePiece(position.y, position.x); // Adjusted row and column order
-            System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
+            // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
 
-        // TESTING
-        // Print out the added pieces
-        System.out.println("Added pieces:");
-        for (Piece piece : piecesFromInventory) {
-            System.out.println("Piece: " + piece);
-        }
-        System.out.println("Inventory after reset");
-        System.out.println(gameEngine.getLevel().getInventory());
-        System.out.println("Board after reset");
-        System.out.println(board.getPiecesOnBoard());
+//        // TESTING
+//        // Print out the added pieces
+//        System.out.println("Added pieces:");
+//        for (Piece piece : piecesFromInventory) {
+//            System.out.println("Piece: " + piece);
+//        }
+//        System.out.println("Inventory after reset");
+//        System.out.println(gameEngine.getLevel().getInventory());
+//        System.out.println("Board after reset");
+//        System.out.println(board.getPiecesOnBoard());
     }
 
 
