@@ -48,10 +48,6 @@ public class Level {
         inventory.add(piece);
     }
 
-    public void removePieceFromInventory(Piece piece) {
-        inventory.remove(piece);
-    }
-
     public int getTargetsToHit() {
         return targetsToHit;
     }

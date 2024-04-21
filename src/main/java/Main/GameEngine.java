@@ -5,11 +5,7 @@ import Main.Campaign.PredefinedCampaigns;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
-
-import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
@@ -100,11 +96,6 @@ public class GameEngine {
 
     public Campaign getCampaign() {
         return this.campaign;
-    }
-
-
-    public Board getConfiguration() {
-        return configuration;
     }
 
     public int getLevelNumber() {
