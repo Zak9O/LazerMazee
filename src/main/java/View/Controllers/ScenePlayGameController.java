@@ -109,7 +109,7 @@ public class ScenePlayGameController {
 
         for (Point position : positionsToRemove) {
             Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
-            board.removePiece(position.y, position.x); // Adjusted row and column order
+            board.removePieceAt(position.y, position.x); // Adjusted row and column order
             // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
