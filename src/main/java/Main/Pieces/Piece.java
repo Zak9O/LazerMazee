@@ -27,11 +27,4 @@ public abstract class Piece {
         return isRotatable;
     }
 
-    public void setRotatable(boolean rotatable) {
-        isRotatable = rotatable;
-    }
-
-    public void setMovable(boolean movable) {
-        isMovable = movable;
-    }
 }

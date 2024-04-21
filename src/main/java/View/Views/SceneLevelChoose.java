@@ -9,6 +9,7 @@ import Main.Level.PredefinedLevels;
 
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
+import View.GameState;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -30,10 +31,12 @@ public class SceneLevelChoose {
     private Stage primaryStage;
     private Scene levelScene;
     private final SceneLevelChooseController controller;
+    private final GameState gameState;
 
     public SceneLevelChoose(Stage primaryStage, SceneLevelChooseController controller) {
         this.controller = controller;
         this.primaryStage = primaryStage;
+        this.gameState = new GameState();
         levelScene = createLevelScene();
     }
 
@@ -84,7 +87,7 @@ public class SceneLevelChoose {
         Button levelButton = new Button("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(level));
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(level), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -108,7 +111,7 @@ public class SceneLevelChoose {
             Difficulty selectedDifficulty = difficultyComboBox.getValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
             Level randomLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(randomLevel));
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(randomLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
 
@@ -119,9 +122,11 @@ public class SceneLevelChoose {
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getValue();
+            GameState gameState = new GameState();
+            gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
             Level firstCampaignLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(firstCampaignLevel));
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(firstCampaignLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
 
@@ -145,7 +150,3 @@ public class SceneLevelChoose {
         this.primaryStage = primaryStage;
     }
 }
-
-
-
-
