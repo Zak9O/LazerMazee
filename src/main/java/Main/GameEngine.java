@@ -6,6 +6,10 @@ import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
+import View.GameState;
+
+import java.awt.*;
 import java.util.List;
 
 public class GameEngine {
@@ -16,6 +20,7 @@ public class GameEngine {
     private GameModes gameMode;
     private int targetsHit = 0;
     private Campaign campaign;
+    private GameState gameState;
 
     public GameModeStatusCode checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
@@ -80,9 +85,20 @@ public class GameEngine {
         this.level = this.campaign.getLevel(1);
     }
 
+    public GameModes getGameMode() {
+        return this.gameMode;
+    }
+
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.setGameMode(gameMode);
         this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
+    }
+
+    public void switchGameMode(GameModes newGameMode) {
+        if (newGameMode != GameModes.CampaignMode) {
+            gameState.resetCampaign();
+        }
+        this.gameMode = newGameMode;
     }
 
 
@@ -90,8 +106,8 @@ public class GameEngine {
         this.level = this.campaign.nextLevel();
     }
 
-    public void setCampaign(int campaign) {
-        this.campaign = PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1);
+    public Campaign setCampaign(Campaign campaign) {
+        return this.campaign;
     }
 
     public Campaign getCampaign() {
