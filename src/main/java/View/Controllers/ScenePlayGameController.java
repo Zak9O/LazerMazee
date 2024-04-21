@@ -2,6 +2,7 @@ package View.Controllers;
 
 import Main.Board;
 import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Orientation;
@@ -11,6 +12,7 @@ import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGame;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
+import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -39,6 +41,7 @@ public class ScenePlayGameController {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
+        gameEngine.setConfiguration(board);
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -114,7 +117,7 @@ public class ScenePlayGameController {
         laserGameBoard.getChildren().removeAll(imagesToRemove);
 
         for (Point position : positionsToRemove) {
-            board.removePieceAt(position.y, position.x);
+            board.removePieceAt(position.y, position.x); // Adjusted row and column order
             // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
@@ -129,6 +132,12 @@ public class ScenePlayGameController {
 //        System.out.println(gameEngine.getLevel().getInventory());
 //        System.out.println("Board after reset");
 //        System.out.println(board.getPiecesOnBoard());
+    }
+
+    public void shootLaser(ActionEvent event) {
+        GameModeResult result = gameEngine.checkLevel();
+        System.out.println(board);
+        System.out.println(result.laser);
     }
 
 
