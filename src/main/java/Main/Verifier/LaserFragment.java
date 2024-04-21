@@ -32,6 +32,7 @@ public class LaserFragment {
         builder.append(drawnAtTimeStep);
         builder.append(" with trace: ");
         for (int i = 0; i < trace.size(); i += 2) {
+            builder.append("\n");
             builder.append("(");
             builder.append(trace.get(i));
             builder.append(", ");

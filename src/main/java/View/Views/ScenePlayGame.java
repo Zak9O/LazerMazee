@@ -2,6 +2,8 @@ package View.Views;
 
 import Main.Campaign.Campaign;
 import Main.Pieces.*;
+import Main.Verifier.Laser;
+import Main.Verifier.LaserFragment;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
 import View.GameState;
@@ -18,11 +20,14 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
+
+import java.util.List;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
@@ -48,7 +53,7 @@ public class ScenePlayGame {
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
-        laserGameBoard = createCenterPane();
+        laserGameBoard = createCenterPane1();
         HBox cards = bottomPane();
         HBox info = topPane();
         VBox actions = rightPane();
@@ -89,33 +94,27 @@ public class ScenePlayGame {
         }
     }
 
-    public GridPane createCenterPane() {
+    public GridPane createCenterPane1() {
         GridPane root = new GridPane();
         final int size = 5;
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
+                int adjustedCol = 4 - col;
                 Rectangle square = new Rectangle();
                 styleOfSquares(square);
                 root.add(square, row, col);
-                squares[row][4 - col] = square;
+                squares[row][col] = square;
 
-                checkForDragAndDropFromInventory(row, col, square, root);
+                checkForDragAndDropFromInventory(row, 4-col, square, root);
 
-                if (controller.isThereAPieceAt(row, 4-col)) {
-                    Piece piece = controller.getBoard().getPiece(row, 4-col);
+                if (controller.isThereAPieceAt(row, adjustedCol)) {
+                    Piece piece = controller.getBoard().getPiece(row, adjustedCol);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
-                    controller.matchPictureWithPieceOrientation(imageView, piece);
-                    // check for the pieces on the board
-                    System.out.println(controller.getBoard().getPiecesOnBoard());
-                    // get the location of those pieces
-                    System.out.println(controller.getBoard().positionOfPiece(piece));
 
-                    imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                    imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                    System.out.println(controller.getBoard().getOrientationOf(piece));
+                    controller.matchPictureWithPieceOrientation(imageView, piece);
 
                     if (piece.isRotatable()) {
                         setBorderForRotatablePiece(imageView);
@@ -128,7 +127,6 @@ public class ScenePlayGame {
                         boolean isTargetMustBeHit = controller.isTargetMustBeHit((TargetAndMirror) piece);
                         if (isTargetMustBeHit){
                             StackPane stackPane = makeIndicatorForTargetAndMirrorPieces(imageView);
-
                             alignStackPane(stackPane);
                             fitImagesToSquares(square, imageView);
                             root.add(stackPane, row, col);
@@ -145,11 +143,12 @@ public class ScenePlayGame {
                         root.add(imageView, row, col);
                     }
                 }
-                checkForDragAndDropFromInventory(row, col, square, root);
             }
         }
         return root;
     }
+
+
 
     private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
         StackPane stackPane = new StackPane();
@@ -186,7 +185,7 @@ public class ScenePlayGame {
 
     private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
-            controller.pieceDroppedOnSquare(event, row, col, square, root);
+            controller.pieceDroppedOnSquare(event, row, 4-col, square, root);
         });
 
         square.setOnDragOver(event -> {
@@ -295,21 +294,46 @@ public class ScenePlayGame {
     private VBox rightPane() {
         VBox actions = new VBox();
 
+        Button returnToInventory = returnPiecesToInventory();
+        VBox.setMargin(returnToInventory, new Insets(20));
+
+        Button shootLaser = getShootLaser();
+
+        currentLivesIfCampaignMode(actions);
+
+        actions.setAlignment(Pos.CENTER);
+        actions.getChildren().addAll(returnToInventory, shootLaser);
+
+        BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
+
+        return actions;
+    }
+
+    private Button getShootLaser() {
+        Button shootLaser = new Button("Shoot laser!");
+        shootLaser.setOnAction(controller::shootLaser);
+        shootLaser.setOnAction(event -> {
+            shootLaser.setOnAction(controller::shootLaser);
+            drawRedDots();
+        });
+
+
+        VBox.setMargin(shootLaser, new Insets(20));
+        return shootLaser;
+    }
+
+    private Button returnPiecesToInventory() {
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
-
             HBox inventory = bottomPane();
             BorderPane root = (BorderPane) scenePlayGame.getRoot();
             root.setBottom(inventory);
-
         });
-        VBox.setMargin(returnToInventory, new Insets(20));
+        return returnToInventory;
+    }
 
-        Button shootLaser = new Button("Shoot laser!");
-        shootLaser.setOnAction(controller::shootLaser);
-        VBox.setMargin(shootLaser, new Insets(20));
-
+    private void currentLivesIfCampaignMode(VBox actions) {
         Campaign campaign = gameState.getCampaign();
         if (campaign != null) {
             int currentLives = campaign.getLives();
@@ -317,15 +341,28 @@ public class ScenePlayGame {
             VBox.setMargin(livesLabel, new Insets(20));
             actions.getChildren().add(livesLabel);
         }
-
-        actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser);
-
-        BorderPane.setAlignment(actions, Pos.CENTER_RIGHT);
-        BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
-
-        return actions;
     }
+
+
+    private void drawRedDots() {
+        // Define the coordinates for the red dots
+        int[][] dotCoordinates = {
+                {2, 2}, // First dot
+                {1, 2}, // Second dot
+                {3, 3}  // Third dot (example)
+        };
+
+        // Loop through the dotCoordinates array and draw red dots at each specified position
+        for (int[] coordinates : dotCoordinates) {
+            Circle redDot = new Circle(5);
+            redDot.setFill(Color.RED); // Set the fill color to red
+            GridPane.setColumnIndex(redDot, coordinates[0]); // Set the column index
+            GridPane.setRowIndex(redDot, coordinates[1]);    // Set the row index
+            laserGameBoard.getChildren().add(redDot);  // Add the red dot to the grid pane
+        }
+    }
+
+
 
     public Scene getScenePlayGame() {
         return scenePlayGame;
