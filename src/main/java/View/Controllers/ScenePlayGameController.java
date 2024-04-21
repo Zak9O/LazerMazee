@@ -114,7 +114,7 @@ public class ScenePlayGameController {
         laserGameBoard.getChildren().removeAll(imagesToRemove);
 
         for (Point position : positionsToRemove) {
-            board.removePiece(position.y, position.x);
+            board.removePieceAt(position.y, position.x);
             // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
