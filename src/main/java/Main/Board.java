@@ -1,21 +1,20 @@
 package Main;
 
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 
-import javax.net.ssl.ExtendedSSLSession;
 import java.awt.*;
-import java.sql.Array;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 public class Board {
 
-    private final PieceOnBoard[][] board;
+    private final List<PieceOnBoard> board = new ArrayList<>();
+    private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
 
     public boolean isOutOfBounds(int x, int y) {
-        return x < 0 || x >= board[0].length || y < 0 || y >= board.length;
+        return x < 0 || x >= size || y < 0 || y >= size;
     }
 
     public boolean isOutOfBounds(Point point) {
@@ -31,19 +30,8 @@ public class Board {
     }
 
     public List<Piece> getPiecesOnBoard() {
-        List<Piece> pieces = new ArrayList<>();
-        for (int y = 0; y < board.length; y++) {
-            for (int x = 0; x < board[y].length; x++) {
-                Piece piece = getPiece(x, y);
-                if (piece != null) pieces.add(piece);
-            }
-        }
-        return pieces;
-    }
 
-    public Board() {
-        int size = 5;
-        board = new PieceOnBoard[size][size];
+        return board.stream().map(pieceOnBoard -> pieceOnBoard.piece).collect(Collectors.toList());
     }
 
     public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
@@ -61,7 +49,8 @@ public class Board {
             removePieceAt(point);
         }
 
-        board[y][x] = new PieceOnBoard(piece, orientation);
+        PieceOnBoard pieceOnBoard = new PieceOnBoard(x, y, piece, orientation);
+        board.add(pieceOnBoard);
         return MoveStatusCode.OK;
     }
 
@@ -82,34 +71,25 @@ public class Board {
     }
 
     public Point positionOfPiece(Piece piece) {
-        for (int y = 0; y < board.length; y++) {
-            for (int x = 0; x < board[y].length; x++) {
-                PieceOnBoard pieceOnBoard = board[y][x];
-                if (pieceOnBoard == null) continue;
-                if (pieceOnBoard.piece == piece) {
-                    return new Point(x, y);
-                }
-            }
+        for (PieceOnBoard pieceOnBoard : board) {
+            if (pieceOnBoard.piece == piece) return pieceOnBoard.getPosition();
         }
         return null;
     }
 
     public Piece findFirstPiece(Class<? extends Piece> pieceType) {
-        for (int y = 0; y < board.length; y++) {
-            for (int x = 0; x < board[y].length; x++) {
-                Piece piece = getPiece(x, y);
-                if (piece != null && piece.getClass() == pieceType) return piece;
-            }
+        for (PieceOnBoard pieceOnBoard : board) {
+            if (pieceOnBoard.piece.getClass() == pieceType) return pieceOnBoard.piece;
         }
         return null;
     }
 
     private void removePieceAt(Point point) {
-        board[point.y][point.x] = null;
+        board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
     }
 
-    public void removePiece(int row, int col) {
-        board[row][col] = null;
+    public void removePieceAt(int x, int y) {
+        removePieceAt(new Point(x, y));
     }
 
     public Piece getPiece(int x, int y) {
@@ -123,7 +103,10 @@ public class Board {
     }
 
     private PieceOnBoard getPieceOnBoard(int x, int y) {
-        return board[y][x];
+        for (PieceOnBoard pieceOnBoard : board) {
+            if (pieceOnBoard.x == x && pieceOnBoard.y == y) return pieceOnBoard;
+        }
+        return null;
     }
 
     private PieceOnBoard getPieceOnBoard(Point point) {
@@ -135,16 +118,76 @@ public class Board {
         return getPieceOnBoard(point).orientation;
     }
 
+    @Override
+    public String toString() {
+        return arrayString();
+    }
+
+//    private String notarray() {
+//        StringBuilder sb = new StringBuilder();
+//        sb.append("Board:\n");
+//        for (int y = 0; y < board.length; y++) {
+//            for (int x = 0; x < board[y].length; x++) {
+//                PieceOnBoard pieceOnBoard = board[y][x];
+//                if (pieceOnBoard == null) continue;
+//                sb.append(pieceOnBoard.piece.getClass().getSimpleName());
+//                sb.append(" ");
+//                sb.append("(").append(x).append(", ").append(y).append(")");
+//                sb.append(" ");
+//                sb.append(pieceOnBoard.orientation);
+//                sb.append("\n");
+//            }
+//        }
+//        return sb.toString();
+//    }
+
+    private String arrayString() {
+        PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
+        for (PieceOnBoard pieceOnBoard : board) {
+            boardArray[4-pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
+        }
+        
+        StringBuilder sb = new StringBuilder();
+        sb.append("Board:\n");
+        for (int y = 0; y < size; y++) {
+            sb.append(4-y).append(" ");
+            for (int x = 0; x < size; x++) {
+                PieceOnBoard pieceOnBoard = boardArray[y][x];
+                sb.append(pieceOnBoard == null ? " " : pieceOnBoard.piece.getClass().getSimpleName().charAt(0));
+                sb.append(" ");
+            }
+            sb.append("\n");
+        }
+        sb.append("  0 1 2 3 4\n");
+        return sb.toString();
+    }
+
     private static class PieceOnBoard {
 
-        private Piece piece;
+        Piece piece;
         private Orientation orientation;
 
-        public PieceOnBoard(Piece piece, Orientation orientation) {
+        private int x;
+        private int y;
+
+        public Point getPosition() {
+            return new Point(x, y);
+        }
+
+        @Override
+        public String toString() {
+            return
+                    "PieceOnBoard: " + piece.getClass();
+        }
+
+        public PieceOnBoard(int x, int y, Piece piece, Orientation orientation) {
+            this.x = x;
+            this.y = y;
             this.piece = piece;
             this.orientation = orientation;
         }
-
     }
+
+
 }
 
