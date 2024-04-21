@@ -34,8 +34,8 @@ public class PredefinedLevels {
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(1, EASY);
 
-        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 1);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
+        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 3);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 1);
 
         builder.addPieceToInventory(DoubleMirror.class);
 

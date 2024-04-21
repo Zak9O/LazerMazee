@@ -2,11 +2,13 @@ package View.Controllers;
 
 import Main.Board;
 import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -35,6 +37,7 @@ public class ScenePlayGameController {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
+        gameEngine.setConfiguration(board);
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -124,6 +127,12 @@ public class ScenePlayGameController {
 //        System.out.println(gameEngine.getLevel().getInventory());
 //        System.out.println("Board after reset");
 //        System.out.println(board.getPiecesOnBoard());
+    }
+    
+    public void shootLaser(ActionEvent event) {
+        GameModeResult result = gameEngine.checkLevel();
+        System.out.println(board);
+        System.out.println(result.laser);
     }
 
 

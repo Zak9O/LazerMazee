@@ -110,18 +110,18 @@ public class ScenePlayGame {
                 Rectangle square = new Rectangle();
                 styleOfSquares(square);
                 root.add(square, row, col);
-                squares[row][col] = square;
+                squares[row][4 - col] = square;
 
                 checkForDragAndDropFromInventory(row, col, square, root);
 
-                if (controller.isThereAPieceAt(row, col)) {
-                    Piece piece = controller.getBoard().getPiece(row, col);
+                if (controller.isThereAPieceAt(row, 4-col)) {
+                    Piece piece = controller.getBoard().getPiece(row, 4-col);
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
 
                     controller.matchPictureWithPieceOrientation(imageView, piece);
                     // check for the pieces on the board
-                    // System.out.println(controller.getBoard().getPiecesOnBoard());
+                    System.out.println(controller.getBoard().getPiecesOnBoard());
                     // get the location of those pieces
                     System.out.println(controller.getBoard().positionOfPiece(piece));
 
@@ -142,6 +142,7 @@ public class ScenePlayGame {
                 }
             }
         }
+        
         return root;
     }
 
@@ -261,9 +262,7 @@ public class ScenePlayGame {
         VBox.setMargin(returnToInventory, new Insets(20));
 
         Button shootLaser = new Button("Shoot laser!");
-        shootLaser.setOnAction(event -> {
-
-        });
+        shootLaser.setOnAction(controller::shootLaser);
         VBox.setMargin(shootLaser, new Insets(20));
 
         Campaign campaign = gameState.getCampaign();
