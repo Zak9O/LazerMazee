@@ -1,8 +1,10 @@
 package View.Views;
 
+import Main.Campaign.Campaign;
 import Main.Pieces.*;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
+import View.GameState;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -21,20 +23,18 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
 
-import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
-
 public class ScenePlayGame {
     private final Stage primaryStage;
     private Scene scenePlayGame;
     private GridPane laserGameBoard;
     private final ScenePlayGameController controller;
+    private final GameState gameState;
     private ImageView imageView;
 
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller, GameState gameState) {
         this.primaryStage = primaryStage;
         this.controller = controller;
+        this.gameState = gameState;
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
         updateBoard();
@@ -201,11 +201,12 @@ public class ScenePlayGame {
     }
 
     private Button createReturnButton() {
-        Button backButton = new Button("Return");
+        Button backButton = new Button("Back");
         backButton.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
             SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
+            // gameState.resetCampaign();
         });
         HBox.setMargin(backButton, new Insets(20));
         return backButton;
@@ -259,6 +260,14 @@ public class ScenePlayGame {
         });
         VBox.setMargin(shootLaser, new Insets(20));
 
+        Campaign campaign = gameState.getCampaign();
+        if (campaign != null) {
+            int currentLives = campaign.getLives();
+            Label livesLabel = new Label("Lives: " + currentLives);
+            VBox.setMargin(livesLabel, new Insets(20));
+            actions.getChildren().add(livesLabel);
+        }
+
         actions.setAlignment(Pos.CENTER);
         actions.getChildren().addAll(returnToInventory, shootLaser);
 
@@ -268,9 +277,6 @@ public class ScenePlayGame {
         return actions;
     }
 
-
-
-
     public Scene getScenePlayGame() {
         return scenePlayGame;
     }
@@ -279,4 +285,3 @@ public class ScenePlayGame {
         this.scenePlayGame = scenePlayGame;
     }
 }
-
