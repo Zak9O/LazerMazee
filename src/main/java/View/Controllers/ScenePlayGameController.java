@@ -109,7 +109,7 @@ public class ScenePlayGameController {
 
         for (Point position : positionsToRemove) {
             Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
-            board.removePiece(position.y, position.x); // Adjusted row and column order
+            board.removePieceAt(position.y, position.x); // Adjusted row and column order
             // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
         }
 
@@ -144,7 +144,30 @@ public class ScenePlayGameController {
         if (piece != null && piece.isRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
+            System.out.println(board.getOrientationOf(piece));
         }
+    }
+
+
+    public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
+
+        switch (board.getOrientationOf(piece)) {
+            case LEFT:
+                imageView.setRotate((imageView.getRotate() + 90) % 360);
+                break;
+            case UP:
+                imageView.setRotate((imageView.getRotate() + 180) % 360);
+                break;
+            case RIGHT:
+                imageView.setRotate((imageView.getRotate() - 90) % 360);
+                break;
+            default:
+                imageView.setRotate(imageView.getRotate());
+                break;
+        }
+
+
+
     }
 
 

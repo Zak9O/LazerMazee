@@ -41,14 +41,16 @@ public class ScenePlayGame {
     }
 
     private Scene createScenePlayGame() {
-        if (scenePlayGame != null) {
-            BorderPane root = (BorderPane) scenePlayGame.getRoot();
-            root.getChildren().clear();
-        } else {
-            scenePlayGame = new Scene(new BorderPane(), 800, 700);
-            primaryStage.setScene(scenePlayGame);
-        }
+//        if (scenePlayGame != null) {
+//            BorderPane root = (BorderPane) scenePlayGame.getRoot();
+//            root.getChildren().clear();
+//        } else {
+//            scenePlayGame = new Scene(new BorderPane(), 800, 700);
+//            primaryStage.setScene(scenePlayGame);
+//        }
 
+        scenePlayGame = new Scene(new BorderPane(), 800, 700);
+        primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
         laserGameBoard = createCenterPane();
@@ -117,8 +119,15 @@ public class ScenePlayGame {
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
 
+                    controller.matchPictureWithPieceOrientation(imageView, piece);
+                    // check for the pieces on the board
+                    // System.out.println(controller.getBoard().getPiecesOnBoard());
+                    // get the location of those pieces
+                    System.out.println(controller.getBoard().positionOfPiece(piece));
+
                     imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
                     imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                    System.out.println(controller.getBoard().getOrientationOf(piece));
 
                     if (piece.isRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
@@ -135,8 +144,6 @@ public class ScenePlayGame {
         }
         return root;
     }
-
-
 
 
     private void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
@@ -211,7 +218,6 @@ public class ScenePlayGame {
         HBox.setMargin(backButton, new Insets(20));
         return backButton;
     }
-
 
     private HBox bottomPane() {
         HBox inventory = new HBox();
