@@ -27,13 +27,11 @@ public class ScenePlayGameController {
     private Board board;
     private Piece dragPiece;
     private Level level;
-    private Level levelReset;
 
     private List<Piece> originalPiecesOnBoard;
 
 
-    public ScenePlayGameController(Level level, Level levelReset) {
-        this.levelReset = levelReset;
+    public ScenePlayGameController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();

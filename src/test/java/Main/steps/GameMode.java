@@ -21,7 +21,7 @@ public class GameMode {
 
     @When("{string} is selected with campaign{int}")
     public void isSelected(String mode, int campaign) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), campaign);
+        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
     }
 
     @Then("the first level of campaign{int} has been loaded into the game engine")
@@ -59,7 +59,7 @@ public class GameMode {
 
     @When("the solution is checked")
     public void theSolutionIsChecked() {
-        response = gameEngine.checkLevel(gameEngine.getGameMode());
+        response = gameEngine.checkLevel();
     }
 
     @Then("the level after level {int} has been loaded")

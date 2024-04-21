@@ -1,10 +1,6 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class CellBlocker extends NotATokenPiece {
 
@@ -13,8 +9,7 @@ public class CellBlocker extends NotATokenPiece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        isHitByLaser = true;
-        return new LaserShot[] {laser};
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[]{laserOrientation};
     }
 }

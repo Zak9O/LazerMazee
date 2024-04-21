@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Pieces.*;
+import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
@@ -203,7 +204,7 @@ public class ScenePlayGame {
         Button backButton = new Button("Return");
         backButton.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
-            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage);
+            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
         });
         HBox.setMargin(backButton, new Insets(20));

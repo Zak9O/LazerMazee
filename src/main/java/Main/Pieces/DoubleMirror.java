@@ -1,6 +1,5 @@
 package Main.Pieces;
 
-import Main.LaserShot;
 import Main.Orientation;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
@@ -13,22 +12,21 @@ public class DoubleMirror extends ReflectivePiece {
     }
 
     @Override
-    public LaserShot[] hitByLaser(Orientation pieceOrientation, LaserShot laser) {
-        isHitByLaser = true;
-        LaserShot reflectedLaserShot = Reflect(pieceOrientation, laser);
-        return new LaserShot[]{reflectedLaserShot};
+    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
     }
 
     @Override
-    public LaserShot Reflect(Orientation orientationOfTheHitPiece, LaserShot laser) {
+    protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
+        boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation;
 
-        boolean shouldReflectAntiClockwise = orientationOfTheHitPiece.isOppositeTo(laser.getOrientation()) | orientationOfTheHitPiece == laser.getOrientation();
+        Orientation reflectedOrientation;
 
         if (shouldReflectAntiClockwise)
-            laser.setOrientation(Rotate90DegreesAntiClockWise(laser.getOrientation()));
+            reflectedOrientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else
-            laser.setOrientation(Rotate90DegreesClockWise(laser.getOrientation()));
-       
-        return laser;
+            reflectedOrientation = Rotate90DegreesClockWise(laserOrientation);
+
+        return reflectedOrientation;
     }
 }

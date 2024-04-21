@@ -348,7 +348,7 @@ public class PredefinedLevels {
 
         return level;
     }
-
+    
     public static Level createNewLevel(int levelNumber) {
         switch (levelNumber) {
             default:
@@ -385,5 +385,4 @@ public class PredefinedLevels {
                 return createLevel15();
         }
     }
-
 }

@@ -17,6 +17,7 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And the game engines configuration is a valid solution to this level
     When the solution is checked
     Then the level after level 1 has been loaded
+    And a state of "CampaignLevelSolved" has been raised
 
   Scenario: Finishing the final level in campaign mode
     Given a game in "CampaignMode" on the final level of campaign1
@@ -37,6 +38,7 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     When the solution is checked
     Then the current level has been reloaded into the game engine
     And the game engines number of lives has been decreased by 1
+    And a state of "CampaignLevelFailed" has been raised
 
   Scenario: Failing a level with one life left in campaign mode
     Given a game in "CampaignMode" on level 1 of campaign1

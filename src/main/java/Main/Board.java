@@ -22,6 +22,14 @@ public class Board {
         return isOutOfBounds(point.x, point.y);
     }
 
+    public boolean isOccupied(int x, int y) {
+        return getPieceOnBoard(x, y) != null;
+    }
+
+    public boolean isOccupied(Point point) {
+        return isOccupied(point.x, point.y);
+    }
+
     public List<Piece> getPiecesOnBoard() {
         List<Piece> pieces = new ArrayList<>();
         for (int y = 0; y < board.length; y++) {
