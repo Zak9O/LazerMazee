@@ -6,7 +6,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 
 public class SceneStartPane extends AnchorPane {
 
@@ -24,7 +29,7 @@ public class SceneStartPane extends AnchorPane {
 
     public AnchorPane createStartScenePane() {
         AnchorPane anchorPaneRoot = new AnchorPane();
-        Label headerLabel = createHeaderLabel(); // Create the header label
+        Label headerLabel = createHeaderLabel();// Create the header label
         AnchorPane.setTopAnchor(headerLabel, 20.0);
         AnchorPane.setLeftAnchor(headerLabel, 0.0);
         AnchorPane.setRightAnchor(headerLabel, 0.0);
@@ -78,6 +83,8 @@ public class SceneStartPane extends AnchorPane {
     private Label createHeaderLabel() {
         Label headerLabel = new Label("LASER GAME");
         headerLabel.getStyleClass().add("label-heading");
+        headerLabel.getStylesheets().add(getClass().getResource("/HeaderLabel.css").toExternalForm());
+        headerLabel.getStyleClass().add("label-header");
         return headerLabel;
     }
 
