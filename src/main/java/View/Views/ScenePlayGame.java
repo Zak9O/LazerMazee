@@ -17,6 +17,7 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
@@ -30,6 +31,8 @@ public class ScenePlayGame {
     private final ScenePlayGameController controller;
     private final GameState gameState;
     private ImageView imageView;
+    private int width = 700;
+    private int height = 700;
 
     public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller, GameState gameState) {
         this.primaryStage = primaryStage;
@@ -41,14 +44,8 @@ public class ScenePlayGame {
     }
 
     private Scene createScenePlayGame() {
-        if (scenePlayGame != null) {
-            BorderPane root = (BorderPane) scenePlayGame.getRoot();
-            root.getChildren().clear();
-        } else {
-            scenePlayGame = new Scene(new BorderPane(), 800, 700);
-            primaryStage.setScene(scenePlayGame);
-        }
-
+        scenePlayGame = new Scene(new BorderPane(), width, height);
+        primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
         laserGameBoard = createCenterPane();
@@ -62,23 +59,17 @@ public class ScenePlayGame {
         root.setRight(actions);
 
         configureSizeOfWindow();
-        applyCSSStyling(cards);
 
         primaryStage.show();
 
         return scenePlayGame;
     }
 
-    private void applyCSSStyling(HBox cards) {
-        laserGameBoard.setStyle("-fx-background-color: #333;");
-        cards.setStyle("-fx-spacing: 10;");
-    }
-
     private void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
         laserGameBoard.setMaxWidth(400);
-        primaryStage.setMinWidth(800);
-        primaryStage.setMinHeight(800);
+        primaryStage.setMinWidth(width);
+        primaryStage.setMinHeight(height);
     }
 
     private void updateBoard() {
@@ -117,8 +108,7 @@ public class ScenePlayGame {
                     Image image = classToPNGPiecesFactory.pieceClassToPNG(piece.getClass());
                     ImageView imageView = new ImageView(image);
 
-                    imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                    imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                    controller.matchPictureWithPieceOrientation(imageView, piece);
 
                     if (piece.isRotatable()) {
                         controller.setBorderForRotatablePiece(imageView);
@@ -127,15 +117,60 @@ public class ScenePlayGame {
                         });
                     }
 
-                    root.add(imageView, row, col);
-                    GridPane.setHalignment(imageView, HPos.CENTER);
-                    GridPane.setValignment(imageView, VPos.CENTER);
+                    if ( piece instanceof TargetAndMirror ) {
+                        boolean isTargetMustBeHit = ((TargetAndMirror) piece).isTarget();
+                        if (isTargetMustBeHit){
+                            StackPane stackPane = new StackPane();
+                            Circle redDot = new Circle(10);
+                            Circle whiteDot = new Circle(5);
+                            redDot.setFill(Color.RED);
+                            whiteDot.setFill(Color.WHITE);
+                            stackPane.getChildren().addAll(imageView, redDot, whiteDot);
+
+                            alignStackPane(stackPane);
+                            imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                            imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+
+                            root.add(stackPane, row, col);
+
+                        } else {
+                            alignImageView(imageView);
+                            imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                            imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                            root.add(imageView, row, col);
+                            GridPane.setHalignment(imageView, HPos.CENTER);
+                            GridPane.setValignment(imageView, VPos.CENTER);
+                        }
+
+                    } else {
+                        alignImageView(imageView);
+                        imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                        imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                        root.add(imageView, row, col);
+                        GridPane.setHalignment(imageView, HPos.CENTER);
+                        GridPane.setValignment(imageView, VPos.CENTER);
+                    }
                 }
             }
         }
         return root;
     }
 
+
+    private void alignImageView(ImageView imageView) {
+        GridPane.setHalignment(imageView, HPos.CENTER);
+        GridPane.setValignment(imageView, VPos.CENTER);
+    }
+
+    private void alignStackPane(StackPane stackPane) {
+        GridPane.setHalignment(stackPane, HPos.CENTER);
+        GridPane.setValignment(stackPane, VPos.CENTER);
+    }
+
+    private void fitImagesToSquares(Rectangle square) {
+        imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+        imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+    }
 
 
 
@@ -168,11 +203,23 @@ public class ScenePlayGame {
 
         Label levelLabel = createLevelInfo();
 
+        Label targetsToBeHitLabel = createTargetsInfo();
+
         Label elapsedTimeLabel = createTimer();
 
         hb.setAlignment(Pos.CENTER);
-        hb.getChildren().addAll(backButton, levelLabel, elapsedTimeLabel);
+        hb.getChildren().addAll(backButton, levelLabel, targetsToBeHitLabel, elapsedTimeLabel);
         return hb;
+    }
+
+    private Label createTargetsInfo() {
+        int targetsToBeHitNum = controller.getGameEngine().getLevel().getTargetsToHit();
+        String targetsString = "Targets to hit: " + targetsToBeHitNum;
+        Label targetsToBeHitLabel = new Label(targetsString);
+        targetsToBeHitLabel.setStyle("-fx-font-size: 22px");
+
+        HBox.setMargin(targetsToBeHitLabel, new Insets(20));
+        return targetsToBeHitLabel;
     }
 
     private static Label createTimer() {
@@ -208,10 +255,9 @@ public class ScenePlayGame {
             primaryStage.setScene(sceneLevelChoose.getLevelScene());
             // gameState.resetCampaign();
         });
-        HBox.setMargin(backButton, new Insets(20));
+        HBox.setMargin(backButton, new Insets(40));
         return backButton;
     }
-
 
     private HBox bottomPane() {
         HBox inventory = new HBox();
@@ -250,8 +296,6 @@ public class ScenePlayGame {
             root.setBottom(inventory);
 
         });
-
-
         VBox.setMargin(returnToInventory, new Insets(20));
 
         Button shootLaser = new Button("Shoot laser!");
