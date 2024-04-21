@@ -1,7 +1,6 @@
 package Main.steps;
 
 import Main.*;
-import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.*;
@@ -40,10 +39,10 @@ public class GameMode {
     }
 
     @Given("a game in {string} on level {int} of campaign{int}")
-    public void aGameInOnLevel(String mode, int level, Campaign campaign) {
+    public void aGameInOnLevel(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(campaign);
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.getCampaign().setCurrentLevel(level);
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
     }
@@ -75,10 +74,10 @@ public class GameMode {
     }
 
     @Given("a game in {string} on the final level of campaign{int}")
-    public void aGameInOnTheFinalLevel(String mode, Campaign campaign) {
+    public void aGameInOnTheFinalLevel(String mode, int campaign) {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
-        gameEngine.setCampaign(campaign);
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
         gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()-1));
     }
 
