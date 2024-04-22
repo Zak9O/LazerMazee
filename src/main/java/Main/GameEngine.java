@@ -105,8 +105,8 @@ public class GameEngine {
         this.level = this.campaign.nextLevel();
     }
 
-    public Campaign setCampaign(Campaign campaign) {
-        return this.campaign;
+    public void setCampaign(Campaign campaign) {
+        this.campaign = campaign;
     }
 
     public Campaign getCampaign() {
