@@ -14,8 +14,15 @@ public class GameController {
 
     @MessageMapping("/triggerUpdate")
     @SendTo("/topic/sessions")
-    public Game checkSubscription() throws Exception {
+    public Game triggerUpdate() throws Exception {
         return game;
+    }
+    
+    @MessageMapping("/checkSubscription")
+    @SendTo("/topic/sessions")
+    public Game checkSubscription() throws Exception {
+        System.out.println("Checking subscription");
+        return new Game(true);
     }
 
     @MessageMapping("/joinGame")
@@ -23,6 +30,7 @@ public class GameController {
     public Game joinSession(Player player) throws Exception {
         System.out.println("Player joined: " + player.name);
         game.players.add(player);
+        game.status = GameStatus.PLAYER_JOINED;
         return game;
     }
     
