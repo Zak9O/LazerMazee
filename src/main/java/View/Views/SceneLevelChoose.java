@@ -8,7 +8,7 @@ import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
 import View.Controllers.SceneLevelChooseController;
-import View.Controllers.ScenePlayGameController;
+import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
@@ -84,13 +84,23 @@ public class SceneLevelChoose {
     }
 
     private Button createLevelButton(int levelNumber) {
-        Button levelButton = new Button("Level " + levelNumber);
-        levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(level), gameState);
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+//        Button levelButton = new Button("Level " + levelNumber);
+//        levelButton.setOnMouseClicked(event -> {
+//            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
+//            ScenePlayGameStandard scenePlayGameStandard = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+//            primaryStage.setScene(scenePlayGameStandard.getScenePlayGame());
+//        });
+//
+//        return levelButton;
+
+
+        Button levelButtonSandBox = new Button("Level " + levelNumber);
+        levelButtonSandBox.setOnMouseClicked(event -> {
+            Level level = PredefinedLevels.stringToLevel(levelButtonSandBox.getText()); //TODO: Move this logic to controller
+            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameStandardController(level), gameState);
+            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGameSandbox());
         });
-        return levelButton;
+         return levelButtonSandBox;
     }
 
     private ScrollPane createScrollPane(VBox content) {
@@ -111,8 +121,8 @@ public class SceneLevelChoose {
             Difficulty selectedDifficulty = difficultyComboBox.getValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
             Level randomLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(randomLevel), gameState);
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+            ScenePlayGameStandard scenePlayGameStandard = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
+            primaryStage.setScene(scenePlayGameStandard.getScenePlayGame());
         });
 
         ComboBox<Campaign> campaignComboBox = new ComboBox<>();
@@ -126,9 +136,15 @@ public class SceneLevelChoose {
             gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
             Level firstCampaignLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameController(firstCampaignLevel), gameState);
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+            ScenePlayGameStandard scenePlayGameStandard = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
+            primaryStage.setScene(scenePlayGameStandard.getScenePlayGame());
         });
+
+        // Maybe add sandbox here :)
+//        Button buttonSandbox = new Button("Sandbox Mode!");
+//        buttonSandbox.setOnAction(event -> {
+//                    // add sandbox mode here
+//        });
 
         modeDropdowns.getChildren().addAll(campaignComboBox, difficultyComboBox);
         return modeDropdowns;

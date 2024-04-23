@@ -4,44 +4,33 @@ import Main.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Verifier.BoardVerifier;
-import Main.Verifier.LaserFragment;
-import View.Views.ScenePlayGame;
+import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Shape;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ScenePlayGameController {
+public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
     private Board board;
     private Piece dragPiece;
     private Level level;
-
     private List<Piece> originalPiecesOnBoard;
 
-
-    public ScenePlayGameController(Level level) {
+    private ScenePlayGameStandard scenePlayGameStandard;
+    public ScenePlayGameStandardController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
@@ -68,10 +57,10 @@ public class ScenePlayGameController {
                     rotatePieceOnMouseClick(dragPiece, imageView);
                 });
 
-                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                 imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                 GridPane.setHalignment(imageView, HPos.CENTER);
-                 GridPane.setValignment(imageView, VPos.CENTER);
+                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                GridPane.setHalignment(imageView, HPos.CENTER);
+                GridPane.setValignment(imageView, VPos.CENTER);
 
                 board.placePiece(dragPiece, finalRow, 4-finalCol);
                 root.add(imageView, finalRow, finalCol);
