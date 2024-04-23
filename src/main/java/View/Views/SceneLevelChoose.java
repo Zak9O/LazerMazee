@@ -84,23 +84,23 @@ public class SceneLevelChoose {
     }
 
     private Button createLevelButton(int levelNumber) {
-//        Button levelButton = new Button("Level " + levelNumber);
-//        levelButton.setOnMouseClicked(event -> {
-//            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-//            ScenePlayGameStandard scenePlayGameStandard = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
-//            primaryStage.setScene(scenePlayGameStandard.getScenePlayGame());
-//        });
-//
-//        return levelButton;
+        Button levelButton = new Button("Level " + levelNumber);
+        levelButton.setOnMouseClicked(event -> {
+            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
+            ScenePlayGameStandard scenePlayGameStandard = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+            primaryStage.setScene(scenePlayGameStandard.getScenePlayGame());
+        });
 
-
-        Button levelButtonSandBox = new Button("Level " + levelNumber);
+        return levelButton;
+/*        Button levelButtonSandBox = new Button("Level " + levelNumber);
         levelButtonSandBox.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButtonSandBox.getText()); //TODO: Move this logic to controller
             ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameStandardController(level), gameState);
             primaryStage.setScene(scenePlayGameSandbox.getScenePlayGameSandbox());
         });
          return levelButtonSandBox;
+
+ */
     }
 
     private ScrollPane createScrollPane(VBox content) {

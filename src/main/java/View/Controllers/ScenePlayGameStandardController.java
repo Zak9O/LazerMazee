@@ -8,6 +8,8 @@ import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
+import javafx.animation.TranslateTransition;
+import javafx.event.Event;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
@@ -16,7 +18,10 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -114,7 +119,7 @@ public class ScenePlayGameStandardController {
         }
     }
 
-    public void shootLaser(ActionEvent event) {
+    public void shootLaser(Event event) {
         GameModeResult result = gameEngine.checkLevel();
         System.out.println(board);
         System.out.println(result.laser);
