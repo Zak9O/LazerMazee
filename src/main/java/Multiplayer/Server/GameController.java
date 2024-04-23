@@ -22,7 +22,7 @@ public class GameController {
     @MessageMapping("/joinGame")
     @SendTo("/topic/sessions")
     public Game joinSession(Player player) throws Exception {
-        System.out.println("Player joined: " + player.getName());
+        System.out.println("Player joined: " + player.name);
         game.players.add(player);
         return game;
     }
@@ -39,7 +39,7 @@ public class GameController {
     @MessageMapping("/endGame")
     @SendTo("/topic/sessions")
     public Game endGame(Player player) throws Exception {
-        System.out.println("Ending game with winner " + player.getName());
+        System.out.println("Ending game with winner " + player.name);
         Game innerGame = game;
         innerGame.winner = player;
         innerGame.status = GameStatus.ENDED;

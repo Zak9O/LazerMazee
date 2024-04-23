@@ -11,13 +11,17 @@ public class SubscriptionChecker {
         this.session = session;
     }
 
+    public boolean isSubscribed() {
+        return isSubscribed;
+    }
+
     public void setSubscribed(boolean subscribed) {
         isSubscribed = subscribed;
     }
 
     public void awaitConfirmedSubscription() {
         while (!isSubscribed) {
-            session.send("/app/checkSubscription", "");
+            if (session != null) session.send("/app/checkSubscription", "");
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException e) {

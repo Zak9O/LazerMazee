@@ -11,6 +11,7 @@ public class GameHandler implements StompFrameHandler {
 
     public GameHandler(SubscriptionChecker checker) {
         this.checker = checker;
+        System.out.println("GameHandler created");
     }
 
     private final SubscriptionChecker checker;
