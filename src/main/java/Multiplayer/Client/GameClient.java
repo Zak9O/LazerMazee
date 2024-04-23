@@ -52,6 +52,10 @@ public class GameClient {
     public void endGame(Player player) {
         session.send("/app/endGame", player);
     }
+    
+    public void triggerUpdate() {
+        session.send("/app/triggerUpdate", "");
+    }
 
     public static void main(String[] args) {
         GameClient gameClient = new GameClient();

@@ -12,11 +12,10 @@ public class GameController {
 
     private Game game = new Game();
 
-    @MessageMapping("/checkSubscription")
+    @MessageMapping("/triggerUpdate")
     @SendTo("/topic/sessions")
     public Game checkSubscription() throws Exception {
-        System.out.println("Checking subscription");
-        return new Game(true);
+        return game;
     }
 
     @MessageMapping("/joinGame")
