@@ -9,13 +9,6 @@ import java.lang.reflect.Type;
 
 public class GameHandler implements StompFrameHandler {
 
-    public GameHandler(SubscriptionChecker checker) {
-        this.checker = checker;
-        System.out.println("GameHandler created");
-    }
-
-    private final SubscriptionChecker checker;
-
     @Override
     public Type getPayloadType(StompHeaders headers) {
         return Game.class;
@@ -25,10 +18,6 @@ public class GameHandler implements StompFrameHandler {
     public void handleFrame(StompHeaders headers, Object payload) {
         System.out.println("Received a session update");
         Game game = (Game) payload;
-        if (game.isSubscriptionCheck) {
-            checker.setSubscribed(true);
-            return;
-        }
         if (game.status == GameStatus.WAITING) {
             System.out.println("The game is waiting for players");
             System.out.println("Current players: " + game.players.size());

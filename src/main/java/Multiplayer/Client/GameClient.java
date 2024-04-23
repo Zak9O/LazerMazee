@@ -16,8 +16,6 @@ public class GameClient {
     private final WebSocketStompClient stompClient;
     private StompSession session;
 
-    private SubscriptionChecker subscriptionChecker ;
-    
     public GameClient() {
         stompClient = new WebSocketStompClient(new StandardWebSocketClient());
         stompClient.setMessageConverter(new MappingJackson2MessageConverter());
@@ -26,8 +24,7 @@ public class GameClient {
     public CompletableFuture<Boolean> connectToServer() {
         return stompClient.connectAsync("ws://localhost:8080/server", new STOMPController()).thenApply(session -> {
             this.session = session;
-            subscriptionChecker = new SubscriptionChecker(session);
-            session.subscribe("/topic/sessions", new GameHandler(subscriptionChecker));
+            session.subscribe("/topic/sessions",new GameHandler()); //new GameHandler(subscriptionChecker));
             return true;
         }).exceptionally(e -> {
             System.out.println("Failed to connect to the server");
