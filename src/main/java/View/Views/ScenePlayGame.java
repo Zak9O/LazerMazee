@@ -2,8 +2,6 @@ package View.Views;
 
 import Main.Campaign.Campaign;
 import Main.Pieces.*;
-import Main.Verifier.Laser;
-import Main.Verifier.LaserFragment;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
 import View.GameState;
@@ -20,14 +18,11 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.animation.AnimationTimer;
-
-import java.util.List;
 
 public class ScenePlayGame {
     private final Stage primaryStage;
@@ -116,7 +111,7 @@ public class ScenePlayGame {
 
                     controller.matchPictureWithPieceOrientation(imageView, piece);
 
-                    if (piece.isRotatable()) {
+                    if (piece.getIsRotatable()) {
                         setBorderForRotatablePiece(imageView);
                         imageView.setOnMouseClicked(event -> {
                             controller.rotatePieceOnMouseClick(piece, imageView);

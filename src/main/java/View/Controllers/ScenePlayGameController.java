@@ -4,29 +4,18 @@ import Main.Board;
 import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
-import Main.Level.PredefinedLevels;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Verifier.BoardVerifier;
-import Main.Verifier.LaserFragment;
-import View.Views.ScenePlayGame;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
 import javafx.scene.Node;
-import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
-import javafx.scene.shape.Line;
-import javafx.scene.shape.Shape;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -132,7 +121,7 @@ public class ScenePlayGameController {
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
-        if (piece != null && piece.isRotatable()) {
+        if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
