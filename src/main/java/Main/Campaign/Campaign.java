@@ -42,11 +42,26 @@ public class Campaign {
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
     }
-    public String getName() {
-        return campaignName;
+    private String getCampaignName() {
+        return this.campaignName;
     }
+    private List<Level> getLevels() {
+        return this.levels;
+    }
+
     @Override
     public String toString() {
         return campaignName;
     }
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Campaign other = (Campaign) obj;
+        return (this.lives == other.getLives()) && (this.campaignName.equals(other.getCampaignName())) && (this.currentLevel == other.getCurrentLevel()) && (this.numberOfLevels == other.getNumberOfLevels()) && (this.levels == other.getLevels());
+    }
+
+
+
+
 }
