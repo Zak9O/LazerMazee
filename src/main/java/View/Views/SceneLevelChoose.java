@@ -10,6 +10,10 @@ import Main.Level.PredefinedLevels;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameController;
 import View.GameState;
+import javafx.animation.Interpolator;
+import javafx.animation.KeyFrame;
+import javafx.animation.KeyValue;
+import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -17,12 +21,12 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.layout.GridPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.VBox;
+import javafx.scene.image.Image;
+import javafx.scene.layout.*;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 
 import java.util.List;
 
@@ -149,4 +153,43 @@ public class SceneLevelChoose {
     public void setPrimaryStage(Stage primaryStage) {
         this.primaryStage = primaryStage;
     }
+
+
+    public void createBackground(AnchorPane root) {
+
+        Image image = new Image("backgrounds/goblinLaserMaze.png");
+
+        BackgroundImage bgImage = new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
+
+        Region region1 = new Region();
+        region1.setPrefSize(image.getWidth(), image.getHeight());
+        region1.setBackground(new Background(bgImage));
+
+        Region region2 = new Region();
+        region2.setPrefSize(image.getWidth(), image.getHeight());
+        region2.setBackground(new Background(bgImage));
+        region2.setTranslateY(image.getHeight());
+
+        root.getChildren().addAll(region1, region2);
+        region1.toBack();
+        region2.toBack();
+
+        Timeline timeline = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(region1.translateYProperty(), 0, Interpolator.LINEAR),
+                        new KeyValue(region2.translateYProperty(), image.getHeight(), Interpolator.LINEAR)
+                ),
+                new KeyFrame(Duration.seconds(15),
+                        new KeyValue(region1.translateYProperty(), -image.getHeight(), Interpolator.LINEAR),
+                        new KeyValue(region2.translateYProperty(), 0, Interpolator.LINEAR)
+                )
+        );
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
+    }
+
+
+
+
+
 }

@@ -1,13 +1,15 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
 
 public class DoubleMirror extends ReflectivePiece {
-
-    public DoubleMirror(boolean isMovable, boolean isRotatable) {
+    @JsonCreator
+    public DoubleMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
@@ -29,4 +31,14 @@ public class DoubleMirror extends ReflectivePiece {
 
         return reflectedOrientation;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        DoubleMirror other = (DoubleMirror) obj;
+        return this.getIsMovable() == other.getIsMovable() &&
+                this.getIsRotatable() == other.getIsRotatable();
+    }
+
 }

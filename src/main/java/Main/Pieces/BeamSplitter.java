@@ -1,16 +1,17 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import static Main.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientation.Rotate90DegreesClockWise;
 
 public class BeamSplitter extends ReflectivePiece {
-
-    public BeamSplitter(boolean isMovable, boolean isRotatable) {
+    @JsonCreator
+    public BeamSplitter(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
-
     @Override
     public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
 
@@ -28,5 +29,14 @@ public class BeamSplitter extends ReflectivePiece {
             orientation = Rotate90DegreesClockWise(laserOrientation);
         }
         return orientation;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        BeamSplitter other = (BeamSplitter) obj;
+        return this.getIsMovable() == other.getIsMovable() &&
+                this.getIsRotatable() == other.getIsRotatable();
     }
 }

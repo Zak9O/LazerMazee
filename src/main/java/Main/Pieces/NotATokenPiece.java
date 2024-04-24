@@ -8,4 +8,6 @@ public abstract class NotATokenPiece extends Piece {
     public NotATokenPiece() {
         super();
     }
+
+
 }
