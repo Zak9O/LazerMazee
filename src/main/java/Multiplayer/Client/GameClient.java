@@ -48,10 +48,6 @@ public class GameClient {
         stompClient.stop();
     }
 
-    public void sendSubscriptionCheck() {
-        session.send("/app/checkSubscription", "");
-    }
-
     private void joinGame(Player player) {
         session.send("/app/joinGame", player);
     }
@@ -72,9 +68,21 @@ public class GameClient {
         GameClient gameClient = new GameClient(new Subscriber<Game>() {
             @Override
             public void update(Game game) {
-                System.out.println("Game updated");
             }
         });
         gameClient.connectToServer(new Player("Client")).join();
+        while (true) {
+            try {
+                gameClient.triggerUpdate();
+                Thread.sleep(2000);
+                gameClient.startGame();
+                Thread.sleep(2000);
+                gameClient.endGame(new Player("Client2"));
+                Thread.sleep(2000);
+                gameClient.joinGame(new Player("Client"));
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 }

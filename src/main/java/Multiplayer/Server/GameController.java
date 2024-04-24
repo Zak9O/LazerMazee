@@ -15,16 +15,16 @@ public class GameController {
     @MessageMapping("/triggerUpdate")
     @SendTo("/topic/sessions")
     public Game triggerUpdate() throws Exception {
-        game.status = GameStatus.WAITING;
+        game.setStatus(GameStatus.WAITING);
         return game;
     }
 
     @MessageMapping("/joinGame")
     @SendTo("/topic/sessions")
     public Game joinSession(Player player) throws Exception {
-        System.out.println("Player joined: " + player.name);
-        game.players.add(player);
-        game.status = GameStatus.PLAYER_JOINED;
+        System.out.println("Player joined: " + player.getName());
+        game.getPlayers().add(player);
+        game.setStatus(GameStatus.WAITING);
         return game;
     }
     
@@ -32,18 +32,18 @@ public class GameController {
     @SendTo("/topic/sessions")
     public Game startGame() throws Exception {
         System.out.println("Starting game");
-        game.isGameRunning = true;
-        game.status = GameStatus.RUNNING;
+        game.setGameRunning(true);
+        game.setStatus(GameStatus.RUNNING);
         return game;
     }
     
     @MessageMapping("/endGame")
     @SendTo("/topic/sessions")
     public Game endGame(Player player) throws Exception {
-        System.out.println("Ending game with winner " + player.name);
+        System.out.println("Ending game with winner " + player.getName());
         Game innerGame = game;
-        innerGame.winner = player;
-        innerGame.status = GameStatus.ENDED;
+        innerGame.setWinner(player);
+        innerGame.setStatus(GameStatus.ENDED);
         game = new Game();
         return innerGame;
     }

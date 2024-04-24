@@ -8,12 +8,43 @@ public class Game {
     public Game() {
     }
 
-    public List<Player> players = new ArrayList<>();
+    private List<Player> players = new ArrayList<>();
     
-    public boolean isGameRunning = false;
+    private boolean isGameRunning = false;
     
-    public Player winner;
+    private Player winner;
     
-    public GameStatus status = GameStatus.WAITING;
-    
+    private GameStatus status = GameStatus.WAITING;
+
+    public List<Player> getPlayers() {
+        return players;
+    }
+
+    public void setPlayers(List<Player> players) {
+        this.players = players;
+    }
+
+    public boolean isGameRunning() {
+        return isGameRunning;
+    }
+
+    public void setGameRunning(boolean gameRunning) {
+        isGameRunning = gameRunning;
+    }
+
+    public Player getWinner() {
+        return winner;
+    }
+
+    public void setWinner(Player winner) {
+        this.winner = winner;
+    }
+
+    public GameStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(GameStatus status) {
+        this.status = status;
+    }
 }

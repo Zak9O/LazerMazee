@@ -1,13 +1,20 @@
 package Multiplayer;
 
 public class Player {
-    public String name;
+    private String getN;
 
     public Player(String name) {
-        this.name = name;
+        this.getN = name;
     }
 
     public Player() {
     }
 
+    public String getName() {
+        return getN;
+    }
+
+    public void setName(String name) {
+        this.getN = name;
+    }
 }
