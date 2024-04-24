@@ -126,4 +126,7 @@ public class GameEngine {
         return -1;
     }
 
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
+    }
 }
