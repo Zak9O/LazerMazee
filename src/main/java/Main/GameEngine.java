@@ -134,7 +134,7 @@ public class GameEngine {
         try {
             writer.write();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error reading file: " + e.getMessage());
         }
 
         return SaveStatusCodes.GameDataSaved;
@@ -146,7 +146,7 @@ public class GameEngine {
         try {
             reader.read();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error reading file: " + e.getMessage());
         }
 
         this.configuration = reader.getGameData().getConfiguration();

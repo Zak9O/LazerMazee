@@ -37,7 +37,7 @@ public class SaveLoadGame {
         try {
             reader.read();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error reading file: " + e.getMessage());
         }
 
         writer.setGameData(reader.getGameData());
@@ -73,7 +73,7 @@ public class SaveLoadGame {
         try {
             reader.read();
         } catch (IOException e) {
-            e.printStackTrace();
+            System.err.println("Error reading file: " + e.getMessage());
         }
 
         Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
