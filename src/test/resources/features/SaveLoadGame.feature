@@ -8,6 +8,6 @@ Feature: As a Player I want to be able to save my current data so that I can clo
 
   Scenario: Reloading data
     Given a game where the game mode is not chosen
-    When the player tries to load data from game1
-    Then the game has the game data from game1
-    And a status of "GameDataSaved" is raised
+    When the player tries to load data from a file with name "FirstSave"
+    Then the game has the game data from "FirstSave"
+    And a status of "GameDataLoaded" is raised

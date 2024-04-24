@@ -10,6 +10,8 @@ import View.GameState;
 import java.io.IOException;
 import java.util.List;
 
+import static Main.SaveStatusCodes.GameDataLoaded;
+
 public class GameEngine {
 
     private Level level;
@@ -148,7 +150,7 @@ public class GameEngine {
         return SaveStatusCodes.GameDataSaved;
     }
 
-    public void loadData(String fileName) {
+    public SaveStatusCodes loadData(String fileName) {
         JsonFileReader reader = new JsonFileReader(fileName);
 
         try {
@@ -162,6 +164,8 @@ public class GameEngine {
         this.campaign = reader.getGameData().getCampaign();
         this.gameMode = reader.getGameData().getGameMode();
         this.level = reader.getGameData().getLevel();
+
+        return GameDataLoaded;
     }
 
 

@@ -56,5 +56,33 @@ public class SaveLoadGame {
     public void aStatusOfIsRaised(String statusCode) {
         Assert.assertEquals(response, SaveStatusCodes.valueOf(statusCode));
     }
+
+    @Given("a game where the game mode is not chosen")
+    public void aGameWhereTheGameModeIsNotChosen() {
+        gameEngine = new GameEngine();
+    }
+
+
+    @When("the player tries to load data from a file with name {string}")
+    public void thePlayerTriesToLoadDataFromAFileWithName(String save) {
+        response = gameEngine.loadData(save);
+    }
+
+
+    @Then("the game has the game data from {string}")
+    public void theGameHasTheGameDataFrom(String save) {
+        JsonFileReader reader = new JsonFileReader(save);
+
+        try {
+            reader.read();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+
+        Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
+        Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
+        Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
+        Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
+    }
 }
 
