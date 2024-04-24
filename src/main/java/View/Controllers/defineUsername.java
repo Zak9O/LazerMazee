@@ -1,13 +1,8 @@
 package View.Controllers;
 
-import View.Views.SceneLevelChoose;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.HBox;
-import javafx.scene.text.Font;
-
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 public class defineUsername extends HBox {
 

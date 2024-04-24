@@ -7,8 +7,7 @@ import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
-import View.Controllers.SceneLevelChooseController;
-import View.Controllers.ScenePlayGameController;
+import View.Controllers.*;
 import View.GameState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -28,23 +27,160 @@ import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class SceneLevelChoose {
+public class LevelChoosePane extends AnchorPane {
 
+    private static final int MENU_BUTTOM_START_X = 50;
+    private static final int MENU_BUTTOM_START_Y = 100;
     private Stage primaryStage;
     private Scene levelScene;
     private final SceneLevelChooseController controller;
     private final GameState gameState;
 
-    public SceneLevelChoose(Stage primaryStage, SceneLevelChooseController controller) {
+    private List<LaserGameButtons> buttons;
+
+    private LaserMazeSubScenes CampaignSubScene;
+    private LaserMazeSubScenes RandomLevelSubScene;
+    private LaserMazeSubScenes specificLevelSubScene;
+    private LaserMazeSubScenes subSceneToHide;
+    private LaserMazeSubScenes OnlineModeSubScene;
+
+
+    public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
+
         this.controller = controller;
         this.primaryStage = primaryStage;
-        this.gameState = new GameState();
-        levelScene = createLevelScene();
+        gameState = new GameState();
+
+        buttons = new ArrayList<>();
+
+        createBackground(this);
+        createButtons();
+        createSubsScenes();
+        createHeaderLabel();
+
     }
 
-    public Scene createLevelScene() {
+    private void createSubsScenes() {
+        createCampaignSubScene();
+        createRandomLevelSubScene();
+        createSpecificLevelSubScene();
+        createOnlineModeSubScene();
+    }
+
+    private void createOnlineModeSubScene() {
+        OnlineModeSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(OnlineModeSubScene);
+    }
+
+    private void createSpecificLevelSubScene() {
+        specificLevelSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(specificLevelSubScene);
+
+    }
+
+    private void createRandomLevelSubScene() {
+        RandomLevelSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(RandomLevelSubScene);
+    }
+
+    private void createCampaignSubScene() {
+        CampaignSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(CampaignSubScene);
+
+        InfoLabel campaignLabel = new InfoLabel("Choose a difficulty");
+        campaignLabel.setLayoutX(110);
+        campaignLabel.setLayoutY(25);
+        campaignLabel.setLabelFont(35);
+
+        CampaignSubScene.getPane().getChildren().add(campaignLabel);
+
+        HBox hb = createModeDropdowns();
+        hb.setLayoutX(110);
+        hb.setLayoutY(200);
+
+        CampaignSubScene.getPane().getChildren().add(hb);
+    }
+
+    private void createButtons() {
+
+        createReturnButton();
+        createCampaignButton();
+        createRandomButton();
+        createSpecificLevelButton();
+        createOnlineModeButton();
+
+    }
+
+    private void createOnlineModeButton() {
+        LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
+        addMenuButton(onlineModeButton);
+
+        onlineModeButton.setOnAction(e -> {
+            showSubScene(OnlineModeSubScene);
+        });
+    }
+
+    private void createReturnButton() {
+        LaserGameButtons returnButton = new LaserGameButtons("Return");
+        addMenuButton(returnButton);
+
+        returnButton.setOnAction(e -> {
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+        });
+    }
+
+    public void showSubScene(LaserMazeSubScenes subScene) {
+        if (subSceneToHide != null) {
+            System.out.println(subSceneToHide);
+            subSceneToHide.moveSubScene();
+        }
+        subScene.moveSubScene();
+        subSceneToHide = subScene;
+
+    }
+
+    private void addMenuButton(LaserGameButtons button) {
+        button.setLayoutX(MENU_BUTTOM_START_X);
+        button.setLayoutY(MENU_BUTTOM_START_Y + buttons.size() * 100);
+        buttons.add(button);
+        this.getChildren().add(button);
+    }
+
+
+    private void createSpecificLevelButton() {
+        LaserGameButtons specificLevelButton = new LaserGameButtons("Specific Level");
+        addMenuButton(specificLevelButton);
+
+        specificLevelButton.setOnAction(e -> {
+            showSubScene(specificLevelSubScene);
+        });
+
+
+    }
+
+    private void createRandomButton() {
+        LaserGameButtons randomButton = new LaserGameButtons("Random Level");
+        addMenuButton(randomButton);
+
+        randomButton.setOnAction(e -> {
+            showSubScene(RandomLevelSubScene);
+        });
+
+    }
+
+    private void createCampaignButton() {
+        LaserGameButtons campaignButton = new LaserGameButtons("Campaign");
+        addMenuButton(campaignButton);
+
+        campaignButton.setOnAction(e -> {
+            showSubScene(CampaignSubScene);
+        });
+    }
+
+    public GridPane createLevelScene() {
         GridPane grid = createGridPane();
         Label headerLabel = createHeaderLabel();
         HBox modeButtons = createModeDropdowns();
@@ -54,8 +190,7 @@ public class SceneLevelChoose {
         grid.add(headerLabel, 0, 0, GridPane.REMAINING, 1); // Add the header label at the top
         grid.add(modeButtons, 0, 1); // Add mode buttons below the header label
         grid.add(levelScrollPane, 0, 2); // Add the scroll pane below the mode buttons
-
-        return new Scene(grid, 800, 700);
+        return grid;
     }
 
     private GridPane createGridPane() {
@@ -67,9 +202,10 @@ public class SceneLevelChoose {
     }
 
     private Label createHeaderLabel() {
-        Label headerLabel = new Label("Levels");
+        InfoLabel headerLabel = new InfoLabel("Choose a Game Mode");
+
         headerLabel.setAlignment(Pos.CENTER);
-        headerLabel.setFont(Font.font(Font.getDefault().getName(), FontWeight.BOLD, 80));
+        headerLabel.setLabelFont(80);
         GridPane.setHalignment(headerLabel, Pos.CENTER.getHpos());
         return headerLabel;
     }
@@ -187,9 +323,6 @@ public class SceneLevelChoose {
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
-
-
-
 
 
 }

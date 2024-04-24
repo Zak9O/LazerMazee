@@ -5,7 +5,6 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
-import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Effect;
 import javafx.scene.image.Image;
@@ -93,8 +92,8 @@ public class SceneStartPane extends AnchorPane {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            SceneLevelChoose sceneLevel = new SceneLevelChoose(primarystage, new SceneLevelChooseController());
-            primarystage.setScene(sceneLevel.getLevelScene());
+            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
+            primarystage.getScene().setRoot(sceneLevel);
         });
 
 
