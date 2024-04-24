@@ -31,7 +31,6 @@ public class ScenePlayGameStandard extends ScenePlayGame {
         root.setRight(rightPane());
         configureSizeOfWindow();
 
-        System.out.println("This shouldnt be made");
         primaryStage.show();
 
         return scenePlayGameStandard;

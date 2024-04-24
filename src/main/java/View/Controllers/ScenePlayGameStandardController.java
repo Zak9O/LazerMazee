@@ -8,8 +8,6 @@ import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
-import javafx.animation.TranslateTransition;
-import javafx.event.Event;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
@@ -18,10 +16,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
-import javafx.scene.paint.Color;
-import javafx.scene.shape.Line;
 import javafx.scene.shape.Rectangle;
-import javafx.util.Duration;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -33,6 +28,8 @@ public class ScenePlayGameStandardController {
     private Piece dragPiece;
     private Level level;
     private List<Piece> originalPiecesOnBoard;
+
+    private List<Double> laserTrace;
 
     private ScenePlayGameStandard scenePlayGameStandard;
     public ScenePlayGameStandardController(Level level) {
@@ -60,6 +57,7 @@ public class ScenePlayGameStandardController {
                 ImageView imageView = new ImageView(image);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
+                    System.out.println("Orientation of piece: " + dragPiece + " is " + board.getOrientationOf(dragPiece));
                 });
 
                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
@@ -119,10 +117,13 @@ public class ScenePlayGameStandardController {
         }
     }
 
-    public void shootLaser(Event event) {
+
+    public List<Double> shootLaser() {
         GameModeResult result = gameEngine.checkLevel();
-        System.out.println(board);
+
+        this.laserTrace = result.laser.getFragments()[0].getTrace();
         System.out.println(result.laser);
+        return laserTrace;
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
