@@ -1,22 +1,13 @@
-.root {
-    -fx-background-image: url("backgrounds/backgroundstyling.jpeg");
-    -fx-background-size: cover;
-    -fx-font-family: CustomFont;
-}
-
 @font-face {
-    font-family: CustomFont;
-    src: url("Fonts/KnightWarrior-w16n8.otf");
+    src: url("Fonts/Pixellettersfull.ttf");
 }
 
-.label-heading {
-    -fx-font-size: 35px;
-    -fx-font-weight: bold;
-    -fx-alignment: center;
-    -fx-border-color: rgba(0, 0, 0, 0);
-    -fx-border-width: 1px;
-    -fx-padding: 5;
+.root {
+    -fx-background-size: cover;
 }
+
+
+
 
 .button {
     -fx-padding: 8 15 15 15;
@@ -29,8 +20,8 @@
             radial-gradient(center 50% 50%, radius 100%, #7a7c7d, #9b9d9e);
     -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.75) , 4,0,0,1 );
     -fx-font-weight: bold;
-    -fx-font-size: 2.0em;
-    -fx-font-family: CustomFont;
+    -fx-font-size: 3.0em;
+    -fx-font-family: 'Pixellettersfull';
     -fx-alignment: center;
 }
 .button:hover {
@@ -45,7 +36,6 @@
     -fx-background-insets: 2 0 0 0,2 0 3 0, 2 0 4 0, 2 0 5 0;
 }
 .button Text {
-    -fx-font-family: CustomFont;
     -fx-fill: rgba(255, 255, 255, 0.88);
     -fx-effect: dropshadow( gaussian , #a30000 , 0,0,0,2 );
 }
@@ -62,7 +52,6 @@
     -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.75) , 4,0,0,1 );
     -fx-font-weight: bold;
     -fx-font-size: 1.8em;
-    -fx-font-family: CustomFont;
     -fx-alignment: center;
 }
 .Menu-button:hover {
@@ -77,7 +66,6 @@
     -fx-background-insets: 2 0 0 0,2 0 3 0, 2 0 4 0, 2 0 5 0;
 }
 .Menu-button Text {
-    -fx-font-family: CustomFont;
     -fx-fill: rgba(255, 255, 255, 0.88);
     -fx-effect: dropshadow( gaussian , #a30000 , 0,0,0,2 );
 }

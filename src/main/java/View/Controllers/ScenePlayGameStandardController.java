@@ -127,7 +127,7 @@ public class ScenePlayGameStandardController {
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
-        if (piece != null && piece.isRotatable()) {
+        if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
@@ -157,7 +157,7 @@ public class ScenePlayGameStandardController {
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
-        boolean isTargetMustBeHit = piece.isTarget();
+        boolean isTargetMustBeHit = piece.getIsTarget();
         return isTargetMustBeHit;
     }
 

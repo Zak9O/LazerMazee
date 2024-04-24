@@ -137,4 +137,14 @@ public class GameMode {
         gameEngine.setGameMode(GameModes.valueOf(gameMode));
         gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(level-1));
     }
+
+    @When("{string} is selected with level{int} as level")
+    public void isSelectedWithLevelAsLevel(String mode, int level) {
+        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedLevels.createNewLevel(level));
+    }
+
+    @Then("the game engine has loaded level{int}")
+    public void theGameEngineHasLoadedLevel(int level) {
+        Assert.assertEquals(gameEngine.getLevel(), PredefinedLevels.createNewLevel(level));
+    }
 }

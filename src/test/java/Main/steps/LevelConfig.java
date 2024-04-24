@@ -31,10 +31,6 @@ public class LevelConfig {
         Assert.assertEquals(g1.getLevel().getInitialBoard(),l1.getInitialBoard());
     }
 
-    @And("the game engines level has the levels solution board")
-    public void theGameEnginesLevelHasTheLevelsSolutionBoard() {
-        Assert.assertEquals(g1.getLevel().getSolutionBoard(),l1.getSolutionBoard());
-    }
 
     @And("the game engines level has the same amount of target pieces as the level")
     public void theGameEnginesLevelHasTheSameAmountOfTargetPiecesAsTheLevel() {

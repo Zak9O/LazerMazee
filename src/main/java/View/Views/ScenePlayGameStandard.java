@@ -59,7 +59,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
 
                     controller.matchPictureWithPieceOrientation(imageView, piece);
 
-                    if (piece.isRotatable()) {
+                    if (piece.getIsRotatable()) {
                         setBorderForRotatablePiece(imageView);
                         imageView.setOnMouseClicked(event -> {
                             controller.rotatePieceOnMouseClick(piece, imageView);

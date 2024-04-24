@@ -22,6 +22,7 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.*;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
@@ -39,8 +40,8 @@ public class ScenePlayGame {
     protected ScenePlayGameStandardController controller;
     protected GameState gameState;
     protected List<Double> laserDraw;
-    protected int width = 800;
-    protected int height = 700;
+    protected final int height = 800;
+    protected final int width = 1000;
 
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
         this.primaryStage = primaryStage;
@@ -207,8 +208,8 @@ public class ScenePlayGame {
         Button backButton = new Button("Back");
         backButton.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
-            SceneLevelChoose sceneLevelChoose = new SceneLevelChoose(primaryStage, new SceneLevelChooseController());
-            primaryStage.setScene(sceneLevelChoose.getLevelScene());
+            LevelChoosePane sceneLevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController());
+            primaryStage.getScene().setRoot(sceneLevelChoose);
             // gameState.resetCampaign();
         });
         HBox.setMargin(backButton, new Insets(40));
