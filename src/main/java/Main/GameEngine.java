@@ -18,9 +18,7 @@ public class GameEngine {
     private Board configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
-    private int targetsHit = 0;
     private Campaign campaign;
-    private GameState gameState;
 
     public GameModeResult checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
@@ -95,14 +93,6 @@ public class GameEngine {
         this.setGameMode(gameMode);
         this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
     }
-
-    public void switchGameMode(GameModes newGameMode) {
-        if (newGameMode != GameModes.CampaignMode) {
-            gameState.resetCampaign();
-        }
-        this.gameMode = newGameMode;
-    }
-
 
     public void loadNextLevel() {
         this.level = this.campaign.nextLevel();

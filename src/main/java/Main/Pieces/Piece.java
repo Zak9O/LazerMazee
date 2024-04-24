@@ -3,7 +3,7 @@ package Main.Pieces;
 import Main.Orientation;
 import com.fasterxml.jackson.annotation.*;
 
-@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, include = JsonTypeInfo.As.PROPERTY)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({
         @JsonSubTypes.Type(value = NotATokenPiece.class, name = "NotATokenPiece"),
         @JsonSubTypes.Type(value = ReflectivePiece.class, name = "ReflectivePiece"),
