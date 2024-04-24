@@ -3,8 +3,6 @@ package View.Controllers;
 import javafx.animation.TranslateTransition;
 import javafx.collections.ObservableList;
 import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.SceneAntialiasing;
 import javafx.scene.SubScene;
 import javafx.scene.control.Label;
 import javafx.scene.image.ImageView;
@@ -12,6 +10,9 @@ import javafx.scene.layout.*;
 import javafx.scene.image.Image;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 
 public class LaserMazeSubScenes extends SubScene {
 
@@ -35,34 +36,38 @@ public class LaserMazeSubScenes extends SubScene {
         root2.getChildren().add(backgroundImage);
         backgroundImage.toBack();
 
+
         setLayoutX(1024);
         setLayoutY(180);
 
 
-
-
     }
 
-    public ObservableList<Node> getPaneChildren() {
-        return ((Pane) this.getRoot()).getChildren();
+    public AnchorPane getPane() {
+        return (AnchorPane) this.getRoot();
     }
 
     public void moveSubScene() {
         TranslateTransition transition = new TranslateTransition();
-        transition.setDuration(Duration.seconds(0.3));
+        transition.setDuration(Duration.seconds(0.5));
         transition.setNode(this);
 
-        if (isHidden){
-            transition.setToX(-676);
+        if (isHidden) {
+            transition.setToX(1024);
             isHidden = false;
         } else {
             isHidden = true;
-            transition.setToX(0);
+            transition.setToX(-676);
         }
-
         transition.play();
 
+
     }
+
+
+
+
+
 
 
 }

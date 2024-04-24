@@ -1,4 +1,4 @@
-package View.Views;
+package View.Controllers;
 
 import javafx.application.Application;
 import javafx.event.EventHandler;
