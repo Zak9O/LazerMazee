@@ -21,7 +21,6 @@ import static Main.Difficulty.EASY;
 public class MovePiece {
     private Level level;
     private Board board;
-    private final Map<String, Piece> pieceMap = new HashMap<>();
     private MoveStatusCode response;
 
     private Piece piece;
@@ -38,7 +37,6 @@ public class MovePiece {
     public void aInTheInventory(String pieceKey) {
         //TODO: Ask how to make piece a Piece object
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
         level.addPieceToInventory(piece);
     }
 
@@ -57,7 +55,6 @@ public class MovePiece {
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
         board.placePiece(piece, x, y);
     }
 

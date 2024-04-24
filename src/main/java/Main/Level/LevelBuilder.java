@@ -1,6 +1,5 @@
 package Main.Level;
 
-import Main.Board;
 import Main.BoardBuilder;
 import Main.Difficulty;
 import Main.Pieces.Piece;
