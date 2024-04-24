@@ -1,4 +1,4 @@
-package Multiplayer.Server;
+package Main.Server;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

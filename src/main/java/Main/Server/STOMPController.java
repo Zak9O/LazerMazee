@@ -1,12 +1,9 @@
-package Multiplayer.Client;
+package Main.Server;
 
-import Multiplayer.Player;
 import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaders;
 import org.springframework.messaging.simp.stomp.StompSession;
 import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
-
-import java.util.concurrent.CompletableFuture;
 
 public class STOMPController extends StompSessionHandlerAdapter {
 

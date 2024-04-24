@@ -1,4 +1,4 @@
-package Multiplayer;
+package Main.Models;
 
 public class Player {
     private String getN;

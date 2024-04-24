@@ -1,6 +1,4 @@
-package Multiplayer.Subscriber;
-
-import Multiplayer.Game;
+package Main.Subscriber;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,9 +1,11 @@
-package Multiplayer.Client;
+package Controllers;
 
-import Multiplayer.Game;
-import Multiplayer.Player;
-import Multiplayer.Subscriber.GamePublisher;
-import Multiplayer.Subscriber.Subscriber;
+import Main.Models.Game;
+import Main.Models.Player;
+import Main.Server.GameHandler;
+import Main.Server.STOMPController;
+import Main.Subscriber.GamePublisher;
+import Main.Subscriber.Subscriber;
 import org.springframework.messaging.converter.MappingJackson2MessageConverter;
 import org.springframework.messaging.simp.stomp.StompSession;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;

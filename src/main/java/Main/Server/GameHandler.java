@@ -1,8 +1,7 @@
-package Multiplayer.Client;
+package Main.Server;
 
-import Multiplayer.Game;
-import Multiplayer.GameStatus;
-import Multiplayer.Subscriber.GamePublisher;
+import Main.Models.Game;
+import Main.Subscriber.GamePublisher;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
 import org.springframework.messaging.simp.stomp.StompHeaders;
 

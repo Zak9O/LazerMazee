@@ -1,10 +1,7 @@
-package Multiplayer.Subscriber;
+package Main.Subscriber;
 
-import Multiplayer.Game;
-import Multiplayer.GameStatus;
-
-import java.util.ArrayList;
-import java.util.List;
+import Main.Models.Game;
+import Main.Models.GameStatus;
 
 public class GamePublisher extends Publisher<Game> {
 

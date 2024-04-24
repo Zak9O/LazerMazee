@@ -1,8 +1,8 @@
-package Multiplayer.Server;
+package Main.Server;
 
-import Multiplayer.Game;
-import Multiplayer.GameStatus;
-import Multiplayer.Player;
+import Main.Models.Game;
+import Main.Models.GameStatus;
+import Main.Models.Player;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;

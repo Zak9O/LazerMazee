@@ -1,6 +1,4 @@
-package Multiplayer.Subscriber;
-
-import Multiplayer.Game;
+package Main.Subscriber;
 
 public interface Subscriber<T> {
     
