@@ -3,15 +3,12 @@ package Main.steps;
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
-
 import java.io.IOException;
-import java.util.Objects;
 
 public class SaveLoadGame {
     GameEngine gameEngine;

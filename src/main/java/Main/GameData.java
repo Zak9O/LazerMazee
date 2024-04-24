@@ -1,7 +1,6 @@
 package Main;
 
 import Main.Campaign.Campaign;
-import Main.Campaign.PredefinedCampaigns;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -65,9 +64,6 @@ public class GameData {
         return gameMode;
     }
 
-    public void setGameMode(GameModes gameMode) {
-        this.gameMode = gameMode;
-    }
 
     public Campaign getCampaign() {
         return campaign;

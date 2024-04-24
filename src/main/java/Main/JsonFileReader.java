@@ -1,5 +1,4 @@
 package Main;
-import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;
@@ -22,7 +21,4 @@ public class JsonFileReader {
         return gameData;
     }
 
-    public void setGameData(GameData gameData) {
-        this.gameData = gameData;
-    }
 }
