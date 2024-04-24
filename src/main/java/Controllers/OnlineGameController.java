@@ -66,25 +66,4 @@ public class OnlineGameController {
         session.send("/app/triggerUpdate", "");
     }
 
-    public static void main(String[] args) {
-        OnlineGameController onlineGameController = new OnlineGameController(new Subscriber<Game>() {
-            @Override
-            public void update(Game game) {
-            }
-        });
-        onlineGameController.connectToServer(new Player("Client")).join();
-        while (true) {
-            try {
-                onlineGameController.triggerUpdate();
-                Thread.sleep(2000);
-                onlineGameController.startGame();
-                Thread.sleep(2000);
-                onlineGameController.endGame(new Player("Client2"));
-                Thread.sleep(2000);
-                onlineGameController.joinGame(new Player("Client"));
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        }
-    }
 }
