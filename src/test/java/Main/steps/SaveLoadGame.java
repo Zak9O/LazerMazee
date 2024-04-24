@@ -1,12 +1,10 @@
 package Main.steps;
 
+import Main.*;
 import Main.Campaign.PredefinedCampaigns;
-import Main.GameEngine;
-import Main.GameModes;
-import Main.JsonFileReader;
-import Main.JsonFileWriter;
 import Main.Level.PredefinedLevels;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
@@ -17,6 +15,8 @@ import java.util.Objects;
 
 public class SaveLoadGame {
     GameEngine gameEngine;
+    SaveStatusCodes response;
+
     @Given("a game with game data")
     public void aGameIn() {
         gameEngine = new GameEngine();
@@ -29,7 +29,7 @@ public class SaveLoadGame {
 
     @When("the player tries to save the game with file name {string}")
     public void thePlayerTriesToSaveTheGameWithFileName(String fileName) {
-        gameEngine.saveData(fileName);
+        response = gameEngine.saveData(fileName);
     }
 
     @Then("the games data has been saved to a file with file name {string}")
@@ -50,6 +50,11 @@ public class SaveLoadGame {
         Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
         Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
 
+    }
+
+    @And("a status of {string} is raised")
+    public void aStatusOfIsRaised(String statusCode) {
+        Assert.assertEquals(response, SaveStatusCodes.valueOf(statusCode));
     }
 }
 

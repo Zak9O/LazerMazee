@@ -145,7 +145,7 @@ public class GameEngine {
             e.printStackTrace();
         }
 
-        return SaveStatusCodes.GameDataLoaded;
+        return SaveStatusCodes.GameDataSaved;
     }
 
     public void loadData(String fileName) {
