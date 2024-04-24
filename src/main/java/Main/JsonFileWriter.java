@@ -17,9 +17,6 @@ public class JsonFileWriter {
     public void setGameData(Level level, Board configuration, List<Piece> inventory, GameModes gameMode, Campaign campaign) {
         this.gameData = new GameData(level,configuration,inventory,gameMode,campaign);
     }
-    public void setGameData(GameData gameData) {
-        this.gameData = gameData;
-    }
     public void write() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         String currentDir = System.getProperty("user.dir");

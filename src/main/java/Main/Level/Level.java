@@ -41,16 +41,12 @@ public class Level {
     public Board getInitialBoard() {
         return initialBoard;
     }
-    public void setInitialBoard(Board initBoard) {
-        this.initialBoard = initBoard;
-    }
+
 
     public Board getSolutionBoard() {
         return solutionBoard;
     }
-    public void setSolutionBoard(Board solutionBoard) {
-        this.solutionBoard = solutionBoard;
-    }
+
 
     public List<Piece> getInventory() {
         return inventory;
@@ -66,10 +62,6 @@ public class Level {
 
     public int getTargetsToHit() {
         return targetsToHit;
-    }
-
-    public void setTargetsToHit(int TargetAndMirrorsToHit) {
-        this.targetsToHit = TargetAndMirrorsToHit;
     }
 
     public Difficulty getDifficulty() {
