@@ -45,7 +45,7 @@ public class Board {
         boolean isPieceOnBoard = (point != null);
 
         if (isPieceOnBoard) {
-            if (!piece.isMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
+            if (!piece.getIsMovable()) return MoveStatusCode.TriedToMoveFixedPiece;
             removePieceAt(point);
         }
 
@@ -55,7 +55,7 @@ public class Board {
     }
 
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
-        if (!piece.isRotatable()) return MoveStatusCode.NonRotatablePiece;
+        if (!piece.getIsRotatable()) return MoveStatusCode.NonRotatablePiece;
 
         Point point = positionOfPiece(piece);
         if (point == null) return MoveStatusCode.PieceNotOnBoard;

@@ -5,9 +5,11 @@ import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
-import View.GameState;
 
+import java.io.IOException;
 import java.util.List;
+
+import static Main.SaveStatusCodes.GameDataLoaded;
 
 public class GameEngine {
 
@@ -15,9 +17,7 @@ public class GameEngine {
     private Board configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
-    private int targetsHit = 0;
     private Campaign campaign;
-    private GameState gameState;
 
     public GameModeResult checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
@@ -93,14 +93,6 @@ public class GameEngine {
         this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
     }
 
-    public void switchGameMode(GameModes newGameMode) {
-        if (newGameMode != GameModes.CampaignMode) {
-            gameState.resetCampaign();
-        }
-        this.gameMode = newGameMode;
-    }
-
-
     public void loadNextLevel() {
         this.level = this.campaign.nextLevel();
     }
@@ -125,5 +117,45 @@ public class GameEngine {
         }
         return -1;
     }
+
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
+    }
+
+    public List<Piece> getInventory() {
+        return this.inventory;
+    }
+
+    public SaveStatusCodes saveData(String fileName) {
+        JsonFileWriter writer = new JsonFileWriter(fileName);
+        writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
+
+        try {
+            writer.write();
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+
+        return SaveStatusCodes.GameDataSaved;
+    }
+
+    public SaveStatusCodes loadData(String fileName) {
+        JsonFileReader reader = new JsonFileReader(fileName);
+
+        try {
+            reader.read();
+        } catch (IOException e) {
+            System.err.println("Error reading file: " + e.getMessage());
+        }
+
+        this.configuration = reader.getGameData().getConfiguration();
+        this.inventory = reader.getGameData().getInventory();
+        this.campaign = reader.getGameData().getCampaign();
+        this.gameMode = reader.getGameData().getGameMode();
+        this.level = reader.getGameData().getLevel();
+
+        return GameDataLoaded;
+    }
+
 
 }

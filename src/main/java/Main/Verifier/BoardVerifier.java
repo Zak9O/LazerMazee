@@ -62,7 +62,7 @@ public class BoardVerifier {
             if (piece instanceof TargetAndMirror) {
                 TargetAndMirror targetPiece = (TargetAndMirror) piece;
 
-                if (targetPiece.isTarget() && targetPiece.isTargetHitByLaser()) {
+                if (targetPiece.getIsTarget() && targetPiece.isTargetHitByLaser()) {
                     targetsHit += 1;
                 }
                 targetPiece.resetIsTargetHitByLaser();
