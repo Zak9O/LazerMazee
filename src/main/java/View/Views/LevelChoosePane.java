@@ -79,11 +79,42 @@ public class LevelChoosePane extends AnchorPane {
         specificLevelSubScene = new LaserMazeSubScenes();
         this.getChildren().add(specificLevelSubScene);
 
+        InfoLabel specificLabel = new InfoLabel("Choose a level");
+        specificLabel.setLayoutX(110);
+        specificLabel.setLayoutY(49);
+        specificLabel.setLabelFont(35);
+
+        specificLevelSubScene.getPane().getChildren().add(specificLabel);
+
+        ScrollPane levelScrollPane = createScrollPane(createLevelButtons());
+        levelScrollPane.setPrefHeight(300);
+        levelScrollPane.setPrefWidth(200);
+        levelScrollPane.setLayoutX(200);
+        levelScrollPane.setLayoutY(200);
+
+        specificLevelSubScene.getPane().getChildren().add(levelScrollPane);
+
+
+
     }
 
     private void createRandomLevelSubScene() {
         RandomLevelSubScene = new LaserMazeSubScenes();
         this.getChildren().add(RandomLevelSubScene);
+
+
+        InfoLabel randomLabel = new InfoLabel("Choose a difficulty");
+        randomLabel.setLayoutX(110);
+        randomLabel.setLayoutY(25);
+        randomLabel.setLabelFont(35);
+
+        RandomLevelSubScene.getPane().getChildren().add(randomLabel);
+
+        LaserGameComboBoxes <Difficulty> randomComboBox = createRandomComboBox();
+        randomComboBox.setLayoutX(200);
+        randomComboBox.setLayoutY(200);
+
+        RandomLevelSubScene.getPane().getChildren().add(randomComboBox);
     }
 
     private void createCampaignSubScene() {
@@ -97,11 +128,11 @@ public class LevelChoosePane extends AnchorPane {
 
         CampaignSubScene.getPane().getChildren().add(campaignLabel);
 
-        HBox hb = createModeDropdowns();
-        hb.setLayoutX(110);
-        hb.setLayoutY(200);
+        LaserGameComboBoxes <Campaign> campaignComboBox = createCampaignComboBox();
+        campaignComboBox.setLayoutX(200);
+        campaignComboBox.setLayoutY(200);
 
-        CampaignSubScene.getPane().getChildren().add(hb);
+        CampaignSubScene.getPane().getChildren().add(campaignComboBox);
     }
 
     private void createButtons() {
@@ -183,12 +214,10 @@ public class LevelChoosePane extends AnchorPane {
     public GridPane createLevelScene() {
         GridPane grid = createGridPane();
         Label headerLabel = createHeaderLabel();
-        HBox modeButtons = createModeDropdowns();
         VBox levelButtons = createLevelButtons();
         ScrollPane levelScrollPane = createScrollPane(levelButtons);
 
         grid.add(headerLabel, 0, 0, GridPane.REMAINING, 1); // Add the header label at the top
-        grid.add(modeButtons, 0, 1); // Add mode buttons below the header label
         grid.add(levelScrollPane, 0, 2); // Add the scroll pane below the mode buttons
         return grid;
     }
@@ -239,29 +268,15 @@ public class LevelChoosePane extends AnchorPane {
         return scrollPane;
     }
 
-    private HBox createModeDropdowns() {
-        HBox modeDropdowns = new HBox(10); // Horizontal box to hold mode buttons
-        modeDropdowns.setAlignment(Pos.CENTER);
 
-        ComboBox<Difficulty> difficultyComboBox = new ComboBox<>();
-        difficultyComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
-        difficultyComboBox.setPromptText("RANDOM");
-
-        difficultyComboBox.setOnAction(event -> {
-            Difficulty selectedDifficulty = difficultyComboBox.getValue();
-            controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
-            Level randomLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
-            primaryStage.setScene(scenePlayGame.getScenePlayGame());
-        });
-
-        ComboBox<Campaign> campaignComboBox = new ComboBox<>();
+    private LaserGameComboBoxes<Campaign> createCampaignComboBox() {
+        LaserGameComboBoxes<Campaign> campaignComboBox = new LaserGameComboBoxes<Campaign>("Campaign");
         List<Campaign> predefinedCampaigns = PredefinedCampaigns.getPredefinedCampaigns();
         campaignComboBox.setItems(FXCollections.observableArrayList(predefinedCampaigns));
         campaignComboBox.setPromptText("CAMPAIGN");
 
         campaignComboBox.setOnAction(event -> {
-            Campaign selectedCampaign = campaignComboBox.getValue();
+            Campaign selectedCampaign = campaignComboBox.getTypedValue();
             GameState gameState = new GameState();
             gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
@@ -269,9 +284,22 @@ public class LevelChoosePane extends AnchorPane {
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
+        return campaignComboBox;
+    }
 
-        modeDropdowns.getChildren().addAll(campaignComboBox, difficultyComboBox);
-        return modeDropdowns;
+    private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
+        LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Campaign");
+        difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
+        difficultyRandomComboBox.setPromptText("RANDOM");
+
+        difficultyRandomComboBox.setOnAction(event -> {
+            Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
+            controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
+            Level randomLevel = controller.getGameEngine().getLevel();
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
+            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+        });
+        return difficultyRandomComboBox;
     }
 
     public Scene getLevelScene() {
