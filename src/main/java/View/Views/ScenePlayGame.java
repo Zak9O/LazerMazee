@@ -3,8 +3,6 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Orientation;
 import Main.Pieces.*;
-import Main.Verifier.Laser;
-import Main.Verifier.LaserFragment;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
@@ -16,12 +14,10 @@ import javafx.geometry.Pos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.SpotLight;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
-import javafx.scene.input.Dragboard;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
@@ -32,7 +28,6 @@ import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
 import java.awt.*;
-import java.util.Arrays;
 import java.util.List;
 
 
@@ -268,111 +263,62 @@ public class ScenePlayGame {
         shootLaser.setOnAction(event -> {
             laserDraw = controller.shootLaser();
             drawLaserFragment();
-            System.out.println(controller);
-            System.out.println(laserDraw);
-            System.out.println(laserDraw.size());
+            checkForPixels();
+            //System.out.println(controller);
+            //System.out.println(laserDraw);
+            // System.out.println(laserDraw.size());
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
         return shootLaser;
     }
 
-//    public void drawBlueLaser() {
-//        int pieceSize = 50;
-//        // 92 pixels from mid to mid
-//
-//        for (Piece piece : controller.getBoard().getPiecesOnBoard() )
-//            if (piece instanceof LaserPiece) {
-//                Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
-//                System.out.println(laserPiecePoint);
-//                Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x,  pieceSize);
-//                Orientation laserPieceOri = controller.getBoard().getOrientationOf(controller.getBoard().getPiece(laserPiecePoint));
-//                if (laserPieceOri == Orientation.DOWN) {
-//                    int xP = laserPiecePointPixels.x + 23;
-//                    int yP = 430 - laserPiecePointPixels.y;
-//                    drawLaserFragment();
-//                    //drawBlueTest(xP, yP);
-//                }
-//                if (laserPieceOri == Orientation.UP) {
-//                    int xP = laserPiecePointPixels.x + 23;
-//                    int yP = 338 - laserPiecePointPixels.y;
-//                    drawLaserFragment();
-//                    //drawBlueTest(xP, yP);
-//                }
-//                if (laserPieceOri == Orientation.LEFT) {
-//                    int xP = laserPiecePointPixels.x + 60;
-//                    int yP = 390 - laserPiecePointPixels.y;
-//                    drawLaserFragment();
-//                    //drawBlueTest(xP, yP);
-//                }
-//                if (laserPieceOri == Orientation.RIGHT) {
-//                    int xP = laserPiecePointPixels.x - 20;
-//                    int yP = 390 - laserPiecePointPixels.y;
-//                    drawLaserFragment();
-//                    //drawBlueTest(xP, yP);
-//                }
-//                }
-//            }
+    public void checkForPixels() {
+        int pieceSize = 60;
+        // 92 pixels from mid to mid
 
-
-
-    private void drawLaserFragment() {
-        Timeline timeline = new Timeline();
-        for (int i = 0; i < laserDraw.size() / 2; i++) {
-            if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                timeline.setCycleCount(laserDraw.size() - 1);
-                Circle redDot = new Circle(10);
-                redDot.setFill(Color.RED);
-                int row = (int) (4 - laserDraw.get(i * 2 + 1));
-                int col = (int) (0 + laserDraw.get(i * 2));
-                GridPane.setRowIndex(redDot, row);
-                GridPane.setColumnIndex(redDot, col);
-                GridPane.setValignment(redDot, VPos.CENTER);
-                GridPane.setHalignment(redDot, HPos.CENTER);
-                laserGameBoard.getChildren().add(redDot);
+        for (Piece piece : controller.getBoard().getPiecesOnBoard())
+            if (piece instanceof LaserPiece) {
+                Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
+                System.out.println(laserPiecePoint);
+                Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
+                System.out.println(laserPiecePointPixels);
+                laserGameBoard.setOnMouseClicked(event -> {
+                    double x = event.getX();
+                    double y = event.getY();
+                    System.out.println("Clicked at: (" + x + ", " + y + ")");
+                });
             }
-        }
-        timeline.play();
-    }
-
-    private boolean isWithInGridPaneCoordinates(double x, double y) {
-        return x >= 0 && x <= 4 && y >= 0 && y <= 4;
-    }
-
-    private void drawBlueTest(int xP, int yP) {
-        Line line = new Line();
-        line.setStroke(Color.BLUE);
-        line.setStrokeWidth(10);
-        line.setStartX(0);
-        line.setStartY(0);
-        line.setEndY(20);
-        line.setEndX(0);
-
-        TranslateTransition transLine = new TranslateTransition();
-        transLine.setDuration(Duration.seconds(1.5));
-        transLine.setFromX(xP);
-        transLine.setFromY(yP);
-        Point toPoint = gridCoordinatesToPixels(4,4,50);
-        System.out.println(toPoint);
-        transLine.setToX(23 + toPoint.x);
-        transLine.setToY(400 - toPoint.y);
-        transLine.setAutoReverse(true);
-        transLine.setCycleCount(2);
-        // removes it after shooting the laser
-        transLine.setOnFinished(__ -> {
-            laserGameBoard.getChildren().remove(line);
-        });
-        transLine.setNode(line);
-        transLine.play();
-
-        laserGameBoard.getChildren().add(line);
     }
 
     private Point gridCoordinatesToPixels(int row, int col, double pieceSize) {
         double squareSize = laserGameBoard.getWidth() / 5;
-        double x = col * squareSize + (squareSize - pieceSize) / 2;
-        double y = row * squareSize + (squareSize - pieceSize) / 2;
-        return new Point((int) x, (int) y);
+        double x = col * squareSize + squareSize / 2 - pieceSize / 2;
+        double y = (4 - row) * squareSize + (squareSize - pieceSize) / 2;
+        return new Point((int) x + 28, (int) y + 28);
+    }
+
+    private void drawLaserFragment() {
+        for (int i = 0; i < laserDraw.size() / 2; i++) {
+            int row = (int) (4 - laserDraw.get(i * 2 + 1));
+            int col = (int) (0 + laserDraw.get(i * 2));
+
+            if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
+                Rectangle rect = new Rectangle();
+                rect.setFill(Color.RED);
+                rect.setHeight(92);
+                rect.setWidth(10);
+                GridPane.setRowIndex(rect, row);
+                GridPane.setColumnIndex(rect, col);
+                GridPane.setValignment(rect, VPos.CENTER);
+                GridPane.setHalignment(rect, HPos.CENTER);
+                laserGameBoard.getChildren().addAll(rect);
+            }
+        }
+    }
+
+    private boolean isWithInGridPaneCoordinates(double x, double y) {
+        return x >= 0 && x <= 4 && y >= 0 && y <= 4;
     }
 
 
