@@ -31,7 +31,7 @@ public class MovePiece {
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
         board = new Board();
-        level = new Level(board, new Board(), new ArrayList<>(), 1, EASY);
+        level = new Level(board, new ArrayList<>(), 1, EASY);
     }
 
     @And("a {string} in the inventory")
