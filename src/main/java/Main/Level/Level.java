@@ -72,8 +72,15 @@ public class Level {
         this.targetsToHit = TargetAndMirrorsToHit;
     }
 
-
     public Difficulty getDifficulty() {
         return difficulty;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Level other = (Level) obj;
+        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty());
     }
 }
