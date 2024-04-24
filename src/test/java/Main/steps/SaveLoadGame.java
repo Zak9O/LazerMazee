@@ -31,7 +31,7 @@ public class SaveLoadGame {
     }
 
     @Then("the games data has been saved to a file with file name {string}")
-    public void theGamesDataHasBeenSavedToAFileWithFileName(String fileName) throws IOException {
+    public void theGamesDataHasBeenSavedToAFileWithFileName(String fileName)  {
         JsonFileReader reader = new JsonFileReader(fileName);
 
         try {
