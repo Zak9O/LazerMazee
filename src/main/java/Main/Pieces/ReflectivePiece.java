@@ -7,13 +7,15 @@ import com.fasterxml.jackson.annotation.*;
 @JsonSubTypes({
         @JsonSubTypes.Type(value = DoubleMirror.class, name = "DoubleMirror"),
         @JsonSubTypes.Type(value = TargetAndMirror.class, name = "TargetAndMirror"),
-        @JsonSubTypes.Type(value = BeamSplitter.class, name = "BeamSplitter") }};
+        @JsonSubTypes.Type(value = BeamSplitter.class, name = "BeamSplitter") }
+)
 
 public abstract class ReflectivePiece extends Piece {
     @JsonCreator
-    public ReflectivePiece(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
+    public ReflectivePiece(@JsonProperty("isMovable") boolean isMovable,@JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
+
     public ReflectivePiece() {
         super();
     }
