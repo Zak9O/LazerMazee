@@ -11,6 +11,11 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     When "RandomLevelMode" is selected with "EASY" difficulty
     Then a random level of "EASY" difficulty has been loaded
 
+  Scenario: Choosing specific level mode
+    Given a game where a game mode has not been chosen
+    When "SpecificLevelMode" is selected with level1 as level
+    Then the game engine has loaded level1
+
   Scenario: Finishing a level in campaign mode
     Given a game in "CampaignMode" on level 1 of campaign1
     And the level is not the final level
@@ -30,6 +35,12 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And the game engines configuration is a valid solution to this level
     When the solution is checked
     Then a state of "RandomLevelCompleted" has been raised
+
+  Scenario: Finishing a level in specific level mode
+    Given a game in "SpecificLevelMode" on level 1
+    And the game engines configuration is a valid solution to this level
+    When the solution is checked
+    Then a state of "SpecificLevelCompleted" has been raised
 
   Scenario: Failing a level with lives left in campaign mode
     Given a game in "CampaignMode" on level 2 of campaign1
@@ -52,3 +63,9 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And the game engines configuration is not a valid solution
     When the solution is checked
     Then a state of "RandomLevelFailed" has been raised
+
+  Scenario:: Failing a level in specific level mode
+    Given a game in "SpecificLevelMode" on level 1
+    And the game engines configuration is not a valid solution
+    When the solution is checked
+    Then a state of "SpecificLevelFailed" has been raised

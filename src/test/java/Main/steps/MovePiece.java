@@ -11,17 +11,12 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
-
 import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.Map;
-
 import static Main.Difficulty.EASY;
 
 public class MovePiece {
     private Level level;
     private Board board;
-    private final Map<String, Piece> pieceMap = new HashMap<>();
     private MoveStatusCode response;
 
     private Piece piece;
@@ -31,14 +26,13 @@ public class MovePiece {
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
         board = new Board();
-        level = new Level(board, new Board(), new ArrayList<>(), 1, EASY);
+        level = new Level(board, new ArrayList<>(), 1, EASY);
     }
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
         //TODO: Ask how to make piece a Piece object
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
         level.addPieceToInventory(piece);
     }
 
@@ -57,7 +51,6 @@ public class MovePiece {
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        pieceMap.put(pieceKey, piece);
         board.placePiece(piece, x, y);
     }
 

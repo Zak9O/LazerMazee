@@ -13,9 +13,6 @@ public class Level {
     @JsonProperty("initialBoard")
     private Board initialBoard;
 
-    @JsonProperty("solutionBoard")
-    private Board solutionBoard;
-
     @JsonProperty("inventory")
     private List<Piece> inventory;
 
@@ -27,12 +24,10 @@ public class Level {
 
     @JsonCreator
     public Level(@JsonProperty("initialBoard") Board initialBoard,
-                 @JsonProperty("solutionBoard") Board solutionBoard,
                  @JsonProperty("inventory") List<Piece> inventory,
                  @JsonProperty("targetsToHit") int targetsToHit,
                  @JsonProperty("difficulty") Difficulty difficulty) {
         this.initialBoard = initialBoard;
-        this.solutionBoard = solutionBoard;
         this.inventory = inventory;
         this.difficulty = difficulty;
         this.targetsToHit = targetsToHit;
@@ -41,12 +36,6 @@ public class Level {
     public Board getInitialBoard() {
         return initialBoard;
     }
-
-
-    public Board getSolutionBoard() {
-        return solutionBoard;
-    }
-
 
     public List<Piece> getInventory() {
         return inventory;

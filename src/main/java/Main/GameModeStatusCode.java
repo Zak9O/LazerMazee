@@ -6,5 +6,7 @@ public enum GameModeStatusCode {
     CampaignModeFailed,
     CampaignLevelFailed,
     CampaignLevelSolved,
-    CampaignModeCompleted
+    CampaignModeCompleted,
+    SpecificLevelCompleted,
+    SpecificLevelFailed
 }

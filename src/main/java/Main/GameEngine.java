@@ -22,7 +22,10 @@ public class GameEngine {
     public GameModeResult checkLevel() {
         if (this.gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
-        } else {
+        } else if (this.gameMode == GameModes.SpecificLevelMode) {
+            return checkLevelSpecificMode();
+        }
+            else {
             return checkLevelRandomMode();
         }
     }
@@ -55,8 +58,18 @@ public class GameEngine {
         return new GameModeResult(statusCode, response.laser);
     }
 
-    private VerificationResult checkConfiguration() {
+    private GameModeResult checkLevelSpecificMode() {
+        VerificationResult response = checkConfiguration();
+        GameModeStatusCode statusCode;
+        if (response.statusCode == VerificationStatusCode.Ok) {
+            statusCode =  GameModeStatusCode.SpecificLevelCompleted;
+        } else {
+            statusCode = GameModeStatusCode.SpecificLevelFailed;
+        }
+        return new GameModeResult(statusCode, response.laser);
+    }
 
+    private VerificationResult checkConfiguration() {
         BoardVerifier verifier = new BoardVerifier(configuration, level.getTargetsToHit());
 
         return verifier.verifyConfiguration();
@@ -79,18 +92,23 @@ public class GameEngine {
     }
 
     public void selectGameMode(GameModes gameMode, Campaign campaign) {
-        this.setGameMode(gameMode);
+        this.gameMode = gameMode;
         this.campaign = campaign;
         this.level = this.campaign.getLevel(1);
     }
 
-    public GameModes getGameMode() {
-        return this.gameMode;
+    public void selectGameMode(GameModes gameMode, Level level) {
+        this.gameMode = gameMode;
+        this.level = level;
     }
 
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
-        this.setGameMode(gameMode);
-        this.setLevel(PredefinedLevels.getRandomLevelOfDifficulty(difficulty));
+        this.gameMode = gameMode;
+        this.level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
+    }
+
+    public GameModes getGameMode() {
+        return this.gameMode;
     }
 
     public void loadNextLevel() {
