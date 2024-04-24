@@ -39,7 +39,7 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
-        // PlaySummoningSound();
+        PlaySummoningSound();
         primaryStage.show();
     }
 
