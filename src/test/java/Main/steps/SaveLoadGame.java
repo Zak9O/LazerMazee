@@ -32,7 +32,6 @@ public class SaveLoadGame {
     @Then("the games data has been saved to a file with file name {string}")
     public void theGamesDataHasBeenSavedToAFileWithFileName(String fileName) throws IOException {
         JsonFileReader reader = new JsonFileReader(fileName);
-        JsonFileWriter writer = new JsonFileWriter("test");
 
         try {
             reader.read();
@@ -40,8 +39,6 @@ public class SaveLoadGame {
             System.err.println("Error reading file: " + e.getMessage());
         }
 
-        writer.setGameData(reader.getGameData());
-        writer.write();
         Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
         Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
         Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
