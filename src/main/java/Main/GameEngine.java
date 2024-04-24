@@ -131,6 +131,10 @@ public class GameEngine {
         this.inventory = inventory;
     }
 
+    public List<Piece> getInventory() {
+        return this.inventory;
+    }
+
     public SaveStatusCodes saveData(String fileName) {
         JsonFileWriter writer = new JsonFileWriter(fileName);
         writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
@@ -159,5 +163,6 @@ public class GameEngine {
         this.gameMode = reader.getGameData().getGameMode();
         this.level = reader.getGameData().getLevel();
     }
+
 
 }
