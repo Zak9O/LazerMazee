@@ -1,7 +1,6 @@
 package Main.steps;
 
 import Main.*;
-import Main.Pieces.BeamSplitter;
 import Main.Verifier.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
@@ -53,4 +52,5 @@ public class ShootLaser {
     public void aLaserStatusOfHasBeenRaised(String arg0) {
         Assert.assertEquals(stringToLaserStatusCode(arg0), result.statusCode);
     }
+
 }
