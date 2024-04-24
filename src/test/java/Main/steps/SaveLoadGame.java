@@ -44,9 +44,11 @@ public class SaveLoadGame {
         }
         writer.setGameData(reader.getGameData());
         writer.write();
-        Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
-        Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
         Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
+        Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
+        Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
+
+
     }
 }
 
