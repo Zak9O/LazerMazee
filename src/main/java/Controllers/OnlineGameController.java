@@ -13,13 +13,13 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 
 import java.util.concurrent.CompletableFuture;
 
-public class GameClient {
+public class OnlineGameController {
 
     private final WebSocketStompClient stompClient;
     private StompSession session;
     private final GamePublisher gamePublisher;
 
-    public GameClient(Subscriber<Game> subscriber) {
+    public OnlineGameController(Subscriber<Game> subscriber) {
         stompClient = new WebSocketStompClient(new StandardWebSocketClient());
         stompClient.setMessageConverter(new MappingJackson2MessageConverter());
         gamePublisher = new GamePublisher();
@@ -67,21 +67,21 @@ public class GameClient {
     }
 
     public static void main(String[] args) {
-        GameClient gameClient = new GameClient(new Subscriber<Game>() {
+        OnlineGameController onlineGameController = new OnlineGameController(new Subscriber<Game>() {
             @Override
             public void update(Game game) {
             }
         });
-        gameClient.connectToServer(new Player("Client")).join();
+        onlineGameController.connectToServer(new Player("Client")).join();
         while (true) {
             try {
-                gameClient.triggerUpdate();
+                onlineGameController.triggerUpdate();
                 Thread.sleep(2000);
-                gameClient.startGame();
+                onlineGameController.startGame();
                 Thread.sleep(2000);
-                gameClient.endGame(new Player("Client2"));
+                onlineGameController.endGame(new Player("Client2"));
                 Thread.sleep(2000);
-                gameClient.joinGame(new Player("Client"));
+                onlineGameController.joinGame(new Player("Client"));
             } catch (InterruptedException e) {
                 throw new RuntimeException(e);
             }
