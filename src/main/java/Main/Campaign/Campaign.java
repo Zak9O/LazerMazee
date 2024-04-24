@@ -1,20 +1,39 @@
 package Main.Campaign;
 
 import Main.Level.Level;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
+import java.util.Objects;
 
 public class Campaign {
+    @JsonProperty("levels")
     private final List<Level> levels;
+    @JsonProperty("numberOfLevels")
     private final int numberOfLevels;
+    @JsonProperty("currentLevel")
     private int currentLevel = 1;
+    @JsonProperty("lives")
     private int lives = 5;
+    @JsonProperty("campaignName")
     private final String campaignName;
+
 
     public Campaign(List<Level> levels, String campaignName) {
         this.levels = levels;
         this.numberOfLevels = levels.size();
         this.campaignName = campaignName;
+    }
+
+    @JsonCreator
+    public Campaign(@JsonProperty("levels") List<Level> levels, @JsonProperty("campaignName") String campaignName, @JsonProperty("lives") int lives, @JsonProperty("currentLevel") int currentLevel) {
+        this.levels = levels;
+        this.numberOfLevels = levels.size();
+        this.campaignName = campaignName;
+        this.lives = lives;
+        this.currentLevel = currentLevel;
     }
 
     public Level getLevel (int level) {
@@ -60,8 +79,5 @@ public class Campaign {
         Campaign other = (Campaign) obj;
         return (this.lives == other.getLives()) && (this.campaignName.equals(other.getCampaignName())) && (this.currentLevel == other.getCurrentLevel()) && (this.numberOfLevels == other.getNumberOfLevels()) && (this.levels == other.getLevels());
     }
-
-
-
 
 }
