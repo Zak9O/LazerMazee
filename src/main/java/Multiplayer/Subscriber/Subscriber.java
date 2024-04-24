@@ -2,7 +2,7 @@ package Multiplayer.Subscriber;
 
 import Multiplayer.Game;
 
-public interface Subscriber {
+public interface Subscriber<T> {
     
-    public void update(Game game);
+    public void update(T state);
 }

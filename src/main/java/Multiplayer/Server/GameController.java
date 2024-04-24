@@ -17,13 +17,6 @@ public class GameController {
     public Game triggerUpdate() throws Exception {
         return game;
     }
-    
-    @MessageMapping("/checkSubscription")
-    @SendTo("/topic/sessions")
-    public Game checkSubscription() throws Exception {
-        System.out.println("Checking subscription");
-        return new Game(true);
-    }
 
     @MessageMapping("/joinGame")
     @SendTo("/topic/sessions")

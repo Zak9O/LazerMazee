@@ -2,13 +2,10 @@ package Multiplayer.Client;
 
 import Multiplayer.Game;
 import Multiplayer.Player;
-import Multiplayer.Subscriber.Publisher;
+import Multiplayer.Subscriber.GamePublisher;
 import Multiplayer.Subscriber.Subscriber;
 import org.springframework.messaging.converter.MappingJackson2MessageConverter;
-import org.springframework.messaging.handler.invocation.reactive.ReturnValueHandlerConfigurer;
 import org.springframework.messaging.simp.stomp.StompSession;
-import org.springframework.messaging.simp.stomp.StompSessionHandler;
-import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
 import org.springframework.web.socket.client.standard.StandardWebSocketClient;
 import org.springframework.web.socket.messaging.WebSocketStompClient;
 
@@ -18,41 +15,33 @@ public class GameClient {
 
     private final WebSocketStompClient stompClient;
     private StompSession session;
-    private final Publisher publisher;
+    private final GamePublisher gamePublisher;
 
-    public GameClient(Subscriber subscriber) {
+    public GameClient(Subscriber<Game> subscriber) {
         stompClient = new WebSocketStompClient(new StandardWebSocketClient());
         stompClient.setMessageConverter(new MappingJackson2MessageConverter());
-        publisher = new Publisher();
-        publisher.subscribe(subscriber);
+        gamePublisher = new GamePublisher();
+        gamePublisher.subscribe(subscriber);
     }
 
-    public CompletableFuture<Void> connectToServer() {
+    public CompletableFuture<Void> connectToServer(Player player) {
         return stompClient.connectAsync("ws://localhost:8080/server", new STOMPController()).thenApply(session -> {
             this.session = session;
-            GameHandler gameHandler = new GameHandler(publisher);
-            session.subscribe("/topic/sessions", gameHandler);
-            return gameHandler;
-        }).thenApply(gameHandler -> {
-            CompletableFuture<Void> future = CompletableFuture.supplyAsync(() -> {
-                while (true) {
-                    try {
-                        System.out.println("Checking subscription");
-                        session.send("/app/checkSubscription", "");
-                        Thread.sleep(1000);
-                    } catch (InterruptedException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-            });
-            gameHandler.subscriptionCheck.thenApply(v -> {
-                future.complete(null);
-                return null;
-            });
-            future.join();
-            System.out.println("Subscription confirmed");
+            subscribeToGame();
+            // Allows time for the subscription to be established
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            joinGame(player);
             return null;
         });
+    }
+
+    private void subscribeToGame() {
+        GameHandler gameHandler = new GameHandler(gamePublisher);
+        session.subscribe("/topic/sessions", gameHandler);
     }
 
     public void stop() {
@@ -63,7 +52,7 @@ public class GameClient {
         session.send("/app/checkSubscription", "");
     }
 
-    public void joinGame(Player player) {
+    private void joinGame(Player player) {
         session.send("/app/joinGame", player);
     }
 
@@ -80,12 +69,12 @@ public class GameClient {
     }
 
     public static void main(String[] args) {
-        GameClient gameClient = new GameClient(new Subscriber() {
+        GameClient gameClient = new GameClient(new Subscriber<Game>() {
             @Override
             public void update(Game game) {
                 System.out.println("Game updated");
             }
         });
-        gameClient.connectToServer().join();
+        gameClient.connectToServer(new Player("Client")).join();
     }
 }

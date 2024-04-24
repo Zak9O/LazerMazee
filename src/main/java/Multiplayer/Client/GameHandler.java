@@ -2,9 +2,7 @@ package Multiplayer.Client;
 
 import Multiplayer.Game;
 import Multiplayer.GameStatus;
-import Multiplayer.Subscriber.Publisher;
-import Multiplayer.Subscriber.UpdateResult;
-import com.sun.source.tree.WhileLoopTree;
+import Multiplayer.Subscriber.GamePublisher;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
 import org.springframework.messaging.simp.stomp.StompHeaders;
 
@@ -14,10 +12,10 @@ import java.util.concurrent.CompletableFuture;
 public class GameHandler implements StompFrameHandler {
 
     public final CompletableFuture<Void> subscriptionCheck;
-    private final Publisher publisher;
+    private final GamePublisher gamePublisher;
 
-    public GameHandler(Publisher publisher) {
-        this.publisher = publisher;
+    public GameHandler(GamePublisher gamePublisher) {
+        this.gamePublisher = gamePublisher;
         this.subscriptionCheck = CompletableFuture.supplyAsync(() -> {
             while (true) {
                 try {
@@ -39,10 +37,6 @@ public class GameHandler implements StompFrameHandler {
     public void handleFrame(StompHeaders headers, Object payload) {
         System.out.println("Received a session update");
         Game game = (Game) payload;
-        if (game.isSubscriptionCheck) {
-            subscriptionCheck.complete(null);
-            return;
-        }
         if (game.status == GameStatus.WAITING) {
             System.out.println("The game is waiting for players");
             System.out.println("Current players: " + game.players.size());
@@ -54,6 +48,6 @@ public class GameHandler implements StompFrameHandler {
         } else if (game.status == GameStatus.PLAYER_JOINED) {
             System.out.println("Player joined: " + game.players.get(game.players.size() - 1).name);
         }
-        publisher.notifySubscribers(game);
+        gamePublisher.stateChanged(game);
     }
 }
