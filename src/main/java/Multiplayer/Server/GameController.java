@@ -15,6 +15,7 @@ public class GameController {
     @MessageMapping("/triggerUpdate")
     @SendTo("/topic/sessions")
     public Game triggerUpdate() throws Exception {
+        game.status = GameStatus.WAITING;
         return game;
     }
 
