@@ -1,10 +1,13 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Checkpoint extends Piece {
 
-    public Checkpoint(boolean isMovable, boolean isRotatable) {
+    @JsonCreator
+    public Checkpoint(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 
