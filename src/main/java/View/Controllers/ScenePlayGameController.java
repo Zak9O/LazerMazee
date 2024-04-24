@@ -151,7 +151,7 @@ public class ScenePlayGameController {
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
-        boolean isTargetMustBeHit = piece.isTarget();
+        boolean isTargetMustBeHit = piece.getIsTarget();
         return isTargetMustBeHit;
     }
 
