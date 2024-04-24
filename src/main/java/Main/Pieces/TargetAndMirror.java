@@ -66,5 +66,15 @@ public class TargetAndMirror extends ReflectivePiece {
 
         return orientation;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        TargetAndMirror other = (TargetAndMirror) obj;
+        return this.getIsMovable() == other.getIsMovable() &&
+                this.getIsRotatable() == other.getIsRotatable() &&
+                this.getIsTarget() == other.getIsTarget();
+    }
 }
 

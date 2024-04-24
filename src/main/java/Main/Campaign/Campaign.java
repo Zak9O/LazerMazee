@@ -61,10 +61,10 @@ public class Campaign {
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
     }
-    private String getCampaignName() {
+    public String getCampaignName() {
         return this.campaignName;
     }
-    private List<Level> getLevels() {
+    public List<Level> getLevels() {
         return this.levels;
     }
 
@@ -77,7 +77,7 @@ public class Campaign {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Campaign other = (Campaign) obj;
-        return (this.lives == other.getLives()) && (this.campaignName.equals(other.getCampaignName())) && (this.currentLevel == other.getCurrentLevel()) && (this.numberOfLevels == other.getNumberOfLevels()) && (this.levels == other.getLevels());
+        return (this.lives == other.getLives()) && (this.campaignName.equals(other.getCampaignName())) && (this.currentLevel == other.getCurrentLevel()) && (this.numberOfLevels == other.getNumberOfLevels()) && (this.levels.equals(other.getLevels()));
     }
 
 }

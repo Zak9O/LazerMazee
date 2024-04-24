@@ -30,4 +30,13 @@ public class BeamSplitter extends ReflectivePiece {
         }
         return orientation;
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        BeamSplitter other = (BeamSplitter) obj;
+        return this.getIsMovable() == other.getIsMovable() &&
+                this.getIsRotatable() == other.getIsRotatable();
+    }
 }

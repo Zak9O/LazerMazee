@@ -19,4 +19,13 @@ public class Checkpoint extends Piece {
 
         return new Orientation[]{laserOrientation};
     }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Checkpoint other = (Checkpoint) obj;
+        return this.getIsMovable() == other.getIsMovable() &&
+                this.getIsRotatable() == other.getIsRotatable();
+    }
 }

@@ -42,12 +42,13 @@ public class SaveLoadGame {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
         writer.setGameData(reader.getGameData());
         writer.write();
         Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
         Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
+        Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
         Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
-
 
     }
 }
