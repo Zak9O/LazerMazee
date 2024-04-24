@@ -2,11 +2,19 @@ package View.Controllers;
 
 import Main.Board;
 import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import Main.Pieces.TargetAndMirror;
+import Main.Verifier.BoardVerifier;
+import Main.Verifier.LaserFragment;
+import View.Views.ScenePlayGame;
+import javafx.geometry.HPos;
+import javafx.geometry.VPos;
+import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
@@ -17,6 +25,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Shape;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -35,13 +45,13 @@ public class ScenePlayGameController {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
+        gameEngine.setConfiguration(board);
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
         return originalPiecesOnBoard;
     }
 
-    // Method to set the original pieces on the board
     public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
         this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
@@ -50,17 +60,20 @@ public class ScenePlayGameController {
         Dragboard db = event.getDragboard();
         boolean success = false;
         if (db.hasImage() && dragPiece != null) {
-            Piece piece = board.getPiece(finalRow, finalCol);
+            Piece piece = board.getPiece(finalRow, 4-finalCol);
             if (piece == null) {
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
-                setBorderForRotatablePiece(imageView);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
                 });
-                imageView.setFitWidth(square.getWidth() * 0.9);
-                imageView.setFitHeight(square.getHeight() * 0.9);
-                board.placePiece(dragPiece, finalRow, finalCol);
+
+                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                 imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                 GridPane.setHalignment(imageView, HPos.CENTER);
+                 GridPane.setValignment(imageView, VPos.CENTER);
+
+                board.placePiece(dragPiece, finalRow, 4-finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
             }
@@ -69,13 +82,13 @@ public class ScenePlayGameController {
         event.consume();
     }
 
+
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
-
             imageView.setOnDragDone(event2 -> {
                 if (event2.getTransferMode() == TransferMode.MOVE) {
                     imageView.setImage(null);
@@ -91,15 +104,15 @@ public class ScenePlayGameController {
         piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
 
         List<Node> imagesToRemove = new ArrayList<>();
-        List<Point> positionsToRemove = new ArrayList<>();
+        List<Point> piecesToRemove = new ArrayList<>();
 
         for (Node node : laserGameBoard.getChildren()) {
             if (node instanceof ImageView) {
                 int row = GridPane.getRowIndex(node);
                 int col = GridPane.getColumnIndex(node);
-                Piece piece = board.getPiece(col, row);
+                Piece piece = board.getPiece(col, 4-row);
                 if (piecesFromInventory.contains(piece)) {
-                    positionsToRemove.add(new Point(col, row));
+                    piecesToRemove.add(new Point(col, row));
                     imagesToRemove.add(node);
                 }
             }
@@ -107,48 +120,55 @@ public class ScenePlayGameController {
 
         laserGameBoard.getChildren().removeAll(imagesToRemove);
 
-        for (Point position : positionsToRemove) {
-            Piece pieceToRemove = board.getPiece(position.y, position.x); // Adjusted row and column order
-            board.removePiece(position.y, position.x); // Adjusted row and column order
-            // System.out.println(pieceToRemove + " was removed at row " + position.x + " col " + position.y);
+        for (Point position : piecesToRemove) {
+            board.removePieceAt(position.x, 4-position.y);
         }
-
-
-//        // TESTING
-//        // Print out the added pieces
-//        System.out.println("Added pieces:");
-//        for (Piece piece : piecesFromInventory) {
-//            System.out.println("Piece: " + piece);
-//        }
-//        System.out.println("Inventory after reset");
-//        System.out.println(gameEngine.getLevel().getInventory());
-//        System.out.println("Board after reset");
-//        System.out.println(board.getPiecesOnBoard());
     }
 
-
-
-    public void setBorderForRotatablePiece(ImageView imageView) {
-        DropShadow borderEffect = new DropShadow();
-        borderEffect.setColor(Color.BLUE);
-        borderEffect.setWidth(20);
-        borderEffect.setHeight(20);
-        imageView.setEffect(borderEffect);
-    }
-
-    public boolean isThereAPieceAt(int row, int col) {
-        return board.getPiece(row, col) != null;
+    public void shootLaser(ActionEvent event) {
+        GameModeResult result = gameEngine.checkLevel();
+        System.out.println(board);
+        System.out.println(result.laser);
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.isRotatable()) {
-            board.rotatePiece(piece, Orientation.Rotate90DegreesClockWise(board.getOrientationOf(piece)));
+            board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() + 90) % 360);
         }
     }
 
 
+    public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
+        switch (board.getOrientationOf(piece)) {
+            case LEFT:
+                imageView.setRotate((imageView.getRotate() + 90) % 360);
+                break;
+            case UP:
+                imageView.setRotate((imageView.getRotate() + 180) % 360);
+                break;
+            case RIGHT:
+                imageView.setRotate((imageView.getRotate() - 90) % 360);
+                break;
+            default:
+                imageView.setRotate(imageView.getRotate());
+                break;
+        }
+    }
 
+
+    public boolean isThereAPieceAt(int row, int col) {
+        return board.getPiece(row, col) != null;
+    }
+
+    public boolean isTargetMustBeHit(TargetAndMirror piece) {
+        boolean isTargetMustBeHit = piece.isTarget();
+        return isTargetMustBeHit;
+    }
+
+    public boolean isATargetAndMirrorPiece(Piece piece) {
+        return piece instanceof TargetAndMirror;
+    }
 
     public Board getBoard() {
         return board;
