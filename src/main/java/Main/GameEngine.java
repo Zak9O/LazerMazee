@@ -35,10 +35,10 @@ public class GameEngine {
     private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
         GameModeStatusCode gameModeResponse;
-        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level != campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
+        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level.getId() != campaign.getLevel(campaign.getNumberOfLevels() - 1).getId())) {
             loadNextLevel();
             gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
-        } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level == campaign.getLevel(campaign.getNumberOfLevels() - 1))) {
+        } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.level.getId() == campaign.getLevel(campaign.getNumberOfLevels() - 1).getId())) {
             gameModeResponse = GameModeStatusCode.CampaignModeCompleted;
         } else if ((laserResponse.statusCode != VerificationStatusCode.Ok) & (campaign.getLives() != 1)) {
             campaign.decreaseLives(1);
