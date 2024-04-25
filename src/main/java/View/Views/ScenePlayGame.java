@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.Orientation;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
@@ -8,6 +9,7 @@ import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.animation.*;
+import javafx.collections.ObservableList;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -22,10 +24,12 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.*;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 import java.awt.*;
 import java.security.cert.X509Certificate;
@@ -345,12 +349,6 @@ public class ScenePlayGame {
             step++;
             primaryStage.show();
         }
-    }
-
-
-
-    private boolean isWithInGridPaneCoordinates(double x, double y) {
-        return x >= 0 && x <= 4 && y >= 0 && y <= 4;
     }
 
 

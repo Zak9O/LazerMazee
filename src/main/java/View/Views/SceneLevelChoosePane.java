@@ -250,21 +250,21 @@ public class SceneLevelChoosePane extends AnchorPane {
     }
 
     private Button createLevelButton(int levelNumber) {
-//        Button levelButton = new Button("Level " + levelNumber);
-//        levelButton.setOnMouseClicked(event -> {
-//            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-//            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
-//            primaryStage.setScene(scenePlayGame.getScenePlayGame());
-//        });
-//        return levelButton;
-
-        Button levelButtonSandbox = new Button("Level " + levelNumber);
-        levelButtonSandbox.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
-            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
-            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+        Button levelButton = new Button("Level " + levelNumber);
+        levelButton.setOnMouseClicked(event -> {
+            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+            primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
-        return levelButtonSandbox;
+        return levelButton;
+
+//        Button levelButtonSandbox = new Button("Level " + levelNumber);
+//        levelButtonSandbox.setOnMouseClicked(event -> {
+//            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
+//            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
+//            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+//        });
+//        return levelButtonSandbox;
     }
 
     private ScrollPane createScrollPane(VBox content) {

@@ -51,7 +51,7 @@ public class ScenePlayGameStandardController {
         Dragboard db = event.getDragboard();
         boolean success = false;
         if (db.hasImage() && dragPiece != null) {
-            Piece piece = board.getPiece(finalRow, 4-finalCol);
+            Piece piece = board.getPiece(finalRow, 4 - finalCol);
             if (piece == null) {
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
@@ -65,7 +65,7 @@ public class ScenePlayGameStandardController {
                 GridPane.setHalignment(imageView, HPos.CENTER);
                 GridPane.setValignment(imageView, VPos.CENTER);
 
-                board.placePiece(dragPiece, finalRow, 4-finalCol);
+                board.placePiece(dragPiece, finalRow, 4 - finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
             }
@@ -81,11 +81,11 @@ public class ScenePlayGameStandardController {
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getLevel().getInventory().get(finalI);
-            imageView.setOnDragDone(event2 -> {
-                if (event2.getTransferMode() == TransferMode.MOVE) {
-                    imageView.setImage(null);
-                }
-            });
+        imageView.setOnDragDone(event2 -> {
+            if (event2.getTransferMode() == TransferMode.MOVE) {
+                imageView.setImage(null);
+            }
+        });
         event.consume();
     }
 
@@ -98,22 +98,28 @@ public class ScenePlayGameStandardController {
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> piecesToRemove = new ArrayList<>();
 
-        for (Node node : laserGameBoard.getChildren()) {
-            if (node instanceof ImageView) {
-                int row = GridPane.getRowIndex(node);
-                int col = GridPane.getColumnIndex(node);
-                Piece piece = board.getPiece(col, 4-row);
-                if (piecesFromInventory.contains(piece)) {
-                    piecesToRemove.add(new Point(col, row));
-                    imagesToRemove.add(node);
+        GridPane pane = null;
+        for (Node node1 : laserGameBoard.getChildren()) {
+            if (node1 instanceof GridPane) {
+                pane = (GridPane) node1;
+                for (Node node : ((GridPane) node1).getChildren()) {
+                    if (node instanceof ImageView) {
+                        int row = GridPane.getRowIndex(node);
+                        int col = GridPane.getColumnIndex(node);
+                        Piece piece = board.getPiece(col, 4 - row);
+                        if (piecesFromInventory.contains(piece)) {
+                            piecesToRemove.add(new Point(col, row));
+                            imagesToRemove.add(node);
+                        }
+                    }
                 }
             }
         }
 
-        laserGameBoard.getChildren().removeAll(imagesToRemove);
+        pane.getChildren().removeAll(imagesToRemove);
 
         for (Point position : piecesToRemove) {
-            board.removePieceAt(position.x, 4-position.y);
+            board.removePieceAt(position.x, 4 - position.y);
         }
     }
 
