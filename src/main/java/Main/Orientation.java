@@ -40,7 +40,7 @@ public enum Orientation {
     }
 
     public boolean isOppositeTo(Orientation orientation) {
-        return degrees == orientation.degrees + 180;
+        return degrees == (orientation.degrees + 180) % 360;
     }
 
 }

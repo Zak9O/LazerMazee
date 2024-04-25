@@ -17,20 +17,17 @@ import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class LevelChoosePane extends AnchorPane {
+public class SceneLevelChoosePane extends AnchorPane {
 
     private static final int MENU_BUTTOM_START_X = 50;
     private static final int MENU_BUTTOM_START_Y = 100;
@@ -48,7 +45,7 @@ public class LevelChoosePane extends AnchorPane {
     private LaserMazeSubScenes OnlineModeSubScene;
 
 
-    public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
+    public SceneLevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
 
         this.controller = controller;
         this.primaryStage = primaryStage;

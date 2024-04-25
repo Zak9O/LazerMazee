@@ -41,13 +41,13 @@ public class SceneStartPane extends AnchorPane {
 
         createBackground(anchorPaneRoot);
         createButtons();
-        createSubsScenes();
+        createSubScenes();
         createHeaderLabel();
 
 
     }
 
-    private void createSubsScenes() {
+    private void createSubScenes() {
 
         loadGameSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(loadGameSubScene);
@@ -85,17 +85,15 @@ public class SceneStartPane extends AnchorPane {
         defineUsername.getPane().getChildren().add(StartGameButton);
         newGameSubScene.getPane().getChildren().add(defineUsername);
 
-
     }
 
     private LaserGameButtons createStartGameButton() {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
+            SceneLevelChoosePane sceneLevel = new SceneLevelChoosePane(primarystage, new SceneLevelChooseController());
             primarystage.getScene().setRoot(sceneLevel);
         });
-
 
         return startButton;
     }

@@ -39,12 +39,14 @@ public class BoardVerifier {
         if (shot == null) return new VerificationResult(VerificationStatusCode.NoLaserPiece, null);
 
         VerificationStatusCode expandLaserStatusCode = expandLaser(shot);
+        
+        Laser laser = new Laser(fragments.toArray(new LaserFragment[0]));
+        
+        if (expandLaserStatusCode != VerificationStatusCode.Ok) return new VerificationResult(expandLaserStatusCode, laser);
 
         VerificationStatusCode pathVerificationStatusCode = verifyPath();
 
         VerificationStatusCode result = compareStatusCodes(pathVerificationStatusCode, expandLaserStatusCode);
-
-        Laser laser = new Laser(fragments.toArray(new LaserFragment[0]));
 
         return new VerificationResult(result, laser);
     }
