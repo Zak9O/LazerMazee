@@ -280,13 +280,14 @@ public class ScenePlayGame {
             System.out.println(controller.getGameEngine().getCampaign().getLevel(controller.getGameEngine().getCampaign().getNumberOfLevels()-1));
 
 
-            if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
+            if (gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Congratulations");
                 alert.setHeaderText("Yay!");
                 alert.setContentText("You will now proceed to the next level!");
                 alert.showAndWait();
-                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+                primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+                //this.primaryStage.getScene().setRoot(new ScenePlayGameStandard(primaryStage,controller).getAnchorPaneRoot());
             }
             if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
