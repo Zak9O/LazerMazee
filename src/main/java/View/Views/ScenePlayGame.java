@@ -275,6 +275,7 @@ public class ScenePlayGame {
             laser = controller.shootLaser();
             drawLaserFragment();
             System.out.println(laserDraw);
+            System.out.println(controller.getGameEngine().checkLevel());
         });
 
         VBox.setMargin(shootLaser, new Insets(20));

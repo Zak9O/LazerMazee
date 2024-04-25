@@ -5,6 +5,7 @@ import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.Verifier.Laser;
@@ -133,10 +134,11 @@ public class ScenePlayGameStandardController {
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.getIsRotatable()) {
-            board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
-            imageView.setRotate((imageView.getRotate() + 90) % 360);
+                board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
+                imageView.setRotate((imageView.getRotate() - 90) % 360);
+                System.out.println(board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece))));
+            }
         }
-    }
 
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
