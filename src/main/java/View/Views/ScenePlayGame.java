@@ -308,32 +308,14 @@ public class ScenePlayGame {
 
     private void drawLaserFragment() {
 
-        Polyline pline = new Polyline();
-        pline.setStroke(Color.RED);
-        pline.setStrokeWidth(7);
-        pline.setFill(null);
+        Canvas canvas = new Canvas(500, 500);
+        canvas.setOpacity(1);
 
-        for (int i = 0; i < laserDraw.size() / 2 - 1; i++) {
-            int row = (int) (4 - laserDraw.get(i * 2 + 1));
-            int col = (int) (0 + laserDraw.get(i * 2));
-
-//            pline.getPoints().addAll(new Double[] {
-//                    0.0, 0.0,
-//                    500.0, 500.0,
-//                    500.0, 0.0,
-//                    250.0, 200.0
-//
-//            });
-            if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                pline.getPoints().addAll(
-                        gridXToPixels(1), gridYToPixels(3),
-                        gridXToPixels(3), gridYToPixels(3)
-                );
-            }
-        }
-
-        laserGameBoard.getChildren().addAll(pline);
-        //StackPane.setAlignment(pline, Pos.TOP_LEFT);
+        var ctx = canvas.getGraphicsContext2D();
+        ctx.strokeLine(gridXToPixels(1), gridYToPixels(3), gridXToPixels(1), gridYToPixels(1));
+        ctx.strokeLine(gridXToPixels(1), gridYToPixels(1), gridXToPixels(3), gridYToPixels(1));
+        laserGameBoard.getChildren().addAll(new Group(canvas));
+        StackPane.setAlignment(canvas, Pos.TOP_LEFT);
     }
 
 
