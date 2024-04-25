@@ -53,11 +53,12 @@ public class ScenePlayGameStandardController {
         if (db.hasImage() && dragPiece != null) {
             Piece piece = board.getPiece(finalRow, 4 - finalCol);
             if (piece == null) {
+                Piece pieceToPlace = dragPiece;
                 Image image = db.getImage();
                 ImageView imageView = new ImageView(image);
                 imageView.setOnMouseClicked(event1 -> {
-                    rotatePieceOnMouseClick(dragPiece, imageView);
-                    System.out.println("Orientation of piece: " + dragPiece + " is " + board.getOrientationOf(dragPiece));
+                    rotatePieceOnMouseClick(pieceToPlace, imageView);
+                    System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
                 });
 
                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
@@ -65,7 +66,7 @@ public class ScenePlayGameStandardController {
                 GridPane.setHalignment(imageView, HPos.CENTER);
                 GridPane.setValignment(imageView, VPos.CENTER);
 
-                board.placePiece(dragPiece, finalRow, 4 - finalCol);
+                board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
                 root.add(imageView, finalRow, finalCol);
                 success = true;
             }
