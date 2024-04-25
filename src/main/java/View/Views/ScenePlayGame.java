@@ -65,7 +65,7 @@ public class ScenePlayGame {
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
-        root.setOnMouseClicked(event -> removePolyline());
+        root.setOnMouseClicked(event -> clearCanvas());
 
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -83,10 +83,11 @@ public class ScenePlayGame {
         return scenePlayGame;
     }
 
-    protected void removePolyline() {
+    protected void clearCanvas() {
         ObservableList<Node> children = laserGameBoard.getChildren();
-        children.removeIf(node -> node instanceof StackPane && ((StackPane) node).getChildren().get(0) instanceof Polyline);
+        children.removeIf(node -> node instanceof Canvas);
     }
+
 
     protected void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
@@ -314,6 +315,14 @@ public class ScenePlayGame {
 
     private void drawLaserFragment() {
 
+        laserGameBoard.getChildren().removeIf(node -> {
+            boolean isCanvas = node instanceof Canvas;
+            if (isCanvas) {
+                System.out.println("Canvas removed");
+            }
+            return isCanvas;
+        });
+
         Canvas canvas = new Canvas(500, 500);
         canvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(new Group(canvas));
@@ -341,21 +350,10 @@ public class ScenePlayGame {
                 System.out.println("Drawing line from (" + x0 + ", " + y0 + ") to (" + x1 + ", " + y1 + ")");
                 drawnTo = true;
             }
-            try {
-                Thread.sleep(1000);
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
             if (!drawnTo) break;
             step++;
             primaryStage.show();
         }
-    }
-
-
-
-    private boolean isWithInGridPaneCoordinates(double x, double y) {
-        return x >= 0 && x <= 4 && y >= 0 && y <= 4;
     }
 
 
