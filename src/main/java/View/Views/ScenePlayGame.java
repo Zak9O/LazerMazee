@@ -281,6 +281,7 @@ public class ScenePlayGame {
                 alert.setHeaderText("Campaign Mode Failed");
                 alert.setContentText("You have lost the game. Click OK to return to the main menu.");
                 alert.showAndWait();
+                controller.resetGameEngine();
                 this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
             }
 
@@ -363,6 +364,12 @@ public class ScenePlayGame {
         return livesBox;
     }
 
+    protected Label showLives() {
+        Campaign campaign = controller.getGameEngine().getCampaign();
+        int currentLives = campaign.getLives();
+        Label livesLabel = new Label("Lives: " + currentLives);
+        return livesLabel;
+    }
 
     public Scene getScenePlayGame() {
         return scenePlayGame;

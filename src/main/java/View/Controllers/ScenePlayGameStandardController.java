@@ -151,7 +151,9 @@ public class ScenePlayGameStandardController {
                 break;
         }
     }
-
+    public void resetGameEngine() {
+        this.gameEngine = new GameEngine();
+    }
 
     public boolean isThereAPieceAt(int row, int col) {
         return board.getPiece(row, col) != null;
