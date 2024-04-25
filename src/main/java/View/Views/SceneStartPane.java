@@ -92,7 +92,7 @@ public class SceneStartPane extends AnchorPane {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
+            SceneLevelChoosePane sceneLevel = new SceneLevelChoosePane(primarystage, new SceneLevelChooseController());
             primarystage.getScene().setRoot(sceneLevel);
         });
 
