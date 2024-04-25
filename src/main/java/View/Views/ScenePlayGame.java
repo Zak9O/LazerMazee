@@ -30,13 +30,14 @@ import javafx.util.Duration;
 
 import java.awt.*;
 import java.util.List;
+import java.util.Stack;
 
 
 public class ScenePlayGame {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
     protected GridPane laserGameBoard;
-    protected javafx.scene.canvas.Canvas laserGameSandbox;
+    protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
     protected GameState gameState;
     protected List<Double> laserDraw;
@@ -48,7 +49,7 @@ public class ScenePlayGame {
         this.controller = controller;
         this.gameState = gameState;
         this.laserGameBoard = new GridPane();
-        this.laserGameSandbox = new Canvas();
+        this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
         updateBoard();
@@ -300,23 +301,40 @@ public class ScenePlayGame {
     }
 
     private void drawLaserFragment() {
-        for (int i = 0; i < laserDraw.size() / 2; i++) {
-            int row = (int) (4 - laserDraw.get(i * 2 + 1));
-            int col = (int) (0 + laserDraw.get(i * 2));
+        int pieceSize = 100;
+
+        for (int i = 0; i < laserDraw.size() / 2 - 1; i++) {
+            int row1 = (int) (4 - laserDraw.get(i * 2 + 1));
+            int col1 = (int) (0 + laserDraw.get(i * 2));
+            int row2 = (int) (4 - laserDraw.get((i + 1) * 2 + 1));
+            int col2 = (int) (0 + laserDraw.get((i + 1) * 2));
 
             if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                Rectangle rect = new Rectangle();
-                rect.setFill(Color.RED);
-                rect.setHeight(92);
-                rect.setWidth(10);
-                GridPane.setRowIndex(rect, row);
-                GridPane.setColumnIndex(rect, col);
-                GridPane.setValignment(rect, VPos.CENTER);
-                GridPane.setHalignment(rect, HPos.CENTER);
-                laserGameBoard.getChildren().addAll(rect);
+                // Calculate the center coordinates of the cells
+                double x1 = col1 * pieceSize + pieceSize / 2;
+                double y1 = row1 * pieceSize + pieceSize / 2;
+                double x2 = col2 * pieceSize + pieceSize / 2;
+                double y2 = row2 * pieceSize + pieceSize / 2;
+
+                // Create a new polyline for each segment
+                Polyline polyline = new Polyline();
+                polyline.getPoints().addAll(x1, y1, x2, y2);
+                polyline.setStroke(Color.RED);
+                polyline.setStrokeWidth(4);
+                polyline.setFill(null);
+
+                // Add the polyline to the correct grid cell
+                StackPane pane = new StackPane();
+                pane.getChildren().add(polyline);
+                laserGameBoard.add(pane, col1, row1);
+
+
+                //laserGameBoard.addEventHandler();
             }
         }
     }
+
+
 
     private boolean isWithInGridPaneCoordinates(double x, double y) {
         return x >= 0 && x <= 4 && y >= 0 && y <= 4;

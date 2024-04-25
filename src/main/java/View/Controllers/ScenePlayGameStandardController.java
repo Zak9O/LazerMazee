@@ -7,15 +7,14 @@ import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
-import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
 import java.awt.*;
@@ -31,7 +30,6 @@ public class ScenePlayGameStandardController {
 
     private List<Double> laserTrace;
 
-    private ScenePlayGameStandard scenePlayGameStandard;
     public ScenePlayGameStandardController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
