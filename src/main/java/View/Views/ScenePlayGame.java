@@ -12,6 +12,7 @@ import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.geometry.VPos;
+import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
@@ -332,8 +333,9 @@ public class ScenePlayGame {
             }
         }
 
-        laserGameBoard.getChildren().addAll(pline);
-        //StackPane.setAlignment(pline, Pos.TOP_LEFT);
+        Group group = new Group(pline);
+        laserGameBoard.getChildren().addAll(group);
+        StackPane.setAlignment(pline, Pos.TOP_LEFT);
     }
 
 
