@@ -1,6 +1,6 @@
 package Main.steps;
 
-import Controllers.OnlineGameController;
+import Main.OnlineGameController;
 import Main.Models.Game;
 import Main.Models.GameStatus;
 import Main.Models.Player;
