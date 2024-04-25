@@ -281,8 +281,9 @@ public class ScenePlayGame {
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
             laser = controller.shootLaser();
+            controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
+            System.out.println(laser);
             drawLaserFragment();
-            System.out.println(laserDraw);
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
@@ -293,7 +294,6 @@ public class ScenePlayGame {
         for (Piece piece : controller.getBoard().getPiecesOnBoard())
             if (piece instanceof LaserPiece) {
                 Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
-                System.out.println(laserPiecePoint);
                 //Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
                 //System.out.println(laserPiecePointPixels);
                 laserGameBoard.setOnMouseClicked(event -> {
@@ -321,8 +321,7 @@ public class ScenePlayGame {
         StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
         var ctx = laserCanvas.getGraphicsContext2D();
         ctx.setStroke(Color.RED);
-        System.out.println(laser);
-        
+       
         int step = 1;
         while (true) {
             boolean drawnTo = false;
