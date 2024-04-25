@@ -32,6 +32,7 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
     public ScenePlayGameStandardController(GameEngine gameEngine) {
+        System.out.println("This is levelStandard " + gameEngine.getCampaign());
         this.gameEngine = gameEngine;
         this.level = gameEngine.getLevel();
         this.board = level.getInitialBoard();
@@ -171,5 +172,9 @@ public class ScenePlayGameStandardController {
 
     public GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+    public Level getLevel() {
+        return this.level;
     }
 }

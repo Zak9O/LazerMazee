@@ -134,7 +134,7 @@ public class SceneLevelChoosePane extends AnchorPane {
     }
 
     private void createButtons() {
-
+        System.out.println("This is levelChoose " + controller.getGameEngine().getCampaign());
         createReturnButton();
         createCampaignButton();
         createRandomButton();
@@ -157,7 +157,8 @@ public class SceneLevelChoosePane extends AnchorPane {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
         });
     }
 
@@ -275,10 +276,7 @@ public class SceneLevelChoosePane extends AnchorPane {
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
-            GameState gameState = new GameState();
-            gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            Level firstCampaignLevel = controller.getGameEngine().getLevel();
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });

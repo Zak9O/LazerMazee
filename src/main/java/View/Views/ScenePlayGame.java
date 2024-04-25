@@ -3,6 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
+import Main.Level.Level;
 import Main.Pieces.*;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
@@ -76,6 +77,7 @@ public class ScenePlayGame {
     }
 
     protected void configureSizeOfWindow() {
+
         laserGameBoard.setMaxHeight(400);
         laserGameBoard.setMaxWidth(400);
         primaryStage.setMinWidth(width);
@@ -272,9 +274,20 @@ public class ScenePlayGame {
             VBox actions = rightPane();
             BorderPane root = (BorderPane) scenePlayGame.getRoot();
             root.setRight(actions);
-
             GameModeStatusCode gameModeStatusCode = controller.shootLaser().getValue();
+            System.out.println(controller.getGameEngine().getCampaign().getNumberOfLevels());
+            System.out.println(controller.getGameEngine().getLevel());
+            System.out.println(controller.getGameEngine().getCampaign().getLevel(controller.getGameEngine().getCampaign().getNumberOfLevels()-1));
 
+
+            if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Congratulations");
+                alert.setHeaderText("Yay!");
+                alert.setContentText("You will now proceed to the next level!");
+                alert.showAndWait();
+                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            }
             if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
                 Alert alert = new Alert(Alert.AlertType.INFORMATION);
                 alert.setTitle("Game Over");
@@ -283,7 +296,6 @@ public class ScenePlayGame {
                 alert.showAndWait();
                 this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
             }
-
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
