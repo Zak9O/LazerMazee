@@ -7,6 +7,7 @@ import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
+import Main.Verifier.Laser;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
@@ -117,12 +118,11 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public List<Double> shootLaser() {
+    public Laser shootLaser() {
         GameModeResult result = gameEngine.checkLevel();
 
         this.laserTrace = result.laser.getFragments()[0].getTrace();
-        System.out.println(result.laser);
-        return laserTrace;
+        return result.laser;
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {

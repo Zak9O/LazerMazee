@@ -3,6 +3,8 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Orientation;
 import Main.Pieces.*;
+import Main.Verifier.Laser;
+import Main.Verifier.LaserFragment;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
@@ -30,6 +32,7 @@ import javafx.scene.image.ImageView;
 import javafx.util.Duration;
 
 import java.awt.*;
+import java.security.cert.X509Certificate;
 import java.util.List;
 import java.util.Stack;
 
@@ -268,11 +271,13 @@ public class ScenePlayGame {
 
         return actions;
     }
+    
+    private Laser laser;
 
     protected Button getShootLaser() {
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
-            laserDraw = controller.shootLaser();
+            laser = controller.shootLaser();
             drawLaserFragment();
             //checkForPixels();
             //System.out.println(controller);
@@ -309,33 +314,42 @@ public class ScenePlayGame {
 
     private void drawLaserFragment() {
 
-        Polyline pline = new Polyline();
-        pline.setStroke(Color.RED);
-        pline.setStrokeWidth(7);
-        pline.setFill(null);
-
-        for (int i = 0; i < laserDraw.size() / 2 - 1; i++) {
-            int row = (int) (4 - laserDraw.get(i * 2 + 1));
-            int col = (int) (0 + laserDraw.get(i * 2));
-
-//            pline.getPoints().addAll(new Double[] {
-//                    0.0, 0.0,
-//                    500.0, 500.0,
-//                    500.0, 0.0,
-//                    250.0, 200.0
-//
-//            });
-            if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                pline.getPoints().addAll(
-                        gridXToPixels(1), gridYToPixels(3),
-                        gridXToPixels(3), gridYToPixels(3)
-                );
+        Canvas canvas = new Canvas(500, 500);
+        canvas.setOpacity(1);
+        laserGameBoard.getChildren().addAll(new Group(canvas));
+        StackPane.setAlignment(canvas, Pos.TOP_LEFT);
+        var ctx = canvas.getGraphicsContext2D();
+        System.out.println(laser);
+        
+        int step = 1;
+        while (true) {
+            boolean drawnTo = false;
+            for (LaserFragment fragment : laser.getFragments()) {
+                int stepStart = fragment.getDrawnAtTimeStep();
+                List<Double> trace = fragment.getTrace();
+                int index = step*2 - stepStart;
+                double x0, y0, x1, y1;
+                try {
+                    x0 = trace.get(index - 2);
+                    y0 = trace.get(index - 1);
+                    x1 = trace.get(index);
+                    y1 = trace.get(index + 1);
+                } catch (IndexOutOfBoundsException e) {
+                    continue;
+                }
+                ctx.strokeLine(gridXToPixels(x0), gridYToPixels(y0), gridXToPixels(x1), gridYToPixels(y1));
+                System.out.println("Drawing line from (" + x0 + ", " + y0 + ") to (" + x1 + ", " + y1 + ")");
+                drawnTo = true;
             }
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+            if (!drawnTo) break;
+            step++;
+            primaryStage.show();
         }
-
-        Group group = new Group(pline);
-        laserGameBoard.getChildren().addAll(group);
-        StackPane.setAlignment(pline, Pos.TOP_LEFT);
     }
 
 
