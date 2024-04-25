@@ -150,6 +150,7 @@ public class BoardVerifier {
         if (laserShot.getOrientation() != orientation) {
             LaserShot newShot = new LaserShot(laserShot.getCoordinates(), orientation, createNewLaserFragmentId());
             newLaserShots.add(newShot);
+            recordHistory(newShot);
         }
     }
 
