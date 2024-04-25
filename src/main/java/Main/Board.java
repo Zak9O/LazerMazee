@@ -1,6 +1,5 @@
 package Main;
 
-import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
