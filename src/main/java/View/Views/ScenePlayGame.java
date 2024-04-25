@@ -65,7 +65,7 @@ public class ScenePlayGame {
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
-        root.setOnMouseClicked(event -> clearCanvas());
+        root.setOnMouseClicked(event -> removePolyline());
 
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -83,11 +83,9 @@ public class ScenePlayGame {
         return scenePlayGame;
     }
 
-    protected void clearCanvas() {
-        ObservableList<Node> children = laserGameBoard.getChildren();
-        children.removeIf(node -> node instanceof Canvas);
+    protected void removePolyline() {
+        laserGameBoard.getChildren().remove(laserCanvas);
     }
-
 
     protected void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
@@ -280,10 +278,7 @@ public class ScenePlayGame {
         shootLaser.setOnAction(event -> {
             laser = controller.shootLaser();
             drawLaserFragment();
-            //checkForPixels();
-            //System.out.println(controller);
             System.out.println(laserDraw);
-            // System.out.println(laserDraw.size());
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
@@ -312,22 +307,16 @@ public class ScenePlayGame {
         return  500 - (50 + 100*y);
     }
 
+    private Canvas laserCanvas;
 
     private void drawLaserFragment() {
 
-        laserGameBoard.getChildren().removeIf(node -> {
-            boolean isCanvas = node instanceof Canvas;
-            if (isCanvas) {
-                System.out.println("Canvas removed");
-            }
-            return isCanvas;
-        });
-
-        Canvas canvas = new Canvas(500, 500);
-        canvas.setOpacity(1);
-        laserGameBoard.getChildren().addAll(new Group(canvas));
-        StackPane.setAlignment(canvas, Pos.TOP_LEFT);
-        var ctx = canvas.getGraphicsContext2D();
+        laserCanvas = new Canvas(500, 500);
+        laserCanvas.setOpacity(1);
+        laserGameBoard.getChildren().addAll(laserCanvas);
+        StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
+        var ctx = laserCanvas.getGraphicsContext2D();
+        ctx.setStroke(Color.RED);
         System.out.println(laser);
         
         int step = 1;
