@@ -1,6 +1,8 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.GameModeResult;
+import Main.GameModeStatusCode;
 import Main.Pieces.*;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
@@ -13,6 +15,7 @@ import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
@@ -39,10 +42,9 @@ public class ScenePlayGame {
     protected final int height = 800;
     protected final int width = 1000;
 
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
-        this.gameState = gameState;
         this.laserGameBoard = new GridPane();
         this.laserGameSandbox = new Canvas();
         scenePlayGame = createScenePlayGame();
@@ -54,6 +56,8 @@ public class ScenePlayGame {
         scenePlayGame = new Scene(new BorderPane(), width, height);
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
+
+
 
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -238,6 +242,7 @@ public class ScenePlayGame {
     }
 
     protected VBox rightPane() {
+        System.out.println("I AM THE RIGHT PANE");
         VBox actions = new VBox();
 
         Button returnToInventory = returnPiecesToInventory();
@@ -245,10 +250,10 @@ public class ScenePlayGame {
 
         Button shootLaser = getShootLaser();
 
-        currentLivesIfCampaignMode(actions);
+        VBox lives = currentLivesIfCampaignMode();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser);
+        actions.getChildren().addAll(returnToInventory, shootLaser, lives);
 
         BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
 
@@ -257,13 +262,28 @@ public class ScenePlayGame {
 
     protected Button getShootLaser() {
         Button shootLaser = new Button("Shoot laser!");
-        shootLaser.setOnAction(event -> {
-            laserDraw = controller.shootLaser();
-            drawLaserFragment();
-            checkForPixels();
-            //System.out.println(controller);
-            //System.out.println(laserDraw);
-            // System.out.println(laserDraw.size());
+        shootLaser.setOnMouseClicked(event -> {
+            laserDraw = controller.shootLaser().getKey();
+            //drawLaserFragment();
+            //checkForPixels();
+            currentLivesIfCampaignMode();
+
+            // refresh the rightpane
+            VBox actions = rightPane();
+            BorderPane root = (BorderPane) scenePlayGame.getRoot();
+            root.setRight(actions);
+
+            GameModeStatusCode gameModeStatusCode = controller.shootLaser().getValue();
+
+            if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Game Over");
+                alert.setHeaderText("Campaign Mode Failed");
+                alert.setContentText("You have lost the game. Click OK to return to the main menu.");
+                alert.showAndWait();
+                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            }
+
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
@@ -277,9 +297,9 @@ public class ScenePlayGame {
         for (Piece piece : controller.getBoard().getPiecesOnBoard())
             if (piece instanceof LaserPiece) {
                 Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
-                System.out.println(laserPiecePoint);
+                //System.out.println(laserPiecePoint);
                 Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
-                System.out.println(laserPiecePointPixels);
+                //System.out.println(laserPiecePointPixels);
                 laserGameBoard.setOnMouseClicked(event -> {
                     double x = event.getX();
                     double y = event.getY();
@@ -331,14 +351,16 @@ public class ScenePlayGame {
         return returnToInventory;
     }
 
-    protected void currentLivesIfCampaignMode(VBox actions) {
-        Campaign campaign = gameState.getCampaign();
+    protected VBox currentLivesIfCampaignMode() {
+        VBox livesBox = new VBox();
+        Campaign campaign = controller.getGameEngine().getCampaign();
         if (campaign != null) {
             int currentLives = campaign.getLives();
             Label livesLabel = new Label("Lives: " + currentLives);
             VBox.setMargin(livesLabel, new Insets(20));
-            actions.getChildren().add(livesLabel);
+            livesBox.getChildren().add(livesLabel);
         }
+        return livesBox;
     }
 
 

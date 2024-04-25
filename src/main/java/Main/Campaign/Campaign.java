@@ -50,6 +50,7 @@ public class Campaign {
         return this.lives;
     }
     public void decreaseLives(int lives) {
+        System.out.println("I AM DECREASING YOUR LIVES");
         this.lives -= lives;
     }
     public int getCurrentLevel() {

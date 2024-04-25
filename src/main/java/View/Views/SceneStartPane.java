@@ -44,13 +44,9 @@ public class SceneStartPane extends AnchorPane {
         createSubScenes();
         createHeaderLabel();
 
-
     }
 
     private void createSubScenes() {
-
-        loadGameSubScene = new LaserMazeSubScenes();
-        anchorPaneRoot.getChildren().add(loadGameSubScene);
 
         scoresSubscene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(scoresSubscene);
@@ -62,6 +58,7 @@ public class SceneStartPane extends AnchorPane {
         anchorPaneRoot.getChildren().add(creditsSubScene);
 
         createNewGameSubScene();
+        createLoadGameSubScene();
 
     }
 
@@ -85,6 +82,18 @@ public class SceneStartPane extends AnchorPane {
         defineUsername.getPane().getChildren().add(StartGameButton);
         newGameSubScene.getPane().getChildren().add(defineUsername);
 
+    }
+
+    private void createLoadGameSubScene() {
+        loadGameSubScene = new LaserMazeSubScenes();
+        anchorPaneRoot.getChildren().add(loadGameSubScene);
+
+        InfoLabel loadGameLabel = new InfoLabel("Select a level to load");
+        System.out.println(loadGameLabel.getText());
+        loadGameLabel.setLayoutX(110);
+        loadGameLabel.setLayoutY(25);
+        loadGameLabel.setLabelFont(35);
+        loadGameSubScene.getPane().getChildren().add(loadGameLabel);
     }
 
     private LaserGameButtons createStartGameButton() {
@@ -132,12 +141,7 @@ public class SceneStartPane extends AnchorPane {
         addMenuButton(newGameButton);
 
         newGameButton.setOnMouseClicked(event -> {
-
             showSubScene(newGameSubScene);
-
-            // SceneLevelChoose sceneLevel = new SceneLevelChoose(primarystage, new SceneLevelChooseController());
-            // primarystage.setScene(sceneLevel.getLevelScene());
-
         });
 
     }
@@ -149,7 +153,6 @@ public class SceneStartPane extends AnchorPane {
         loadGameButton.setOnMouseClicked(event -> {
             showSubScene(loadGameSubScene);
         });
-
     }
 
     private void createExitButton() {
@@ -166,7 +169,6 @@ public class SceneStartPane extends AnchorPane {
 
         helpButton.setOnAction(event -> {
             showSubScene(helpSubScene);
-            System.out.println("This is the help subscene");
         });
     }
 
@@ -176,7 +178,6 @@ public class SceneStartPane extends AnchorPane {
 
         creditsButton.setOnAction(event -> {
             showSubScene(creditsSubScene);
-            System.out.println("This is the credits subscene");
         });
 
     }
@@ -241,8 +242,5 @@ public class SceneStartPane extends AnchorPane {
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
-
-
-
 }
 

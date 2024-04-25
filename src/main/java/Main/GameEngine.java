@@ -43,6 +43,7 @@ public class GameEngine {
         } else if ((laserResponse.statusCode != VerificationStatusCode.Ok) & (campaign.getLives() != 1)) {
             campaign.decreaseLives(1);
             gameModeResponse = GameModeStatusCode.CampaignLevelFailed;
+            System.out.println(gameModeResponse);
         } else {
             gameModeResponse = GameModeStatusCode.CampaignModeFailed;
         }

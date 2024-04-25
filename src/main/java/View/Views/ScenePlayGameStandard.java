@@ -14,8 +14,8 @@ public class ScenePlayGameStandard extends ScenePlayGame {
 
     private Scene scenePlayGameStandard;
 
-    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
-        super(primaryStage, controller, gameState);
+    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller) {
+        super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
         updateBoard();
     }

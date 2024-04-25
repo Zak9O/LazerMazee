@@ -7,6 +7,7 @@ import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
+import Main.Models.Game;
 import View.Controllers.*;
 import View.GameState;
 import javafx.animation.Interpolator;
@@ -156,7 +157,7 @@ public class SceneLevelChoosePane extends AnchorPane {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
         });
     }
 
@@ -253,7 +254,7 @@ public class SceneLevelChoosePane extends AnchorPane {
         Button levelButton = new Button("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -278,22 +279,21 @@ public class SceneLevelChoosePane extends AnchorPane {
             gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
             Level firstCampaignLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
     }
 
     private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
-        LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Campaign");
+        LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Random");
         difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
         difficultyRandomComboBox.setPromptText("RANDOM");
 
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
-            Level randomLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return difficultyRandomComboBox;

@@ -21,7 +21,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     private GraphicsContext gc;
 
     public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
-        super(primaryStage, controller, gameState);
+        super(primaryStage, controller);
         scenePlayGameSandbox = createScenePlayGameSandbox();
 
     }
@@ -76,7 +76,6 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
             // laserpiece
             double x = event.getX() - (double) pieceSize / 2;
             double y = (event.getY() - (double) pieceSize / 2);
-            System.out.println("x coord: " + x + "y coord: " + y);
             gc.drawImage(pieceImage,x, y, pieceSize, pieceSize);
             event.setDropCompleted(true);
             event.consume();

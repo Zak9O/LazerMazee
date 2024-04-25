@@ -1,13 +1,11 @@
 package View.Controllers;
 
-import Main.Board;
-import Main.GameEngine;
-import Main.GameModeResult;
+import Main.*;
 import Main.Level.Level;
-import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
+import View.Views.SceneStartPane;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
@@ -17,6 +15,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.input.*;
 import javafx.scene.layout.GridPane;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Pair;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -32,10 +31,10 @@ public class ScenePlayGameStandardController {
     private List<Double> laserTrace;
 
     private ScenePlayGameStandard scenePlayGameStandard;
-    public ScenePlayGameStandardController(Level level) {
-        gameEngine = new GameEngine();
-        gameEngine.setLevel(level);
-        board = level.getInitialBoard();
+    public ScenePlayGameStandardController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.level = gameEngine.getLevel();
+        this.board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
     }
 
@@ -118,12 +117,14 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public List<Double> shootLaser() {
+    public Pair<List<Double>, GameModeStatusCode> shootLaser() {
         GameModeResult result = gameEngine.checkLevel();
-
         this.laserTrace = result.laser.getFragments()[0].getTrace();
-        System.out.println(result.laser);
-        return laserTrace;
+
+        //System.out.println(result.laser);
+        //System.out.println(result.statusCode);
+
+        return new Pair<>(laserTrace, result.statusCode);
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
@@ -157,8 +158,7 @@ public class ScenePlayGameStandardController {
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
-        boolean isTargetMustBeHit = piece.getIsTarget();
-        return isTargetMustBeHit;
+        return piece.getIsTarget();
     }
 
     public boolean isATargetAndMirrorPiece(Piece piece) {
