@@ -85,6 +85,7 @@ public class BoardVerifier {
         laserShots.add(shot);
         LaserFragment initialFragment = new LaserFragment(0);
         initialFragment.addLaser(shot);
+        recordHistory(shot);
     }
 
     private LaserShot shootLaser() {
