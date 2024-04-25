@@ -292,20 +292,6 @@ public class ScenePlayGame {
         return shootLaser;
     }
 
-    public void checkForPixels1() {
-        for (Piece piece : controller.getBoard().getPiecesOnBoard())
-            if (piece instanceof LaserPiece) {
-                Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
-                //Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
-                //System.out.println(laserPiecePointPixels);
-                laserGameBoard.setOnMouseClicked(event -> {
-                    double x = event.getX();
-                    double y = event.getY();
-                    System.out.println(" (" + (int) x + ", " + (int) (400 - y) + ")");
-                });
-            }
-    }
-
     private double gridXToPixels(double x) {
         return (50 + 100*x);
     }
@@ -331,7 +317,7 @@ public class ScenePlayGame {
             for (LaserFragment fragment : laser.getFragments()) {
                 int stepStart = fragment.getDrawnAtTimeStep();
                 List<Double> trace = fragment.getTrace();
-                int index = step*2 - stepStart;
+                int index = (step - stepStart)*2;
                 double x0, y0, x1, y1;
                 try {
                     x0 = trace.get(index - 2);
