@@ -12,7 +12,7 @@ public class LaserFragment {
         this.trace = new ArrayList<>();
     }
 
-    final int drawnAtTimeStep;
+    private final int drawnAtTimeStep;
     
     private final List<Double> trace;
     
@@ -40,5 +40,9 @@ public class LaserFragment {
             //builder.append(") ");
         }
         return builder.toString();
+    }
+
+    public int getDrawnAtTimeStep() {
+        return drawnAtTimeStep;
     }
 }

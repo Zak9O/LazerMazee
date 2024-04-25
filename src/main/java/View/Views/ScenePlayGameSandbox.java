@@ -1,17 +1,26 @@
 package View.Views;
 
+import Main.Level.Level;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.classToPNGPiecesFactory;
+import View.Controllers.ScenePlayGameSandboxController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Pane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
+
+import java.util.Stack;
 
 
 public class ScenePlayGameSandbox extends ScenePlayGame {
@@ -20,10 +29,18 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
     private Canvas canvas;
     private GraphicsContext gc;
 
-    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
+    private ScenePlayGameSandboxController sandboxController;
+
+    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameSandboxController controller, GameState gameState) {
         super(primaryStage, controller, gameState);
+        this.sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
 
+    }
+
+    @Override
+    protected HBox bottomPane() {
+        return null;
     }
 
 
@@ -34,60 +51,76 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
         root.setCenter(laserGameSandbox);
         root.setTop(topPane());
-        root.setBottom(bottomPane());
         root.setRight(rightPane());
 
         configureSizeOfWindow();
-        System.out.println("Sandbox was made");
         primaryStage.show();
 
         return scenePlayGameSandbox;
     }
 
-    private Canvas createSandboxBoard() {
-
-        int pieceSize = 50;
+    private StackPane createSandboxBoard() {
+        // make user choose how big they want the pieces :OOO
+        int pieceSize = 80;
 
         int actionsWidth = 200;
         int inventoryHeight = 200;
         int canvasWidth = width - actionsWidth;
         int canvasHeight = height - inventoryHeight;
 
-        Canvas canvas = new Canvas(canvasWidth, canvasHeight); // Set width and height
+        Canvas canvas = new Canvas(canvasWidth, canvasHeight);
         gc = canvas.getGraphicsContext2D();
         gc.setFill(Color.LIGHTGRAY);
-        gc.fillRect(50, 0, canvasWidth, canvasHeight); // Fill the entire canvas with red color
+        gc.fillRect(50, 0, canvasWidth, canvasHeight);
 
-        Image pieceImage = new Image("file:src/Main/Resources/LaserPiece.png");
-        ImageView imageView = new ImageView(pieceImage);
+        StackPane stackPane = new StackPane();
+        stackPane.getChildren().add(canvas);
 
-        // Allow the piece to be dragged onto the canvas
-        imageView.setOnDragDetected(event -> {
-            imageView.startFullDrag();
-        });
+        ImageView[] imageViews = new ImageView[3]; // Change the size according to your needs
 
-        canvas.setOnDragOver(event -> {
-            event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-            event.consume();
-        });
+        // Create images and image views, and set their properties
+        for (int i = 0; i < imageViews.length; i++) {
+            Image targetPieceImage = new Image("file:src/main/Resources/Pieces/TargetAndMirrorPiece.png");
+            imageViews[i] = new ImageView(targetPieceImage);
+            imageViews[i].setFitWidth(pieceSize);
+            imageViews[i].setFitHeight(pieceSize);
+            imageViews[i].setTranslateX(-200 + 50*i); // Move 200 pixels to the left
+            imageViews[i].setTranslateY(200); // Adjust vertical position based on index
 
-        canvas.setOnDragDropped(event -> {
-            // this finds the pixels, could be useful for drawing the laser from the
-            // laserpiece
-            double x = event.getX() - (double) pieceSize / 2;
-            double y = (event.getY() - (double) pieceSize / 2);
-            System.out.println("x coord: " + x + "y coord: " + y);
-            gc.drawImage(pieceImage,x, y, pieceSize, pieceSize);
-            event.setDropCompleted(true);
-            event.consume();
-        });
+            // Apply event handlers to each image view
+            sandboxController.handleImageDropOnCanvas(imageViews[i], canvas);
+            sandboxController.rotatePieceOnMouseScroll(imageViews[i]);
+            sandboxController.movePieceOnDragAndDrop(imageViews[i]);
+            stackPane.getChildren().add(imageViews[i]);
+        }
+
+//        PITCH THE GREAT IDEA TO ALL OF THEM. BRILLIANT WORKAROUND B-) Fuck Goblins
+//        stackPane.setOnDragDropped(event -> {
+//            // this finds the pixels, could be useful for drawing the laser from the laserpiece
+//            double x = event.getX() - (double) pieceSize / 2;
+//            double y = (event.getY() - (double) pieceSize / 2);
+//            System.out.println("x coord: " + x + "y coord: " + y);
+//            gc.drawImage(targetPieceImage,x, y, pieceSize, pieceSize);
+//            event.setDropCompleted(true);
+//            event.consume();
+//        });
+
+        // Bottom layer first
 
 
-
-
-
-        return canvas;
+        setBorderForCanvas(canvas);
+        return stackPane;
     }
+
+
+    public void setBorderForCanvas(Canvas canvas) {
+        DropShadow borderEffect = new DropShadow();
+        borderEffect.setColor(Color.BLACK);
+        borderEffect.setWidth(30);
+        borderEffect.setHeight(30);
+        canvas.setEffect(borderEffect);
+    }
+
 
 
     public Scene getScenePlayGameSandbox() {

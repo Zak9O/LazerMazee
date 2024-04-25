@@ -4,11 +4,17 @@ import Main.Pieces.*;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.scene.Scene;
+import javafx.scene.control.Label;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Stack;
 
 public class ScenePlayGameStandard extends ScenePlayGame {
 
@@ -37,9 +43,13 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
 
-    private GridPane createCenterPane() {
+    private StackPane createCenterPane() {
         GridPane root = new GridPane();
         final int size = 5;
+
+        StackPane stackPane = new StackPane();
+        stackPane.getChildren().add(root);
+        stackPane.setPrefSize(650, 650);
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
@@ -49,6 +59,10 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 styleOfSquares(square);
                 root.add(square, row, col);
                 squares[row][col] = square;
+
+
+                square.setWidth(100);
+                square.setHeight(100);
 
                 checkForDragAndDropFromInventory(row, 4-col, square, root);
 
@@ -69,10 +83,10 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                     if (controller.isATargetAndMirrorPiece(piece)) {
                         boolean isTargetMustBeHit = controller.isTargetMustBeHit((TargetAndMirror) piece);
                         if (isTargetMustBeHit){
-                            StackPane stackPane = makeIndicatorForTargetAndMirrorPieces(imageView);
-                            alignStackPane(stackPane);
+                            StackPane stackpanes = makeIndicatorForTargetAndMirrorPieces(imageView);
+                            alignStackPane(stackpanes);
                             fitImagesToSquares(square, imageView);
-                            root.add(stackPane, row, col);
+                            root.add(stackpanes, row, col);
 
                         } else {
                             alignImageView(imageView);
@@ -88,7 +102,8 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 }
             }
         }
-        return root;
+
+        return stackPane;
     }
 
 
