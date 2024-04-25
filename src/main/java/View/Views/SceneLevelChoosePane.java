@@ -275,10 +275,7 @@ public class SceneLevelChoosePane extends AnchorPane {
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
-            GameState gameState = new GameState();
-            gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            Level firstCampaignLevel = controller.getGameEngine().getLevel();
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });

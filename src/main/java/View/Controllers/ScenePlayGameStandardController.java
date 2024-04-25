@@ -1,6 +1,7 @@
 package View.Controllers;
 
 import Main.*;
+import Main.Campaign.PredefinedCampaigns;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
@@ -32,6 +33,9 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
     public ScenePlayGameStandardController(GameEngine gameEngine) {
+        System.out.println(gameEngine.getCampaign().getNumberOfLevels());
+        System.out.println(gameEngine.getLevel());
+        System.out.println(PredefinedCampaigns.getPredefinedCampaigns().get);
         this.gameEngine = gameEngine;
         this.level = gameEngine.getLevel();
         this.board = level.getInitialBoard();
