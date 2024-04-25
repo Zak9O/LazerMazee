@@ -310,6 +310,7 @@ public class ScenePlayGame {
         StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
         var ctx = laserCanvas.getGraphicsContext2D();
         ctx.setStroke(Color.RED);
+        ctx.setLineWidth(5);
        
         int step = 1;
         while (true) {
