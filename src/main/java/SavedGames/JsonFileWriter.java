@@ -1,5 +1,8 @@
-package Main;
+package SavedGames;
+import Main.Board;
 import Main.Campaign.Campaign;
+import Main.GameData;
+import Main.GameModes;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -20,7 +23,7 @@ public class JsonFileWriter {
     public void write() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
         String currentDir = System.getProperty("user.dir");
-        String relPath = "src/main/java/Main/Saves";
+        String relPath = "src/main/java/SavedGames";
         String fullPath = currentDir + File.separator + relPath;
         objectMapper.writeValue(new File(fullPath,this.fileName + ".json"),this.gameData);
     }

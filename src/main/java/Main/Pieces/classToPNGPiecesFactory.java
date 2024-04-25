@@ -6,6 +6,15 @@ import javafx.scene.image.ImageView;
 
 public class classToPNGPiecesFactory {
 
+
+    static String targetAndMirrorPath = "file:src/main/Resources/Pieces/TargetAndMirrorPiece.png";
+    static String laserPiecePath = "file:src/main/Resources/Pieces/LaserPiece.png";
+    static String beamSplitterPath = "file:src/main/Resources/Pieces/BeamSplitterPiece.png";
+    static String doubleMirrorPath = "file:src/main/Resources/Pieces/DoubleMirrorPiece.png";
+    static String checkpointPath = "file:src/main/Resources/Pieces/CheckpointPiece.png";
+    static String cellBlockerPath = "file:src/main/Resources/Pieces/CellBlockerPiece.png";
+
+
     public static Image pieceClassToPNG(Class<? extends Piece> piece) {
 
         String imagePath;
@@ -14,22 +23,22 @@ public class classToPNGPiecesFactory {
 
         switch (piece.getSimpleName()) {
             case "TargetAndMirror" :
-                imagePath = "file:src/Main/Resources/TargetAndMirrorPiece.png";
+                imagePath = targetAndMirrorPath;
                 break;
             case "LaserPiece":
-                imagePath = "file:src/Main/Resources/LaserPiece.png";
+                imagePath = laserPiecePath;
                 break;
             case "BeamSplitter" :
-                imagePath = "file:src/Main/Resources/BeamSplitterPiece.png";
+                imagePath = beamSplitterPath;
                 break;
             case "DoubleMirror" :
-                imagePath = "file:src/Main/Resources/DoubleMirrorPiece.png";
+                imagePath = doubleMirrorPath;
                 break;
             case "Checkpoint" :
-                imagePath = "file:src/Main/Resources/CheckpointPiece.png";
+                imagePath = checkpointPath;
                 break;
             case "CellBlocker" :
-                imagePath = "file:src/Main/Resources/CellBlockerPiece.png";
+                imagePath = cellBlockerPath;
                 break;
             default:
                 imagePath = "";
