@@ -28,16 +28,16 @@ public class LaserFragment {
     @Override
     public String toString() {
         StringBuilder builder = new StringBuilder();
-        builder.append("LaserFragment drawn at time step ");
+        //builder.append("LaserFragment drawn at time step ");
         builder.append(drawnAtTimeStep);
-        builder.append(" with trace: ");
+        //builder.append(" with trace: ");
         for (int i = 0; i < trace.size(); i += 2) {
             builder.append("\n");
-            builder.append("(");
+            //builder.append("(");
             builder.append(trace.get(i));
             builder.append(", ");
             builder.append(trace.get(i + 1));
-            builder.append(") ");
+            //builder.append(") ");
         }
         return builder.toString();
     }

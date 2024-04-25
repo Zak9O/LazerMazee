@@ -7,6 +7,7 @@ import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
+import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.event.ActionEvent;
@@ -21,16 +22,17 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ScenePlayGameController {
+public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
     private Board board;
     private Piece dragPiece;
     private Level level;
-
     private List<Piece> originalPiecesOnBoard;
 
+    private List<Double> laserTrace;
 
-    public ScenePlayGameController(Level level) {
+    private ScenePlayGameStandard scenePlayGameStandard;
+    public ScenePlayGameStandardController(Level level) {
         gameEngine = new GameEngine();
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
@@ -55,12 +57,13 @@ public class ScenePlayGameController {
                 ImageView imageView = new ImageView(image);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(dragPiece, imageView);
+                    System.out.println("Orientation of piece: " + dragPiece + " is " + board.getOrientationOf(dragPiece));
                 });
 
-                 imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                 imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                 GridPane.setHalignment(imageView, HPos.CENTER);
-                 GridPane.setValignment(imageView, VPos.CENTER);
+                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+                GridPane.setHalignment(imageView, HPos.CENTER);
+                GridPane.setValignment(imageView, VPos.CENTER);
 
                 board.placePiece(dragPiece, finalRow, 4-finalCol);
                 root.add(imageView, finalRow, finalCol);
@@ -114,10 +117,13 @@ public class ScenePlayGameController {
         }
     }
 
-    public void shootLaser(ActionEvent event) {
+
+    public List<Double> shootLaser() {
         GameModeResult result = gameEngine.checkLevel();
-        System.out.println(board);
+
+        this.laserTrace = result.laser.getFragments()[0].getTrace();
         System.out.println(result.laser);
+        return laserTrace;
     }
 
     public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {

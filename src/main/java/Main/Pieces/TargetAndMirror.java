@@ -46,7 +46,7 @@ public class TargetAndMirror extends ReflectivePiece {
     public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
         isTargetHitByLaser = pieceOrientation == laserOrientation;
         
-        boolean laserHitCrashSite = pieceOrientation.degrees == laserOrientation.degrees + 90;
+        boolean laserHitCrashSite = pieceOrientation.degrees == (laserOrientation.degrees + 90) % 360;
 
         if (laserHitCrashSite) return null;
         
