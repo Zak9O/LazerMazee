@@ -3,9 +3,9 @@ package View.Controllers;
 import Main.Models.Game;
 import Main.Subscriber.Subscriber;
 
-public class OnlineViewForGameController implements Subscriber<Game> {
+public class ImplementSubscriber implements Subscriber<Game> {
 
-    public OnlineViewForGameController() {
+    public ImplementSubscriber() {
         update(new Game());
     }
 

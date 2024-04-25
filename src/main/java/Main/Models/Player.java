@@ -1,20 +1,21 @@
 package Main.Models;
 
 public class Player {
-    private String getN;
+    private String name;
 
     public Player(String name) {
-        this.getN = name;
+        this.name = name;
     }
 
     public Player() {
+
     }
 
     public String getName() {
-        return getN;
+        return name;
     }
 
     public void setName(String name) {
-        this.getN = name;
+        this.name = name;
     }
 }

@@ -1,5 +1,6 @@
 package View.Views;
 
+import Main.Models.Player;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -33,6 +34,10 @@ public class SceneStartPane extends AnchorPane {
     private LaserMazeSubScenes subSceneToHide;
     private LaserMazeSubScenes newGameSubScene;
 
+    private DefineUsername defineUsername;
+
+
+
 
     public SceneStartPane(Stage primarystage) {
         this.primarystage = primarystage;
@@ -55,13 +60,39 @@ public class SceneStartPane extends AnchorPane {
         scoresSubscene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(scoresSubscene);
 
-        helpSubScene = new LaserMazeSubScenes();
-        anchorPaneRoot.getChildren().add(helpSubScene);
+
+        createHelpSubScene();
 
         creditsSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(creditsSubScene);
 
         createNewGameSubScene();
+
+    }
+
+    private void createHelpSubScene() {
+        helpSubScene = new LaserMazeSubScenes();
+        anchorPaneRoot.getChildren().add(helpSubScene);
+
+        InfoLabel helpLabel = new InfoLabel("Well Hello There:");
+        helpLabel.setLayoutX(100);
+        helpLabel.setLayoutY(25);
+        helpLabel.setLabelFont(35);
+        helpLabel.setBackGroundForLabel();
+        helpSubScene.getPane().getChildren().add(helpLabel);
+
+        TextForSubScene textForSubScene = new TextForSubScene(
+                "        \"Welcome to Laser Maze! \\n\\n\" +\n" +
+                "                \"The goal of the game is to direct the laser beam to the target. \\n\\n\" +\n" +
+                "                \"You can use the pieces in the inventory to direct the laser beam. \\n\\n\" +\n" +
+                "                \"You can rotate the pieces by clicking on them. \\n\\n\" +\n" +
+                "                \"You can also remove the pieces by clicking on the return to inventory button. \\n\\n\" +\n" +
+                "                \"Good Luck! \\n\\n\");");
+        textForSubScene.setLayoutX(50);
+        textForSubScene.setLayoutY(100);
+        helpSubScene.getPane().getChildren().add(textForSubScene);
+
+
 
     }
 
@@ -74,10 +105,11 @@ public class SceneStartPane extends AnchorPane {
         userNameLabel.setLayoutX(110);
         userNameLabel.setLayoutY(25);
         userNameLabel.setLabelFont(35);
+        userNameLabel.setBackGroundForLabel();
         newGameSubScene.getPane().getChildren().add(userNameLabel);
 
 
-        defineUsername defineUsername = new defineUsername();
+        defineUsername = new DefineUsername();
         defineUsername.setLayoutX(100);
         defineUsername.setLayoutY(200);
 
@@ -93,6 +125,12 @@ public class SceneStartPane extends AnchorPane {
 
         startButton.setOnAction(e -> {
             LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
+
+
+            Player player = new Player (defineUsername.getUsernameField().getText());
+            sceneLevel.setPlayer(player);
+
+
             primarystage.getScene().setRoot(sceneLevel);
         });
 

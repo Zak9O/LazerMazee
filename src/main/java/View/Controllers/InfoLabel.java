@@ -26,12 +26,13 @@ public class InfoLabel extends Label {
         setLabelFont(23);
         setAlignment(Pos.CENTER);
 
+
+
+    }
+
+    public void setBackGroundForLabel() {
         BackgroundImage backgroundImage = new BackgroundImage(new Image(BACKGROUND_PATH, 380, 49, false, true), BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, null);
         setBackground(new Background(backgroundImage));
-
-
-
-
     }
 
 
@@ -43,6 +44,8 @@ public class InfoLabel extends Label {
             setFont(Font.font("Verdana", size));
         }
     }
+
+
 
 
 }

@@ -1,5 +1,6 @@
 package View.Views;
 
+import Controllers.OnlineGameController;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
@@ -7,6 +8,9 @@ import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 
+import Main.Models.Game;
+import Main.Models.Player;
+import Main.Subscriber.Subscriber;
 import View.Controllers.*;
 import View.GameState;
 import javafx.animation.Interpolator;
@@ -16,21 +20,17 @@ import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
-import javafx.scene.text.Font;
-import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class LevelChoosePane extends AnchorPane {
+public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private static final int MENU_BUTTOM_START_X = 50;
     private static final int MENU_BUTTOM_START_Y = 100;
@@ -46,6 +46,10 @@ public class LevelChoosePane extends AnchorPane {
     private LaserMazeSubScenes specificLevelSubScene;
     private LaserMazeSubScenes subSceneToHide;
     private LaserMazeSubScenes OnlineModeSubScene;
+    private Player player;
+    private LaserMazeSubScenes JoinServerSubScene;
+
+    private List<Player> players;
 
 
     public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
@@ -55,6 +59,7 @@ public class LevelChoosePane extends AnchorPane {
         gameState = new GameState();
 
         buttons = new ArrayList<>();
+        players = new ArrayList<>();
 
         createBackground(this);
         createButtons();
@@ -68,29 +73,96 @@ public class LevelChoosePane extends AnchorPane {
         createRandomLevelSubScene();
         createSpecificLevelSubScene();
         createOnlineModeSubScene();
+        createJoinServerSubScene();
+    }
+
+    private void createJoinServerSubScene() {
+        JoinServerSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(JoinServerSubScene);
+
+        InfoLabel joinServerLabel = new InfoLabel("You have joined the server");
+        joinServerLabel.setLayoutX(110);
+        joinServerLabel.setLayoutY(20);
+        joinServerLabel.setLabelFont(35);
+        joinServerLabel.setBackGroundForLabel();
+
+        JoinServerSubScene.getPane().getChildren().add(joinServerLabel);
+
+        // players = new ArrayList<>();
+        VBox vb = createListOfPlayersJoined();
+        vb.setLayoutX(200);
+        vb.setLayoutY(100);
+
+        JoinServerSubScene.getPane().getChildren().add(vb);
+
+
+
+
+
+
+    }
+
+    private VBox createListOfPlayersJoined() {
+
+        VBox vb = new VBox();
+        vb.setSpacing(10);
+        for (Player p : players) {
+            InfoLabel playerLabel = new InfoLabel(p.getName());
+            vb.getChildren().add(playerLabel);
+        }
+
+        return vb;
     }
 
     private void createOnlineModeSubScene() {
         OnlineModeSubScene = new LaserMazeSubScenes();
         this.getChildren().add(OnlineModeSubScene);
+
+        // InfoLabel onlineLabel = new InfoLabel(player.getName());
+
+        createJoinServerButton();
+
+
+
+
+    }
+
+    private void createJoinServerButton() {
+
+        LaserGameButtons joinServerButton = new LaserGameButtons("Join Server");
+        joinServerButton.setLayoutY(100);
+        joinServerButton.setLayoutX(100);
+        OnlineModeSubScene.getPane().getChildren().add(joinServerButton);
+
+        joinServerButton.setOnAction(e -> {
+            OnlineGameController onlineGameController = new OnlineGameController(this);
+            onlineGameController.connectToServer(player);
+
+            showSubScene(JoinServerSubScene);
+
+        });
+
+
     }
 
     private void createSpecificLevelSubScene() {
+
         specificLevelSubScene = new LaserMazeSubScenes();
         this.getChildren().add(specificLevelSubScene);
 
         InfoLabel specificLabel = new InfoLabel("Choose a level");
         specificLabel.setLayoutX(110);
-        specificLabel.setLayoutY(49);
+        specificLabel.setLayoutY(20);
         specificLabel.setLabelFont(35);
 
         specificLevelSubScene.getPane().getChildren().add(specificLabel);
 
         ScrollPane levelScrollPane = createScrollPane(createLevelButtons());
+
         levelScrollPane.setPrefHeight(300);
         levelScrollPane.setPrefWidth(200);
         levelScrollPane.setLayoutX(200);
-        levelScrollPane.setLayoutY(200);
+        levelScrollPane.setLayoutY(75);
 
         specificLevelSubScene.getPane().getChildren().add(levelScrollPane);
 
@@ -245,18 +317,18 @@ public class LevelChoosePane extends AnchorPane {
         levelButtons.setPrefWidth(200);
 
         for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
-            Button levelButton = createLevelButton(i);
+            LaserGameButtons levelButton = createLevelButton(i);
             levelButtons.getChildren().add(levelButton);
         }
 
         return levelButtons;
     }
 
-    private Button createLevelButton(int levelNumber) {
-        Button levelButton = new Button("Level " + levelNumber);
+    private LaserGameButtons createLevelButton(int levelNumber) {
+        LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(level), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameStandardController(level), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -265,6 +337,8 @@ public class LevelChoosePane extends AnchorPane {
     private ScrollPane createScrollPane(VBox content) {
         ScrollPane scrollPane = new ScrollPane(content);
         scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+
         return scrollPane;
     }
 
@@ -281,7 +355,7 @@ public class LevelChoosePane extends AnchorPane {
             gameState.setCampaign(selectedCampaign);
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
             Level firstCampaignLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameStandardController(firstCampaignLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
@@ -296,7 +370,7 @@ public class LevelChoosePane extends AnchorPane {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
             Level randomLevel = controller.getGameEngine().getLevel();
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
+            ScenePlayGame scenePlayGame = new ScenePlayGame(primaryStage, new ScenePlayGameStandardController(randomLevel), gameState);
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return difficultyRandomComboBox;
@@ -353,4 +427,14 @@ public class LevelChoosePane extends AnchorPane {
     }
 
 
+    public void setPlayer(Player player) {
+        this.player = player;
+        System.out.println(player.getName());
+    }
+
+    @Override
+    public void update(Game state) {
+        System.out.println("Player has joined the game" + state.getPlayers());
+        players = state.getPlayers();
+    }
 }
