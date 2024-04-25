@@ -29,6 +29,7 @@ import javafx.scene.image.ImageView;
 
 import java.awt.*;
 import java.security.cert.X509Certificate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
@@ -81,7 +82,8 @@ public class ScenePlayGame {
 
     protected void removePolyline() {
         try {
-            laserGameBoard.getChildren().remove(laserCanvas);
+            laserCanvases.forEach(canvas -> laserGameBoard.getChildren().remove(canvas));
+            laserCanvases.clear();
         } catch (Exception e) {
             System.out.println("No laser to remove");
         }
@@ -307,11 +309,12 @@ public class ScenePlayGame {
         return  500 - (50 + 100*y);
     }
 
-    private Canvas laserCanvas;
+    private List<Canvas> laserCanvases = new ArrayList<>();
 
     private void drawLaserFragment() {
 
-        laserCanvas = new Canvas(500, 500);
+        Canvas laserCanvas = new Canvas(500, 500);
+        laserCanvases.add(laserCanvas);
         laserCanvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(laserCanvas);
         StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
