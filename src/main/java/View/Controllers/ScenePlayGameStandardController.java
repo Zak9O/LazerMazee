@@ -20,6 +20,7 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Stack;
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
@@ -88,7 +89,7 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public void resetBoard(GridPane laserGameBoard) {
+    public void resetBoard(StackPane laserGameBoard) {
         List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
         List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
         piecesFromInventory.removeAll(getOriginalPiecesOnBoard());

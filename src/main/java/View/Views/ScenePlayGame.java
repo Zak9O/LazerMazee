@@ -36,19 +36,20 @@ import java.util.Stack;
 public class ScenePlayGame {
     protected Stage primaryStage;
     protected Scene scenePlayGame;
-    protected GridPane laserGameBoard;
+    protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
     protected GameState gameState;
     protected List<Double> laserDraw;
-    protected final int height = 800;
     protected final int width = 1000;
+    protected final int height = 800;
 
+    protected final int pieceSize = 100;
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
         this.primaryStage = primaryStage;
         this.controller = controller;
         this.gameState = gameState;
-        this.laserGameBoard = new GridPane();
+        this.laserGameBoard = new StackPane();
         this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
@@ -59,6 +60,8 @@ public class ScenePlayGame {
         scenePlayGame = new Scene(new BorderPane(), width, height);
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
+
+        root.setOnMouseClicked(event -> removePolyline());
 
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -74,6 +77,11 @@ public class ScenePlayGame {
         primaryStage.show();
 
         return scenePlayGame;
+    }
+
+    protected void removePolyline() {
+        ObservableList<Node> children = laserGameBoard.getChildren();
+        children.removeIf(node -> node instanceof StackPane && ((StackPane) node).getChildren().get(0) instanceof Polyline);
     }
 
     protected void configureSizeOfWindow() {
@@ -265,9 +273,9 @@ public class ScenePlayGame {
         shootLaser.setOnAction(event -> {
             laserDraw = controller.shootLaser();
             drawLaserFragment();
-            checkForPixels();
+            //checkForPixels();
             //System.out.println(controller);
-            //System.out.println(laserDraw);
+            System.out.println(laserDraw);
             // System.out.println(laserDraw.size());
         });
 
@@ -275,63 +283,57 @@ public class ScenePlayGame {
         return shootLaser;
     }
 
-    public void checkForPixels() {
-        int pieceSize = 60;
-        // 92 pixels from mid to mid
-
+    public void checkForPixels1() {
         for (Piece piece : controller.getBoard().getPiecesOnBoard())
             if (piece instanceof LaserPiece) {
                 Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
                 System.out.println(laserPiecePoint);
-                Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
-                System.out.println(laserPiecePointPixels);
+                //Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
+                //System.out.println(laserPiecePointPixels);
                 laserGameBoard.setOnMouseClicked(event -> {
                     double x = event.getX();
                     double y = event.getY();
-                    System.out.println("Clicked at: (" + x + ", " + y + ")");
+                    System.out.println(" (" + (int) x + ", " + (int) (400 - y) + ")");
                 });
             }
     }
 
-    private Point gridCoordinatesToPixels(int row, int col, double pieceSize) {
-        double squareSize = laserGameBoard.getWidth() / 5;
-        double x = col * squareSize + squareSize / 2 - pieceSize / 2;
-        double y = (4 - row) * squareSize + (squareSize - pieceSize) / 2;
-        return new Point((int) x + 28, (int) y + 28);
+    private double gridXToPixels(double x) {
+        return (50 + 100*x);
+    }
+    private double gridYToPixels(double y) {
+        return  500 - (50 + 100*y);
     }
 
+
     private void drawLaserFragment() {
-        int pieceSize = 100;
+
+        Polyline pline = new Polyline();
+        pline.setStroke(Color.RED);
+        pline.setStrokeWidth(7);
+        pline.setFill(null);
 
         for (int i = 0; i < laserDraw.size() / 2 - 1; i++) {
-            int row1 = (int) (4 - laserDraw.get(i * 2 + 1));
-            int col1 = (int) (0 + laserDraw.get(i * 2));
-            int row2 = (int) (4 - laserDraw.get((i + 1) * 2 + 1));
-            int col2 = (int) (0 + laserDraw.get((i + 1) * 2));
+            int row = (int) (4 - laserDraw.get(i * 2 + 1));
+            int col = (int) (0 + laserDraw.get(i * 2));
 
+//            pline.getPoints().addAll(new Double[] {
+//                    0.0, 0.0,
+//                    500.0, 500.0,
+//                    500.0, 0.0,
+//                    250.0, 200.0
+//
+//            });
             if (isWithInGridPaneCoordinates(laserDraw.get(i * 2 + 1), laserDraw.get(i * 2))) {
-                // Calculate the center coordinates of the cells
-                double x1 = col1 * pieceSize + pieceSize / 2;
-                double y1 = row1 * pieceSize + pieceSize / 2;
-                double x2 = col2 * pieceSize + pieceSize / 2;
-                double y2 = row2 * pieceSize + pieceSize / 2;
-
-                // Create a new polyline for each segment
-                Polyline polyline = new Polyline();
-                polyline.getPoints().addAll(x1, y1, x2, y2);
-                polyline.setStroke(Color.RED);
-                polyline.setStrokeWidth(4);
-                polyline.setFill(null);
-
-                // Add the polyline to the correct grid cell
-                StackPane pane = new StackPane();
-                pane.getChildren().add(polyline);
-                laserGameBoard.add(pane, col1, row1);
-
-
-                //laserGameBoard.addEventHandler();
+                pline.getPoints().addAll(
+                        gridXToPixels(1), gridYToPixels(3),
+                        gridXToPixels(3), gridYToPixels(3)
+                );
             }
         }
+
+        laserGameBoard.getChildren().addAll(pline);
+        //StackPane.setAlignment(pline, Pos.TOP_LEFT);
     }
 
 

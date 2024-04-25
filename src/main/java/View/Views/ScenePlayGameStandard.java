@@ -14,6 +14,7 @@ import javafx.scene.image.ImageView;
 
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Stack;
 
 public class ScenePlayGameStandard extends ScenePlayGame {
 
@@ -42,12 +43,13 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
 
-    private GridPane createCenterPane() {
+    private StackPane createCenterPane() {
         GridPane root = new GridPane();
         final int size = 5;
 
-
-        Collection<StackPane> stackPanes = new ArrayList<StackPane>();
+        StackPane stackPane = new StackPane();
+        stackPane.getChildren().add(root);
+        stackPane.setPrefSize(650, 650);
 
         Rectangle[][] squares = new Rectangle[size][size];
         for (int row = 0; row < size; row++) {
@@ -57,12 +59,11 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 styleOfSquares(square);
                 root.add(square, row, col);
                 squares[row][col] = square;
-                StackPane stackPane = new StackPane();
-                // Add label with row and column values
 
-                root.add(stackPane, row, col);
-                stackPanes.add(stackPane);
-                // System.out.println("Stackpane on row " + row + " col " + col + " was added");
+
+                square.setWidth(100);
+                square.setHeight(100);
+
                 checkForDragAndDropFromInventory(row, 4-col, square, root);
 
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
@@ -102,8 +103,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
             }
         }
 
-        laserGameBoard.getChildren().addAll(stackPanes);
-        return root ;
+        return stackPane;
     }
 
 
