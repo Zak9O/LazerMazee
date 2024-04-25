@@ -109,7 +109,7 @@ public class BoardVerifier {
     }
 
     private boolean lasersAreMoving() {
-        return laserShots.stream().allMatch(LaserShot::isMoving);
+        return laserShots.stream().anyMatch(LaserShot::isMoving);
     }
 
     private VerificationStatusCode executeStep() {
