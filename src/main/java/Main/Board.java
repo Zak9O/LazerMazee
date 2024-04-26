@@ -112,7 +112,10 @@ public class Board {
         }
         return null;
     }
-
+    //Cannot be deleted, needed for JSON to work
+    public List<PieceOnBoard> getBoard() {
+        return board;
+    }
     private PieceOnBoard getPieceOnBoard(Point point) {
         return getPieceOnBoard(point.x, point.y);
     }

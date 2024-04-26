@@ -1,6 +1,83 @@
 {
   "level": {
     "initialBoard": {
+      "board": [
+        {
+          "x": 1,
+          "y": 2,
+          "piece": {
+            "@type": "Checkpoint",
+            "isMovable": false,
+            "isRotatable": true
+          },
+          "orientation": "DOWN"
+        },
+        {
+          "x": 2,
+          "y": 1,
+          "piece": {
+            "@type": "BeamSplitter",
+            "isMovable": false,
+            "isRotatable": false
+          },
+          "orientation": "UP"
+        },
+        {
+          "x": 3,
+          "y": 1,
+          "piece": {
+            "@type": "TargetAndMirror",
+            "isMovable": false,
+            "isRotatable": true,
+            "isTarget": false
+          },
+          "orientation": "DOWN"
+        },
+        {
+          "x": 1,
+          "y": 3,
+          "piece": {
+            "@type": "TargetAndMirror",
+            "isMovable": false,
+            "isRotatable": true,
+            "isTarget": false
+          },
+          "orientation": "DOWN"
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "piece": {
+            "@type": "TargetAndMirror",
+            "isMovable": false,
+            "isRotatable": true,
+            "isTarget": false
+          },
+          "orientation": "DOWN"
+        },
+        {
+          "x": 2,
+          "y": 4,
+          "piece": {
+            "@type": "TargetAndMirror",
+            "isMovable": false,
+            "isRotatable": true,
+            "isTarget": false
+          },
+          "orientation": "DOWN"
+        },
+        {
+          "x": 1,
+          "y": 1,
+          "piece": {
+            "@type": "TargetAndMirror",
+            "isMovable": false,
+            "isRotatable": true,
+            "isTarget": true
+          },
+          "orientation": "DOWN"
+        }
+      ],
       "piecesOnBoard": [
         {
           "@type": "Checkpoint",
@@ -56,6 +133,29 @@
     "id": 6
   },
   "configuration": {
+    "board": [
+      {
+        "x": 1,
+        "y": 3,
+        "piece": {
+          "@type": "LaserPiece",
+          "isMovable": false,
+          "isRotatable": false
+        },
+        "orientation": "DOWN"
+      },
+      {
+        "x": 3,
+        "y": 1,
+        "piece": {
+          "@type": "TargetAndMirror",
+          "isMovable": false,
+          "isRotatable": false,
+          "isTarget": true
+        },
+        "orientation": "RIGHT"
+      }
+    ],
     "piecesOnBoard": [
       {
         "@type": "LaserPiece",
@@ -82,6 +182,39 @@
     "levels": [
       {
         "initialBoard": {
+          "board": [
+            {
+              "x": 0,
+              "y": 4,
+              "piece": {
+                "@type": "LaserPiece",
+                "isMovable": false,
+                "isRotatable": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 4,
+              "y": 4,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 3,
+              "y": 3,
+              "piece": {
+                "@type": "DoubleMirror",
+                "isMovable": false,
+                "isRotatable": false
+              },
+              "orientation": "UP"
+            }
+          ],
           "piecesOnBoard": [
             {
               "@type": "LaserPiece",
@@ -120,6 +253,73 @@
       },
       {
         "initialBoard": {
+          "board": [
+            {
+              "x": 2,
+              "y": 3,
+              "piece": {
+                "@type": "Checkpoint",
+                "isMovable": false,
+                "isRotatable": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 1,
+              "y": 0,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 3,
+              "y": 0,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 1,
+              "y": 1,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 2,
+              "y": 0,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": true
+              },
+              "orientation": "DOWN"
+            }
+          ],
           "piecesOnBoard": [
             {
               "@type": "Checkpoint",
@@ -171,6 +371,93 @@
       },
       {
         "initialBoard": {
+          "board": [
+            {
+              "x": 3,
+              "y": 3,
+              "piece": {
+                "@type": "LaserPiece",
+                "isMovable": false,
+                "isRotatable": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 1,
+              "y": 3,
+              "piece": {
+                "@type": "Checkpoint",
+                "isMovable": false,
+                "isRotatable": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 2,
+              "y": 2,
+              "piece": {
+                "@type": "BeamSplitter",
+                "isMovable": false,
+                "isRotatable": true
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 0,
+              "y": 1,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 1,
+              "y": 2,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 0,
+              "y": 3,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 2,
+              "y": 1,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": false
+              },
+              "orientation": "DOWN"
+            },
+            {
+              "x": 2,
+              "y": 4,
+              "piece": {
+                "@type": "TargetAndMirror",
+                "isMovable": false,
+                "isRotatable": true,
+                "isTarget": true
+              },
+              "orientation": "DOWN"
+            }
+          ],
           "piecesOnBoard": [
             {
               "@type": "LaserPiece",
