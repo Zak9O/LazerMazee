@@ -3,6 +3,7 @@ package Main.Campaign;
 import Main.Level.Level;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.List;
 
 public class Campaign {
@@ -33,46 +34,55 @@ public class Campaign {
         this.currentLevel = currentLevel;
     }
 
-    public Level getLevel (int level) {
-        return levels.get(level-1);
+    public Level getLevel(int level) {
+        return levels.get(level - 1);
     }
+
     public int getNumberOfLevels() {
         return numberOfLevels;
     }
+
     public Level nextLevel() {
-        this.currentLevel ++;
-        return levels.get(currentLevel-1);
+        currentLevel++;
+        return levels.get(currentLevel - 1);
     }
+
     public void setLives(int lives) {
         this.lives = lives;
     }
+
     public int getLives() {
-        return this.lives;
+        return lives;
     }
+
     public void decreaseLives(int lives) {
         System.out.println("I AM DECREASING YOUR LIVES");
         this.lives -= lives;
     }
+
     public int getCurrentLevel() {
-        return this.currentLevel;
+        return currentLevel;
     }
+
     public void setCurrentLevel(int level) {
         this.currentLevel = level;
     }
+
     public String getCampaignName() {
-        return this.campaignName;
+        return campaignName;
     }
+
     public List<Level> getLevels() {
-        return this.levels;
+        return levels;
     }
 
     public boolean checkIfLevelIsLastInCampaign(Level level) {
-        int lastIndex = levels.size() -1;
+        int lastIndex = levels.size() - 1;
         return level.getId() == levels.get(lastIndex).getId();
     }
-    
+
     public boolean isLivesPositive() {
-        return this.lives != 0;
+        return lives != 0;
     }
 
 
@@ -80,12 +90,13 @@ public class Campaign {
     public String toString() {
         return campaignName;
     }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Campaign other = (Campaign) obj;
-        return (this.lives == other.getLives()) && (this.campaignName.equals(other.getCampaignName())) && (this.currentLevel == other.getCurrentLevel()) && (this.numberOfLevels == other.getNumberOfLevels()) && (this.levels.equals(other.getLevels()));
+        return (lives == other.getLives()) && (campaignName.equals(other.getCampaignName())) && (currentLevel == other.getCurrentLevel()) && (numberOfLevels == other.getNumberOfLevels()) && (levels.equals(other.getLevels()));
     }
 
 }
