@@ -16,11 +16,15 @@ public class LevelBuilder {
     private final int piecesToHit;
     private final Difficulty difficulty;
 
-    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty) {
+    private final int id;
+
+
+    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty, int id) {
         this.piecesToHit = targetPiecesToHit;
         initialBoard = new BoardBuilder();
         inventory = new ArrayList<>();
         this.difficulty = difficulty;
+        this.id = id;
     }
 
 
@@ -36,6 +40,6 @@ public class LevelBuilder {
 
 
     public Level build() {
-        return new Level(initialBoard.build(), inventory, piecesToHit, difficulty);
+        return new Level(initialBoard.build(), inventory, piecesToHit, difficulty, id);
     }
 }

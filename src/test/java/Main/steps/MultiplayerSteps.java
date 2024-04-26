@@ -1,8 +1,9 @@
-import Controllers.OnlineGameController;
+package Main.steps;
+
+import Main.OnlineGameController;
 import Main.Models.Game;
 import Main.Models.GameStatus;
 import Main.Models.Player;
-import Main.Server.GameController;
 import Main.Subscriber.Subscriber;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
