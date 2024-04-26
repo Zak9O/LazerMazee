@@ -1,2 +1,7 @@
-package View.ColorChooser;public enum ButtonColorChooser {
+package View.ColorChooser;
+
+public enum ButtonColorChooser {
+
+
+
 }

@@ -126,12 +126,17 @@ public class SceneStartPane extends AnchorPane {
         startButton.setOnAction(e -> {
             LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
 
+            if (defineUsername.getUsernameField().getText().isEmpty()) {
+                System.out.println("Please enter a username");
 
-            Player player = new Player (defineUsername.getUsernameField().getText());
-            sceneLevel.setPlayer(player);
+            }
+            else {
+                Player player = new Player(defineUsername.getUsernameField().getText());
+                sceneLevel.setPlayer(player);
 
 
-            primarystage.getScene().setRoot(sceneLevel);
+                primarystage.getScene().setRoot(sceneLevel);
+            }
         });
 
 

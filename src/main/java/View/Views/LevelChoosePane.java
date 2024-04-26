@@ -49,7 +49,9 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private Player player;
     private LaserMazeSubScenes JoinServerSubScene;
 
-    private List<Player> players;
+    private OnlineGameController onlineGameController;
+    List<Player> players;
+    private VBox vb;
 
 
     public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
@@ -80,22 +82,59 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         JoinServerSubScene = new LaserMazeSubScenes();
         this.getChildren().add(JoinServerSubScene);
 
-        InfoLabel joinServerLabel = new InfoLabel("You have joined the server");
+        InfoLabel joinServerLabel = new InfoLabel("Finding other Players...");
         joinServerLabel.setLayoutX(110);
         joinServerLabel.setLayoutY(20);
         joinServerLabel.setLabelFont(35);
         joinServerLabel.setBackGroundForLabel();
 
+
         JoinServerSubScene.getPane().getChildren().add(joinServerLabel);
 
         // players = new ArrayList<>();
-        VBox vb = createListOfPlayersJoined();
+        vb = createListOfPlayersJoined();
         vb.setLayoutX(200);
         vb.setLayoutY(100);
 
         JoinServerSubScene.getPane().getChildren().add(vb);
 
 
+        createRefreshServerButton();
+        createStartOnlineGameButton();
+
+
+
+    }
+
+    private void createStartOnlineGameButton() {
+        LaserGameButtons startGameButton = new LaserGameButtons("Start Game");
+        startGameButton.setLayoutX(200);
+        startGameButton.setLayoutY(200);
+        JoinServerSubScene.getPane().getChildren().add(startGameButton);
+
+        startGameButton.setOnAction(e -> {
+            if (players.size() > 1) {
+
+                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(PredefinedLevels.createNewLevel(2)), gameState);
+                primaryStage.setScene(scenePlayGame.getScenePlayGame());
+
+            }
+        });
+    }
+
+    private void createRefreshServerButton() {
+        LaserGameButtons refreshButton = new LaserGameButtons("Refresh");
+        refreshButton.setLayoutX(20);
+        refreshButton.setLayoutY(100);
+        JoinServerSubScene.getPane().getChildren().add(refreshButton);
+
+
+        refreshButton.setOnAction(e -> {
+            vb = createListOfPlayersJoined();
+            vb.setLayoutX(200);
+            vb.setLayoutY(100);
+            JoinServerSubScene.getPane().getChildren().add(vb);
+        });
 
 
 
@@ -104,12 +143,19 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private VBox createListOfPlayersJoined() {
 
-        VBox vb = new VBox();
-        vb.setSpacing(10);
+        vb = new VBox();
+        List<InfoLabel> playerLabels = new ArrayList<>();
+        vb.setSpacing(5);
         for (Player p : players) {
-            InfoLabel playerLabel = new InfoLabel(p.getName());
-            vb.getChildren().add(playerLabel);
+            System.out.println("Player has joined the game" + p.getName());
+
+            InfoLabel iP = new InfoLabel(p.getName());
+            iP.setLabelFont(23);
+            iP.setAlignment(Pos.CENTER_LEFT);
+            iP.setUnderline(true);
+            playerLabels.add(iP);
         }
+        vb.getChildren().addAll(playerLabels);
 
         return vb;
     }
@@ -130,16 +176,17 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private void createJoinServerButton() {
 
         LaserGameButtons joinServerButton = new LaserGameButtons("Join Server");
-        joinServerButton.setLayoutY(100);
-        joinServerButton.setLayoutX(100);
+        joinServerButton.setLayoutY(200);
+        joinServerButton.setLayoutX(200);
         OnlineModeSubScene.getPane().getChildren().add(joinServerButton);
 
+        onlineGameController = new OnlineGameController(this);
+
         joinServerButton.setOnAction(e -> {
-            OnlineGameController onlineGameController = new OnlineGameController(this);
-            onlineGameController.connectToServer(player);
-
-            showSubScene(JoinServerSubScene);
-
+            if (player != null ) {
+                onlineGameController.connectToServer(player);
+                showSubScene(JoinServerSubScene);
+            }
         });
 
 
@@ -434,7 +481,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     @Override
     public void update(Game state) {
-        System.out.println("Player has joined the game" + state.getPlayers());
         players = state.getPlayers();
+        createListOfPlayersJoined();
     }
 }

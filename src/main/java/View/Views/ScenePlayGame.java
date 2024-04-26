@@ -204,7 +204,7 @@ public class ScenePlayGame {
         Button backButton = new Button("Back");
         backButton.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
-            SceneLevelChoosePane sceneLevelChoose = new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController());
+            LevelChoosePane sceneLevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController());
             primaryStage.getScene().setRoot(sceneLevelChoose);
             // gameState.resetCampaign();
         });
