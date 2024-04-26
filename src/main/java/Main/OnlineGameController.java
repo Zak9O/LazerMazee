@@ -1,9 +1,9 @@
-package Controllers;
+package Main;
 
 import Main.Models.Game;
 import Main.Models.Player;
-import Main.Server.GameHandler;
-import Main.Server.STOMPController;
+import Server.GameHandler;
+import Server.STOMPController;
 import Main.Subscriber.GamePublisher;
 import Main.Subscriber.Subscriber;
 import org.springframework.messaging.converter.MappingJackson2MessageConverter;
@@ -60,10 +60,6 @@ public class OnlineGameController {
 
     public void endGame(Player player) {
         session.send("/app/endGame", player);
-    }
-
-    public void triggerUpdate() {
-        session.send("/app/triggerUpdate", "");
     }
 
 }

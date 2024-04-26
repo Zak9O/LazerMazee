@@ -87,6 +87,7 @@ public class BoardVerifier {
         laserShots.add(shot);
         LaserFragment initialFragment = new LaserFragment(0);
         initialFragment.addLaser(shot);
+        recordHistory(shot);
     }
 
     private LaserShot shootLaser() {
@@ -108,7 +109,7 @@ public class BoardVerifier {
     }
 
     private boolean lasersAreMoving() {
-        return laserShots.stream().allMatch(LaserShot::isMoving);
+        return laserShots.stream().anyMatch(LaserShot::isMoving);
     }
 
     private VerificationStatusCode executeStep() {
@@ -151,6 +152,7 @@ public class BoardVerifier {
         if (laserShot.getOrientation() != orientation) {
             LaserShot newShot = new LaserShot(laserShot.getCoordinates(), orientation, createNewLaserFragmentId());
             newLaserShots.add(newShot);
+            recordHistory(newShot);
         }
     }
 

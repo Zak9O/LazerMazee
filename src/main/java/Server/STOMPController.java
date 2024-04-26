@@ -1,4 +1,4 @@
-package Main.Server;
+package Server;
 
 import org.springframework.messaging.simp.stomp.StompCommand;
 import org.springframework.messaging.simp.stomp.StompHeaders;

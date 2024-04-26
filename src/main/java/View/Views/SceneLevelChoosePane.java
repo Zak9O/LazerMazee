@@ -134,7 +134,7 @@ public class SceneLevelChoosePane extends AnchorPane {
     }
 
     private void createButtons() {
-
+        System.out.println("This is levelChoose " + controller.getGameEngine().getCampaign());
         createReturnButton();
         createCampaignButton();
         createRandomButton();
@@ -157,7 +157,8 @@ public class SceneLevelChoosePane extends AnchorPane {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
         });
     }
 
@@ -258,6 +259,14 @@ public class SceneLevelChoosePane extends AnchorPane {
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
+
+//        Button levelButtonSandbox = new Button("Level " + levelNumber);
+//        levelButtonSandbox.setOnMouseClicked(event -> {
+//            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
+//            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
+//            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+//        });
+//        return levelButtonSandbox;
     }
 
     private ScrollPane createScrollPane(VBox content) {
