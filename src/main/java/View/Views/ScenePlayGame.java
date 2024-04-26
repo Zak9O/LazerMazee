@@ -30,6 +30,7 @@ import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -43,7 +44,9 @@ public class ScenePlayGame {
     protected List<Double> laserDraw;
     protected final int height = 800;
     protected final int width = 1000;
-
+    private Laser laser;
+    private final List<Canvas> laserCanvases = new ArrayList<>();
+    
     protected final int pieceSize = 100;
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
         this.primaryStage = primaryStage;
@@ -292,7 +295,6 @@ public class ScenePlayGame {
         return  500 - (50 + 100*y);
     }
 
-    private List<Canvas> laserCanvases = new ArrayList<>();
 
     private void drawLaserFragment() {
 
