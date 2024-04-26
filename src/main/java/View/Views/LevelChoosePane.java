@@ -277,7 +277,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
         });
     }
 

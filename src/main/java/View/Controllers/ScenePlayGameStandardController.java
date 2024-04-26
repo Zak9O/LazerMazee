@@ -35,6 +35,7 @@ public class ScenePlayGameStandardController {
         gameEngine.setConfiguration(board);
     }
 
+
     public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
         this.scenePlayGameStandard = scenePlayGameStandard;
     }

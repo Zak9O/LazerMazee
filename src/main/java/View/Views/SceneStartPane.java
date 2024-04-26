@@ -1,5 +1,6 @@
 package View.Views;
 
+import Main.GameEngine;
 import Main.Models.Player;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
@@ -37,12 +38,14 @@ public class SceneStartPane extends AnchorPane {
     private LaserMazeSubScenes newGameSubScene;
 
     private DefineUsername defineUsername;
+    private SceneStartController controller;
 
 
 
 
-    public SceneStartPane(Stage primarystage) {
+    public SceneStartPane(Stage primarystage, SceneStartController controller) {
         this.primarystage = primarystage;
+        this.controller = controller;
         buttons = new ArrayList<>();
         anchorPaneRoot = new AnchorPane();
 
@@ -50,7 +53,6 @@ public class SceneStartPane extends AnchorPane {
         createButtons();
         createSubsScenes();
         createHeaderLabel();
-
     }
 
     private void createSubsScenes() {
@@ -125,7 +127,9 @@ public class SceneStartPane extends AnchorPane {
 
         Button loadCam1 = new Button("Campaign 1");
         loadCam1.setOnAction(event ->{
-            // LOAD SAVED DATA
+            controller.getGameEngine().loadData("Load 1");
+            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            System.out.println("Loaded");
         });
 
         InfoLabel loadGameLabel = new InfoLabel("Select a level to load");
@@ -144,7 +148,7 @@ public class SceneStartPane extends AnchorPane {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
+            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()));
 
             if (defineUsername.getUsernameField().getText().isEmpty()) {
                 System.out.println("Please enter a username");

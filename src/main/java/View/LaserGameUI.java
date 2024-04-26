@@ -1,5 +1,6 @@
 package View;
 
+import View.Controllers.SceneStartController;
 import View.Views.SceneStartPane;
 import javafx.animation.*;
 import javafx.application.Application;
@@ -34,7 +35,7 @@ public class LaserGameUI extends Application {
         scene = new Scene(new AnchorPane(),
                 WIDTH,
                 HEIGHT);
-        AnchorPane root = (new SceneStartPane(primaryStage)).getAnchorPaneRoot();
+        AnchorPane root = (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
         scene.setRoot(root);
         String style = this.getClass().getResource("/styling.css").toExternalForm();
 
