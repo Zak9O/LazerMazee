@@ -1,10 +1,14 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.GameModeResult;
+import Main.GameModeStatusCode;
 import Main.Orientation;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
+import Main.Verifier.VerificationResult;
+import View.Controllers.InfoLabel;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
@@ -18,6 +22,7 @@ import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
@@ -33,6 +38,8 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+//TODO: Fix so that campaign lives actually shows up and is updated correctly.
+//TODO: Fix so that we handle all cases for gameModeStatusCode (see bottom huge if else guy)
 
 public class ScenePlayGame {
     protected Stage primaryStage;
@@ -46,6 +53,8 @@ public class ScenePlayGame {
     protected final int width = 1000;
     private Laser laser;
     private final List<Canvas> laserCanvases = new ArrayList<>();
+
+    private VBox actions;
     
     protected final int pieceSize = 100;
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
@@ -53,6 +62,7 @@ public class ScenePlayGame {
         this.controller = controller;
         this.laserGameBoard = new StackPane();
         this.laserGameSandbox = new StackPane();
+        this.actions = new VBox();
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
         updateBoard();
@@ -67,7 +77,9 @@ public class ScenePlayGame {
 
         HBox cards = bottomPane();
         HBox info = topPane();
-        VBox actions = rightPane();
+
+
+        actions = rightPane();
 
         root.setTop(info);
         root.setCenter(laserGameBoard);
@@ -264,10 +276,10 @@ public class ScenePlayGame {
 
         Button shootLaser = getShootLaser();
 
-        VBox lives = currentLivesIfCampaignMode();
+        currentLivesIfCampaignMode();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser, lives);
+        actions.getChildren().addAll(returnToInventory, shootLaser);
 
         BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
 
@@ -276,11 +288,13 @@ public class ScenePlayGame {
 
     protected Button getShootLaser() {
         Button shootLaser = new Button("Shoot laser!");
-        shootLaser.setOnAction(event -> {
-            laser = controller.shootLaser();
-            controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
-            System.out.println(laser);
+        shootLaser.setOnMouseClicked(event -> {
+            GameModeResult result = controller.shootLaser();
+            this.laser = result.laser;
+            GameModeStatusCode gameModeStatusCode = result.statusCode;
             drawLaserFragment();
+            currentLivesIfCampaignMode();
+            actionBasedOnGameModeResult(gameModeStatusCode);
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
@@ -323,7 +337,7 @@ public class ScenePlayGame {
                     continue;
                 }
                 ctx.strokeLine(gridXToPixels(x0), gridYToPixels(y0), gridXToPixels(x1), gridYToPixels(y1));
-                System.out.println("Drawing line from (" + x0 + ", " + y0 + ") to (" + x1 + ", " + y1 + ")");
+                //System.out.println("Drawing line from (" + x0 + ", " + y0 + ") to (" + x1 + ", " + y1 + ")");
                 drawnTo = true;
             }
             if (!drawnTo) break;
@@ -331,7 +345,6 @@ public class ScenePlayGame {
             primaryStage.show();
         }
     }
-
 
 
     protected Button returnPiecesToInventory() {
@@ -345,16 +358,60 @@ public class ScenePlayGame {
         return returnToInventory;
     }
 
-    protected VBox currentLivesIfCampaignMode() {
-        VBox livesBox = new VBox();
+    protected void currentLivesIfCampaignMode() {
         Campaign campaign = controller.getGameEngine().getCampaign();
+        InfoLabel livesLabel = new InfoLabel("");
         if (campaign != null) {
             int currentLives = campaign.getLives();
-            Label livesLabel = new Label("Lives: " + currentLives);
-            VBox.setMargin(livesLabel, new Insets(20));
-            livesBox.getChildren().add(livesLabel);
+            livesLabel = new InfoLabel("Lives: " + currentLives);
+            actions.getChildren().add(livesLabel);
         }
-        return livesBox;
+    }
+
+    private void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
+        if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Game Over");
+            alert.setHeaderText("Campaign Mode Failed");
+            alert.setContentText("You have lost the game. Click OK to return to the main menu.");
+            alert.showAndWait();
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Game Over");
+            alert.setHeaderText("Random Level Failed");
+            alert.setContentText("You have lost the game. Click OK to return to the main menu.");
+            alert.showAndWait();
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Game Over");
+            alert.setHeaderText("Specific Level Failed");
+            alert.setContentText("You have lost the game. Click OK to return to the main menu.");
+            alert.showAndWait();
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Level Solved");
+            alert.setHeaderText("Random Level Solved");
+            alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
+            alert.showAndWait();
+            this.primaryStage.getScene().setRoot(new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController()));
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Level Solved");
+            alert.setHeaderText("Random Level Solved");
+            alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
+            alert.showAndWait();
+            this.primaryStage.getScene().setRoot(new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController()));
+        } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Level Solved");
+            alert.setHeaderText("Campaign Level Solved");
+            alert.setContentText("Congratulations! You have solved the level. Click OK to go to the next level.");
+            alert.showAndWait();
+            //TODO: Set next level
+        }
     }
 
 

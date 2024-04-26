@@ -7,6 +7,7 @@ import Main.Level.Level;
 import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
+import Main.GameModeStatusCode;
 import Main.Verifier.Laser;
 import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
@@ -23,6 +24,8 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.util.Pair;
+
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
@@ -125,16 +128,18 @@ public class ScenePlayGameStandardController {
         }
     }
 
-
-    public Laser shootLaser() {
+    public GameModeResult shootLaser() {
+        //System.out.println("Lives before: " + gameEngine.getCampaign().getLives());
         GameModeResult result = gameEngine.checkLevel();
+        //System.out.println("Lives after: " + gameEngine.getCampaign().getLives());
 
-        this.laserTrace = result.laser.getFragments()[0].getTrace();
         System.out.println(result.statusCode);
-        return result.laser;
+
+        return result;
     }
 
-    public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
+
+        public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() - 90) % 360);

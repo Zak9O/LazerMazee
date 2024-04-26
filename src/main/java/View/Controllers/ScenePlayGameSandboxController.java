@@ -42,7 +42,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
             // Record the initial position of the mouse click in scene coordinates
             initialX = event.getSceneX();
             initialY = event.getSceneY();
-            System.out.println(initialX + ", " + initialY);
+            //System.out.println(initialX + ", " + initialY);
         });
 
         imageView.setOnMouseDragged(event -> {
