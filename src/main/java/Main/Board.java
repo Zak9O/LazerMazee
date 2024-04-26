@@ -120,20 +120,18 @@ public class Board {
         Point point = positionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
     }
-    public List<PieceOnBoard> getBoard() {
-        return this.board;
-    }
+
     @Override
     public String toString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
         for (PieceOnBoard pieceOnBoard : board) {
-            boardArray[4-pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
+            boardArray[4 - pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
         }
 
         StringBuilder sb = new StringBuilder();
         sb.append("Board:\n");
         for (int y = 0; y < size; y++) {
-            sb.append(4-y).append(" ");
+            sb.append(4 - y).append(" ");
             for (int x = 0; x < size; x++) {
                 PieceOnBoard pieceOnBoard = boardArray[y][x];
                 sb.append(pieceOnBoard == null ? " " : pieceOnBoard.piece.getClass().getSimpleName().charAt(0));
@@ -150,7 +148,7 @@ public class Board {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Board other = (Board) obj;
-        return (this.board.equals(other.getBoard()));
+        return (board.equals(other.board));
     }
 
     private static class PieceOnBoard {
@@ -178,11 +176,11 @@ public class Board {
 
         @Override
         public String toString() {
-            return
-                    "PieceOnBoard: " + piece.getClass();
+            return "PieceOnBoard: " + piece.getClass();
         }
+
         @JsonCreator
-        public PieceOnBoard(@JsonProperty("x") int x,@JsonProperty("y") int y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
+        public PieceOnBoard(@JsonProperty("x") int x, @JsonProperty("y") int y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
             this.x = x;
             this.y = y;
             this.piece = piece;
