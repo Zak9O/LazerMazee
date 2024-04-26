@@ -48,10 +48,9 @@ public class ScenePlayGame {
     private final List<Canvas> laserCanvases = new ArrayList<>();
     
     protected final int pieceSize = 100;
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller, GameState gameState) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
-        this.gameState = gameState;
         this.laserGameBoard = new StackPane();
         this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();

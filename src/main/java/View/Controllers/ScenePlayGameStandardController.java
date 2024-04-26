@@ -33,9 +33,9 @@ public class ScenePlayGameStandardController {
 
     private List<Double> laserTrace;
 
-    public ScenePlayGameStandardController(Level level) {
-        gameEngine = new GameEngine();
-        gameEngine.setLevel(level);
+    public ScenePlayGameStandardController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.level = gameEngine.getLevel();
         board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
     }

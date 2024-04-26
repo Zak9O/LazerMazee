@@ -1,5 +1,6 @@
 package View.Controllers;
 
+import Main.GameEngine;
 import Main.Level.Level;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.image.ImageView;
@@ -13,7 +14,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
     double initialY;
 
     public ScenePlayGameSandboxController(Level level) {
-        super(level);
+        super(new GameEngine());
     }
 
 

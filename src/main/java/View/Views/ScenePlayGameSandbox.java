@@ -26,8 +26,8 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
 
     private ScenePlayGameSandboxController sandboxController;
 
-    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameSandboxController controller, GameState gameState) {
-        super(primaryStage, controller, gameState);
+    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameSandboxController controller) {
+        super(primaryStage, controller);
         this.sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
 
