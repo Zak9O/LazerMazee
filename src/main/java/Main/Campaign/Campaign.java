@@ -70,6 +70,10 @@ public class Campaign {
         int lastIndex = levels.size() -1;
         return level.getId() == levels.get(lastIndex).getId();
     }
+    
+    public boolean isLivesPositive() {
+        return this.lives != 0;
+    }
 
 
     @Override

@@ -22,30 +22,33 @@ public class GameEngine {
     private Campaign campaign;
 
     public GameModeResult checkLevel() {
-        if (this.gameMode == GameModes.CampaignMode) {
+        if (gameMode == GameModes.CampaignMode) {
             return checkLevelCampaignMode();
-        } else if (this.gameMode == GameModes.SpecificLevelMode) {
+        } else if (gameMode == GameModes.SpecificLevelMode) {
             return checkLevelSpecificMode();
-        }
-            else {
+        } else {
             return checkLevelRandomMode();
         }
     }
 
     private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
-        System.out.println(laserResponse);
         GameModeStatusCode gameModeResponse;
-        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (!this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
-            loadNextLevel();
-            gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
-        } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
-            gameModeResponse = GameModeStatusCode.CampaignModeCompleted;
-        } else if ((laserResponse.statusCode != VerificationStatusCode.Ok) & (campaign.getLives() != 1)) {
-            campaign.decreaseLives(1);
-            gameModeResponse = GameModeStatusCode.CampaignLevelFailed;
+
+        if (laserResponse.statusCode.isOk()) {
+            if (campaign.checkIfLevelIsLastInCampaign(level)) {
+                gameModeResponse = GameModeStatusCode.CampaignModeCompleted;
+            } else {
+                loadNextLevel();
+                gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
+            }
         } else {
-            gameModeResponse = GameModeStatusCode.CampaignModeFailed;
+            if (campaign.isLivesPositive()) {
+                campaign.decreaseLives(1);
+                gameModeResponse = GameModeStatusCode.CampaignLevelFailed;
+            } else {
+                gameModeResponse = GameModeStatusCode.CampaignModeFailed;
+            }
         }
         return new GameModeResult(gameModeResponse, laserResponse.laser);
     }
@@ -54,7 +57,7 @@ public class GameEngine {
         VerificationResult response = checkConfiguration();
         GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
-            statusCode =  GameModeStatusCode.RandomLevelCompleted;
+            statusCode = GameModeStatusCode.RandomLevelCompleted;
         } else {
             statusCode = GameModeStatusCode.RandomLevelFailed;
         }
@@ -65,7 +68,7 @@ public class GameEngine {
         VerificationResult response = checkConfiguration();
         GameModeStatusCode statusCode;
         if (response.statusCode == VerificationStatusCode.Ok) {
-            statusCode =  GameModeStatusCode.SpecificLevelCompleted;
+            statusCode = GameModeStatusCode.SpecificLevelCompleted;
         } else {
             statusCode = GameModeStatusCode.SpecificLevelFailed;
         }
@@ -97,7 +100,7 @@ public class GameEngine {
     public void selectGameMode(GameModes gameMode, Campaign campaign) {
         this.gameMode = gameMode;
         this.campaign = campaign;
-        this.level = this.campaign.getLevel(1);
+        level = campaign.getLevel(1);
     }
 
     public void selectGameMode(GameModes gameMode, Level level) {
@@ -107,15 +110,15 @@ public class GameEngine {
 
     public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
         this.gameMode = gameMode;
-        this.level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
+        level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
     }
 
     public GameModes getGameMode() {
-        return this.gameMode;
+        return gameMode;
     }
 
     public void loadNextLevel() {
-        this.level = this.campaign.nextLevel();
+        level = campaign.nextLevel();
     }
 
     public void setCampaign(Campaign campaign) {
@@ -123,7 +126,7 @@ public class GameEngine {
     }
 
     public Campaign getCampaign() {
-        return this.campaign;
+        return campaign;
     }
 
     public void setInventory(List<Piece> inventory) {
@@ -131,7 +134,7 @@ public class GameEngine {
     }
 
     public List<Piece> getInventory() {
-        return this.inventory;
+        return inventory;
     }
 
     public SaveStatusCodes saveData(String fileName) {
@@ -149,11 +152,11 @@ public class GameEngine {
     }
 
     private void extractFromGameData(GameData data) {
-        this.configuration = data.getConfiguration();
-        this.inventory = data.getInventory();
-        this.campaign = data.getCampaign();
-        this.gameMode = data.getGameMode();
-        this.level = data.getLevel();
+        configuration = data.getConfiguration();
+        inventory = data.getInventory();
+        campaign = data.getCampaign();
+        gameMode = data.getGameMode();
+        level = data.getLevel();
     }
 
 
