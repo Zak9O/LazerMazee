@@ -6,7 +6,7 @@ import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 import SavedGames.JsonFileReader;
-import SavedGames.JsonFileWriter;
+import SavedGames.GameSaver;
 
 import java.io.IOException;
 import java.util.List;
@@ -135,34 +135,25 @@ public class GameEngine {
     }
 
     public SaveStatusCodes saveData(String fileName) {
-        JsonFileWriter writer = new JsonFileWriter(fileName);
-        writer.setGameData(this.level,this.configuration,this.inventory,this.gameMode,this.campaign);
-
-        try {
-            writer.write();
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-        }
-
-        return SaveStatusCodes.GameDataSaved;
+        //TODO Take into account if SaveStatusCode is SaveError in UI
+        GameData data = new GameData(level, configuration, inventory, gameMode, campaign);
+        return GameSaver.saveGame(fileName, data);
     }
 
     public SaveStatusCodes loadData(String fileName) {
-        JsonFileReader reader = new JsonFileReader(fileName);
-
-        try {
-            reader.read();
-        } catch (IOException e) {
-            System.err.println("Error reading file: " + e.getMessage());
-        }
-
-        this.configuration = reader.getGameData().getConfiguration();
-        this.inventory = reader.getGameData().getInventory();
-        this.campaign = reader.getGameData().getCampaign();
-        this.gameMode = reader.getGameData().getGameMode();
-        this.level = reader.getGameData().getLevel();
-
+        //TODO Take into account if SaveStatusCode is LoadError in UI
+        GameData data = GameSaver.loadGame(fileName);
+        if (data == null) return SaveStatusCodes.GameDataLoadError;
+        extractFromGameData(data);
         return GameDataLoaded;
+    }
+
+    private void extractFromGameData(GameData data) {
+        this.configuration = data.getConfiguration();
+        this.inventory = data.getInventory();
+        this.campaign = data.getCampaign();
+        this.gameMode = data.getGameMode();
+        this.level = data.getLevel();
     }
 
 
