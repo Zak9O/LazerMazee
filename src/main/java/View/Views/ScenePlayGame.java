@@ -330,19 +330,19 @@ public class ScenePlayGame {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         Alert alertRandom = new Alert(Alert.AlertType.CONFIRMATION);
 
-        if (controller.statusChecker(gameModeStatusCode)) {
+        if (gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted) {
             alert.setTitle("Game Over");
             alert.setHeaderText("Campaign Mode Failed");
             alert.setContentText("You have lost the game. Click OK to return to the main menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed)) {
             alert.setTitle("Game Over");
             alert.setHeaderText("Random Level Failed");
             alert.setContentText("You have lost the game. Click OK to return to the main menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode ==) {
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
             alertRandom.setTitle("Game Over");
             alertRandom.setHeaderText("Random Level Failed");
