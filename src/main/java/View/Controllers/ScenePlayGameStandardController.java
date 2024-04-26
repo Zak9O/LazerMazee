@@ -130,6 +130,7 @@ public class ScenePlayGameStandardController {
         GameModeResult result = gameEngine.checkLevel();
 
         this.laserTrace = result.laser.getFragments()[0].getTrace();
+        System.out.println(result.statusCode);
         return result.laser;
     }
 
