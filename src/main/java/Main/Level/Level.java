@@ -21,16 +21,19 @@ public class Level {
 
     @JsonProperty("targetsToHit")
     private int targetsToHit;
+    @JsonProperty("id")
+    private int id;
 
     @JsonCreator
     public Level(@JsonProperty("initialBoard") Board initialBoard,
                  @JsonProperty("inventory") List<Piece> inventory,
                  @JsonProperty("targetsToHit") int targetsToHit,
-                 @JsonProperty("difficulty") Difficulty difficulty) {
+                 @JsonProperty("difficulty") Difficulty difficulty, @JsonProperty("id") int id) {
         this.initialBoard = initialBoard;
         this.inventory = inventory;
         this.difficulty = difficulty;
         this.targetsToHit = targetsToHit;
+        this.id = id;
     }
 
     public Board getInitialBoard() {
@@ -57,11 +60,15 @@ public class Level {
         return difficulty;
     }
 
+    public int getId() {
+        return id;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Level other = (Level) obj;
-        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty());
+        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty()) && (this.id == other.id);
     }
 }

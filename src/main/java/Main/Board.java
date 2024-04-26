@@ -1,6 +1,9 @@
 package Main;
 
 import Main.Pieces.Piece;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.awt.*;
 import java.util.ArrayList;
@@ -117,7 +120,9 @@ public class Board {
         Point point = positionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
     }
-
+    public List<PieceOnBoard> getBoard() {
+        return this.board;
+    }
     @Override
     public String toString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
@@ -140,16 +145,35 @@ public class Board {
         return sb.toString();
     }
 
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        Board other = (Board) obj;
+        return (this.board.equals(other.getBoard()));
+    }
+
     private static class PieceOnBoard {
-
-        Piece piece;
+        @JsonProperty("piece")
+        private Piece piece;
+        @JsonProperty("orientation")
         private Orientation orientation;
-
+        @JsonProperty("x")
         private int x;
+        @JsonProperty("y")
         private int y;
 
+        @JsonIgnore
         public Point getPosition() {
             return new Point(x, y);
+        }
+
+        public Orientation getOrientation() {
+            return this.orientation;
+        }
+
+        public Piece getPiece() {
+            return this.piece;
         }
 
         @Override
@@ -157,12 +181,20 @@ public class Board {
             return
                     "PieceOnBoard: " + piece.getClass();
         }
-
-        public PieceOnBoard(int x, int y, Piece piece, Orientation orientation) {
+        @JsonCreator
+        public PieceOnBoard(@JsonProperty("x") int x,@JsonProperty("y") int y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
             this.x = x;
             this.y = y;
             this.piece = piece;
             this.orientation = orientation;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            PieceOnBoard other = (PieceOnBoard) obj;
+            return (this.getPosition().equals(other.getPosition()) && (this.orientation == other.getOrientation()) && (this.piece.equals(other.getPiece())));
         }
     }
 

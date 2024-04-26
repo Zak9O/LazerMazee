@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
+import Main.Orientation;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
@@ -8,6 +9,7 @@ import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.animation.*;
+import javafx.collections.ObservableList;
 import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -22,13 +24,16 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.*;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 
 import java.awt.*;
 import java.security.cert.X509Certificate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
@@ -80,7 +85,12 @@ public class ScenePlayGame {
     }
 
     protected void removePolyline() {
-        laserGameBoard.getChildren().remove(laserCanvas);
+        try {
+            laserCanvases.forEach(canvas -> laserGameBoard.getChildren().remove(canvas));
+            laserCanvases.clear();
+        } catch (Exception e) {
+            System.out.println("No laser to remove");
+        }
     }
 
     protected void configureSizeOfWindow() {
@@ -273,28 +283,14 @@ public class ScenePlayGame {
         Button shootLaser = new Button("Shoot laser!");
         shootLaser.setOnAction(event -> {
             laser = controller.shootLaser();
+            controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
+            System.out.println(laser);
             drawLaserFragment();
             System.out.println(laserDraw);
-            System.out.println(controller.getGameEngine().checkLevel());
         });
 
         VBox.setMargin(shootLaser, new Insets(20));
         return shootLaser;
-    }
-
-    public void checkForPixels1() {
-        for (Piece piece : controller.getBoard().getPiecesOnBoard())
-            if (piece instanceof LaserPiece) {
-                Point laserPiecePoint = controller.getBoard().positionOfPiece(piece);
-                System.out.println(laserPiecePoint);
-                //Point laserPiecePointPixels = gridCoordinatesToPixels(laserPiecePoint.y, laserPiecePoint.x, pieceSize);
-                //System.out.println(laserPiecePointPixels);
-                laserGameBoard.setOnMouseClicked(event -> {
-                    double x = event.getX();
-                    double y = event.getY();
-                    System.out.println(" (" + (int) x + ", " + (int) (400 - y) + ")");
-                });
-            }
     }
 
     private double gridXToPixels(double x) {
@@ -304,25 +300,26 @@ public class ScenePlayGame {
         return  500 - (50 + 100*y);
     }
 
-    private Canvas laserCanvas;
+    private List<Canvas> laserCanvases = new ArrayList<>();
 
     private void drawLaserFragment() {
 
-        laserCanvas = new Canvas(500, 500);
+        Canvas laserCanvas = new Canvas(500, 500);
+        laserCanvases.add(laserCanvas);
         laserCanvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(laserCanvas);
         StackPane.setAlignment(laserCanvas, Pos.TOP_LEFT);
         var ctx = laserCanvas.getGraphicsContext2D();
         ctx.setStroke(Color.RED);
-        System.out.println(laser);
-        
+        ctx.setLineWidth(5);
+
         int step = 1;
         while (true) {
             boolean drawnTo = false;
             for (LaserFragment fragment : laser.getFragments()) {
                 int stepStart = fragment.getDrawnAtTimeStep();
                 List<Double> trace = fragment.getTrace();
-                int index = step*2 - stepStart;
+                int index = (step - stepStart)*2;
                 double x0, y0, x1, y1;
                 try {
                     x0 = trace.get(index - 2);
