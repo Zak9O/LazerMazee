@@ -16,6 +16,7 @@ import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
@@ -25,6 +26,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 import java.util.List;
+import java.util.Optional;
 
 public class ScenePlayGame {
     protected Stage primaryStage;
@@ -322,6 +324,7 @@ public class ScenePlayGame {
 
     private void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        Alert alertRandom = new Alert(Alert.AlertType.CONFIRMATION);
 
         if (controller.statusChecker(gameModeStatusCode)) {
             alert.setTitle("Game Over");
@@ -336,12 +339,41 @@ public class ScenePlayGame {
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
         } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
+            alertRandom.setTitle("Game Over");
+            alertRandom.setHeaderText("Random Level Failed");
+            alertRandom.setContentText("You have lost the game. Click OK to return to the main menu or CANCEL to retry.");
+
+            Optional<ButtonType> result = alertRandom.showAndWait();
+            ButtonType button = result.orElse(ButtonType.CLOSE);
+
+            if (button == ButtonType.OK) {
+                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            } else {
+                controller.resetBoard(laserGameBoard);
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            }
+
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
             alert.setTitle("Game Over");
             alert.setHeaderText("Specific Level Failed");
             alert.setContentText("You have lost the game. Click OK to return to the main menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
         } else if (controller.statusChecker(gameModeStatusCode)) {
+            alert.setContentText("You have lost the game. Click OK to return to the main menu or CANCEL to retry.");
+
+            Optional<ButtonType> result = alertRandom.showAndWait();
+            ButtonType button = result.orElse(ButtonType.CLOSE);
+
+            if (button == ButtonType.OK) {
+                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            } else {
+                controller.resetBoard(laserGameBoard);
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            }
+
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
             alert.setTitle("Level Solved");
             alert.setHeaderText("Random Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");

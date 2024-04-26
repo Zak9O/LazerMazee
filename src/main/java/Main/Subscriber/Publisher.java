@@ -24,9 +24,9 @@ public abstract class Publisher<T> {
     }
 
     public void stateChanged(T newState) {
-        onStateChanged(newState);
+        state = onStateChanged(newState);
         notifySubscribers();
     }
     
-    protected abstract void onStateChanged(T newState);
+    protected abstract T onStateChanged(T newState);
 }
