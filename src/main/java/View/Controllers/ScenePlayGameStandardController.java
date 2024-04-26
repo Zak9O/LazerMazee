@@ -1,10 +1,7 @@
 package View.Controllers;
 
-import Main.Board;
-import Main.GameEngine;
-import Main.GameModeResult;
+import Main.*;
 import Main.Level.Level;
-import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
@@ -178,5 +175,23 @@ public class ScenePlayGameStandardController {
 
     public GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+    public boolean statusChecker(GameModeStatusCode gameModeStatusCode) {
+        if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
+           return true;
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
+            return true;
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
+            return true;
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
+            return true;
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
+           return true;
+        } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
+            return true;
+        } else if (gameModeStatusCode ==  GameModeStatusCode.CampaignLevelFailed) {
+           return true;
+        } else return gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted;
     }
 }
