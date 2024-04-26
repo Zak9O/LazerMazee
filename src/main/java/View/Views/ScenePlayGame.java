@@ -373,8 +373,4 @@ public class ScenePlayGame {
     public Scene getScenePlayGame() {
         return scenePlayGame;
     }
-
-    public void setScenePlayGame(Scene scenePlayGame) {
-        this.scenePlayGame = scenePlayGame;
-    }
 }
