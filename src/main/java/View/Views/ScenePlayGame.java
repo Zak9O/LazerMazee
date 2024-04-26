@@ -50,8 +50,6 @@ public class ScenePlayGame {
     private Laser laser;
     private Canvas laserCanvas;
 
-    private VBox actions;
-
     protected final int pieceSize = 100;
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
@@ -233,10 +231,11 @@ public class ScenePlayGame {
         if (campaign != null) {
             int currentLives = campaign.getLives();
             livesLabel = new InfoLabel("Lives: " + currentLives);
-            actions.getChildren().add(livesLabel);
             return livesLabel;
+        } else {
+            InfoLabel emptyLabel = new InfoLabel("");
+            return emptyLabel;
         }
-        return null;
     }
 
 
@@ -246,7 +245,10 @@ public class ScenePlayGame {
             if (laserCanvas != null) {
                 laserGameBoard.getChildren().remove(laserCanvas);
             }
-            laser = controller.shootLaser();
+            GameModeResult result = controller.shootLaser();
+            laser = result.laser;
+            GameModeStatusCode gameModeStatusCode = result.statusCode;
+            System.out.println(gameModeStatusCode);
             controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
             System.out.println(laser);
             drawLaserFragment();
@@ -345,13 +347,13 @@ public class ScenePlayGame {
             alert.setHeaderText("Random Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
             alert.showAndWait();
-            this.primaryStage.getScene().setRoot(new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController()));
+            this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController()));
         } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
             alert.setTitle("Level Solved");
-            alert.setHeaderText("Random Level Solved");
+            alert.setHeaderText("Specific Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
             alert.showAndWait();
-            this.primaryStage.getScene().setRoot(new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController()));
+            this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController()));
         } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
             alert.setTitle("Level Solved");
             alert.setHeaderText("Campaign Level Solved");
@@ -370,7 +372,7 @@ public class ScenePlayGame {
             alert.setHeaderText("Campaign Completed!");
             alert.setContentText("Congratulations! You have solved the campaign. Click OK to return to the level menu.");
             alert.showAndWait();
-            this.primaryStage.getScene().setRoot(new SceneLevelChoosePane(primaryStage, new SceneLevelChooseController()));
+            this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController()));
         } else {
             alert.setTitle("You found an easter egg!");
             alert.setHeaderText("Easter Egg!");

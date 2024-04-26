@@ -34,8 +34,9 @@ public class GameEngine {
 
     private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
+        System.out.println(laserResponse);
         GameModeStatusCode gameModeResponse;
-        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
+        if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (!this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
             loadNextLevel();
             gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
         } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.campaign.checkIfLevelIsLastInCampaign(this.level))) {

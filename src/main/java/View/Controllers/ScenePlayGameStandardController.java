@@ -5,17 +5,9 @@ import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.GameModeStatusCode;
-import Main.Verifier.Laser;
 import View.Views.ScenePlayGameStandard;
-import View.Views.ScenePlayGame;
-import View.Views.ScenePlayGameStandard;
-import javafx.geometry.HPos;
-import javafx.geometry.VPos;
-import javafx.event.ActionEvent;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -27,7 +19,6 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-import javafx.util.Pair;
 
 
 public class ScenePlayGameStandardController {
@@ -39,7 +30,6 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
 
-    private List<Double> laserTrace;
 
     public ScenePlayGameStandardController(GameEngine gameEngine) {
         this.gameEngine = gameEngine;
@@ -138,10 +128,8 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public Laser shootLaser() {
-        GameModeResult result = gameEngine.checkLevel();
-
-        return result;
+    public GameModeResult shootLaser() {
+        return gameEngine.checkLevel();
     }
 
 
@@ -190,9 +178,5 @@ public class ScenePlayGameStandardController {
 
     public GameEngine getGameEngine() {
         return gameEngine;
-    }
-
-    public Level getLevel() {
-        return this.level;
     }
 }

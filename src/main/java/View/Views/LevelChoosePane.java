@@ -38,7 +38,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private Stage primaryStage;
     private Scene levelScene;
     private final SceneLevelChooseController controller;
-    private final GameState gameState;
 
     private List<LaserGameButtons> buttons;
 
@@ -59,7 +58,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         this.controller = controller;
         this.primaryStage = primaryStage;
-        gameState = new GameState();
 
         buttons = new ArrayList<>();
         players = new ArrayList<>();
@@ -116,7 +114,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         startGameButton.setOnAction(e -> {
             if (players.size() > 1) {
 
-                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(PredefinedLevels.createNewLevel(2)), gameState);
+                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
             }
@@ -375,7 +373,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createLevelButton(int levelNumber) {
         LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText()); //TODO: Move this logic to controller
+            Level level = PredefinedLevels.stringToLevel(levelButton.getText());
+            controller.getGameEngine().setLevel(level);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
