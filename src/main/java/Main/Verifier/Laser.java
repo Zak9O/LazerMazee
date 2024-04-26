@@ -1,7 +1,5 @@
 package Main.Verifier;
 
-import java.lang.reflect.Array;
-
 public class Laser {
     
     public Laser(LaserFragment[] fragments) {

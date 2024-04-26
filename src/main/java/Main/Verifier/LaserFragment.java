@@ -1,7 +1,5 @@
 package Main.Verifier;
 
-import Main.Orientation;
-
 import java.util.ArrayList;
 import java.util.List;
 
