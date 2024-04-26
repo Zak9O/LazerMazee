@@ -126,19 +126,6 @@ public class GameEngine {
         return this.campaign;
     }
 
-    public int getLevelNumber() {
-        Level currentLevel = getLevel();
-
-        List<Level> predefinedLevels = PredefinedLevels.getPredefinedLevels();
-
-        for (int i = 0; i < predefinedLevels.size(); i++) {
-            if (predefinedLevels.get(i) == currentLevel) {
-                return i + 1;
-            }
-        }
-        return -1;
-    }
-
     public void setInventory(List<Piece> inventory) {
         this.inventory = inventory;
     }
