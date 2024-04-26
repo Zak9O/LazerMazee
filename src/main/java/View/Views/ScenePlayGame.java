@@ -9,7 +9,6 @@ import Main.Verifier.LaserFragment;
 import View.Controllers.InfoLabel;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
-import View.GameState;
 import javafx.animation.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -26,7 +25,6 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
 import java.util.List;
-
 
 public class ScenePlayGame {
     protected Stage primaryStage;
