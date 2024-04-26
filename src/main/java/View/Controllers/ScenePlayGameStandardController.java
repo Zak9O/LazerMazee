@@ -28,11 +28,15 @@ public class ScenePlayGameStandardController {
     private ScenePlayGameStandard scenePlayGameStandard;
 
 
-    public ScenePlayGameStandardController(GameEngine gameEngine) {
+    public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum) {
         this.gameEngine = gameEngine;
         this.level = gameEngine.getLevel();
-        board = level.getInitialBoard();
-        gameEngine.setConfiguration(board);
+        if (loadEnum == LoadEnum.LOADING) {
+            board = gameEngine.getConfiguration();
+        } else {
+            board = level.getInitialBoard();
+            gameEngine.setConfiguration(board);
+        }
     }
 
 

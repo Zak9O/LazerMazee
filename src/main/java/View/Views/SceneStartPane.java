@@ -128,7 +128,8 @@ public class SceneStartPane extends AnchorPane {
         Button loadCam1 = new Button("Campaign 1");
         loadCam1.setOnAction(event ->{
             controller.getGameEngine().loadData("Load 1");
-            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            System.out.println(controller.getGameEngine().getConfiguration());
+            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             System.out.println("Loaded");
         });
 

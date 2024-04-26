@@ -88,7 +88,9 @@ public class GameEngine {
     public void setConfiguration(Board configuration) {
         this.configuration = configuration;
     }
-
+    public Board getConfiguration() {
+        return configuration;
+    }
     public void setLevel(Level level) {
         this.level = level;
     }

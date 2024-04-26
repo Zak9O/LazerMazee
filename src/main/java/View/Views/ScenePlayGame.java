@@ -6,10 +6,7 @@ import Main.GameModeStatusCode;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-import View.Controllers.InfoLabel;
-import View.Controllers.SceneLevelChooseController;
-import View.Controllers.ScenePlayGameStandardController;
-import View.Controllers.SceneStartController;
+import View.Controllers.*;
 import javafx.animation.*;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -221,11 +218,11 @@ public class ScenePlayGame {
     }
     protected Button saveGame() {
         Button saveGameButton = new Button("Save game here!");
-
-        controller.getGameEngine().setConfiguration(controller.getBoard());
-        controller.getGameEngine().saveData("Load 1");
-        System.out.println("Saved data");
-
+        saveGameButton.setOnAction(event -> {
+            controller.getGameEngine().setConfiguration(controller.getBoard());
+            controller.getGameEngine().saveData("Load 1");
+            System.out.println("Saved data");
+        });
 
         // AFTER SAVED DATA RETURN OR CLOSE GAME
         // ....
@@ -358,7 +355,7 @@ public class ScenePlayGame {
                 this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
             } else {
                 controller.resetBoard(laserGameBoard);
-                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
             }
 
         } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
@@ -377,7 +374,7 @@ public class ScenePlayGame {
                 this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
             } else {
                 controller.resetBoard(laserGameBoard);
-                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
 
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
@@ -397,14 +394,14 @@ public class ScenePlayGame {
             alert.setHeaderText("Campaign Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to go to the next level.");
             alert.showAndWait();
-            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
         } else if (controller.statusChecker(gameModeStatusCode)) {
             alert.setTitle("Level Failed");
             alert.setHeaderText("Campaign Level Failed");
             alert.setContentText("You have the wrong solution, and therefore lost a life. Try Again!");
             alert.showAndWait();
             controller.resetBoard(laserGameBoard);
-            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
+            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
         } else if (controller.statusChecker(gameModeStatusCode)) {
             alert.setTitle("Campaign Completed!");
             alert.setHeaderText("Campaign Completed!");
