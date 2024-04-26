@@ -16,6 +16,16 @@ public class Game {
     
     private GameStatus status = GameStatus.WAITING;
 
+    private int idOfLevelToBePlayer;
+    
+    public int getIdOfLevelToBePlayer() {
+        return idOfLevelToBePlayer;
+    }
+
+    public void setIdOfLevelToBePlayer(int idOfLevelToBePlayer) {
+        this.idOfLevelToBePlayer = idOfLevelToBePlayer;
+    }
+
     public List<Player> getPlayers() {
         return players;
     }

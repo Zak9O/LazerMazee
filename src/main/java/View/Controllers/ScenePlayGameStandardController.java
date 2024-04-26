@@ -5,10 +5,13 @@ import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.GameModeStatusCode;
 import Main.Verifier.Laser;
+import View.Views.ScenePlayGameStandard;
+import View.Views.ScenePlayGame;
 import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
@@ -34,6 +37,8 @@ public class ScenePlayGameStandardController {
     private Level level;
     private List<Piece> originalPiecesOnBoard;
 
+    private ScenePlayGameStandard scenePlayGameStandard;
+
     private List<Double> laserTrace;
 
     public ScenePlayGameStandardController(GameEngine gameEngine) {
@@ -41,6 +46,10 @@ public class ScenePlayGameStandardController {
         this.level = gameEngine.getLevel();
         board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
+    }
+
+    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
+        this.scenePlayGameStandard = scenePlayGameStandard;
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -62,13 +71,13 @@ public class ScenePlayGameStandardController {
                 ImageView imageView = new ImageView(image);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(pieceToPlace, imageView);
-                    System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
+
+                    // System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
                 });
 
-                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                GridPane.setHalignment(imageView, HPos.CENTER);
-                GridPane.setValignment(imageView, VPos.CENTER);
+                scenePlayGameStandard.setBorderForRotatablePiece(imageView);
+                scenePlayGameStandard.alignImageView(imageView);
+                scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                 board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
                 root.add(imageView, finalRow, finalCol);
@@ -128,12 +137,9 @@ public class ScenePlayGameStandardController {
         }
     }
 
-    public GameModeResult shootLaser() {
-        //System.out.println("Lives before: " + gameEngine.getCampaign().getLives());
-        GameModeResult result = gameEngine.checkLevel();
-        //System.out.println("Lives after: " + gameEngine.getCampaign().getLives());
 
-        System.out.println(result.statusCode);
+    public Laser shootLaser() {
+        GameModeResult result = gameEngine.checkLevel();
 
         return result;
     }

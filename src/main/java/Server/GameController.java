@@ -7,6 +7,8 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;
 import org.springframework.stereotype.Controller;
 
+import java.util.Random;
+
 @Controller
 public class GameController {
 
@@ -32,6 +34,8 @@ public class GameController {
     @SendTo("/topic/sessions")
     public Game startGame() throws Exception {
         System.out.println("Starting game");
+        int levelNumber = new Random().nextInt(1,16);
+        game.setIdOfLevelToBePlayer(levelNumber);
         game.setGameRunning(true);
         game.setStatus(GameStatus.RUNNING);
         return game;

@@ -3,18 +3,20 @@ package View.Views;
 import Main.Pieces.*;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
+import javafx.geometry.HPos;
+import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Stack;
+
 
 public class ScenePlayGameStandard extends ScenePlayGame {
 
@@ -23,13 +25,14 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller) {
         super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
-        updateBoard();
     }
 
     private Scene createScenePlayGameStandard() {
         scenePlayGameStandard = createScenePlayGame();
         laserGameBoard = createCenterPane();
         BorderPane root = (BorderPane) scenePlayGameStandard.getRoot();
+
+        controller.setScenePlayGameStandard(this);
 
         root.setCenter(laserGameBoard);
         root.setTop(topPane());
@@ -56,11 +59,9 @@ public class ScenePlayGameStandard extends ScenePlayGame {
             for (int col = 0; col < size; col++) {
                 int adjustedCol = 4 - col;
                 Rectangle square = new Rectangle();
-                styleOfSquares(square);
+                styleOfSquaresOnBoard(square);
                 root.add(square, row, col);
                 squares[row][col] = square;
-
-
                 square.setWidth(100);
                 square.setHeight(100);
 
@@ -107,4 +108,36 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
 
+    private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
+        StackPane stackPane = new StackPane();
+        Circle redDot = new Circle(10);
+        Circle whiteDot = new Circle(5);
+        redDot.setFill(Color.RED);
+        whiteDot.setFill(Color.WHITE);
+        stackPane.getChildren().addAll(imageView, redDot, whiteDot);
+        return stackPane;
+    }
+
+    public void fitImagesToSquares(Rectangle square, ImageView imageView) {
+        imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
+        imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
+    }
+
+    public void alignImageView(ImageView imageView) {
+        GridPane.setHalignment(imageView, HPos.CENTER);
+        GridPane.setValignment(imageView, VPos.CENTER);
+    }
+
+    private void alignStackPane(StackPane stackPane) {
+        GridPane.setHalignment(stackPane, HPos.CENTER);
+        GridPane.setValignment(stackPane, VPos.CENTER);
+    }
+
+
+    private static void styleOfSquaresOnBoard(Rectangle square) {
+        square.setFill(Color.WHITE);
+        square.setStroke(Color.LIGHTGRAY);
+        square.setStrokeWidth(4);
+        square.setEffect(new DropShadow(10, Color.BLACK));
+    }
 }

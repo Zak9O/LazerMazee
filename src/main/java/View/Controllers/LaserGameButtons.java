@@ -1,5 +1,6 @@
 package View.Controllers;
 
+import View.ColorChooser.ButtonColorChooser;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
@@ -26,7 +27,14 @@ public class LaserGameButtons extends Button {
         setPrefHeight(49);
         setStyle(BUTTON_FREE_STYLE);
         initializeButtonListeners();
-
+    }
+    public LaserGameButtons(String text, ButtonColorChooser color) {
+        setText(text);
+        setButtonFont();
+        setPrefWidth(190);
+        setPrefHeight(49);
+        setStyle(BUTTON_FREE_STYLE);
+        initializeButtonListeners();
     }
 
 
