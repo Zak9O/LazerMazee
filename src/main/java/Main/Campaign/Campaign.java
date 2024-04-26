@@ -2,6 +2,7 @@ package Main.Campaign;
 
 import Main.Level.Level;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.List;
@@ -80,7 +81,7 @@ public class Campaign {
         int lastIndex = levels.size() - 1;
         return level.getId() == levels.get(lastIndex).getId();
     }
-
+    @JsonIgnore
     public boolean isLivesPositive() {
         return lives != 0;
     }
