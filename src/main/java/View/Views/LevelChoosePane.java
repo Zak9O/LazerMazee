@@ -1,6 +1,5 @@
 package View.Views;
 
-import Controllers.OnlineGameController;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
@@ -10,6 +9,7 @@ import Main.Level.PredefinedLevels;
 
 import Main.Models.Game;
 import Main.Models.Player;
+import Main.OnlineGameController;
 import Main.Subscriber.Subscriber;
 import View.Controllers.*;
 import View.GameState;
