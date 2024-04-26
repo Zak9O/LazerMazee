@@ -5,9 +5,12 @@ import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientation;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.Verifier.Laser;
+import View.Views.ScenePlayGame;
+import View.Views.ScenePlayGameStandard;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Node;
@@ -30,6 +33,8 @@ public class ScenePlayGameStandardController {
     private Level level;
     private List<Piece> originalPiecesOnBoard;
 
+    private ScenePlayGameStandard scenePlayGameStandard;
+
     private List<Double> laserTrace;
 
     public ScenePlayGameStandardController(Level level) {
@@ -37,6 +42,10 @@ public class ScenePlayGameStandardController {
         gameEngine.setLevel(level);
         board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
+    }
+
+    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
+        this.scenePlayGameStandard = scenePlayGameStandard;
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -58,13 +67,13 @@ public class ScenePlayGameStandardController {
                 ImageView imageView = new ImageView(image);
                 imageView.setOnMouseClicked(event1 -> {
                     rotatePieceOnMouseClick(pieceToPlace, imageView);
-                    System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
+
+                    // System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
                 });
 
-                imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-                imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-                GridPane.setHalignment(imageView, HPos.CENTER);
-                GridPane.setValignment(imageView, VPos.CENTER);
+                scenePlayGameStandard.setBorderForRotatablePiece(imageView);
+                this.scenePlayGameStandard.alignImageView(imageView);
+                scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                 board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
                 root.add(imageView, finalRow, finalCol);
