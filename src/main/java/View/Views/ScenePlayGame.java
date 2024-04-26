@@ -196,6 +196,8 @@ public class ScenePlayGame {
     protected VBox rightPane() {
         VBox actions = new VBox();
 
+        Button saveGameButton = saveGame();
+
         Button returnToInventory = returnPiecesToInventory();
         VBox.setMargin(returnToInventory, new Insets(20));
 
@@ -204,12 +206,24 @@ public class ScenePlayGame {
         InfoLabel currentLivesLabel = currentLivesIfCampaignMode();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser, currentLivesLabel);
+        actions.getChildren().addAll(saveGameButton, returnToInventory, shootLaser, currentLivesLabel);
 
         BorderPane.setMargin(actions, new Insets(0, 10, 0, 0));
 
         return actions;
     }
+    protected Button saveGame() {
+        Button saveGameButton = new Button("Save game here!");
+
+
+
+
+        // AFTER SAVED DATA RETURN OR CLOSE GAME
+        // ....
+
+        return saveGameButton;
+    }
+
 
     protected InfoLabel currentLivesIfCampaignMode() {
         Campaign campaign = controller.getGameEngine().getCampaign();

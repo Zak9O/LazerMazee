@@ -6,6 +6,8 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.geometry.Pos;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Effect;
 import javafx.scene.image.Image;
@@ -121,12 +123,21 @@ public class SceneStartPane extends AnchorPane {
         loadGameSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(loadGameSubScene);
 
+        Button loadCam1 = new Button("Campaign 1");
+        loadCam1.setOnAction(event ->{
+            // LOAD SAVED DATA
+        });
+
         InfoLabel loadGameLabel = new InfoLabel("Select a level to load");
         System.out.println(loadGameLabel.getText());
         loadGameLabel.setLayoutX(110);
         loadGameLabel.setLayoutY(25);
         loadGameLabel.setLabelFont(35);
-        loadGameSubScene.getPane().getChildren().add(loadGameLabel);
+
+        loadCam1.setLayoutX(150);
+        loadCam1.setLayoutY(150);
+
+        loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1);
     }
 
     private LaserGameButtons createStartGameButton() {
