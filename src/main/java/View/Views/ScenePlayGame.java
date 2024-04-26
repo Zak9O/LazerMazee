@@ -276,15 +276,28 @@ public class ScenePlayGame {
 
         Button shootLaser = getShootLaser();
 
-        currentLivesIfCampaignMode();
+        InfoLabel currentLivesLabel = currentLivesIfCampaignMode();
 
         actions.setAlignment(Pos.CENTER);
-        actions.getChildren().addAll(returnToInventory, shootLaser);
+        actions.getChildren().addAll(returnToInventory, shootLaser, currentLivesLabel);
 
         BorderPane.setMargin(actions, new Insets(0, 10, 0,0));
 
         return actions;
     }
+
+    protected InfoLabel currentLivesIfCampaignMode() {
+        Campaign campaign = controller.getGameEngine().getCampaign();
+        InfoLabel livesLabel = new InfoLabel("");
+        if (campaign != null) {
+            int currentLives = campaign.getLives();
+            livesLabel = new InfoLabel("Lives: " + currentLives);
+            actions.getChildren().add(livesLabel);
+            return livesLabel;
+        }
+        return null;
+    }
+
 
     protected Button getShootLaser() {
         Button shootLaser = new Button("Shoot laser!");
@@ -300,6 +313,20 @@ public class ScenePlayGame {
         VBox.setMargin(shootLaser, new Insets(20));
         return shootLaser;
     }
+
+    protected Button returnPiecesToInventory() {
+        Button returnToInventory = new Button("Return pieces to Inventory");
+        returnToInventory.setOnAction(event -> {
+            controller.resetBoard(laserGameBoard);
+            HBox inventory = bottomPane();
+            BorderPane root = (BorderPane) scenePlayGame.getRoot();
+            root.setBottom(inventory);
+        });
+        return returnToInventory;
+    }
+
+
+
 
     private double gridXToPixels(double x) {
         return (50 + 100*x);
@@ -347,26 +374,6 @@ public class ScenePlayGame {
     }
 
 
-    protected Button returnPiecesToInventory() {
-        Button returnToInventory = new Button("Return pieces to Inventory");
-        returnToInventory.setOnAction(event -> {
-            controller.resetBoard(laserGameBoard);
-            HBox inventory = bottomPane();
-            BorderPane root = (BorderPane) scenePlayGame.getRoot();
-            root.setBottom(inventory);
-        });
-        return returnToInventory;
-    }
-
-    protected void currentLivesIfCampaignMode() {
-        Campaign campaign = controller.getGameEngine().getCampaign();
-        InfoLabel livesLabel = new InfoLabel("");
-        if (campaign != null) {
-            int currentLives = campaign.getLives();
-            livesLabel = new InfoLabel("Lives: " + currentLives);
-            actions.getChildren().add(livesLabel);
-        }
-    }
 
     private void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
