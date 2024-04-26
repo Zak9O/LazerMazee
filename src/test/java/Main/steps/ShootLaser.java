@@ -1,6 +1,8 @@
 package Main.steps;
 
 import Main.*;
+import Main.Pieces.Piece;
+import Main.Pieces.PieceFactory;
 import Main.Verifier.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
@@ -9,6 +11,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import junit.framework.Assert;
+import org.springframework.cglib.core.MethodWrapper;
 
 import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 
@@ -37,11 +40,6 @@ public class ShootLaser {
         configuration.placePiece(targetAndMirror, orientation, x, y);
     }
 
-    @And("a level where {int} target must be hit")
-    public void aLevelWhereTargetMustBeHit(int targetsToHit) {
-        this.targetsToHit = targetsToHit;
-    }
-
     @When("laserPiece is fired")
     public void laserpieceIsFired() {
         BoardVerifier boardVerifier = new BoardVerifier(configuration, targetsToHit);
@@ -53,4 +51,15 @@ public class ShootLaser {
         Assert.assertEquals(stringToLaserStatusCode(arg0), result.statusCode);
     }
 
+    @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
+    public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, int x, int y) {
+        Piece piece = PieceFactory.StringToPiece(pieceStr, false, true, false);
+        Orientation orientation = Orientation.valueOf(orientationStr);
+        configuration.placePiece(piece, orientation, x, y);
+    }
+
+    @And("a level where {int} targets must be hit")
+    public void aLevelWhereTargetsMustBeHit(int targetsToHit) {
+        this.targetsToHit = targetsToHit;
+    }
 }
