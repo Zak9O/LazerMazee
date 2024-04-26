@@ -234,7 +234,6 @@
     "campaignName": "Campaign 3",
     "lives": 5,
     "currentLevel": 1,
-    "livesPositive": true,
     "numberOfLevels": 3
   }
 }

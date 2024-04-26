@@ -12,14 +12,9 @@ import java.util.stream.Collectors;
 
 public class Board {
 
-    @JsonProperty("board")
-    private List<PieceOnBoard> board = new ArrayList<>();
+    private final List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
-
-    public Board(@JsonProperty("board") List<PieceOnBoard> board ) {
-        this.board = board;
-    }
 
 
     public boolean isOutOfBounds(int x, int y) {
