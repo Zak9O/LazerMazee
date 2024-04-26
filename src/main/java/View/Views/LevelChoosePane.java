@@ -5,6 +5,7 @@ import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
 import Main.GameModes;
 import Main.Level.Level;
+import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 
 import Main.Models.Game;
@@ -197,20 +198,38 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.getChildren().add(specificLevelSubScene);
 
         InfoLabel specificLabel = new InfoLabel("Choose a level");
+        InfoLabel standardLevelsLabel = new InfoLabel("Standard levels");
+        InfoLabel bonusLevelsLabel = new InfoLabel("Bonus levels");
+
         specificLabel.setLayoutX(110);
         specificLabel.setLayoutY(20);
         specificLabel.setLabelFont(35);
 
-        specificLevelSubScene.getPane().getChildren().add(specificLabel);
+        standardLevelsLabel.setLayoutX(-10);
+        standardLevelsLabel.setLayoutY(60);
+        standardLevelsLabel.setLabelFont(20);
+
+        bonusLevelsLabel.setLayoutX(250);
+        bonusLevelsLabel.setLayoutY(60);
+        bonusLevelsLabel.setLabelFont(20);
+        bonusLevelsLabel.setStyle("-fx-alignment: center;");
+
+        specificLevelSubScene.getPane().getChildren().addAll(specificLabel, standardLevelsLabel, bonusLevelsLabel);
 
         ScrollPane levelScrollPane = createScrollPane(createLevelButtons());
+        ScrollPane bonusLevelScrollPane = createScrollPane(createBonusLevelButtons());
 
-        levelScrollPane.setPrefHeight(300);
+        levelScrollPane.setPrefHeight(250);
         levelScrollPane.setPrefWidth(200);
-        levelScrollPane.setLayoutX(200);
-        levelScrollPane.setLayoutY(75);
+        levelScrollPane.setLayoutX(80);
+        levelScrollPane.setLayoutY(110);
 
-        specificLevelSubScene.getPane().getChildren().add(levelScrollPane);
+        bonusLevelScrollPane.setPrefHeight(250);
+        bonusLevelScrollPane.setPrefWidth(200);
+        bonusLevelScrollPane.setLayoutX(340);
+        bonusLevelScrollPane.setLayoutY(110);
+
+        specificLevelSubScene.getPane().getChildren().addAll(levelScrollPane, bonusLevelScrollPane);
 
 
 
@@ -359,15 +378,26 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private VBox createLevelButtons() {
         VBox levelButtons = new VBox(10);
-        levelButtons.setAlignment(Pos.CENTER);
-        levelButtons.setPrefWidth(200);
+        levelButtons.setAlignment(Pos.CENTER_LEFT);
+        levelButtons.setPrefWidth(70);
 
         for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
             LaserGameButtons levelButton = createLevelButton(i);
             levelButtons.getChildren().add(levelButton);
         }
-
         return levelButtons;
+    }
+
+    private VBox createBonusLevelButtons() {
+        VBox bonusLevelButtons = new VBox(10);
+        bonusLevelButtons.setAlignment(Pos.CENTER_RIGHT);
+        bonusLevelButtons.setPrefWidth(70);
+
+        for (int i = -1; i >=  -PredefinedBonusLevels.getPredefinedBonusLevels().size() ; i--) {
+            LaserGameButtons bonusLevelButton = createBonusLevelButton(i);
+            bonusLevelButtons.getChildren().add(bonusLevelButton);
+        }
+        return bonusLevelButtons;
     }
 
     private LaserGameButtons createLevelButton(int levelNumber) {
@@ -379,17 +409,23 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
-
-//        Button levelButtonSandbox = new Button("Level " + levelNumber);
-//        levelButtonSandbox.setOnMouseClicked(event -> {
-//            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
-//            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
-//            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
-//        });
-//        return levelButtonSandbox;
     }
 
-    private ScrollPane createScrollPane(VBox content) {
+    private LaserGameButtons createBonusLevelButton(int levelNumber) {
+        LaserGameButtons bonusLevelButton = new LaserGameButtons("Level " + levelNumber);
+        bonusLevelButton.setOnMouseClicked(event -> {
+            Level level = PredefinedBonusLevels.stringToBonusLevel(bonusLevelButton.getText());
+            controller.getGameEngine().setLevel(level);
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+        });
+        return bonusLevelButton;
+    }
+
+
+
+
+        private ScrollPane createScrollPane(VBox content) {
         ScrollPane scrollPane = new ScrollPane(content);
         scrollPane.setFitToWidth(true);
         scrollPane.setFitToHeight(true);
