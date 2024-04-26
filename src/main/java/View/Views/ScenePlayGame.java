@@ -3,21 +3,16 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
-import Main.Orientation;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-import Main.Verifier.VerificationResult;
 import View.Controllers.InfoLabel;
 import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.animation.*;
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Alert;
@@ -27,13 +22,9 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
-
-import java.awt.*;
-import java.util.ArrayList;
 import java.util.List;
 
 
@@ -43,14 +34,11 @@ public class ScenePlayGame {
     protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameStandardController controller;
-    protected GameState gameState;
-    protected List<Double> laserDraw;
     protected final int width = 1000;
     protected final int height = 800;
     private Laser laser;
     private Canvas laserCanvas;
 
-    protected final int pieceSize = 100;
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
