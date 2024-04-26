@@ -1,4 +1,4 @@
-package Main.Server;
+package Server;
 
 import Main.Models.Game;
 import Main.Models.GameStatus;

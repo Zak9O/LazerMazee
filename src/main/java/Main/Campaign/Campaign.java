@@ -66,6 +66,12 @@ public class Campaign {
         return this.levels;
     }
 
+    public boolean checkIfLevelIsLastInCampaign(Level level) {
+        int lastIndex = levels.size() -1;
+        return level.getId() == levels.get(lastIndex).getId();
+    }
+
+
     @Override
     public String toString() {
         return campaignName;
