@@ -34,9 +34,9 @@ public class GameEngine {
 
     private GameModeResult checkLevelCampaignMode() {
         VerificationResult laserResponse = checkConfiguration();
+        System.out.println(laserResponse);
         GameModeStatusCode gameModeResponse;
         if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (!this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
-            System.out.println("test");
             loadNextLevel();
             gameModeResponse = GameModeStatusCode.CampaignLevelSolved;
         } else if ((laserResponse.statusCode == VerificationStatusCode.Ok) & (this.campaign.checkIfLevelIsLastInCampaign(this.level))) {
@@ -124,19 +124,6 @@ public class GameEngine {
 
     public Campaign getCampaign() {
         return this.campaign;
-    }
-
-    public int getLevelNumber() {
-        Level currentLevel = getLevel();
-
-        List<Level> predefinedLevels = PredefinedLevels.getPredefinedLevels();
-
-        for (int i = 0; i < predefinedLevels.size(); i++) {
-            if (predefinedLevels.get(i) == currentLevel) {
-                return i + 1;
-            }
-        }
-        return -1;
     }
 
     public void setInventory(List<Piece> inventory) {

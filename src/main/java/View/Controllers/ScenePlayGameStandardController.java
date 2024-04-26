@@ -5,14 +5,9 @@ import Main.GameEngine;
 import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientation;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Verifier.Laser;
-import View.Views.ScenePlayGame;
 import View.Views.ScenePlayGameStandard;
-import javafx.geometry.HPos;
-import javafx.geometry.VPos;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -24,7 +19,7 @@ import javafx.scene.shape.Rectangle;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
+
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
@@ -35,11 +30,10 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
 
-    private List<Double> laserTrace;
 
-    public ScenePlayGameStandardController(Level level) {
-        gameEngine = new GameEngine();
-        gameEngine.setLevel(level);
+    public ScenePlayGameStandardController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.level = gameEngine.getLevel();
         board = level.getInitialBoard();
         gameEngine.setConfiguration(board);
     }
@@ -72,7 +66,7 @@ public class ScenePlayGameStandardController {
                 });
 
                 scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                this.scenePlayGameStandard.alignImageView(imageView);
+                scenePlayGameStandard.alignImageView(imageView);
                 scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                 board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
@@ -134,14 +128,12 @@ public class ScenePlayGameStandardController {
     }
 
 
-    public Laser shootLaser() {
-        GameModeResult result = gameEngine.checkLevel();
-
-        this.laserTrace = result.laser.getFragments()[0].getTrace();
-        return result.laser;
+    public GameModeResult shootLaser() {
+        return gameEngine.checkLevel();
     }
 
-    public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
+
+        public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() - 90) % 360);
