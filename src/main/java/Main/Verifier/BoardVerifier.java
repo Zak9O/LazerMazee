@@ -61,8 +61,7 @@ public class BoardVerifier {
         List<Piece> pieces = configuration.getPiecesOnBoard();
 
         for (Piece piece : pieces) {
-            if (piece instanceof TargetAndMirror) {
-                TargetAndMirror targetPiece = (TargetAndMirror) piece;
+            if (piece instanceof TargetAndMirror targetPiece) {
 
                 if (targetPiece.getIsTarget() && targetPiece.isTargetHitByLaser()) {
                     targetsHit += 1;
@@ -80,7 +79,7 @@ public class BoardVerifier {
 
     private boolean isTokenNotHit(Piece piece) {
         if (piece instanceof NotATokenPiece) return false;
-        return !piecesHitByLaser.contains(piece);
+        return piecesHitByLaser.stream().noneMatch(arrayPiece -> piece == arrayPiece);
     }
 
     private void setInitialValuesOfAttributes(LaserShot shot) {
