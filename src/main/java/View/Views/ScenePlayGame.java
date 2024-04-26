@@ -1,7 +1,6 @@
 package View.Views;
 
 import Main.Campaign.Campaign;
-import Main.Orientation;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
@@ -9,13 +8,8 @@ import View.Controllers.SceneLevelChooseController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.animation.*;
-import javafx.collections.ObservableList;
-import javafx.geometry.HPos;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.geometry.VPos;
-import javafx.scene.Group;
-import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Button;
@@ -24,18 +18,12 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
-import javafx.scene.shape.*;
-import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
-import javafx.util.Duration;
 
-import java.awt.*;
-import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Stack;
 
 
 public class ScenePlayGame {
@@ -58,7 +46,6 @@ public class ScenePlayGame {
         this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
-        updateBoard();
     }
 
     protected Scene createScenePlayGame() {
@@ -66,7 +53,7 @@ public class ScenePlayGame {
         primaryStage.setScene(scenePlayGame);
         BorderPane root = (BorderPane) scenePlayGame.getRoot();
 
-        root.setOnMouseClicked(event -> removePolyline());
+        root.setOnMouseClicked(event -> removeLaser());
 
         HBox cards = bottomPane();
         HBox info = topPane();
@@ -84,7 +71,7 @@ public class ScenePlayGame {
         return scenePlayGame;
     }
 
-    protected void removePolyline() {
+    protected void removeLaser() {
         try {
             laserCanvases.forEach(canvas -> laserGameBoard.getChildren().remove(canvas));
             laserCanvases.clear();
@@ -100,57 +87,6 @@ public class ScenePlayGame {
         primaryStage.setMinHeight(height);
     }
 
-    protected void updateBoard() {
-        int inventoryHeight = 300;
-        int actionBarWidth = 50;
-        int size = 5;
-        double maxWidth = primaryStage.getWidth() - actionBarWidth;
-        double maxHeight = primaryStage.getHeight() - inventoryHeight;
-        double tileSize = Math.min(maxWidth / size, maxHeight / size);
-
-        for (Node node : laserGameBoard.getChildren()) {
-            if (node instanceof Rectangle) {
-                Rectangle square = (Rectangle) node;
-                square.setWidth(tileSize);
-                square.setHeight(tileSize);
-            }
-        }
-    }
-
-
-    protected static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
-        StackPane stackPane = new StackPane();
-        Circle redDot = new Circle(10);
-        Circle whiteDot = new Circle(5);
-        redDot.setFill(Color.RED);
-        whiteDot.setFill(Color.WHITE);
-        stackPane.getChildren().addAll(imageView, redDot, whiteDot);
-        return stackPane;
-    }
-
-    public void alignImageView(ImageView imageView) {
-        GridPane.setHalignment(imageView, HPos.CENTER);
-        GridPane.setValignment(imageView, VPos.CENTER);
-    }
-
-    protected void alignStackPane(StackPane stackPane) {
-        GridPane.setHalignment(stackPane, HPos.CENTER);
-        GridPane.setValignment(stackPane, VPos.CENTER);
-    }
-
-    public void fitImagesToSquares(Rectangle square, ImageView imageView) {
-        imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
-        imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
-    }
-
-    public void setBorderForRotatablePiece(ImageView imageView) {
-        DropShadow borderEffect = new DropShadow();
-        borderEffect.setColor(Color.BLUE);
-        borderEffect.setWidth(30);
-        borderEffect.setHeight(30);
-        imageView.setEffect(borderEffect);
-    }
-
     protected void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
         square.setOnDragDropped(event -> {
             controller.pieceDroppedOnSquare(event, row, 4-col, square, root);
@@ -164,11 +100,12 @@ public class ScenePlayGame {
         });
     }
 
-    protected static void styleOfSquares(Rectangle square) {
-        square.setFill(Color.WHITE);
-        square.setStroke(Color.LIGHTGRAY);
-        square.setStrokeWidth(4);
-        square.setEffect(new DropShadow(10, Color.BLACK));
+    public void setBorderForRotatablePiece(ImageView imageView) {
+        DropShadow borderEffect = new DropShadow();
+        borderEffect.setColor(Color.BLUE);
+        borderEffect.setWidth(30);
+        borderEffect.setHeight(30);
+        imageView.setEffect(borderEffect);
     }
 
     protected HBox topPane() {
@@ -338,7 +275,6 @@ public class ScenePlayGame {
             primaryStage.show();
         }
     }
-
 
 
     protected Button returnPiecesToInventory() {

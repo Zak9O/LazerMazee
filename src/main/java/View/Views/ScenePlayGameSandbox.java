@@ -53,7 +53,7 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         root.setTop(topPane());
         root.setRight(rightPane());
 
-        configureSizeOfWindow();
+        //configureSizeOfWindow();
         primaryStage.show();
 
         return scenePlayGameSandbox;
