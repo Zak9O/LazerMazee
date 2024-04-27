@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.Orientations.*;
 
 public class LaserPiece extends NotATokenPiece {
 

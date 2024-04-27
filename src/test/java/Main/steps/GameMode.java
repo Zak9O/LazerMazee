@@ -3,6 +3,8 @@ package Main.steps;
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -50,9 +52,9 @@ public class GameMode {
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
-        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.UP.degrees), 1, 1);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 3, 3);
+        builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(OrientationENUM.LEFT.degrees),1,3);
         Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
@@ -85,11 +87,11 @@ public class GameMode {
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT,1, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.RIGHT.degrees) ,0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees),1, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.UP.degrees) ,0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(OrientationENUM.UP.degrees), 4, 3);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
@@ -99,7 +101,7 @@ public class GameMode {
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);

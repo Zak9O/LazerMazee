@@ -1,11 +1,12 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.Orientations.*;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static Main.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientation.Rotate90DegreesClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
+
 
 public class BeamSplitter extends ReflectivePiece {
     @JsonCreator
@@ -23,7 +24,7 @@ public class BeamSplitter extends ReflectivePiece {
     @Override
     protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
         Orientation orientation;
-        if (pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation)
+        if (pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation))
             orientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else {
             orientation = Rotate90DegreesClockWise(laserOrientation);

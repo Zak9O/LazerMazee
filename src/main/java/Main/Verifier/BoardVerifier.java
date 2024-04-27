@@ -1,7 +1,7 @@
 package Main.Verifier;
 
 import Main.Board;
-import Main.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;

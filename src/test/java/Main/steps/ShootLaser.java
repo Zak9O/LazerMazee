@@ -1,6 +1,8 @@
 package Main.steps;
 
 import Main.*;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationFactory;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Verifier.*;
@@ -10,6 +12,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+
 import junit.framework.Assert;
 import org.springframework.cglib.core.MethodWrapper;
 
@@ -27,17 +30,17 @@ public class ShootLaser {
     }
 
     @And("a laserPiece with orientation = {string} and with position x = {int}, y = {int}")
-    public void aLaserPieceWithOrientationAndWithPositionXY(String str_orientation, int x, int y) {
-        Orientation orientation = Orientation.valueOf(str_orientation);
+    public void aLaserPieceWithOrientationAndWithPositionXY(String orientation, int x, int y) {
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
         LaserPiece laserPiece = new LaserPiece();
-        configuration.placePiece(laserPiece, orientation, x, y);
+        configuration.placePiece(laserPiece, orientationExp, x, y);
     }
 
     @And("a TargetAndMirror with orientation = {string}, with position x = {int}, y = {int} and AmITarget = {string}")
-    public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, int x, int y, String bool) {
-        Orientation orientation = Orientation.valueOf(str_orientation);
+    public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String orientation, int x, int y, String bool) {
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
         TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.parseBoolean(bool));
-        configuration.placePiece(targetAndMirror, orientation, x, y);
+        configuration.placePiece(targetAndMirror, orientationExp, x, y);
     }
 
     @When("laserPiece is fired")
@@ -52,10 +55,10 @@ public class ShootLaser {
     }
 
     @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
-    public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, int x, int y) {
+    public void aWithOrientationAndWithPositionXY(String pieceStr, String orientation, int x, int y) {
         Piece piece = PieceFactory.StringToPiece(pieceStr, false, true, false);
-        Orientation orientation = Orientation.valueOf(orientationStr);
-        configuration.placePiece(piece, orientation, x, y);
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
+        configuration.placePiece(piece, orientationExp, x, y);
     }
 
     @And("a level where {int} targets must be hit")

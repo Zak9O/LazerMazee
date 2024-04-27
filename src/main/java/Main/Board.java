@@ -1,5 +1,6 @@
 package Main;
 
+import Main.Orientations.*;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -14,7 +15,7 @@ public class Board {
 
     private final List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
-    public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    public final static Orientation DEFAULT_ORIENTATION = new Orientation(OrientationENUM.DOWN.degrees);
 
     public boolean isOutOfBounds(int x, int y) {
         return x < 0 || x >= size || y < 0 || y >= size;
@@ -193,7 +194,7 @@ public class Board {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
             PieceOnBoard other = (PieceOnBoard) obj;
-            return (this.getPosition().equals(other.getPosition()) && (this.orientation == other.getOrientation()) && (this.piece.equals(other.getPiece())));
+            return (this.getPosition().equals(other.getPosition()) && (this.orientation.equals(other.getOrientation())) && (this.piece.equals(other.getPiece())));
         }
     }
 

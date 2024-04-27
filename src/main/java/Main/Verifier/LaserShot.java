@@ -1,6 +1,6 @@
 package Main.Verifier;
 
-import Main.Orientation;
+import Main.Orientations.*;
 
 import Main.Point;
 

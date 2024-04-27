@@ -1,9 +1,9 @@
 package Main.steps;
 
+import Main.Orientations.*;
 import Main.Board;
 import Main.Level.Level;
 import Main.MoveStatusCode;
-import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import io.cucumber.java.en.And;
@@ -82,34 +82,34 @@ public class MovePiece {
 
     @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
-        rotationCode = Orientation.valueOf(orientation);
+        rotationCode = OrientationFactory.enumStringToOrientation(orientation);
         piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
         board.placePiece(piece, rotationCode, x, y);
     }
 
     @When("player tries to rotate the {string} to orientation {string}")
     public void playerTriesToRotateTheToOrientation(String pieceKey, String orientation) {
-        rotationCode = Orientation.valueOf(orientation);
+        rotationCode = OrientationFactory.enumStringToOrientation(orientation);
         response = board.rotatePiece(piece, rotationCode);
     }
 
     @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
-    public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientationString) {
-        Orientation orientation = Orientation.valueOf(orientationString);
+    public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientation) {
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
-        board.placePiece(piece, orientation, x, y);
+        board.placePiece(piece, orientationExp, x, y);
     }
 
     @When("player rotates the {string} to orientation {string}")
-    public void playerRotatesTheToOrientation(String pieceKey, String orientationString) {
-        Orientation orientation = Orientation.valueOf(orientationString);
-        response = board.rotatePiece(piece, orientation);
+    public void playerRotatesTheToOrientation(String pieceKey, String orientation) {
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
+        response = board.rotatePiece(piece, orientationExp);
     }
 
     @Then("{string} has orientation {string}")
-    public void hasOrientation(String pieceKey, String orientationString) {
-        Orientation orientation = Orientation.valueOf(orientationString);
-        Assert.assertEquals(orientation, board.getOrientationOf(piece));
+    public void hasOrientation(String pieceKey, String orientation) {
+        Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
+        Assert.assertEquals(orientationExp, board.getOrientationOf(piece));
 
     }
 }
