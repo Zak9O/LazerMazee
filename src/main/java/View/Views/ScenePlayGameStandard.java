@@ -1,9 +1,11 @@
 package View.Views;
 
 import Main.Pieces.*;
+import View.Controllers.CustomBackgrounds;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.geometry.HPos;
+import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
@@ -28,8 +30,10 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
     private Scene createScenePlayGameStandard() {
+
         scenePlayGameStandard = createScenePlayGame();
         laserGameBoard = createCenterPane();
+
         BorderPane root = (BorderPane) scenePlayGameStandard.getRoot();
 
         controller.setScenePlayGameStandard(this);
