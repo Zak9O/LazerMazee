@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -88,6 +88,7 @@ public class Board {
     }
 
     private void removePieceAt(Point point) {
+
         board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
     }
 

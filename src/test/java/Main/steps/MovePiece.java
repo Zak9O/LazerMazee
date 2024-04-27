@@ -62,6 +62,9 @@ public class MovePiece {
 
     @And("The board does not have a piece at position x = {int}, y = {int}")
     public void theBoardDoesNotHaveAPieceAtPositionXY(int x, int y) {
+
+        Piece piece = board.getPiece(x, y);
+
         Assert.assertNull(board.getPiece(x, y));
     }
 

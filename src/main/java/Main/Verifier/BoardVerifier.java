@@ -7,7 +7,7 @@ import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 

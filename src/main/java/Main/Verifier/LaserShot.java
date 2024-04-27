@@ -2,7 +2,7 @@ package Main.Verifier;
 
 import Main.Orientation;
 
-import java.awt.*;
+import Main.Point;
 
  class LaserShot {
     

@@ -16,7 +16,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 
