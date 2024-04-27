@@ -44,7 +44,9 @@ public class SceneStartPane extends AnchorPane {
         buttons = new ArrayList<>();
         anchorPaneRoot = new AnchorPane();
 
-        createBackground(anchorPaneRoot);
+        //createBackground(anchorPaneRoot);
+        CustomBackgrounds.createGoblinBackground(anchorPaneRoot);
+
         createButtons();
         createSubsScenes();
         createHeaderLabel();
