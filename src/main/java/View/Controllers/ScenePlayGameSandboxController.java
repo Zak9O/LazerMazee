@@ -10,11 +10,15 @@ import javafx.scene.input.TransferMode;
 
 public class ScenePlayGameSandboxController extends ScenePlayGameStandardController {
 
+    private GameEngine gameEngine;
+
+
     double initialX;
     double initialY;
 
-    public ScenePlayGameSandboxController(Level level) {
-        super(new GameEngine());
+    public ScenePlayGameSandboxController(GameEngine gameEngine) {
+        super(gameEngine);
+        this.gameEngine = gameEngine;
     }
 
 
