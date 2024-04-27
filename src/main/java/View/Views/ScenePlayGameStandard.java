@@ -65,7 +65,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 square.setWidth(100);
                 square.setHeight(100);
 
-                checkForDragAndDropFromInventory(row, 4-col, square, root);
+                controller.handleInventoryDragAndDrop(square, root);
 
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
                     Piece piece = controller.getBoard().getPiece(row, adjustedCol);

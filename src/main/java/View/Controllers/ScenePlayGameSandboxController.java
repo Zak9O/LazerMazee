@@ -32,7 +32,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
     public void rotatePieceOnMouseScroll(ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
             imageView.setRotate(imageView.getRotate() + scrollEvent.getDeltaY() * 0.2);
-            //System.out.println("Scrolling...");
+            System.out.println(imageView.getRotate());
         });
 
     }

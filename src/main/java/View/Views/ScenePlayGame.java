@@ -79,7 +79,7 @@ public class ScenePlayGame {
             laserGameBoard.getChildren().remove(laserCanvas);
         }
         laserCanvas = null;
-        }
+    }
 
     protected void configureSizeOfWindow() {
         laserGameBoard.setMaxHeight(400);
@@ -88,18 +88,6 @@ public class ScenePlayGame {
         primaryStage.setMinHeight(height);
     }
 
-    protected void checkForDragAndDropFromInventory(int row, int col, Rectangle square, GridPane root) {
-        square.setOnDragDropped(event -> {
-            controller.pieceDroppedOnSquare(event, row, 4 - col, square, root);
-        });
-
-        square.setOnDragOver(event -> {
-            if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
-                event.acceptTransferModes(TransferMode.MOVE);
-            }
-            event.consume();
-        });
-    }
 
     public void setBorderForRotatablePiece(ImageView imageView) {
         DropShadow borderEffect = new DropShadow();
@@ -166,7 +154,6 @@ public class ScenePlayGame {
             controller.resetBoard(laserGameBoard);
             LevelChoosePane sceneLevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController());
             primaryStage.getScene().setRoot(sceneLevelChoose);
-            // gameState.resetCampaign();
         });
         HBox.setMargin(backButton, new Insets(40));
         return backButton;
@@ -201,7 +188,6 @@ public class ScenePlayGame {
         VBox actions = new VBox();
 
         Button returnToInventory = returnPiecesToInventory();
-        VBox.setMargin(returnToInventory, new Insets(20));
 
         Button shootLaser = getShootLaser();
 
@@ -209,9 +195,6 @@ public class ScenePlayGame {
 
         actions.setAlignment(Pos.CENTER);
         actions.getChildren().addAll(returnToInventory, shootLaser, currentLivesLabel);
-
-        BorderPane.setMargin(actions, new Insets(0, 10, 0, 0));
-
         return actions;
     }
 
@@ -235,6 +218,7 @@ public class ScenePlayGame {
             if (laserCanvas != null) {
                 laserGameBoard.getChildren().remove(laserCanvas);
             }
+
             GameModeResult result = controller.shootLaser();
             laser = result.laser;
             GameModeStatusCode gameModeStatusCode = result.statusCode;
@@ -254,10 +238,12 @@ public class ScenePlayGame {
         Button returnToInventory = new Button("Return pieces to Inventory");
         returnToInventory.setOnAction(event -> {
             controller.resetBoard(laserGameBoard);
+
             HBox inventory = bottomPane();
             BorderPane root = (BorderPane) scenePlayGame.getRoot();
             root.setBottom(inventory);
         });
+        VBox.setMargin(returnToInventory, new Insets(20));
         return returnToInventory;
     }
 
@@ -274,7 +260,6 @@ public class ScenePlayGame {
 
 
     private void drawLaserFragment() {
-
         laserCanvas = new Canvas(500, 500);
         laserCanvas.setOpacity(1);
         laserGameBoard.getChildren().addAll(laserCanvas);
