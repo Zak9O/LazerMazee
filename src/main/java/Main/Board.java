@@ -11,21 +11,25 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static Main.Settings.getSettings;
+
 public class Board {
 
     private final List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = new Orientation(OrientationENUM.DOWN.degrees);
 
-    public boolean isOutOfBounds(int x, int y) {
-        return x < 0 || x >= size || y < 0 || y >= size;
+    public boolean isOutOfBounds(double x, double y) {
+
+        boolean isOutOfBound = x < 0 || x >= size || y < 0 || y >= size;
+        return isOutOfBound;
     }
 
     public boolean isOutOfBounds(Point point) {
         return isOutOfBounds(point.x, point.y);
     }
 
-    public boolean isOccupied(int x, int y) {
+    public boolean isOccupied(double x, double y) {
         return getPieceOnBoard(x, y) != null;
     }
 
@@ -38,7 +42,7 @@ public class Board {
         return board.stream().map(pieceOnBoard -> pieceOnBoard.piece).collect(Collectors.toList());
     }
 
-    public MoveStatusCode placePiece(Piece piece, Orientation orientation, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, Orientation orientation, double x, double y) {
         boolean isOutOfBounds = isOutOfBounds(x, y);
         if (isOutOfBounds) return MoveStatusCode.OutOfBounds;
 
@@ -70,7 +74,7 @@ public class Board {
         return MoveStatusCode.OK;
     }
 
-    public MoveStatusCode placePiece(Piece piece, int x, int y) {
+    public MoveStatusCode placePiece(Piece piece, double x, double y) {
         return placePiece(piece, DEFAULT_ORIENTATION, x, y);
     }
 
@@ -93,11 +97,11 @@ public class Board {
         board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
     }
 
-    public void removePieceAt(int x, int y) {
+    public void removePieceAt(double x, double y) {
         removePieceAt(new Point(x, y));
     }
 
-    public Piece getPiece(int x, int y) {
+    public Piece getPiece(double x, double y) {
         PieceOnBoard pieceOnBoard = getPieceOnBoard(x, y);
         if (pieceOnBoard == null) return null;
         return pieceOnBoard.piece;
@@ -107,9 +111,11 @@ public class Board {
         return getPiece(point.x, point.y);
     }
 
-    private PieceOnBoard getPieceOnBoard(int x, int y) {
+    private PieceOnBoard getPieceOnBoard(double x, double y) {
         for (PieceOnBoard pieceOnBoard : board) {
-            if (pieceOnBoard.x == x && pieceOnBoard.y == y) return pieceOnBoard;
+
+            boolean isCoordinatesAreEqual = ( (Math.abs(pieceOnBoard.x - x)) < getSettings().TOLERENCE && (Math.abs(pieceOnBoard.y - y)) < getSettings().TOLERENCE);
+            if (isCoordinatesAreEqual) return pieceOnBoard;
         }
         return null;
     }
@@ -127,7 +133,7 @@ public class Board {
     public String toString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
         for (PieceOnBoard pieceOnBoard : board) {
-            boardArray[4 - pieceOnBoard.y][pieceOnBoard.x] = pieceOnBoard;
+            boardArray[4 - (int) pieceOnBoard.y][(int)pieceOnBoard.x] = pieceOnBoard;
         }
 
         StringBuilder sb = new StringBuilder();
@@ -135,7 +141,7 @@ public class Board {
         for (int y = 0; y < size; y++) {
             sb.append(4 - y).append(" ");
             for (int x = 0; x < size; x++) {
-                PieceOnBoard pieceOnBoard = boardArray[y][x];
+                PieceOnBoard pieceOnBoard = boardArray[y][ x];
                 sb.append(pieceOnBoard == null ? " " : pieceOnBoard.piece.getClass().getSimpleName().charAt(0));
                 sb.append(" ");
             }
@@ -159,9 +165,9 @@ public class Board {
         @JsonProperty("orientation")
         private Orientation orientation;
         @JsonProperty("x")
-        private int x;
+        private double x;
         @JsonProperty("y")
-        private int y;
+        private double y;
 
         @JsonIgnore
         public Point getPosition() {
@@ -182,7 +188,7 @@ public class Board {
         }
 
         @JsonCreator
-        public PieceOnBoard(@JsonProperty("x") int x, @JsonProperty("y") int y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
+        public PieceOnBoard(@JsonProperty("x") double x, @JsonProperty("y") double y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
             this.x = x;
             this.y = y;
             this.piece = piece;

@@ -5,23 +5,23 @@ import static Main.Settings.getSettings;
 
 public class Point {
 
-    public int x;
-    public int y;
+    public double x;
+    public double y;
 
 
-    public Point(int x, int y) {
+    public Point(double x, double y) {
         this.x = x;
         this.y = y;
     }
 
-    public int distance(Point center) {
+    public double distance(Point center) {
         if (center == null) {
             throw new IllegalArgumentException("Center point cannot be null");
         }
 
-        int deltaX = x - center.x;
-        int deltaY = y - center.y;
-        return (int) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+        double deltaX = x - center.x;
+        double deltaY = y - center.y;
+        return (double) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 
 
@@ -36,8 +36,8 @@ public class Point {
 
         Point other = (Point) obj;
 
-        int deltaX = Math.abs(x - other.x);
-        int deltaY = Math.abs(y - other.y);
+        double deltaX = Math.abs(x - other.x);
+        double deltaY = Math.abs(y - other.y);
 
         return deltaX <= getSettings().TOLERENCE && deltaY <=  getSettings().TOLERENCE ;
     }

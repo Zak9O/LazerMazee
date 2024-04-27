@@ -6,7 +6,7 @@ import Main.Point;
 
  class LaserShot {
     
-    public LaserShot(int x, int y, int laserFragmentId, Orientation orientation) {
+    public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
         this.y = y;
         this.laserFragmentId = laserFragmentId;
@@ -18,8 +18,8 @@ import Main.Point;
         this(coordinates.x, coordinates.y, laserFragmentId, orientation);
     }
 
-    private int x;
-    private int y;
+    private double x;
+    private double y;
     private boolean isMoving;
 
      public boolean isMoving() {
@@ -36,11 +36,11 @@ import Main.Point;
         return new Point(x, y);
     }
 
-    public int getX() {
+    public double getX() {
         return x;
     }
 
-    public int getY() {
+    public double getY() {
         return y;
     }
 
@@ -55,7 +55,7 @@ import Main.Point;
     }
 
     public void moveLaserShot() {
-        x = x + (int) Math.cos(Math.toRadians(orientation.degrees));
-        y = y + (int) Math.sin(Math.toRadians(orientation.degrees));
+        x = x +  Math.cos(Math.toRadians(orientation.degrees));
+        y = y +  Math.sin(Math.toRadians(orientation.degrees));
     }
 }
