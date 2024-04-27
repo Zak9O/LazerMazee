@@ -55,7 +55,6 @@ public class ScenePlayGame {
         // Create the BorderPane and add it to the AnchorPane
         BorderPane root = new BorderPane();
 
-
         // Create the AnchorPane and set it as the root of the Scene
         scenePlayGame = new Scene(root, width, height);
         primaryStage.setScene(scenePlayGame);
@@ -410,7 +409,4 @@ public class ScenePlayGame {
         BackgroundImage backgroundImage = new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, bSize);
         return new Background(backgroundImage);
     }
-
-
-
 }

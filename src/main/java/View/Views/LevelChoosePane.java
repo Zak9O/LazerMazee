@@ -43,6 +43,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private List<LaserGameButtons> buttons;
 
     private LaserMazeSubScenes CampaignSubScene;
+    private LaserMazeSubScenes sandboxSubScene;
     private LaserMazeSubScenes RandomLevelSubScene;
     private LaserMazeSubScenes specificLevelSubScene;
     private LaserMazeSubScenes subSceneToHide;
@@ -72,6 +73,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createSubsScenes() {
         createCampaignSubScene();
+        createSandboxSubScene();
         createRandomLevelSubScene();
         createSpecificLevelSubScene();
         createOnlineModeSubScene();
@@ -88,7 +90,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         joinServerLabel.setLabelFont(35);
         joinServerLabel.setBackGroundForLabel();
 
-
         JoinServerSubScene.getPane().getChildren().add(joinServerLabel);
 
         // players = new ArrayList<>();
@@ -98,12 +99,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         JoinServerSubScene.getPane().getChildren().add(vb);
 
-
         createRefreshServerButton();
         createStartOnlineGameButton();
-
-
-
     }
 
     private void createStartOnlineGameButton() {
@@ -167,10 +164,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         // InfoLabel onlineLabel = new InfoLabel(player.getName());
 
         createJoinServerButton();
-
-
-
-
     }
 
     private void createJoinServerButton() {
@@ -188,8 +181,11 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
                 showSubScene(JoinServerSubScene);
             }
         });
+    }
 
-
+    private void createSandboxSubScene() {
+        sandboxSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(sandboxSubScene);
     }
 
     private void createSpecificLevelSubScene() {
@@ -230,9 +226,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         bonusLevelScrollPane.setLayoutY(110);
 
         specificLevelSubScene.getPane().getChildren().addAll(levelScrollPane, bonusLevelScrollPane);
-
-
-
     }
 
     private void createRandomLevelSubScene() {
