@@ -3,7 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
-import Main.GameModes;
+import Main.GameMode;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
@@ -12,9 +12,7 @@ import Main.Models.Game;
 import Main.Models.Player;
 import Main.OnlineGameController;
 import Main.Subscriber.Subscriber;
-import Main.Models.Game;
 import View.Controllers.*;
-import View.GameState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -480,7 +478,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
-            controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
+            controller.getGameEngine().selectGameMode(GameMode.CampaignMode, selectedCampaign);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
@@ -494,7 +492,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
-            controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
+            controller.getGameEngine().selectGameMode(GameMode.RandomLevelMode, selectedDifficulty);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });

@@ -1,6 +1,8 @@
 package Main.Pieces;
 
+import Main.GameMode;
 import Main.Orientations.*;
+import Main.Shapes.SegmentType;
 import com.fasterxml.jackson.annotation.*;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
@@ -18,6 +20,8 @@ public abstract class Piece {
     @JsonProperty("isRotatable")
     protected boolean isRotatable;
 
+    public GameMode mode;
+
     public Piece() {
         this(true, true);
     }
@@ -29,7 +33,10 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
-    public abstract Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation);
+
+    public abstract Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation);
+    public abstract Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation);
+
 
     public boolean getIsMovable() {
         return isMovable;

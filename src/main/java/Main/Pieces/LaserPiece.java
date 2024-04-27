@@ -1,6 +1,10 @@
 package Main.Pieces;
 
+import Main.GameMode;
 import Main.Orientations.*;
+import Main.Shapes.SegmentType;
+
+import static Main.GameMode.SandboxMode;
 
 public class LaserPiece extends NotATokenPiece {
 
@@ -12,10 +16,31 @@ public class LaserPiece extends NotATokenPiece {
         super();
     }
 
-    @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[0];
+
+    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
     }
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+
+        super.mode = mode;
+        if (mode == SandboxMode) {
+
+            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
+        }
+        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
+    }
+
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+
+        return null;
+    }
+
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+
+        return null;
+    }
+
+
 
     @Override
     public boolean equals(Object obj) {

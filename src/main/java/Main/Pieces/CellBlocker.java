@@ -1,6 +1,8 @@
 package Main.Pieces;
 
+import Main.GameMode;
 import Main.Orientations.*;
+import Main.Shapes.SegmentType;
 
 public class CellBlocker extends NotATokenPiece {
 
@@ -8,10 +10,15 @@ public class CellBlocker extends NotATokenPiece {
         super(isMovable, isRotatable);
     }
 
-    @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+
+    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
+    }
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+
         return new Orientation[]{laserOrientation};
     }
+
 
     @Override
     public boolean equals(Object obj) {

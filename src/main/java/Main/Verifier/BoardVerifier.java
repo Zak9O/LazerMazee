@@ -1,6 +1,7 @@
 package Main.Verifier;
 
 import Main.Board;
+import Main.GameMode;
 import Main.Orientations.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
@@ -10,6 +11,8 @@ import Main.Pieces.TargetAndMirror;
 import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
+
+import static Main.GameMode.StandardMode;
 
 public class BoardVerifier {
 
@@ -135,7 +138,7 @@ public class BoardVerifier {
     private VerificationStatusCode pieceHit(LaserShot laserShot, List<LaserShot> newLaserShots) {
         Piece piece = configuration.getPiece(laserShot.getCoordinates());
         piecesHitByLaser.add(piece);
-        Orientation[] orientations = piece.hitByLaser(configuration.getOrientationOf(piece), laserShot.getOrientation());
+        Orientation[] orientations = piece.hitByLaser(StandardMode, laserShot.getOrientation(), configuration.getOrientationOf(piece));
         if (orientations == null) return VerificationStatusCode.LaserCrashedIntoPiece;
         else if (orientations.length == 0) laserShot.stop();
         else if (orientations.length == 1) laserShot.setOrientation(orientations[0]);
