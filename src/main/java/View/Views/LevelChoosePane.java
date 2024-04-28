@@ -3,6 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
+import Main.GameModeStatusCode;
 import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
@@ -11,11 +12,9 @@ import Main.Level.PredefinedLevels;
 import Main.Models.Game;
 import Main.Models.GameStatus;
 import Main.Models.Player;
-import Main.OnlineGameController;
+import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
-import Main.Models.Game;
 import View.Controllers.*;
-import View.GameState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -24,9 +23,11 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -72,7 +73,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createButtons();
         createSubsScenes();
         createHeaderLabel();
-
     }
 
     private void createSubsScenes() {
@@ -176,7 +176,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         joinServerButton.setLayoutX(200);
         OnlineModeSubScene.getPane().getChildren().add(joinServerButton);
 
-        onlineGameController = new OnlineGameController(this);
+        onlineGameController = OnlineGameController.getInstance();
+        onlineGameController.addSubscriber(this);
 
         joinServerButton.setOnAction(e -> {
             if (player != null ) {
@@ -296,9 +297,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
         addMenuButton(onlineModeButton);
 
-        onlineModeButton.setOnAction(e -> {
-            showSubScene(OnlineModeSubScene);
-        });
+        onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
     }
 
     private void createSandBoxButton() {
@@ -315,7 +314,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
         });
     }
 
@@ -437,7 +436,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText());
             controller.getGameEngine().setLevel(level);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -448,7 +447,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         bonusLevelButton.setOnMouseClicked(event -> {
             Level level = PredefinedBonusLevels.stringToBonusLevel(bonusLevelButton.getText());
             controller.getGameEngine().setLevel(level);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return bonusLevelButton;
@@ -480,11 +479,12 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameComboBoxes<Campaign> campaignComboBox = new LaserGameComboBoxes<Campaign>("Campaign");
         List<Campaign> predefinedCampaigns = PredefinedCampaigns.getPredefinedCampaigns();
         campaignComboBox.setItems(FXCollections.observableArrayList(predefinedCampaigns));
+        campaignComboBox.setPromptText("CAMPAIGN");
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
@@ -493,11 +493,12 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
         LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Random");
         difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
+        difficultyRandomComboBox.setPromptText("RANDOM");
 
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return difficultyRandomComboBox;
@@ -571,18 +572,77 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
                 setRandomOnlineLevel(1);
                 controller.getGameEngine().setLevel(PredefinedLevels.createNewLevel(randomOnlineLevel));
 
-                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), true ));
+                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW ,true ));
+                scenePlayGame.setPlayers(players);
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
             });
 
         }
 
+        if (state.getStatus() == GameStatus.ENDED) {
+            Platform.runLater(()->{
+                System.out.println("I reached here");
+
+                state.setWinner(player);
+
+                for (Player p : players) {
+                    if (p.equals(player)) {
+
+                        loserAlert(state.getWinner().getName());
+                        this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+
+                    } else {
+
+                        System.out.println("I reached here as well");
+
+                        winnerAlert(state.getWinner().getName());
+                        this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+
+                    }
+
+                }
+
+            });
+        }
     }
 
     private void setRandomOnlineLevel(int idOfLevelToBePlayer) {
         this.randomOnlineLevel = idOfLevelToBePlayer;
     }
+    private void createAlert(Alert.AlertType alertType, String contentText, ImageView graphic) {
+        System.out.println("I came");
+        Alert alert = new Alert(alertType);
+        alert.setContentText(contentText);
+        alert.setGraphic(graphic);
+        alert.showAndWait();
+    }
 
+    private void scaleAlertImages(ImageView imageView, double width, double height) {
+        imageView.setFitWidth(width); // set the desired width
+        imageView.setFitHeight(height); // set the desired height
+        imageView.setPreserveRatio(true); // preserve the aspect ratio
+    }
+
+    private ImageView createAndScaleImage(String imagePath, double width, double height) {
+        ImageView imageView = new ImageView(imagePath);
+        scaleAlertImages(imageView, width, height);
+        return imageView;
+    }
+
+    private void loserAlert(String winnerName) {
+        ImageView imageAlertSad = createAndScaleImage("AlertImages/goblin_sad.jpeg", 200, 200);
+        String okAndCancelAlertMessage = "Press OK to return to the main menu. Press Cancel to try again.";
+        String contentText = "Oh no you lost to: " + winnerName + " " + okAndCancelAlertMessage;
+        createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSad);
+    }
+
+    private void winnerAlert(String winnerName) {
+        System.out.println("winner player is " + winnerName);
+        ImageView imageAlertSmiling = createAndScaleImage("AlertImages/goblin_smiling.jpeg", 200, 200);
+        String okAlertMessage = "Press OK to return to the main menu";
+        String contentText = "Congratulations " + winnerName + " you won against all your rivals!!! " + okAlertMessage;
+        createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSmiling);
+    }
 
 }

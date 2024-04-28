@@ -1,10 +1,7 @@
 package View.Controllers;
 
-import Main.Board;
-import Main.GameEngine;
-import Main.GameModeResult;
+import Main.*;
 import Main.Level.Level;
-import Main.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
@@ -33,19 +30,31 @@ public class ScenePlayGameStandardController {
     private boolean isOnlineGame = false;
 
 
-    public ScenePlayGameStandardController(GameEngine gameEngine) {
+    public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum) {
         this.gameEngine = gameEngine;
-        this.level = gameEngine.getLevel();
-        board = level.getInitialBoard();
-        gameEngine.setConfiguration(board);
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(),gameEngine.getLevel().getInventory(),gameEngine.getLevel().getTargetsToHit(),gameEngine.getLevel().getDifficulty(),gameEngine.getLevel().getId());
+        if (loadEnum == LoadEnum.LOADING) {
+            board = gameEngine.getConfiguration();
+        } else {
+            board = new Board(level.getInitialBoard().getBoard());
+            gameEngine.setConfiguration(board);
+            List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
+            gameEngine.setInventory(copiedInventory);
+        }
     }
 
-    public ScenePlayGameStandardController(GameEngine gameEngine, boolean isOnlineGame) {
+    public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum,boolean isOnlineGame) {
         this.isOnlineGame = isOnlineGame;
         this.gameEngine = gameEngine;
-        this.level = gameEngine.getLevel();
-        board = level.getInitialBoard();
-        gameEngine.setConfiguration(board);
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(),gameEngine.getLevel().getInventory(),gameEngine.getLevel().getTargetsToHit(),gameEngine.getLevel().getDifficulty(),gameEngine.getLevel().getId());
+        if (loadEnum == LoadEnum.LOADING) {
+            board = gameEngine.getConfiguration();
+        } else {
+            board = new Board(level.getInitialBoard().getBoard());
+            gameEngine.setConfiguration(board);
+            List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
+            gameEngine.setInventory(copiedInventory);
+        }
     }
 
     public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
@@ -108,6 +117,8 @@ public class ScenePlayGameStandardController {
         imageView.setOnDragDone(event1 -> {
             if (event1.getTransferMode() == TransferMode.MOVE) {
                 imageView.setImage(null);
+                gameEngine.getInventory().set(finalI,null);
+
             }
         });
         event.consume();
@@ -115,10 +126,7 @@ public class ScenePlayGameStandardController {
 
 
     public void resetBoard(StackPane laserGameBoard) {
-        List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
-        List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
-        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
-
+        List<Piece> piecesFromInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> piecesToRemove = new ArrayList<>();
 
@@ -145,6 +153,8 @@ public class ScenePlayGameStandardController {
         for (Point position : piecesToRemove) {
             board.removePieceAt(position.x, 4 - position.y);
         }
+
+        gameEngine.setInventory(piecesFromInventory);
     }
 
 
@@ -152,8 +162,7 @@ public class ScenePlayGameStandardController {
         return gameEngine.checkLevel();
     }
 
-
-        public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
+    public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() - 90) % 360);
@@ -184,8 +193,7 @@ public class ScenePlayGameStandardController {
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
-        boolean isTargetMustBeHit = piece.getIsTarget();
-        return isTargetMustBeHit;
+        return piece.getIsTarget();
     }
 
     public boolean isATargetAndMirrorPiece(Piece piece) {

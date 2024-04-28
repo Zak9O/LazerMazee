@@ -12,9 +12,16 @@ import java.util.stream.Collectors;
 
 public class Board {
 
-    private final List<PieceOnBoard> board = new ArrayList<>();
+    private List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+
+    public Board() {
+    }
+
+    public Board(List<PieceOnBoard> configuration) {
+        board = configuration;
+    }
 
     public boolean isOutOfBounds(int x, int y) {
         return x < 0 || x >= size || y < 0 || y >= size;
@@ -111,7 +118,10 @@ public class Board {
         }
         return null;
     }
-
+    //Cannot be deleted, needed for JSON to work
+    public List<PieceOnBoard> getBoard() {
+        return board;
+    }
     private PieceOnBoard getPieceOnBoard(Point point) {
         return getPieceOnBoard(point.x, point.y);
     }

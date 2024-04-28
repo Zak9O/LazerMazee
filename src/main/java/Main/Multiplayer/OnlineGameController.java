@@ -1,4 +1,4 @@
-package Main;
+package Main.Multiplayer;
 
 import Main.Models.Game;
 import Main.Models.Player;
@@ -14,16 +14,29 @@ import org.springframework.web.socket.messaging.WebSocketStompClient;
 import java.util.concurrent.CompletableFuture;
 
 public class OnlineGameController {
+    
+    private static OnlineGameController instance;
 
     private final WebSocketStompClient stompClient;
     private StompSession session;
     private final GamePublisher gamePublisher;
-
-    public OnlineGameController(Subscriber<Game> subscriber) {
+    
+    // Constructor is protected to allow for testing even though it violates singleton pattern
+    protected OnlineGameController() {
         stompClient = new WebSocketStompClient(new StandardWebSocketClient());
         stompClient.setMessageConverter(new MappingJackson2MessageConverter());
         gamePublisher = new GamePublisher();
+    }
+    
+    public void addSubscriber(Subscriber<Game> subscriber) {
         gamePublisher.subscribe(subscriber);
+    }
+    
+    public static OnlineGameController getInstance() {
+        if (instance == null) {
+            instance = new OnlineGameController();
+        }
+        return instance;
     }
 
     public CompletableFuture<Void> connectToServer(Player player) {

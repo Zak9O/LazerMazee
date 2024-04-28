@@ -1,8 +1,6 @@
 package View.Controllers;
 
-import Main.Campaign.Campaign;
 import javafx.scene.control.ComboBox;
-import javafx.scene.input.MouseButton;
 
 import javafx.scene.text.Font;
 
@@ -57,6 +55,7 @@ public class LaserGameComboBoxes<T> extends ComboBox {
     public T getTypedValue() {
         return (T) super.getValue();
     }
+
 
 
 }
