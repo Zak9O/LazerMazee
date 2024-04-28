@@ -216,22 +216,34 @@ public class ScenePlayGame {
         return actions;
     }
     protected ComboBox saveGame() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         ObservableList<String> options =
                 FXCollections.observableArrayList(
-                        "Campaign1",
-                        "Campaign2",
-                        "Level1",
-                        "Level2"
+                        "Slot1",
+                        "Slot2",
+                        "Slot3",
+                        "Slot4"
                 );
         InfoLabel saveGame = new InfoLabel("Save Game");
         LaserGameComboBoxes saves = new LaserGameComboBoxes(saveGame.getText());
         saves.setItems(options);
+
 
         saves.setOnAction(event -> {
             String selectedSave = (String) saves.getValue();
             if (selectedSave != null) {
                 controller.getGameEngine().setConfiguration(controller.getBoard());
                 controller.getGameEngine().saveData(selectedSave);
+                alert.setTitle("Game Saved");
+                alert.setContentText("Data Loaded. Press OK to continue or Cancel to go back to the Game Menu");
+                Optional<ButtonType> result = alert.showAndWait();
+                ButtonType button = result.orElse(ButtonType.CLOSE);
+                if (button == ButtonType.OK) {
+                    this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
+                } else {
+                    controller.resetBoard(laserGameBoard);
+                    this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
+                }
                 }});
         return saves;
     }
@@ -267,9 +279,7 @@ public class ScenePlayGame {
             GameModeResult result = controller.shootLaser();
             laser = result.laser;
             GameModeStatusCode gameModeStatusCode = result.statusCode;
-            System.out.println(gameModeStatusCode);
             controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
-            System.out.println(laser);
             drawLaserFragment();
             currentLivesIfCampaignMode();
             actionBasedOnGameModeResult(gameModeStatusCode);
@@ -375,7 +385,7 @@ public class ScenePlayGame {
             ButtonType button = result.orElse(ButtonType.CLOSE);
 
             if (button == ButtonType.OK) {
-                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+                this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
             } else {
                 controller.resetBoard(laserGameBoard);
                 this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
@@ -389,7 +399,7 @@ public class ScenePlayGame {
             ButtonType button = result.orElse(ButtonType.CLOSE);
 
             if (button == ButtonType.OK) {
-                this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+                this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
             } else {
                 controller.resetBoard(laserGameBoard);
                 this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());

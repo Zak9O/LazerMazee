@@ -157,7 +157,6 @@ public class SceneStartPane extends AnchorPane {
                 this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
-                alert.setContentText("Could not load data");
                 alert.setContentText("No data loaded to this slot yet!");
                 alert.showAndWait();
             }
@@ -173,7 +172,6 @@ public class SceneStartPane extends AnchorPane {
                 this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
-                alert.setContentText("Could not load data");
                 alert.setContentText("No data loaded to this slot yet!");
                 alert.showAndWait();
             }
@@ -189,7 +187,6 @@ public class SceneStartPane extends AnchorPane {
                 this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
-                alert.setContentText("Could not load data");
                 alert.setContentText("No data loaded to this slot yet!");
                 alert.showAndWait();
             }
