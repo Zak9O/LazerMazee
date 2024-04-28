@@ -20,9 +20,13 @@ import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
+import javafx.scene.media.AudioClip;
+import javafx.scene.media.Media;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
+
+import java.io.File;
 import java.util.List;
 import java.util.Optional;
 
@@ -228,6 +232,7 @@ public class ScenePlayGame {
     protected LaserGameButtons getShootLaser() {
         LaserGameButtons shootLaser = new LaserGameButtons("Shoot laser!");
         shootLaser.setOnAction(event -> {
+            playLaserSound();
             if (laserCanvas != null) {
                 laserGameBoard.getChildren().remove(laserCanvas);
             }
@@ -437,6 +442,13 @@ public class ScenePlayGame {
 
     public void setScenePlayGame(Scene scenePlayGame) {
         this.scenePlayGame = scenePlayGame;
+    }
+
+    private void playLaserSound () {
+        AudioClip audio = new AudioClip(
+                new File("src/main/Resources/Sounds/laser-sound.mp3").toURI().toString());
+        audio.setVolume(1);
+        audio.play();
     }
 
     private Background createBackground(String imageUrl) {
