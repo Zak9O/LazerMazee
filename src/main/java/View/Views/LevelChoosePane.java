@@ -66,7 +66,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createButtons();
         createSubsScenes();
         createHeaderLabel();
-
     }
 
     private void createSubsScenes() {
@@ -110,7 +109,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         startGameButton.setOnAction(e -> {
             if (players.size() > 1) {
 
-                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
             }
@@ -292,9 +291,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
         addMenuButton(onlineModeButton);
 
-        onlineModeButton.setOnAction(e -> {
-            showSubScene(OnlineModeSubScene);
-        });
+        onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
     }
 
     private void createSandBoxButton() {
@@ -311,7 +308,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
         });
     }
 
@@ -432,7 +429,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText());
             controller.getGameEngine().setLevel(level);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -443,7 +440,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         bonusLevelButton.setOnMouseClicked(event -> {
             Level level = PredefinedBonusLevels.stringToBonusLevel(bonusLevelButton.getText());
             controller.getGameEngine().setLevel(level);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return bonusLevelButton;
@@ -480,7 +477,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
@@ -494,7 +491,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return difficultyRandomComboBox;

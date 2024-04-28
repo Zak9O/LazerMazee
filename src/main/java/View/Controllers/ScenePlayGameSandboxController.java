@@ -17,7 +17,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
     double initialY;
 
     public ScenePlayGameSandboxController(GameEngine gameEngine) {
-        super(gameEngine);
+        super(gameEngine, LoadEnum.NEW);
         this.gameEngine = gameEngine;
     }
 
