@@ -1,14 +1,11 @@
 package View.Views;
 
-import Main.Board;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-import View.Controllers.*;
-import Main.Verifier.VerificationResult;
 import View.Controllers.*;
 import javafx.animation.*;
 import javafx.collections.FXCollections;
@@ -22,7 +19,6 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.media.AudioClip;
-import javafx.scene.media.Media;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;

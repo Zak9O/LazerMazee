@@ -291,9 +291,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
         addMenuButton(onlineModeButton);
 
-        onlineModeButton.setOnAction(e -> {
-            showSubScene(OnlineModeSubScene);
-        });
+        onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
     }
 
     private void createSandBoxButton() {
