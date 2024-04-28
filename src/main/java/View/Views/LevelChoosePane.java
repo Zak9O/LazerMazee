@@ -10,11 +10,9 @@ import Main.Level.PredefinedLevels;
 
 import Main.Models.Game;
 import Main.Models.Player;
-import Main.OnlineGameController;
+import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
-import Main.Models.Game;
 import View.Controllers.*;
-import View.GameState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
@@ -173,7 +171,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         joinServerButton.setLayoutX(200);
         OnlineModeSubScene.getPane().getChildren().add(joinServerButton);
 
-        onlineGameController = new OnlineGameController(this);
+        onlineGameController = OnlineGameController.getInstance();
+        onlineGameController.addSubscriber(this);
 
         joinServerButton.setOnAction(e -> {
             if (player != null ) {
