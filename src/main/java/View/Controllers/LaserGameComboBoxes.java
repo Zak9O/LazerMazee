@@ -26,7 +26,7 @@ public class LaserGameComboBoxes<T> extends ComboBox {
         setPromptText(text);
         setPrefHeight(49);
         setPrefWidth(190);
-        setStyle(COMBOBOX_FREE_STYLE + "-fx-font-size: 20px;");
+        setStyle(COMBOBOX_FREE_STYLE);
         initializeComboBoxListeners();
     }
 
