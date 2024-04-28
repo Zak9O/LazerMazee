@@ -22,6 +22,7 @@ public class TargetAndMirror extends ReflectivePiece {
     public void resetIsTargetHitByLaser() {
         isTargetHitByLaser = false;
     }
+
     @JsonIgnore
     public boolean isTargetHitByLaser() {
         return isTargetHitByLaser;
@@ -30,60 +31,54 @@ public class TargetAndMirror extends ReflectivePiece {
     public boolean getIsTarget() {
         return isTarget;
     }
+
     @JsonIgnore
     private boolean isTargetHitByLaser;
 
-
-    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
-                           @JsonProperty("isRotatable") boolean isRotatable) {
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         this(isMovable, isRotatable, false);
     }
 
     @JsonCreator
-    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
-                           @JsonProperty("isRotatable") boolean isRotatable,
-                           @JsonProperty("isTarget") boolean isATarget) {
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable, @JsonProperty("isTarget") boolean isATarget) {
         super(isMovable, isRotatable);
         this.isTarget = isATarget;
         isTargetHitByLaser = false;
     }
 
-
     public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
+        return hitByLaser(mode, null, laserOrientation, sideOrPieceOrientation);
     }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
 
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        //TODO: This is repeated in multiple pieces. It should instead be moved to the abstract class
         super.mode = mode;
         if (mode == SandboxMode) {
-
             return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
-
-
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
-    public Orientation Reflect(Orientation sideOrPiece, Orientation laserOrientation) {
 
+    public Orientation Reflect(Orientation sideOrPiece, Orientation laserOrientation) {
         if (mode == SandboxMode) {
-            return ReflectSandbox(sideOrPiece,laserOrientation);
+            return ReflectSandbox(sideOrPiece, laserOrientation);
         }
-        return ReflectStandard(sideOrPiece,laserOrientation);
+        return ReflectStandard(sideOrPiece, laserOrientation);
 
     }
-
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         isTargetHitByLaser = pieceOrientation.equals(laserOrientation);
-        
-        boolean laserHitCrashSite = pieceOrientation.degrees==((laserOrientation.degrees + 90) % 360);
+
+        boolean laserHitCrashSite = pieceOrientation.degrees == ((laserOrientation.degrees + 90) % 360);
 
         if (laserHitCrashSite) return null;
-        
+
         if (isTargetHitByLaser) return new Orientation[0];
-        
+
         return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
     }
+
     public Orientation ReflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 
@@ -96,30 +91,29 @@ public class TargetAndMirror extends ReflectivePiece {
     }
 
 
-
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
 
         if (segmentType == REFLEXIVE) {
 
-            return new Orientation[] {Reflect(sideOrientation, laserOrientation)};
+            return new Orientation[]{Reflect(sideOrientation, laserOrientation)};
 
         }
 
         if (segmentType == TARGET) {
             this.isTargetHitByLaser = true;
-            return new Orientation[] {};
+            return new Orientation[]{};
         }
 
         return null;
 
     }
+
     protected Orientation ReflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
         System.out.println("i was reflected");
-        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees- sideOrientation.degrees);
+        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
 
         return new Orientation((outGoing + 360) % 360);
     }
-
 
 
     @Override
@@ -127,9 +121,7 @@ public class TargetAndMirror extends ReflectivePiece {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         TargetAndMirror other = (TargetAndMirror) obj;
-        return this.getIsMovable() == other.getIsMovable() &&
-                this.getIsRotatable() == other.getIsRotatable() &&
-                this.getIsTarget() == other.getIsTarget();
+        return this.getIsMovable() == other.getIsMovable() && this.getIsRotatable() == other.getIsRotatable() && this.getIsTarget() == other.getIsTarget();
     }
 }
 

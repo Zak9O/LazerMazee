@@ -33,10 +33,8 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
-
     public abstract Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation);
     public abstract Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation);
-
 
     public boolean getIsMovable() {
         return isMovable;
@@ -45,5 +43,4 @@ public abstract class Piece {
     public boolean getIsRotatable() {
         return isRotatable;
     }
-
 }

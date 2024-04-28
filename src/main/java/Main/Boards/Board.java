@@ -16,27 +16,34 @@ public abstract class Board {
     public final static Orientation DEFAULT_ORIENTATION = new Orientation(270);
 
     protected abstract boolean isOutOfBounds(double x, double y);
+
     public abstract boolean isOutOfBounds(Point point);
 
-
     protected abstract boolean isOccupied(double x, double y);
+
     public abstract boolean isOccupied(Point point);
 
     public abstract List<Piece> getPiecesOnBoard();
+
     public abstract MoveStatusCode placePiece(Piece piece, Orientation orientation, double x, double y);
+
     public abstract MoveStatusCode rotatePiece(Piece piece, Orientation orientation);
+
     public abstract MoveStatusCode placePiece(Piece piece, double x, double y);
+
     public abstract Point getPositionOfPiece(Piece piece);
-    public abstract Piece findFirstPiece(Class<? extends Piece> pieceType) ;
+
+    public abstract Piece findFirstPiece(Class<? extends Piece> pieceType);
 
     protected abstract void removePieceAt(Point point);
+
     public abstract void removePieceAt(double x, double y);
 
-
     public abstract Piece getPiece(double x, double y);
-    public abstract Piece getPiece(Point point);
-    public abstract Orientation getOrientationOf(Piece piece);
 
+    public abstract Piece getPiece(Point point);
+
+    public abstract Orientation getOrientationOf(Piece piece);
 
     public abstract Point getLasersFirstPosition(LaserPiece laserPiece);
 }

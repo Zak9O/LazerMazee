@@ -10,16 +10,13 @@ public class CellBlocker extends NotATokenPiece {
         super(isMovable, isRotatable);
     }
 
-
     public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
     }
     public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-
         return new Orientation[]{laserOrientation};
     }
-
-
+    
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;

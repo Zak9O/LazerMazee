@@ -20,29 +20,26 @@ public class PieceHitbox {
     private Shape shape;
 
     public PieceHitbox(Piece piece, Point center, Orientation orientation) {
-
+        //TODO: Why not move this functionality to the Piece class?
+        
         //Hitbox Circle:
         if (piece instanceof Flicker) createHitBoxFlicker(center);
         if (piece instanceof CellBlocker) createHitBoxFlicker(center);
 
         //Hitbox Rectangle:
         if (piece instanceof DoubleMirror) createHitBoxDoubleMirror(center, orientation);
-        if (piece instanceof BeamSplitter) createHitBoxDoubleMirror(center,orientation);
+        if (piece instanceof BeamSplitter) createHitBoxDoubleMirror(center, orientation);
         if (piece instanceof Checkpoint) createHitBoxCheckPoint(center, orientation);
-
 
         //Hitbox Squares
         if (piece instanceof LaserPiece) createHitBoxLaserPiece(center, orientation);
         if (piece instanceof WallPiece) createHitBoxLaserPiece(center, orientation);
 
-       //Triangle
+        //Triangle
         if (piece instanceof TargetAndMirror) createHitBoxTargetAndMirror(center, orientation);
-
-
-
     }
-    private void createHitBoxCheckPoint(Point center, Orientation orientation) {
 
+    private void createHitBoxCheckPoint(Point center, Orientation orientation) {
         SegmentedShape rectangle = new SegmentedShape(RECTANGLE, center);
 
         //its spawns as UP or DOWN rotated 45 degrees. So we rotate 45 degrees to get it to be right or left.
@@ -54,11 +51,10 @@ public class PieceHitbox {
         segments.get(2).setType(AIR);
         segments.get(3).setType(CRASH);
 
-        this.shape=rectangle;
-
+        this.shape = rectangle;
     }
-    private void createHitBoxDoubleMirror(Point center, Orientation orientation) {
 
+    private void createHitBoxDoubleMirror(Point center, Orientation orientation) {
         SegmentedShape rectangle = new SegmentedShape(RECTANGLE, center);
 
         //its spawns as up or down, but should spawn as right
@@ -70,16 +66,15 @@ public class PieceHitbox {
         segments.get(2).setType(REFLEXIVE);
         segments.get(3).setType(CRASH);
 
-        this.shape=rectangle;
-
+        this.shape = rectangle;
     }
+
     private void createHitBoxFlicker(Point center) {
-
-        this.shape= new Circle(center);
+        this.shape = new Circle(center);
     }
-    private void createHitBoxLaserPiece(Point center, Orientation orientation) {
 
-        SegmentedShape square = new SegmentedShape(SQUARE,center);
+    private void createHitBoxLaserPiece(Point center, Orientation orientation) {
+        SegmentedShape square = new SegmentedShape(SQUARE, center);
 
         List<LineSegment> segments = square.getSegments();
         segments.get(0).setType(CRASH);
@@ -88,10 +83,9 @@ public class PieceHitbox {
         segments.get(3).setType(CRASH);
 
         this.shape = square;
-
     }
-    private void createHitBoxTargetAndMirror(Point center, Orientation orientation) {
 
+    private void createHitBoxTargetAndMirror(Point center, Orientation orientation) {
         SegmentedShape triangle = new SegmentedShape(TRIANGLE, center);
         triangle.rotateShape(orientation);
 
@@ -101,24 +95,13 @@ public class PieceHitbox {
         segments.get(2).setType(REFLEXIVE);
 
         this.shape = triangle;
-
     }
-
 
     public void rotateHitbox(Orientation orientation) {
         shape.rotateShape(orientation);
     }
 
-
     public Shape getShape() {
         return shape;
     }
-
-
-
-
-
-
-
-
 }

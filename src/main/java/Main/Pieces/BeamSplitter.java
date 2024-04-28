@@ -18,47 +18,41 @@ public class BeamSplitter extends ReflectivePiece {
         super(isMovable, isRotatable);
     }
 
-
     public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
+        return hitByLaser(mode, null, laserOrientation, sideOrPieceOrientation);
     }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
 
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         super.mode = mode;
         if (mode == SandboxMode) {
-
             return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
 
     public Orientation Reflect(Orientation sideOrPiece, Orientation laserOrientation) {
-
         if (mode == SandboxMode) {
-            return ReflectSandbox(sideOrPiece,laserOrientation);
+            return ReflectSandbox(sideOrPiece, laserOrientation);
         }
-        return ReflectStandard(sideOrPiece,laserOrientation);
-
+        return ReflectStandard(sideOrPiece, laserOrientation);
     }
 
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
-
         if (segmentType == REFLEXIVE) {
-
             System.out.println("laser was split");
-            return new Orientation[] {Reflect(sideOrientation, laserOrientation), laserOrientation};
+            return new Orientation[]{Reflect(sideOrientation, laserOrientation), laserOrientation};
         }
 
         return null;
     }
+
     protected Orientation ReflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
-        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees- sideOrientation.degrees);
+        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
         return new Orientation((outGoing + 360) % 360);
     }
 
-
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation),laserOrientation};
+        return new Orientation[]{Reflect(pieceOrientation, laserOrientation), laserOrientation};
     }
 
     protected Orientation ReflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
@@ -76,7 +70,6 @@ public class BeamSplitter extends ReflectivePiece {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         BeamSplitter other = (BeamSplitter) obj;
-        return this.getIsMovable() == other.getIsMovable() &&
-                this.getIsRotatable() == other.getIsRotatable();
+        return this.getIsMovable() == other.getIsMovable() && this.getIsRotatable() == other.getIsRotatable();
     }
 }

@@ -16,38 +16,31 @@ public class LaserPiece extends NotATokenPiece {
         super();
     }
 
-
     public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
+        return hitByLaser(mode, null, laserOrientation, sideOrPieceOrientation);
     }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
 
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         super.mode = mode;
         if (mode == SandboxMode) {
-
             return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
-
         return null;
     }
 
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
-
         return null;
     }
-
-
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         LaserPiece other = (LaserPiece) obj;
-        return this.getIsMovable() == other.getIsMovable() &&
-                this.getIsRotatable() == other.getIsRotatable();
+        return this.getIsMovable() == other.getIsMovable() && this.getIsRotatable() == other.getIsRotatable();
     }
 }

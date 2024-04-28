@@ -85,7 +85,6 @@ public class StandardBoard extends Board {
     }
 
 
-
     public Point getPositionOfPiece(Piece piece) {
         for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) return pieceOnBoard.getPosition();
@@ -122,7 +121,7 @@ public class StandardBoard extends Board {
     private PieceOnBoard getPieceOnBoard(double x, double y) {
         for (PieceOnBoard pieceOnBoard : board) {
 
-            boolean isCoordinatesAreEqual = ( (Math.abs(pieceOnBoard.x - x)) < getSettings().TOLERENCE && (Math.abs(pieceOnBoard.y - y)) < getSettings().TOLERENCE);
+            boolean isCoordinatesAreEqual = ((Math.abs(pieceOnBoard.x - x)) < getSettings().TOLERENCE && (Math.abs(pieceOnBoard.y - y)) < getSettings().TOLERENCE);
             if (isCoordinatesAreEqual) return pieceOnBoard;
         }
         return null;
@@ -138,23 +137,17 @@ public class StandardBoard extends Board {
     }
 
 
-
-
     @Override
     public Point getLasersFirstPosition(LaserPiece laserPiece) {
         return getPositionOfPiece(laserPiece);
     }
 
 
-
-
-
-
     @Override
     public String toString() {
         PieceOnBoard[][] boardArray = new PieceOnBoard[size][size];
         for (PieceOnBoard pieceOnBoard : board) {
-            boardArray[4 - (int) pieceOnBoard.y][(int)pieceOnBoard.x] = pieceOnBoard;
+            boardArray[4 - (int) pieceOnBoard.y][(int) pieceOnBoard.x] = pieceOnBoard;
         }
 
         StringBuilder sb = new StringBuilder();
@@ -162,7 +155,7 @@ public class StandardBoard extends Board {
         for (int y = 0; y < size; y++) {
             sb.append(4 - y).append(" ");
             for (int x = 0; x < size; x++) {
-                PieceOnBoard pieceOnBoard = boardArray[y][ x];
+                PieceOnBoard pieceOnBoard = boardArray[y][x];
                 sb.append(pieceOnBoard == null ? " " : pieceOnBoard.piece.getClass().getSimpleName().charAt(0));
                 sb.append(" ");
             }
