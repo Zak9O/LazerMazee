@@ -150,40 +150,48 @@ public class SceneStartPane extends AnchorPane {
         loadGameSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(loadGameSubScene);
 
-        Button loadCam1 = new Button("Campaign 1");
+        LaserGameButtons loadCam1 = new LaserGameButtons("Campaign 1");
         loadCam1.setOnAction(event ->{
-            controller.getGameEngine().loadData("Load 1");
+            controller.getGameEngine().loadData("Campaign1");
             this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
         });
 
-        Button loadCam2 = new Button("Campaign 2");
-        loadCam1.setOnAction(event ->{
-            controller.getGameEngine().loadData("Load 2");
+        loadCam1.setLayoutX(50);
+        loadCam1.setLayoutY(100);
+
+        LaserGameButtons loadCam2 = new LaserGameButtons("Campaign 2");
+        loadCam2.setOnAction(event ->{
+            controller.getGameEngine().loadData("Campaign2");
             this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
         });
 
-        Button loadRandom1 = new Button("Random 1");
-        loadCam1.setOnAction(event ->{
-            controller.getGameEngine().loadData("LoadR 1");
+        loadCam2.setLayoutX(300);
+        loadCam2.setLayoutY(100);
+
+        LaserGameButtons loadLev1 = new LaserGameButtons("Level 1");
+        loadLev1.setOnAction(event ->{
+            controller.getGameEngine().loadData("Level1");
             this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
         });
 
-        Button loadRandom2 = new Button("Random 2");
-        loadCam1.setOnAction(event ->{
-            controller.getGameEngine().loadData("LoadR 2");
+        loadLev1.setLayoutX(50);
+        loadLev1.setLayoutY(300);
+
+        LaserGameButtons loadLev2 = new LaserGameButtons("Level 2");
+        loadLev2.setOnAction(event ->{
+            controller.getGameEngine().loadData("Level2");
             this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
         });
 
+        loadLev2.setLayoutX(300);
+        loadLev2.setLayoutY(300);
 
-        InfoLabel loadGameLabel = new InfoLabel("Select a level to load");
+        InfoLabel loadGameLabel = new InfoLabel("Select a save to load");
         loadGameLabel.setLayoutX(110);
         loadGameLabel.setLayoutY(25);
         loadGameLabel.setLabelFont(35);
 
-        loadCam1.setLayoutX(150);
-        loadCam1.setLayoutY(150);
-
-        loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1, loadCam2, loadRandom1, loadRandom2);
+        loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1, loadCam2, loadLev1, loadLev2);
     }
 
     private LaserGameButtons createStartGameButton() {

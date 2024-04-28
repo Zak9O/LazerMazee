@@ -1,10 +1,12 @@
 package Main.Pieces;
 
 import Main.Orientation;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class CellBlocker extends NotATokenPiece {
-
-    public CellBlocker(boolean isMovable, boolean isRotatable) {
+    @JsonCreator
+    public CellBlocker(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
     }
 

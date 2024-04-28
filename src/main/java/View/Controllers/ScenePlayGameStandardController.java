@@ -110,10 +110,6 @@ public class ScenePlayGameStandardController {
 
 
     public void resetBoard(StackPane laserGameBoard) {
-        /*List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
-        List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
-        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());*/
-
         List<Piece> piecesFromInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> piecesToRemove = new ArrayList<>();
@@ -181,8 +177,7 @@ public class ScenePlayGameStandardController {
     }
 
     public boolean isTargetMustBeHit(TargetAndMirror piece) {
-        boolean isTargetMustBeHit = piece.getIsTarget();
-        return isTargetMustBeHit;
+        return piece.getIsTarget();
     }
 
     public boolean isATargetAndMirrorPiece(Piece piece) {
