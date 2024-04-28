@@ -12,9 +12,16 @@ import java.util.stream.Collectors;
 
 public class Board {
 
-    private final List<PieceOnBoard> board = new ArrayList<>();
+    private List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+
+    public Board() {
+    }
+
+    public Board(List<PieceOnBoard> configuration) {
+        board = configuration;
+    }
 
     public boolean isOutOfBounds(int x, int y) {
         return x < 0 || x >= size || y < 0 || y >= size;
@@ -111,7 +118,10 @@ public class Board {
         }
         return null;
     }
-
+    //Cannot be deleted, needed for JSON to work
+    public List<PieceOnBoard> getBoard() {
+        return board;
+    }
     private PieceOnBoard getPieceOnBoard(Point point) {
         return getPieceOnBoard(point.x, point.y);
     }
@@ -141,6 +151,15 @@ public class Board {
         }
         sb.append("  0 1 2 3 4\n");
         return sb.toString();
+    }
+
+    @Override
+    public int hashCode() {
+        int result = 7;
+        int c1;
+        c1 = this.getBoard().hashCode();
+        result = 37*result*c1;
+        return result;
     }
 
     @Override
@@ -185,6 +204,17 @@ public class Board {
             this.y = y;
             this.piece = piece;
             this.orientation = orientation;
+        }
+
+        @Override
+        public int hashCode() {
+            int result = 7;
+            int c1,c2,c3;
+            c1 = this.getPosition().hashCode();
+            c2 = this.getOrientation().hashCode();
+            c3 = this.getPiece().hashCode();
+            result = 37*result* (c1+c2+c3);
+            return result;
         }
 
         @Override

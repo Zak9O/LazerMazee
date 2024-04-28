@@ -10,8 +10,8 @@ import javafx.scene.control.Button;
 public class SceneLevelChooseController {
     private final GameEngine gameEngine;
 
-    public SceneLevelChooseController() {
-        gameEngine = new GameEngine();
+    public SceneLevelChooseController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
     }
 
     public GameEngine getGameEngine() {

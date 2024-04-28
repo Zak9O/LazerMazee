@@ -31,7 +31,6 @@ public class MovePiece {
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
-        //TODO: Ask how to make piece a Piece object
         piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
         level.addPieceToInventory(piece);
     }
