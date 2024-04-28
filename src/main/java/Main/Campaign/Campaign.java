@@ -93,6 +93,19 @@ public class Campaign {
     }
 
     @Override
+    public int hashCode() {
+        int result = 7;
+        int c1,c2,c3,c4,c5;
+        c1 = this.lives;
+        c2 = this.currentLevel;
+        c3 = this.numberOfLevels;
+        c4 = this.levels.hashCode();
+        c5 = this.campaignName.hashCode();
+        result = 37*result* (c1+c2+c3+c4+c5);
+        return result;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;

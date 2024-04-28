@@ -68,6 +68,17 @@ public class TargetAndMirror extends ReflectivePiece {
     }
 
     @Override
+    public int hashCode() {
+        int result = 7;
+        int c1,c2,c3;
+        c1 = this.isTarget ? 0 : 1;
+        c2 = this.isMovable ? 0 : 1;
+        c3 = this.isRotatable ? 0 : 1;
+        result = 37*result* (c1+c2+c3);
+        return result;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
