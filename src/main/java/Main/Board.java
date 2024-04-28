@@ -154,6 +154,15 @@ public class Board {
     }
 
     @Override
+    public int hashCode() {
+        int result = 7;
+        int c1;
+        c1 = this.getBoard().hashCode();
+        result = 37*result*c1;
+        return result;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
