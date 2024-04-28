@@ -6,6 +6,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Effect;
@@ -160,18 +161,18 @@ public class SceneStartPane extends AnchorPane {
             LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController());
 
             if (defineUsername.getUsernameField().getText().isEmpty()) {
-                System.out.println("Please enter a username");
-
+                Alert usernameAlert = new Alert(Alert.AlertType.ERROR);
+                usernameAlert.setHeaderText("No username found");
+                usernameAlert.setContentText("Please enter a valid username before proceeding.");
+                usernameAlert.showAndWait();
             }
             else {
                 Player player = new Player(defineUsername.getUsernameField().getText());
                 sceneLevel.setPlayer(player);
 
-
                 primarystage.getScene().setRoot(sceneLevel);
             }
         });
-
 
         return startButton;
     }
