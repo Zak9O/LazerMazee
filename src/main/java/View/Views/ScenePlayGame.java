@@ -3,6 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
+import Main.Models.GameStatus;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
@@ -375,6 +376,9 @@ public class ScenePlayGame {
             }
 
         } else if ((gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) && controller.isOnlineGame()) {
+
+            onlineGameCompleted();
+
             alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);
             alert.setGraphic(imageAlertSmiling);
             alert.showAndWait();
@@ -423,6 +427,10 @@ public class ScenePlayGame {
             alert.setGraphic(imageAlertEasterEgg);
             alert.showAndWait();
         }
+
+    }
+
+    private void onlineGameCompleted() {
 
     }
 
