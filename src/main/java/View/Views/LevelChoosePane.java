@@ -65,7 +65,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createButtons();
         createSubsScenes();
         createHeaderLabel();
-
     }
 
     private void createSubsScenes() {
