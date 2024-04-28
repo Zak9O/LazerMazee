@@ -360,7 +360,7 @@ public class ScenePlayGame {
         setAlertText(alertRandom, gameModeStatusCode);
 
         String okAlertMessage = "Press OK to return to the main menu";
-        String okAndCancelAlertMessage = "Prees OK to return to the main menu. Press Cancel to try again.";
+        String okAndCancelAlertMessage = "Press OK to return to the main menu. Press Cancel to try again.";
 
         if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
             alert.setContentText("Goblin zap! The campaign is over, but not for long! Time to reconfigure those mirrors and give it another shot! " + okAlertMessage);
