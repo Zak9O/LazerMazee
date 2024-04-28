@@ -10,11 +10,15 @@ import javafx.scene.input.TransferMode;
 
 public class ScenePlayGameSandboxController extends ScenePlayGameStandardController {
 
+    private GameEngine gameEngine;
+
+
     double initialX;
     double initialY;
 
-    public ScenePlayGameSandboxController(Level level) {
-        super(new GameEngine(), LoadEnum.NEW);
+    public ScenePlayGameSandboxController(GameEngine gameEngine) {
+        super(gameEngine, LoadEnum.NEW);
+        this.gameEngine = gameEngine;
     }
 
 
@@ -32,7 +36,7 @@ public class ScenePlayGameSandboxController extends ScenePlayGameStandardControl
     public void rotatePieceOnMouseScroll(ImageView imageView) {
         imageView.setOnScroll(scrollEvent -> {
             imageView.setRotate(imageView.getRotate() + scrollEvent.getDeltaY() * 0.2);
-            //System.out.println("Scrolling...");
+            System.out.println(imageView.getRotate());
         });
 
     }

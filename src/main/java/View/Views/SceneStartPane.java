@@ -9,13 +9,20 @@ import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Hyperlink;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Effect;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.awt.*;
+import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,7 +56,9 @@ public class SceneStartPane extends AnchorPane {
         buttons = new ArrayList<>();
         anchorPaneRoot = new AnchorPane();
 
-        createBackground(anchorPaneRoot);
+        //createBackground(anchorPaneRoot);
+        CustomBackgrounds.createGoblinBackground(anchorPaneRoot);
+
         createButtons();
         createSubsScenes();
         createHeaderLabel();
@@ -75,25 +84,41 @@ public class SceneStartPane extends AnchorPane {
         helpSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(helpSubScene);
 
-        InfoLabel helpLabel = new InfoLabel("Well Hello There:");
+        InfoLabel helpLabel = new InfoLabel("Here's some help!");
         helpLabel.setLayoutX(100);
         helpLabel.setLayoutY(25);
         helpLabel.setLabelFont(35);
         helpLabel.setBackGroundForLabel();
         helpSubScene.getPane().getChildren().add(helpLabel);
 
-        TextForSubScene textForSubScene = new TextForSubScene(
-                "        \"Welcome to Laser Maze! \\n\\n\" +\n" +
-                "                \"The goal of the game is to direct the laser beam to the target. \\n\\n\" +\n" +
-                "                \"You can use the pieces in the inventory to direct the laser beam. \\n\\n\" +\n" +
-                "                \"You can rotate the pieces by clicking on them. \\n\\n\" +\n" +
-                "                \"You can also remove the pieces by clicking on the return to inventory button. \\n\\n\" +\n" +
-                "                \"Good Luck! \\n\\n\");");
-        textForSubScene.setLayoutX(50);
-        textForSubScene.setLayoutY(100);
-        helpSubScene.getPane().getChildren().add(textForSubScene);
+        TextFlow helpText = new TextFlow();
 
+        Hyperlink laserMazeRules = new Hyperlink("https://kortlink.dk/goblinLaserMaze/2q2p3");
+        laserMazeRules.setOnAction(actionEvent -> {
+            try {
+                Desktop.getDesktop().browse(new URI("https://kortlink.dk/goblinLaserMaze/2q2p3"));
+            } catch (IOException | URISyntaxException e) {
+                throw new RuntimeException(e);
+            }
+        });
 
+        TextForSubScene introHelpText = new TextForSubScene(
+                "Hey there! Welcome to Laser Maze, goblin friend!\n" +
+                "Ready to guide the shiny light to its target?\n" +
+                "Use your inventory pieces to bounce that laser beam around.\n" +
+                "Click on them to spin 'em any way you want. Need to take a piece out?\n" +
+                "Just click the button to send it back to the goblin stash.\n" +
+                "Now go on, get that laser where it needs to be!\n" +
+                "May your aim be as true as a goblin's nose for treasure.\n" +
+                "Good luck!\n\n" +
+                "If you need more help, visit this link:\n");
+
+        helpText.getChildren().add(introHelpText);
+        helpText.getChildren().add(laserMazeRules);
+
+        helpText.setLayoutX(50);
+        helpText.setLayoutY(100);
+        helpSubScene.getPane().getChildren().add(helpText);
 
     }
 
@@ -168,18 +193,18 @@ public class SceneStartPane extends AnchorPane {
             LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()));
 
             if (defineUsername.getUsernameField().getText().isEmpty()) {
-                System.out.println("Please enter a username");
-
+                Alert usernameAlert = new Alert(Alert.AlertType.ERROR);
+                usernameAlert.setHeaderText("No username found");
+                usernameAlert.setContentText("Please enter a valid username before proceeding.");
+                usernameAlert.showAndWait();
             }
             else {
                 Player player = new Player(defineUsername.getUsernameField().getText());
                 sceneLevel.setPlayer(player);
 
-
                 primarystage.getScene().setRoot(sceneLevel);
             }
         });
-
 
         return startButton;
     }

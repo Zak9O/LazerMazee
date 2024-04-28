@@ -53,32 +53,42 @@ public class ScenePlayGameStandardController {
         this.originalPiecesOnBoard = originalPiecesOnBoard;
     }
 
-    public void pieceDroppedOnSquare(DragEvent event, int finalRow, int finalCol, Rectangle square, GridPane root) {
-        Dragboard db = event.getDragboard();
-        boolean success = false;
-        if (db.hasImage() && dragPiece != null) {
-            Piece piece = board.getPiece(finalRow, 4 - finalCol);
-            if (piece == null) {
-                Piece pieceToPlace = dragPiece;
-                Image image = db.getImage();
-                ImageView imageView = new ImageView(image);
-                imageView.setOnMouseClicked(event1 -> {
-                    rotatePieceOnMouseClick(pieceToPlace, imageView);
+    public void handleInventoryDragAndDrop(Rectangle square, GridPane root) {
+        square.setOnDragDropped(event -> {
+            Dragboard db = event.getDragboard();
+            boolean success = false;
+            if (db.hasImage() && dragPiece != null) {
+                int finalRow = GridPane.getRowIndex(square);
+                int finalCol = GridPane.getColumnIndex(square);
+                Piece piece = board.getPiece(finalCol, 4 - finalRow);
+                if (piece == null) {
+                    Piece pieceToPlace = dragPiece;
+                    Image image = db.getImage();
+                    ImageView imageView = new ImageView(image);
+                    imageView.setOnMouseClicked(event1 -> {
+                        rotatePieceOnMouseClick(pieceToPlace, imageView);
+                    });
 
-                    // System.out.println("Orientation of piece: " + pieceToPlace + " is " + board.getOrientationOf(pieceToPlace));
-                });
+                    scenePlayGameStandard.setBorderForRotatablePiece(imageView);
+                    scenePlayGameStandard.alignImageView(imageView);
+                    scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
-                scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                scenePlayGameStandard.alignImageView(imageView);
-                scenePlayGameStandard.fitImagesToSquares(square, imageView);
-
-                board.placePiece(pieceToPlace, finalRow, 4 - finalCol);
-                root.add(imageView, finalRow, finalCol);
-                success = true;
+                    board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
+                    System.out.println(board.positionOfPiece(pieceToPlace));
+                    root.add(imageView, finalCol, finalRow);
+                    success = true;
+                }
             }
-        }
-        event.setDropCompleted(success);
-        event.consume();
+            event.setDropCompleted(success);
+            event.consume();
+        });
+
+        square.setOnDragOver(event -> {
+            if (event.getGestureSource() != null && event.getDragboard().hasImage()) {
+                event.acceptTransferModes(TransferMode.MOVE);
+            }
+            event.consume();
+        });
     }
 
 
@@ -88,8 +98,8 @@ public class ScenePlayGameStandardController {
         content.putImage(imageView.getImage());
         db.setContent(content);
         dragPiece = gameEngine.getInventory().get(finalI);
-        imageView.setOnDragDone(event2 -> {
-            if (event2.getTransferMode() == TransferMode.MOVE) {
+        imageView.setOnDragDone(event1 -> {
+            if (event1.getTransferMode() == TransferMode.MOVE) {
                 imageView.setImage(null);
                 gameEngine.getInventory().set(finalI,null);
 

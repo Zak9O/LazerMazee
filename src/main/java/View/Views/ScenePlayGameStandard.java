@@ -1,8 +1,10 @@
 package View.Views;
 
 import Main.Pieces.*;
+import View.Controllers.CustomBackgrounds;
 import View.Controllers.ScenePlayGameStandardController;
 import javafx.geometry.HPos;
+import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.effect.DropShadow;
@@ -26,8 +28,10 @@ public class ScenePlayGameStandard extends ScenePlayGame {
     }
 
     private Scene createScenePlayGameStandard() {
+
         scenePlayGameStandard = createScenePlayGame();
         laserGameBoard = createCenterPane();
+
         BorderPane root = (BorderPane) scenePlayGameStandard.getRoot();
 
         controller.setScenePlayGameStandard(this);
@@ -63,7 +67,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
                 square.setWidth(100);
                 square.setHeight(100);
 
-                checkForDragAndDropFromInventory(row, 4-col, square, root);
+                controller.handleInventoryDragAndDrop(square, root);
 
                 if (controller.isThereAPieceAt(row, adjustedCol)) {
                     Piece piece = controller.getBoard().getPiece(row, adjustedCol);

@@ -21,8 +21,10 @@ import javafx.scene.media.Media;
 
 import javafx.scene.media.MediaPlayer;
 import java.io.File;
+import java.nio.file.Paths;
 
 public class LaserGameUI extends Application {
+    private MediaPlayer mediaPlayer;
 
     @Override
     public void start(Stage primaryStage) {
@@ -37,9 +39,9 @@ public class LaserGameUI extends Application {
                 HEIGHT);
         AnchorPane root = (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
         scene.setRoot(root);
-        String style = this.getClass().getResource("/styling.css").toExternalForm();
+        //String style = this.getClass().getResource("/styling.css").toExternalForm();
 
-        scene.getStylesheets().add(style);
+        //scene.getStylesheets().add(style);
 
         primaryStage.setResizable(false);
 
@@ -52,17 +54,21 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
-        // PlaySummoningSound();
+
+        String musicPath = Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
+        Media media = new Media(musicPath);
+        mediaPlayer = new MediaPlayer(media);
+        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
+        mediaPlayer.setVolume(0.4);
+        mediaPlayer.play();
+
         primaryStage.show();
     }
 
-
-
-    public void PlaySummoningSound () {
-        AudioClip audio = new AudioClip(
-                        new File("src/main/Resources/Sounds/StartSound.mp3").toURI().toString());
-        audio.play();
-
+    public void stop() {
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+        }
     }
 
 

@@ -5,13 +5,13 @@ import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
 import Main.GameModes;
 import Main.Level.Level;
+import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 
 import Main.Models.Game;
 import Main.Models.Player;
-import Main.OnlineGameController;
+import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
-import Main.Models.Game;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -41,6 +41,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private List<LaserGameButtons> buttons;
 
     private LaserMazeSubScenes CampaignSubScene;
+    private LaserMazeSubScenes sandboxSubScene;
     private LaserMazeSubScenes RandomLevelSubScene;
     private LaserMazeSubScenes specificLevelSubScene;
     private LaserMazeSubScenes subSceneToHide;
@@ -69,6 +70,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createSubsScenes() {
         createCampaignSubScene();
+        createSandboxSubScene();
         createRandomLevelSubScene();
         createSpecificLevelSubScene();
         createOnlineModeSubScene();
@@ -85,7 +87,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         joinServerLabel.setLabelFont(35);
         joinServerLabel.setBackGroundForLabel();
 
-
         JoinServerSubScene.getPane().getChildren().add(joinServerLabel);
 
         // players = new ArrayList<>();
@@ -95,12 +96,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         JoinServerSubScene.getPane().getChildren().add(vb);
 
-
         createRefreshServerButton();
         createStartOnlineGameButton();
-
-
-
     }
 
     private void createStartOnlineGameButton() {
@@ -173,7 +170,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         joinServerButton.setLayoutX(200);
         OnlineModeSubScene.getPane().getChildren().add(joinServerButton);
 
-        onlineGameController = new OnlineGameController(this);
+        onlineGameController = OnlineGameController.getInstance();
+        onlineGameController.addSubscriber(this);
 
         joinServerButton.setOnAction(e -> {
             if (player != null ) {
@@ -181,8 +179,24 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
                 showSubScene(JoinServerSubScene);
             }
         });
+    }
 
+    private void createSandboxSubScene() {
+        sandboxSubScene = new LaserMazeSubScenes();
+        this.getChildren().add(sandboxSubScene);
 
+        InfoLabel specificLabel = new InfoLabel("Choose a level");
+        specificLabel.setLayoutX(110);
+        specificLabel.setLayoutY(20);
+        specificLabel.setLabelFont(35);
+
+        ScrollPane sandboxLevelScrollPane = createScrollPane(createSandboxLevelButtons());
+        sandboxLevelScrollPane.setPrefHeight(250);
+        sandboxLevelScrollPane.setPrefWidth(200);
+        sandboxLevelScrollPane.setLayoutX(200);
+        sandboxLevelScrollPane.setLayoutY(110);
+
+        sandboxSubScene.getPane().getChildren().addAll(specificLabel, sandboxLevelScrollPane);
     }
 
     private void createSpecificLevelSubScene() {
@@ -191,23 +205,38 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.getChildren().add(specificLevelSubScene);
 
         InfoLabel specificLabel = new InfoLabel("Choose a level");
+        InfoLabel standardLevelsLabel = new InfoLabel("Standard levels");
+        InfoLabel bonusLevelsLabel = new InfoLabel("Bonus levels");
+
         specificLabel.setLayoutX(110);
         specificLabel.setLayoutY(20);
         specificLabel.setLabelFont(35);
 
-        specificLevelSubScene.getPane().getChildren().add(specificLabel);
+        standardLevelsLabel.setLayoutX(-10);
+        standardLevelsLabel.setLayoutY(60);
+        standardLevelsLabel.setLabelFont(20);
+
+        bonusLevelsLabel.setLayoutX(250);
+        bonusLevelsLabel.setLayoutY(60);
+        bonusLevelsLabel.setLabelFont(20);
+        bonusLevelsLabel.setStyle("-fx-alignment: center;");
+
+        specificLevelSubScene.getPane().getChildren().addAll(specificLabel, standardLevelsLabel, bonusLevelsLabel);
 
         ScrollPane levelScrollPane = createScrollPane(createLevelButtons());
+        ScrollPane bonusLevelScrollPane = createScrollPane(createBonusLevelButtons());
 
-        levelScrollPane.setPrefHeight(300);
+        levelScrollPane.setPrefHeight(250);
         levelScrollPane.setPrefWidth(200);
-        levelScrollPane.setLayoutX(200);
-        levelScrollPane.setLayoutY(75);
+        levelScrollPane.setLayoutX(80);
+        levelScrollPane.setLayoutY(110);
 
-        specificLevelSubScene.getPane().getChildren().add(levelScrollPane);
+        bonusLevelScrollPane.setPrefHeight(250);
+        bonusLevelScrollPane.setPrefWidth(200);
+        bonusLevelScrollPane.setLayoutX(340);
+        bonusLevelScrollPane.setLayoutY(110);
 
-
-
+        specificLevelSubScene.getPane().getChildren().addAll(levelScrollPane, bonusLevelScrollPane);
     }
 
     private void createRandomLevelSubScene() {
@@ -251,6 +280,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         createReturnButton();
         createCampaignButton();
+        createSandBoxButton();
         createRandomButton();
         createSpecificLevelButton();
         createOnlineModeButton();
@@ -263,6 +293,15 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         onlineModeButton.setOnAction(e -> {
             showSubScene(OnlineModeSubScene);
+        });
+    }
+
+    private void createSandBoxButton() {
+        LaserGameButtons laserGameButton = new LaserGameButtons("Sandbox Mode");
+        addMenuButton(laserGameButton);
+
+        laserGameButton.setOnAction(e -> {
+            showSubScene(sandboxSubScene);
         });
     }
 
@@ -353,15 +392,38 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private VBox createLevelButtons() {
         VBox levelButtons = new VBox(10);
-        levelButtons.setAlignment(Pos.CENTER);
-        levelButtons.setPrefWidth(200);
+        levelButtons.setAlignment(Pos.CENTER_LEFT);
+        levelButtons.setPrefWidth(70);
 
         for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
             LaserGameButtons levelButton = createLevelButton(i);
             levelButtons.getChildren().add(levelButton);
         }
-
         return levelButtons;
+    }
+
+    private VBox createSandboxLevelButtons() {
+        VBox sandboxLevelButtons = new VBox(10);
+        sandboxLevelButtons.setAlignment(Pos.CENTER);
+        sandboxLevelButtons.setPrefWidth(70);
+
+        for (int i = 1; i <= PredefinedLevels.getPredefinedLevels().size(); i++) {
+            LaserGameButtons sandboxLevelButton = createSandboxLevelButton(i);
+            sandboxLevelButtons.getChildren().add(sandboxLevelButton);
+        }
+        return sandboxLevelButtons;
+    }
+
+    private VBox createBonusLevelButtons() {
+        VBox bonusLevelButtons = new VBox(10);
+        bonusLevelButtons.setAlignment(Pos.CENTER_RIGHT);
+        bonusLevelButtons.setPrefWidth(70);
+
+        for (int i = -1; i >=  -PredefinedBonusLevels.getPredefinedBonusLevels().size() ; i--) {
+            LaserGameButtons bonusLevelButton = createBonusLevelButton(i);
+            bonusLevelButtons.getChildren().add(bonusLevelButton);
+        }
+        return bonusLevelButtons;
     }
 
     private LaserGameButtons createLevelButton(int levelNumber) {
@@ -373,15 +435,31 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
-
-//        Button levelButtonSandbox = new Button("Level " + levelNumber);
-//        levelButtonSandbox.setOnMouseClicked(event -> {
-//            Level level = PredefinedLevels.stringToLevel(levelButtonSandbox.getText()); //TODO: Move this logic to controller
-//            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(level), gameState);
-//            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
-//        });
-//        return levelButtonSandbox;
     }
+
+    private LaserGameButtons createBonusLevelButton(int levelNumber) {
+        LaserGameButtons bonusLevelButton = new LaserGameButtons("Level " + levelNumber);
+        bonusLevelButton.setOnMouseClicked(event -> {
+            Level level = PredefinedBonusLevels.stringToBonusLevel(bonusLevelButton.getText());
+            controller.getGameEngine().setLevel(level);
+            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
+            primaryStage.setScene(scenePlayGame.getScenePlayGame());
+        });
+        return bonusLevelButton;
+    }
+
+    private LaserGameButtons createSandboxLevelButton(int levelNumber) {
+        LaserGameButtons sandBoxLevelButton = new LaserGameButtons("Level " + levelNumber);
+        sandBoxLevelButton.setOnMouseClicked(event -> {
+            Level level = PredefinedLevels.stringToLevel(sandBoxLevelButton.getText());
+            controller.getGameEngine().setLevel(level);
+            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(controller.getGameEngine()));
+            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+        });
+        return sandBoxLevelButton;
+    }
+
+
 
     private ScrollPane createScrollPane(VBox content) {
         ScrollPane scrollPane = new ScrollPane(content);
