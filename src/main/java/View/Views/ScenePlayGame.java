@@ -43,7 +43,7 @@ public class ScenePlayGame {
         this.laserGameBoard = new StackPane();
         this.laserGameSandbox = new StackPane();
         scenePlayGame = createScenePlayGame();
-        controller.setOriginalPiecesOnBoard(controller.getBoard().getPiecesOnBoard());
+        controller.setOriginalPiecesOnBoard(controller.getGameEngine().getLevel().getInitialBoard().getPiecesOnBoard());
     }
 
     protected Scene createScenePlayGame() {
@@ -173,19 +173,21 @@ public class ScenePlayGame {
         double maxHeight = 75.0;
         double maxWidth = 75.0;
 
-        for (int i = 0; i < controller.getGameEngine().getLevel().getInventory().size(); i++) {
-            Piece piece = controller.getGameEngine().getLevel().getInventory().get(i);
-            ImageView imageView = new ImageView(classToPNGPiecesFactory.pieceClassToPNG(piece.getClass()));
+        for (int i = 0; i < controller.getGameEngine().getInventory().size(); i++) {
+            Piece piece = controller.getGameEngine().getInventory().get(i);
+            if (piece != null) {
+                ImageView imageView = new ImageView(classToPNGPiecesFactory.pieceClassToPNG(piece.getClass()));
 
-            imageView.setFitHeight(maxHeight);
-            imageView.setFitWidth(maxWidth);
+                imageView.setFitHeight(maxHeight);
+                imageView.setFitWidth(maxWidth);
 
-            int finalI = i;
-            imageView.setOnDragDetected(event -> {
-                controller.pieceMoveFromInventory(imageView, event, finalI);
-            });
+                int finalI = i;
+                imageView.setOnDragDetected(event -> {
+                    controller.pieceMoveFromInventory(imageView, event, finalI);
+                });
 
-            inventory.getChildren().add(imageView);
+                inventory.getChildren().add(imageView);
+            }
         }
 
         inventory.setAlignment(Pos.CENTER);
@@ -325,24 +327,16 @@ public class ScenePlayGame {
     }
 
 
-
     private void actionBasedOnGameModeResult(GameModeStatusCode gameModeStatusCode) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         Alert alertRandom = new Alert(Alert.AlertType.CONFIRMATION);
 
-        if (gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted) {
+        if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
             alert.setTitle("Game Over");
             alert.setHeaderText("Campaign Mode Failed");
             alert.setContentText("You have lost the game. Click OK to return to the main menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed)) {
-            alert.setTitle("Game Over");
-            alert.setHeaderText("Random Level Failed");
-            alert.setContentText("You have lost the game. Click OK to return to the main menu.");
-            alert.showAndWait();
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        } else if (gameModeStatusCode ==) {
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
             alertRandom.setTitle("Game Over");
             alertRandom.setHeaderText("Random Level Failed");
@@ -355,16 +349,9 @@ public class ScenePlayGame {
                 this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
             } else {
                 controller.resetBoard(laserGameBoard);
-                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
-
         } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
-            alert.setTitle("Game Over");
-            alert.setHeaderText("Specific Level Failed");
-            alert.setContentText("You have lost the game. Click OK to return to the main menu.");
-            alert.showAndWait();
-            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        } else if (controller.statusChecker(gameModeStatusCode)) {
             alert.setContentText("You have lost the game. Click OK to return to the main menu or CANCEL to retry.");
 
             Optional<ButtonType> result = alertRandom.showAndWait();
@@ -376,33 +363,32 @@ public class ScenePlayGame {
                 controller.resetBoard(laserGameBoard);
                 this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
-
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
             alert.setTitle("Level Solved");
             alert.setHeaderText("Random Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
             alert.setTitle("Level Solved");
             alert.setHeaderText("Specific Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to return to the level menu.");
             alert.showAndWait();
             this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
             alert.setTitle("Level Solved");
             alert.setHeaderText("Campaign Level Solved");
             alert.setContentText("Congratulations! You have solved the level. Click OK to go to the next level.");
             alert.showAndWait();
             this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelFailed) {
             alert.setTitle("Level Failed");
             alert.setHeaderText("Campaign Level Failed");
             alert.setContentText("You have the wrong solution, and therefore lost a life. Try Again!");
             alert.showAndWait();
             controller.resetBoard(laserGameBoard);
             this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
-        } else if (controller.statusChecker(gameModeStatusCode)) {
+        } else if (gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted) {
             alert.setTitle("Campaign Completed!");
             alert.setHeaderText("Campaign Completed!");
             alert.setContentText("Congratulations! You have solved the campaign. Click OK to return to the level menu.");

@@ -141,7 +141,7 @@ public class GameEngine {
 
     public SaveStatusCodes saveData(String fileName) {
         //TODO Take into account if SaveStatusCode is SaveError in UI
-        GameData data = new GameData(level, configuration, inventory, gameMode, campaign);
+        GameData data = new GameData(PredefinedLevels.getPredefinedLevels().get(level.getId()-1), configuration, inventory, gameMode, campaign);
         return GameSaver.saveGame(fileName, data);
     }
 

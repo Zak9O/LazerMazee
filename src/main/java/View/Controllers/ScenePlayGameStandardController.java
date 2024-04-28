@@ -27,15 +27,16 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
 
-
     public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum) {
         this.gameEngine = gameEngine;
-        this.level = gameEngine.getLevel();
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(),gameEngine.getLevel().getInventory(),gameEngine.getLevel().getTargetsToHit(),gameEngine.getLevel().getDifficulty(),gameEngine.getLevel().getId());
         if (loadEnum == LoadEnum.LOADING) {
             board = gameEngine.getConfiguration();
         } else {
-            board = level.getInitialBoard();
+            board = new Board(level.getInitialBoard().getBoard());
             gameEngine.setConfiguration(board);
+            List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
+            gameEngine.setInventory(copiedInventory);
         }
     }
 
@@ -86,10 +87,12 @@ public class ScenePlayGameStandardController {
         ClipboardContent content = new ClipboardContent();
         content.putImage(imageView.getImage());
         db.setContent(content);
-        dragPiece = gameEngine.getLevel().getInventory().get(finalI);
+        dragPiece = gameEngine.getInventory().get(finalI);
         imageView.setOnDragDone(event2 -> {
             if (event2.getTransferMode() == TransferMode.MOVE) {
                 imageView.setImage(null);
+                gameEngine.getInventory().set(finalI,null);
+
             }
         });
         event.consume();
@@ -97,10 +100,11 @@ public class ScenePlayGameStandardController {
 
 
     public void resetBoard(StackPane laserGameBoard) {
-        List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
+        /*List<Piece> currentPiecesOnBoard = board.getPiecesOnBoard();
         List<Piece> piecesFromInventory = new ArrayList<>(currentPiecesOnBoard);
-        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());
+        piecesFromInventory.removeAll(getOriginalPiecesOnBoard());*/
 
+        List<Piece> piecesFromInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
         List<Node> imagesToRemove = new ArrayList<>();
         List<Point> piecesToRemove = new ArrayList<>();
 
@@ -127,6 +131,8 @@ public class ScenePlayGameStandardController {
         for (Point position : piecesToRemove) {
             board.removePieceAt(position.x, 4 - position.y);
         }
+
+        gameEngine.setInventory(piecesFromInventory);
     }
 
 
@@ -134,8 +140,7 @@ public class ScenePlayGameStandardController {
         return gameEngine.checkLevel();
     }
 
-
-        public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
+    public void rotatePieceOnMouseClick(Piece piece, ImageView imageView) {
         if (piece != null && piece.getIsRotatable()) {
             board.rotatePiece(piece, Orientation.Rotate90DegreesAntiClockWise(board.getOrientationOf(piece)));
             imageView.setRotate((imageView.getRotate() - 90) % 360);
@@ -182,21 +187,4 @@ public class ScenePlayGameStandardController {
         return gameEngine;
     }
 
-    public boolean statusChecker(GameModeStatusCode gameModeStatusCode) {
-        if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
-           return true;
-        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
-            return true;
-        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
-            return true;
-        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
-            return true;
-        } else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
-           return true;
-        } else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
-            return true;
-        } else if (gameModeStatusCode ==  GameModeStatusCode.CampaignLevelFailed) {
-           return true;
-        } else return gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted;
-    }
 }

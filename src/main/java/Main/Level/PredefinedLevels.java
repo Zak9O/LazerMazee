@@ -126,8 +126,6 @@ public class PredefinedLevels {
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4, 4);
         builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.UP, 3, 3);
 
-        // use this when a T&M piece is a target to be hit from the inventory
-        builder.addTargetAndMirrorPieceToInventory(TargetAndMirror.class);
         builder.addPieceToInventory(BeamSplitter.class);
 
         return  builder.build();

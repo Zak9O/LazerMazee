@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Pieces.*;
+import View.Controllers.LoadEnum;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
 import javafx.geometry.HPos;

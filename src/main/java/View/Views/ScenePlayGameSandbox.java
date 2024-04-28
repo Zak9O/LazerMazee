@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Pieces.classToPNGPiecesFactory;
+import View.Controllers.LoadEnum;
 import View.Controllers.ScenePlayGameSandboxController;
 import View.Controllers.ScenePlayGameStandardController;
 import View.GameState;
