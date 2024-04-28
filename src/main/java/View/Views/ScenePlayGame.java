@@ -6,6 +6,7 @@ import Main.GameModeStatusCode;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
+import Main.Verifier.VerificationResult;
 import View.Controllers.*;
 import javafx.animation.*;
 import javafx.geometry.Insets;
@@ -325,12 +326,13 @@ public class ScenePlayGame {
         scaleAlertImages(imageAlertFlex, 200, 200);
         scaleAlertImages(imageAlertEasterEgg, 200, 200);
 
+        setAlertText(alert, gameModeStatusCode);
+        setAlertText(alertRandom, gameModeStatusCode);
+
         String okAlertMessage = "Press OK to return to the main menu";
-        String okAndCancelAlertMessage = "Prees OK to return to the main menu. Press CANCEL to try again.";
+        String okAndCancelAlertMessage = "Prees OK to return to the main menu. Press Cancel to try again.";
 
         if (gameModeStatusCode == GameModeStatusCode.CampaignModeFailed) {
-            alert.setTitle("Campaign Mode Failed");
-            alert.setHeaderText("Campaign Mode Failed");
             alert.setContentText("Goblin zap! The campaign is over, but not for long! Time to reconfigure those mirrors and give it another shot! " + okAlertMessage);
             alert.setGraphic(imageAlertSad);
             alert.showAndWait();
@@ -338,8 +340,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
-            alertRandom.setTitle("Random Level Failed");
-            alertRandom.setHeaderText("Random Level Failed");
             alertRandom.setContentText("Goblin oops! The laser missed its mark. Maybe the mirrors were playing tricks? Don't worry, goblins always find a way! " + okAndCancelAlertMessage);
             alertRandom.setGraphic(imageAlertSad);
 
@@ -356,8 +356,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelFailed) {
-            alert.setTitle("Specific Level Failed");
-            alert.setHeaderText("Specific Level Failed");
             alert.setContentText("Goblin blunder! The mirrors didn't line up this time. Don't give up! Goblins know a thing or two about reflection! " + okAndCancelAlertMessage);
             alert.setGraphic(imageAlertSad);
 
@@ -374,8 +372,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
-            alert.setTitle("Random Level Solved");
-            alert.setHeaderText("Random Level Solved");
             alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);
             alert.setGraphic(imageAlertSmiling);
             alert.showAndWait();
@@ -383,8 +379,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.SpecificLevelCompleted) {
-            alert.setTitle("Specific Level Solved");
-            alert.setHeaderText("Specific Level Solved");
             alert.setContentText("Goblin flash! You nailed that level! The laser bounced just like a goblin with too much goblin juice! " + okAlertMessage);
             alert.setGraphic(imageAlertSmiling);
             alert.showAndWait();
@@ -392,8 +386,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.CampaignLevelSolved) {
-            alert.setTitle("Campaign Level Solved");
-            alert.setHeaderText("Campaign Level Solved");
             alert.setContentText("Goblin shine! You aligned the mirrors perfectly! The laser hit its target! Goblins always find the perfect angle! Press OK to go to your next goblin adventure!");
             alert.setGraphic(imageAlertFlex);
             alert.showAndWait();
@@ -401,9 +393,7 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode ==  GameModeStatusCode.CampaignLevelFailed) {
-            alert.setTitle("Campaign Level Failed");
-            alert.setHeaderText("Campaign Level Failed");
-            alert.setContentText("Goblin glare! That level was tricky. The laser didn't quite hit the spot. Goblins never back down! Try again!");
+            alert.setContentText("Goblin glare! That level was tricky. The laser didn't quite hit the spot. Goblins never back down! You lost a life, ouch. Try again!");
             alert.setGraphic(imageAlertMad);
             alert.showAndWait();
             controller.resetBoard(laserGameBoard);
@@ -411,8 +401,6 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode ==  GameModeStatusCode.CampaignModeCompleted){
-            alert.setTitle("Campaign Completed");
-            alert.setHeaderText("Campaign Completed");
             alert.setContentText("Goblin triumph! You completed the campaign! All the mirrors in the right place and the laser on point. Goblin party time! " + okAlertMessage);
             alert.setGraphic(imageAlertSmiling);
             alert.showAndWait();
@@ -421,17 +409,25 @@ public class ScenePlayGame {
 
         else {
             alert.setTitle("Easter Egg");
-            alert.setHeaderText("Easter Egg");
             alert.setContentText("Goblin whoop! You found a sneaky surprise! An easter egg hidden just for goblin eyes! What could it be? Shiny treasures or goblin tricks? Great find!");
             alert.setGraphic(imageAlertEasterEgg);
             alert.showAndWait();
         }
+
     }
 
     private void scaleAlertImages(ImageView imageView, double width, double height) {
         imageView.setFitWidth(width); // set the desired width
         imageView.setFitHeight(height); // set the desired height
         imageView.setPreserveRatio(true); // preserve the aspect ratio
+    }
+
+    private void setAlertText(Alert alert, GameModeStatusCode gameModeStatusCode) {
+        String headerText = "My goblin friend, i must tell you that your solution makes me say:\n\n" + controller.getGameEngine().getVerificationResult().statusCode.toString();
+        String title = gameModeStatusCode.toString();
+
+        alert.setHeaderText(headerText);
+        alert.setTitle(title);
     }
 
 

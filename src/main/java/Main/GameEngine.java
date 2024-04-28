@@ -81,6 +81,10 @@ public class GameEngine {
         return verifier.verifyConfiguration();
     }
 
+    public VerificationResult getVerificationResult() {
+        return checkConfiguration();
+    }
+
     public Level getLevel() {
         return level;
     }
@@ -158,6 +162,5 @@ public class GameEngine {
         gameMode = data.getGameMode();
         level = data.getLevel();
     }
-
 
 }
