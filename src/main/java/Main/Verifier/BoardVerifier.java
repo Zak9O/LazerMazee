@@ -176,4 +176,5 @@ public class BoardVerifier {
     private boolean isOutOfBounds(LaserShot shot) {
         return configuration.isOutOfBounds(shot.getCoordinates());
     }
+
 }
