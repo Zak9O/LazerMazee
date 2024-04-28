@@ -164,10 +164,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         // InfoLabel onlineLabel = new InfoLabel(player.getName());
 
         createJoinServerButton();
-
-
-
-
     }
 
     private void createJoinServerButton() {

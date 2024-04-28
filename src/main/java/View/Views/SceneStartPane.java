@@ -128,13 +128,29 @@ public class SceneStartPane extends AnchorPane {
         Button loadCam1 = new Button("Campaign 1");
         loadCam1.setOnAction(event ->{
             controller.getGameEngine().loadData("Load 1");
-            System.out.println(controller.getGameEngine().getConfiguration());
             this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
-            System.out.println("Loaded");
         });
 
+        Button loadCam2 = new Button("Campaign 2");
+        loadCam1.setOnAction(event ->{
+            controller.getGameEngine().loadData("Load 2");
+            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+        });
+
+        Button loadRandom1 = new Button("Random 1");
+        loadCam1.setOnAction(event ->{
+            controller.getGameEngine().loadData("LoadR 1");
+            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+        });
+
+        Button loadRandom2 = new Button("Random 2");
+        loadCam1.setOnAction(event ->{
+            controller.getGameEngine().loadData("LoadR 2");
+            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+        });
+
+
         InfoLabel loadGameLabel = new InfoLabel("Select a level to load");
-        System.out.println(loadGameLabel.getText());
         loadGameLabel.setLayoutX(110);
         loadGameLabel.setLayoutY(25);
         loadGameLabel.setLabelFont(35);
@@ -142,7 +158,7 @@ public class SceneStartPane extends AnchorPane {
         loadCam1.setLayoutX(150);
         loadCam1.setLayoutY(150);
 
-        loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1);
+        loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1, loadCam2, loadRandom1, loadRandom2);
     }
 
     private LaserGameButtons createStartGameButton() {

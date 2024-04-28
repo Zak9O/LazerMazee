@@ -1,5 +1,6 @@
 package View.Views;
 
+import Main.Board;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
@@ -8,14 +9,13 @@ import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
 import View.Controllers.*;
 import javafx.animation.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.TransferMode;
 import javafx.scene.layout.*;
@@ -198,9 +198,8 @@ public class ScenePlayGame {
     protected VBox rightPane() {
         VBox actions = new VBox();
 
-        Button saveGameButton = saveGame();
+        ComboBox saveGameButton = saveGame();
         VBox.setMargin(saveGameButton, new Insets(20));
-
 
         Button returnToInventory = returnPiecesToInventory();
         VBox.setMargin(returnToInventory, new Insets(20));
@@ -218,18 +217,43 @@ public class ScenePlayGame {
 
         return actions;
     }
-    protected Button saveGame() {
-        Button saveGameButton = new Button("Save game here!");
-        saveGameButton.setOnAction(event -> {
-            controller.getGameEngine().setConfiguration(controller.getBoard());
-            controller.getGameEngine().saveData("Load 1");
-            System.out.println("Saved data");
+    protected ComboBox saveGame() {
+        ObservableList<String> options =
+                FXCollections.observableArrayList(
+                        "Campaign 1",
+                        "Campaign 2",
+                        "Random 3",
+                        "Random 4"
+                );
+
+        final ComboBox saves = new ComboBox<>(options);
+
+        saves.setOnAction(event -> {
+            String selectedSave = (String) saves.getValue();
+            if (selectedSave != null) {
+                switch (selectedSave) {
+                    case "Campaign 1":
+                        controller.getGameEngine().setConfiguration(controller.getBoard());
+                        controller.getGameEngine().saveData("Load 1");
+                        break;
+                    case "Campaign 2":
+                        controller.getGameEngine().setConfiguration(controller.getBoard());
+                        controller.getGameEngine().saveData("Load 2");
+                        break;
+                    case "Random 2":
+                        controller.getGameEngine().setConfiguration(controller.getBoard());
+                        controller.getGameEngine().saveData("LoadR 1");
+                        break;
+                    case "Random 3":
+                        controller.getGameEngine().setConfiguration(controller.getBoard());
+                        controller.getGameEngine().saveData("LoadR 2");
+                        break;
+                    default:
+                        break;
+                }
+            }
         });
-
-        // AFTER SAVED DATA RETURN OR CLOSE GAME
-        // ....
-
-        return saveGameButton;
+        return saves;
     }
 
 
