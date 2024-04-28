@@ -1,5 +1,7 @@
 package Main.Verifier;
 
+import static Main.Verifier.VerificationStatusCode.*;
+
 public class VerificationStatusCodeFactory {
 
     public static VerificationStatusCode stringToLaserStatusCode(String str_laserStatusCode) {
@@ -7,25 +9,28 @@ public class VerificationStatusCodeFactory {
         VerificationStatusCode laserStatusCode;
 
         switch (str_laserStatusCode) {
+            
+            case "NoLaserPiece":
+                laserStatusCode = NoLaserPiece;
 
-            case "LevelSolved":
-                laserStatusCode = VerificationStatusCode.Ok;
+            case "Ok":
+                laserStatusCode = Ok;
                 break;
 
-            case "LaserHitsWall":
-                laserStatusCode = VerificationStatusCode.LaserOutOfBounds;
+            case "LaserOutOfBounds":
+                laserStatusCode = LaserOutOfBounds;
                 break;
 
-            case "LaserHitsCrashableSideOfPiece":
-                laserStatusCode = VerificationStatusCode.LaserCrashedIntoPiece;
+            case "LaserCrashedIntoPiece":
+                laserStatusCode = LaserCrashedIntoPiece;
                 break;
 
-            case "NotAllTokensWasHit":
-                laserStatusCode = VerificationStatusCode.NotAllTokensHit;
+            case "NotAllTokensHit":
+                laserStatusCode = NotAllTokensHit;
                 break;
 
-            case "NotAllTargetsWasHit":
-                laserStatusCode = VerificationStatusCode.NotAllTargetsHit;
+            case "NotAllTargetsHit":
+                laserStatusCode = NotAllTargetsHit;
                 break;
 
             default:

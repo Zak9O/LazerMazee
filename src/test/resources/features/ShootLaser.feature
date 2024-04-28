@@ -6,20 +6,20 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "UP", with position x = "0", y = "1" and AmITarget = "true"
     And a level where 1 targets must be hit
     When laserPiece is fired
-    Then a LaserStatus of "LevelSolved" has been raised
+    Then a LaserStatus of "Ok" has been raised
 
   Scenario: Laser out of bounds
     Given an empty board configuration
     And a laserPiece with orientation = "UP" and with position x = "0", y = "0"
     When laserPiece is fired
-    Then a LaserStatus of "LaserHitsWall" has been raised
+    Then a LaserStatus of "LaserOutOfBounds" has been raised
 
   Scenario: Laser crashes into piece
     Given an empty board configuration
     And a laserPiece with orientation = "UP" and with position x = "0", y = "0"
     And a TargetAndMirror with orientation = "LEFT", with position x = "0", y = "1" and AmITarget = "false"
     When laserPiece is fired
-    Then a LaserStatus of "LaserHitsCrashableSideOfPiece" has been raised
+    Then a LaserStatus of "LaserCrashedIntoPiece" has been raised
 
   Scenario: Not all tokens was hit
     Given an empty board configuration
@@ -27,7 +27,7 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "LEFT", with position x = "4", y = "4" and AmITarget = "false"
     And a TargetAndMirror with orientation = "UP", with position x = "0", y = "1" and AmITarget = "true"
     When laserPiece is fired
-    Then a LaserStatus of "NotAllTokensWasHit" has been raised
+    Then a LaserStatus of "NotAllTokensHit" has been raised
 
 
   Scenario: Not all tokens were hit
@@ -36,7 +36,7 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "RIGHT", with position x = "0", y = "1" and AmITarget = "true"
     And a TargetAndMirror with orientation = "RIGHT", with position x = "1", y = "1" and AmITarget = "true"
     When laserPiece is fired
-    Then a LaserStatus of "NotAllTargetsWasHit" has been raised
+    Then a LaserStatus of "NotAllTargetsHit" has been raised
     
   Scenario: Not all tokens are hit when two pieces are equal
     Given an empty board configuration
@@ -45,7 +45,7 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "LEFT", with position x = "4", y = "0" and AmITarget = "false"
     And a TargetAndMirror with orientation = "UP", with position x = "4", y = "4" and AmITarget = "true"
     When laserPiece is fired
-    Then a LaserStatus of "NotAllTokensWasHit" has been raised
+    Then a LaserStatus of "NotAllTokensHit" has been raised
     
   Scenario: Level solved with beam splitter
     Given an empty board configuration
@@ -55,4 +55,4 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "DOWN", with position x = "2", y = "0" and AmITarget = "true"
     And a level where 2 targets must be hit
     When laserPiece is fired
-    Then a LaserStatus of "LevelSolved" has been raised
+    Then a LaserStatus of "Ok" has been raised

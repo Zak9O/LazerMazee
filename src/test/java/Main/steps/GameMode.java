@@ -1,6 +1,7 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedLevels;
 import Main.Orientations.Orientation;
@@ -55,7 +56,7 @@ public class GameMode {
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.UP.degrees), 1, 1);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(OrientationENUM.RIGHT.degrees), 3, 3);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(OrientationENUM.LEFT.degrees),1,3);
-        Board board = builder.build();
+        StandardBoard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -93,7 +94,7 @@ public class GameMode {
         builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(OrientationENUM.UP.degrees) ,0, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(OrientationENUM.UP.degrees), 4, 3);
 
-        Board board = builder.build();
+        StandardBoard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -103,7 +104,7 @@ public class GameMode {
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(OrientationENUM.DOWN.degrees), 4, 4);
 
-        Board board = builder.build();
+        StandardBoard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 

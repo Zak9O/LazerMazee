@@ -1,6 +1,7 @@
 package Main.Level;
 
 import Main.BoardBuilder;
+import Main.Boards.StandardBoard;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;

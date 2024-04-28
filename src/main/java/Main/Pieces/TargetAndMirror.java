@@ -58,6 +58,8 @@ public class TargetAndMirror extends ReflectivePiece {
         if (mode == SandboxMode) {
 
             return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
+
+
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
@@ -98,6 +100,7 @@ public class TargetAndMirror extends ReflectivePiece {
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
 
         if (segmentType == REFLEXIVE) {
+
             return new Orientation[] {Reflect(sideOrientation, laserOrientation)};
 
         }

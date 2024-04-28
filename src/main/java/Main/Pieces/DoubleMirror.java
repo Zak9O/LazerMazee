@@ -35,7 +35,9 @@ public class DoubleMirror extends ReflectivePiece {
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
 
         if (segmentType== REFLEXIVE) {
-            return new Orientation[] {Reflect(sideOrientation, laserOrientation)};
+
+            Orientation[] list = new Orientation[] {Reflect(sideOrientation, laserOrientation)};
+            return list;
         }
         return null;
     }
@@ -55,7 +57,8 @@ public class DoubleMirror extends ReflectivePiece {
 
 
     protected Orientation ReflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
-        System.out.println("i was reflected");
+
+        System.out.println("i reflected");
         double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees- sideOrientation.degrees);
 
         return new Orientation((outGoing + 360) % 360);

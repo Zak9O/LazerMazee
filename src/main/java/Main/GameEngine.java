@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
@@ -14,7 +16,7 @@ import static Main.SaveStatusCodes.GameDataLoaded;
 public class GameEngine {
 
     private Level level;
-    private Board configuration;
+    private StandardBoard configuration;
     private List<Piece> inventory;
     private GameMode gameMode;
     private Campaign campaign;
@@ -83,7 +85,7 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(Board configuration) {
+    public void setConfiguration(StandardBoard configuration) {
         this.configuration = configuration;
     }
 

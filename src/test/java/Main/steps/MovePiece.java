@@ -1,7 +1,7 @@
 package Main.steps;
 
+import Main.Boards.StandardBoard;
 import Main.Orientations.*;
-import Main.Board;
 import Main.Level.Level;
 import Main.MoveStatusCode;
 import Main.Pieces.Piece;
@@ -16,7 +16,7 @@ import static Main.Difficulty.EASY;
 
 public class MovePiece {
     private Level level;
-    private Board board;
+    private StandardBoard board;
     private MoveStatusCode response;
 
     private Piece piece;
@@ -25,14 +25,14 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        board = new Board();
+        board = new StandardBoard();
         level = new Level(board, new ArrayList<>(), 1, EASY,1);
     }
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
-        //TODO: Ask how to make piece a Piece object
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         level.addPieceToInventory(piece);
     }
 
@@ -44,19 +44,19 @@ public class MovePiece {
     @Then("The board has the {string} at position x = {int}, y = {int}")
     public void theBoardHasTheAtPositionXY(String pieceKey, int x, int y) {
         Class<? extends Piece> pieceFromBoardType = board.getPiece(x, y).getClass();
-        Class<? extends Piece> expectedType = PieceFactory.StringToPiece(pieceKey, true, true, true).getClass();
+        Class<? extends Piece> expectedType = PieceFactory.stringToPiece(pieceKey, true, true, true).getClass();
         Assert.assertEquals(expectedType, pieceFromBoardType);
     }
 
     @And("a movable {string} placed at board position x = {int}, y = {int}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, x, y);
     }
 
     @And("a non-movable {string} placed at board position x = {int}, y = {int}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, int x, int y) {
-        piece = PieceFactory.StringToPiece(pieceKey, false, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, false, true, true);
         board.placePiece(piece, x, y);
     }
 
@@ -83,7 +83,7 @@ public class MovePiece {
     @And("a non-rotatable {string} with orientation {string} at board position x = {int}, y = {int}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, int x, int y) {
         rotationCode = OrientationFactory.enumStringToOrientation(orientation);
-        piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, false, true);
         board.placePiece(piece, rotationCode, x, y);
     }
 
@@ -96,7 +96,7 @@ public class MovePiece {
     @And("a rotatable {string} placed at board position x = {int}, y = {int} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, int x, int y, String orientation) {
         Orientation orientationExp = OrientationFactory.enumStringToOrientation(orientation);
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, orientationExp, x, y);
     }
 

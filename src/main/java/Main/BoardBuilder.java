@@ -1,5 +1,8 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.SandboxBoard;
+import Main.Boards.StandardBoard;
 import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
@@ -7,11 +10,15 @@ import Main.Pieces.TargetAndMirror;
 
 public class BoardBuilder {
 
-    private final Board board;
+    private final StandardBoard board;
 
+
+    //TODO Add sandbox board here?
     public BoardBuilder() {
-        board = new Board();
+
+    board = new StandardBoard();
     }
+
 
     public void placeNonRotatableTargetAndMirrorPiece(boolean mustBeHit, Orientation orientation, double x, double y) {
         Piece piece = new TargetAndMirror(false, false, mustBeHit);
@@ -45,7 +52,7 @@ public class BoardBuilder {
         board.placePiece(piece, orientation, x, y);
     }
 
-    public Board build() {
+    public StandardBoard build() {
         return board;
     }
 

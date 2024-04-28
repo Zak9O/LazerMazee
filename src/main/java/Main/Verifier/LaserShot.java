@@ -2,9 +2,10 @@ package Main.Verifier;
 
 import Main.Orientations.*;
 
+import Main.Pieces.Piece;
 import Main.Point;
 
- class LaserShot {
+ public class LaserShot {
     
     public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
@@ -18,6 +19,7 @@ import Main.Point;
         this(coordinates.x, coordinates.y, laserFragmentId, orientation);
     }
 
+    private Piece pieceThatWasJustHit;
     private double x;
     private double y;
     private boolean isMoving;
@@ -58,4 +60,12 @@ import Main.Point;
         x = x +  Math.cos(Math.toRadians(orientation.degrees));
         y = y +  Math.sin(Math.toRadians(orientation.degrees));
     }
-}
+
+     public Piece getPieceThatWasJustHit() {
+        return pieceThatWasJustHit;
+     }
+
+     public void setPieceThatWasJustHit(Piece piece) {
+        this.pieceThatWasJustHit = piece;
+     }
+ }

@@ -1,5 +1,5 @@
 package SavedGames;
-import Main.Board;
+import Main.Boards.*;
 import Main.Campaign.Campaign;
 import Main.GameData;
 import Main.GameMode;
@@ -17,8 +17,8 @@ public class JsonFileWriter {
         this.fileName = fileName;
     }
 
-    public void setGameData(Level level, Board configuration, List<Piece> inventory, GameMode gameMode, Campaign campaign) {
-        this.gameData = new GameData(level,configuration,inventory,gameMode,campaign);
+    public void setGameData(Level level, StandardBoard configuration, List<Piece> inventory, GameMode gameMode, Campaign campaign) {
+        this.gameData = new GameData(level, configuration,inventory,gameMode,campaign);
     }
     public void write() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();
