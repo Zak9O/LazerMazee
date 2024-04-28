@@ -5,10 +5,7 @@ import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
-import SavedGames.JsonFileReader;
 import SavedGames.GameSaver;
-
-import java.io.IOException;
 import java.util.List;
 
 import static Main.SaveStatusCodes.GameDataLoaded;

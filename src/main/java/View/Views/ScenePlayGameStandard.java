@@ -1,13 +1,10 @@
 package View.Views;
 
 import Main.Pieces.*;
-import View.Controllers.LoadEnum;
 import View.Controllers.ScenePlayGameStandardController;
-import View.GameState;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;

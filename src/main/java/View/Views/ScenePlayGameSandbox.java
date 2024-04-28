@@ -1,17 +1,12 @@
 package View.Views;
 
-import Main.Pieces.classToPNGPiecesFactory;
-import View.Controllers.LoadEnum;
 import View.Controllers.ScenePlayGameSandboxController;
-import View.Controllers.ScenePlayGameStandardController;
-import View.GameState;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.TransferMode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
