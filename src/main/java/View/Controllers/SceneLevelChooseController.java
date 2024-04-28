@@ -18,4 +18,6 @@ public class SceneLevelChooseController {
         return gameEngine;
     }
 
+    public void setIsOnlineGame(boolean b) {
+    }
 }

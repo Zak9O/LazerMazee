@@ -30,8 +30,18 @@ public class ScenePlayGameStandardController {
 
     private ScenePlayGameStandard scenePlayGameStandard;
 
+    private boolean isOnlineGame = false;
+
 
     public ScenePlayGameStandardController(GameEngine gameEngine) {
+        this.gameEngine = gameEngine;
+        this.level = gameEngine.getLevel();
+        board = level.getInitialBoard();
+        gameEngine.setConfiguration(board);
+    }
+
+    public ScenePlayGameStandardController(GameEngine gameEngine, boolean isOnlineGame) {
+        this.isOnlineGame = isOnlineGame;
         this.gameEngine = gameEngine;
         this.level = gameEngine.getLevel();
         board = level.getInitialBoard();
@@ -188,5 +198,13 @@ public class ScenePlayGameStandardController {
 
     public GameEngine getGameEngine() {
         return gameEngine;
+    }
+
+    public boolean isOnlineGame() {
+        return isOnlineGame;
+    }
+
+    public void setOnlineGame(boolean onlineGame) {
+        isOnlineGame = onlineGame;
     }
 }

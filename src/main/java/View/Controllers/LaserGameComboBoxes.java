@@ -4,6 +4,13 @@ import Main.Campaign.Campaign;
 import javafx.scene.control.ComboBox;
 import javafx.scene.input.MouseButton;
 
+import javafx.scene.text.Font;
+
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+
 public class LaserGameComboBoxes<T> extends ComboBox {
 
     private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
@@ -19,7 +26,7 @@ public class LaserGameComboBoxes<T> extends ComboBox {
         setPromptText(text);
         setPrefHeight(49);
         setPrefWidth(190);
-        setStyle(COMBOBOX_FREE_STYLE);
+        setStyle(COMBOBOX_FREE_STYLE + "-fx-font-size: 20px;");
         initializeComboBoxListeners();
     }
 
@@ -34,6 +41,7 @@ public class LaserGameComboBoxes<T> extends ComboBox {
         setPrefHeight(49);
         setLayoutY(getLayoutY() - 4);
     }
+
 
 
     private void initializeComboBoxListeners() {

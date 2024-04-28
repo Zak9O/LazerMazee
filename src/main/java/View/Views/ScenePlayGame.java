@@ -374,9 +374,14 @@ public class ScenePlayGame {
                 this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine())).getScenePlayGame());
             }
 
-        }
+        } else if ((gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) && controller.isOnlineGame()) {
+            alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);
+            alert.setGraphic(imageAlertSmiling);
+            alert.showAndWait();
 
-        else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
+            this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage).getAnchorPaneRoot());
+            
+        } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
             alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);
             alert.setGraphic(imageAlertSmiling);
             alert.showAndWait();

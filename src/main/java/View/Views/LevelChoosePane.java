@@ -9,6 +9,7 @@ import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 
 import Main.Models.Game;
+import Main.Models.GameStatus;
 import Main.Models.Player;
 import Main.OnlineGameController;
 import Main.Subscriber.Subscriber;
@@ -19,6 +20,7 @@ import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -54,6 +56,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private OnlineGameController onlineGameController;
     List<Player> players;
     private VBox vb;
+
+    private int randomOnlineLevel;
 
 
     public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
@@ -112,8 +116,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         startGameButton.setOnAction(e -> {
             if (players.size() > 1) {
 
-                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine()));
-                primaryStage.setScene(scenePlayGame.getScenePlayGame());
+                onlineGameController.startGame();
 
             }
         });
@@ -383,12 +386,13 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         return grid;
     }
 
-    private Label createHeaderLabel() {
+    private InfoLabel createHeaderLabel() {
         InfoLabel headerLabel = new InfoLabel("Choose a Game Mode");
 
         headerLabel.setAlignment(Pos.CENTER);
         headerLabel.setLabelFont(80);
         GridPane.setHalignment(headerLabel, Pos.CENTER.getHpos());
+
         return headerLabel;
     }
 
@@ -476,7 +480,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameComboBoxes<Campaign> campaignComboBox = new LaserGameComboBoxes<Campaign>("Campaign");
         List<Campaign> predefinedCampaigns = PredefinedCampaigns.getPredefinedCampaigns();
         campaignComboBox.setItems(FXCollections.observableArrayList(predefinedCampaigns));
-        campaignComboBox.setPromptText("CAMPAIGN");
 
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
@@ -490,7 +493,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
         LaserGameComboBoxes<Difficulty> difficultyRandomComboBox = new LaserGameComboBoxes<Difficulty>("Random");
         difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
-        difficultyRandomComboBox.setPromptText("RANDOM");
 
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
@@ -560,6 +562,27 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     @Override
     public void update(Game state) {
         players = state.getPlayers();
+
         createListOfPlayersJoined();
+        if (state.getStatus() == GameStatus.RUNNING) {
+
+
+            Platform.runLater(() -> {
+                setRandomOnlineLevel(1);
+                controller.getGameEngine().setLevel(PredefinedLevels.createNewLevel(randomOnlineLevel));
+
+                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), true ));
+                primaryStage.setScene(scenePlayGame.getScenePlayGame());
+
+            });
+
+        }
+
     }
+
+    private void setRandomOnlineLevel(int idOfLevelToBePlayer) {
+        this.randomOnlineLevel = idOfLevelToBePlayer;
+    }
+
+
 }
