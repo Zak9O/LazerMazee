@@ -83,7 +83,7 @@ public class Campaign {
     }
     @JsonIgnore
     public boolean isLivesPositive() {
-        return lives != 0;
+        return lives != 1;
     }
 
 
