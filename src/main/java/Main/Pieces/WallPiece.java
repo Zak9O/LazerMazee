@@ -2,36 +2,24 @@ package Main.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.Orientation;
-import Main.Pieces.NotATokenPiece;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 
 import static Main.GameMode.SandboxMode;
+import static Main.Shapes.SegmentType.*;
 
-public class WallPiece extends NotATokenPiece {
+public class WallPiece extends Piece implements NotATokenPiece {
+
     public WallPiece(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
-    }
-
-    public WallPiece() {
-        super();
-    }
-
-
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
-    }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        super.mode = mode;
-        if (mode == SandboxMode) {
-            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
-        }
-        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
+        shape = ShapeType.SQUARE;
+        sideTypes = new SegmentType[] {};
     }
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         return new Orientation[0];
     }
-
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
         return new Orientation[0];
     }
@@ -40,7 +28,7 @@ public class WallPiece extends NotATokenPiece {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        LaserPiece other = (LaserPiece) obj;
+        WallPiece other = (WallPiece) obj;
         return this.getIsMovable() == other.getIsMovable() &&
                 this.getIsRotatable() == other.getIsRotatable();
     }

@@ -4,8 +4,10 @@ import Main.Boards.*;
 import Main.Orientations.*;
 import Main.Pieces.*;
 
+import Main.Pieces.Types.Area;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Point;
-import Main.Shapes.LineSegment;
+import Main.Shapes.LineSegments;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -140,7 +142,9 @@ public class BoardVerifier {
                 return LaserOutOfBounds;
             }
 
-            if (isPieceHit(laserShot)) {
+
+
+            if (configuration.isPieceHit(laserShot)) {
                 VerificationStatusCode result = pieceHit(laserShot, newLaserShots);
                 if (result != Ok) return result;
             }
@@ -155,7 +159,7 @@ public class BoardVerifier {
 
         piecesHitByLaser.add(piece);
 
-        Orientation[] orientations = getResultOfHit(piece, laserShot);
+        Orientation[] orientations = configuration.getResultOfHit(piece, laserShot);
 
         if (orientations == null) {
             laserShot.stop();
@@ -170,22 +174,7 @@ public class BoardVerifier {
         return Ok;
     }
 
-    private Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
-        //TODO this is bad again, we should not care about type of board
-        if (configuration instanceof SandboxBoard) {
 
-            //TODO also bad, we should not care about type of piece
-            if (piece instanceof Area) {
-                return piece.hitByLaser(SandboxMode, null, laserShot.getOrientation(), null);
-            }
-
-            LineSegment side = ((SandboxBoard) configuration).determineHitSide(piece, laserShot);
-
-            return piece.hitByLaser(SandboxMode, side.getType(), laserShot.getOrientation(), side.getOrientation());
-        }
-
-        return piece.hitByLaser(StandardMode, laserShot.getOrientation(), configuration.getOrientationOf(piece));
-    }
 
     private void createNewLaserShot(LaserShot laserShot, List<LaserShot> newLaserShots, Orientation orientation) {
         if (laserShot.getOrientation() != orientation) {
@@ -209,19 +198,6 @@ public class BoardVerifier {
         }
     }
 
-    private boolean isPieceHit(LaserShot shot) {
-        Piece piece = configuration.getPiece(shot.getCoordinates());
-
-        //TODO this is bad, we should not care about type of board
-        if (configuration instanceof SandboxBoard) {
-            boolean isPieceHit = ((SandboxBoard) configuration).isPieceHitboxHit(shot.getCoordinates());
-            boolean wasPieceJustHit = (piece == shot.getMostRecentlyHitPiece());
-            
-            return isPieceHit & !wasPieceJustHit | piece instanceof Area;
-        }
-
-        return piece != null;
-    }
 
     private boolean isOutOfBounds(LaserShot shot) {
         return configuration.isOutOfBounds(shot.getCoordinates());

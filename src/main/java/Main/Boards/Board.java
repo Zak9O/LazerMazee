@@ -46,4 +46,8 @@ public abstract class Board {
     public abstract Orientation getOrientationOf(Piece piece);
 
     public abstract Point getLasersFirstPosition(LaserPiece laserPiece);
+
+    public abstract boolean isPieceHit(LaserShot laserShot);
+
+    public abstract Orientation[] getResultOfHit(Piece piece, LaserShot laserShot);
 }

@@ -2,31 +2,25 @@ package Main.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.*;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 
 import static Main.GameMode.SandboxMode;
+import static Main.Shapes.SegmentType.CRASH;
 
-public class LaserPiece extends NotATokenPiece {
+public class LaserPiece extends Piece implements NotATokenPiece {
 
     public LaserPiece(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
+        shape = ShapeType.SQUARE;
+        sideTypes = new SegmentType[] {CRASH,CRASH,CRASH,CRASH};
     }
 
     public LaserPiece() {
         super();
     }
 
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation, sideOrPieceOrientation);
-    }
-
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        super.mode = mode;
-        if (mode == SandboxMode) {
-            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
-        }
-        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
-    }
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         return null;

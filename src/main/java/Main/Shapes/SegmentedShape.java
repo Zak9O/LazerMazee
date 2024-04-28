@@ -7,16 +7,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static Main.Settings.*;
-import static Main.Shapes.LineSegment.findCornerCoordinatesOfSegment;
+import static Main.Shapes.LineSegments.findCornerCoordinatesOfSegment;
 
 
 public class SegmentedShape extends Shape {
 
-    List<LineSegment> segments;
+    @Override
+    public void rotateShape(Orientation orientation) {
+        for(LineSegments lineSegment:segments) {
+            lineSegment.rotateSegmentAroundPoint(orientation, center);
+        }
+    }
+
+    LineSegments[] segments;
 
 
 
-    public SegmentedShape(SegmentedShapeType type, Point center) {
+    public SegmentedShape(ShapeType type, Point center) {
 
         this.center=center;
 
@@ -33,7 +40,7 @@ public class SegmentedShape extends Shape {
         Point A = cornerPoints[0];
         Point C = cornerPoints[1];
         Point B = new Point(cornerPoints[0].x,cornerPoints[1].y);
-        this.segments = createSegmentedShapeFromPoints(A,B,C);
+        segments = createSegmentedShapeFromPoints(A,B,C);
     }
 
     private void createSquare(Point center) {
@@ -42,7 +49,7 @@ public class SegmentedShape extends Shape {
         Point C = cornerPoints[1];
         Point B = new Point(cornerPoints[0].x,cornerPoints[1].y);
         Point D = new Point(cornerPoints[1].x,cornerPoints[0].y);
-        this.segments = createSegmentedShapeFromPoints(A,B,C,D);
+        segments = createSegmentedShapeFromPoints(A,B,C,D);
     }
 
     private void createRectangle(Point center) {
@@ -51,25 +58,18 @@ public class SegmentedShape extends Shape {
         Point D = cornerPoints[0];
         Point A = new Point(cornerPoints[1].x,cornerPoints[0].y);
         Point C = new Point(cornerPoints[0].x,cornerPoints[1].y);
-        this.segments = createSegmentedShapeFromPoints(A,B,C,D);
-        this.rotateShape(new Orientation(-45));
+        segments = createSegmentedShapeFromPoints(A,B,C,D);
+        rotateShape(new Orientation(45));
 
     }
 
-
-    @Override
-    public void rotateShape(Orientation orientation) {
-        for(LineSegment lineSegment:segments) {
-            lineSegment.rotateSegmentAroundPoint(orientation, center);
-        }
-    }
     public boolean isPointInsideShape(Point point) {
         int intersections = 0;
 
         // Iterate through each line segment of the shape
-        for (LineSegment segment : segments) {
+        for (LineSegments segment : segments) {
 
-            if (segment.isPointInsideShape(point)) {
+            if (segment.isPointOnSegment(point)) {
                 return false;
             }
 
@@ -91,13 +91,13 @@ public class SegmentedShape extends Shape {
         // If the number of intersections is odd, the point is inside the shape
         return intersections % 2 == 1;
     }
-    public LineSegment getClosestSegmentFromPoint(Point point) {
-        LineSegment closestSegment = null;
+    public LineSegments getClosestSegmentFromPoint(Point point) {
+        LineSegments closestSegment = null;
 
         //getting largest possible distance
         double closestDistance = Double.MAX_VALUE;
 
-        for (LineSegment segment : segments) {
+        for (LineSegments segment : segments) {
             Point startPoint = segment.getstartPoint();
             Point endPoint = segment.getendPoint();
 
@@ -140,21 +140,22 @@ public class SegmentedShape extends Shape {
         // Calculate the distance from the point to the closest point on the segment
         return Math.sqrt(Math.pow(p.x - closestX, 2) + Math.pow(p.y - closestY, 2));
     }
-    private List<LineSegment> createSegmentedShapeFromPoints(Point... points) {
+    private LineSegments[] createSegmentedShapeFromPoints(Point... points) {
 
-        List<LineSegment> segments = new ArrayList<>();
+        LineSegments[] segments = new LineSegments[points.length];
+
         for (int i = 0; i < points.length; i++) {
 
 
             Point startPoint = points[i];
             Point endPoint = points[(i + 1) % points.length]; // Wrap around for the last point
-            segments.add(new LineSegment(startPoint, endPoint));
+            segments[i] = new LineSegments(startPoint, endPoint);
         }
 
         return segments;
     }
 
-    public List<LineSegment> getSegments() {
+    public LineSegments[] getSegments() {
         return segments;
     }
 

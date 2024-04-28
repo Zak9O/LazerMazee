@@ -3,31 +3,25 @@ package Main.Pieces;
 import Main.GameMode;
 import Main.Orientations.*;
 import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import static Main.GameMode.SandboxMode;
-import static Main.Shapes.SegmentType.AIR;
+import static Main.Shapes.SegmentType.*;
 
 public class Checkpoint extends Piece {
 
     @JsonCreator
     public Checkpoint(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
+
+        shape = ShapeType.RECTANGLE;
+        sideTypes = new SegmentType[] { AIR, CRASH, AIR, CRASH};
+
+
     }
 
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
-    }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-
-        super.mode = mode;
-        if (mode == SandboxMode) {
-
-            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
-        }
-        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
-    }
 
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
@@ -37,7 +31,6 @@ public class Checkpoint extends Piece {
 
         return new Orientation[]{laserOrientation};
     }
-
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
 
         if (segmentType == AIR) {

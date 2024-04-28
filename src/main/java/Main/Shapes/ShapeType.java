@@ -1,9 +1,11 @@
 package Main.Shapes;
 
-public enum SegmentedShapeType {
+public enum ShapeType {
 
     TRIANGLE,
     SQUARE,
-    RECTANGLE;
+    RECTANGLE,
+
+    CIRCLE;
 
 }

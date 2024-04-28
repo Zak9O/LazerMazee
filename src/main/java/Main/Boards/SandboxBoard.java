@@ -5,19 +5,19 @@ import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import Main.Pieces.PieceHitbox;
+import Main.Pieces.Types.Area;
 import Main.Point;
-import Main.Shapes.Circle;
-import Main.Shapes.LineSegment;
-import Main.Shapes.SegmentType;
-import Main.Shapes.SegmentedShape;
+import Main.Shapes.*;
 import Main.Verifier.LaserShot;
 
 
 import java.util.ArrayList;
 import java.util.List;
 
+import static Main.GameMode.SandboxMode;
+import static Main.GameMode.StandardMode;
 import static Main.Settings.*;
+import static Main.Shapes.ShapeType.CIRCLE;
 
 public class SandboxBoard extends Board {
 
@@ -106,10 +106,7 @@ public class SandboxBoard extends Board {
     }
 
     public Point getPositionOfPiece(Piece piece) {
-        //TODO why this check?
-        if (piece == null) {
-            return null;
-        }
+
         for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.coordinates;
@@ -119,10 +116,7 @@ public class SandboxBoard extends Board {
     }
 
     public Orientation getOrientationOf(Piece piece) {
-        //TODO: why this check?
-        if (piece == null) {
-            return null;
-        }
+
         for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.getOrientation();
@@ -131,11 +125,8 @@ public class SandboxBoard extends Board {
         return null;
     }
 
-    public PieceHitbox getHitboxOf(Piece piece) {
-        //TODO: why this check?
-        if (piece == null) {
-            return null;
-        }
+    public Shape getHitboxOf(Piece piece) {
+
         for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.hitbox;
@@ -201,9 +192,9 @@ public class SandboxBoard extends Board {
     public boolean isPieceHitboxHit(Point coordinates) {
         for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
 
-            PieceHitbox hitbox = pieceOnBoard.hitbox;
+            Shape hitbox = pieceOnBoard.hitbox;
 
-            boolean isCoordinateWithinHitbox = hitbox.getShape().isPointInsideShape(coordinates);
+            boolean isCoordinateWithinHitbox = hitbox.isPointInsideShape(coordinates);
 
             if (isCoordinateWithinHitbox) {
                 System.out.println();
@@ -214,12 +205,12 @@ public class SandboxBoard extends Board {
         return false;
     }
 
-    public LineSegment determineHitSide(Piece piece, LaserShot laserShot) {
-        PieceHitbox hitbox = getHitboxOf(piece);
+    public LineSegments determineHitSide(Piece piece, LaserShot laserShot) {
+        Shape hitbox = getHitboxOf(piece);
         Point hitPoint = laserShot.getCoordinates();
 
-        if (hitbox.getShape() instanceof SegmentedShape) {
-            return ((SegmentedShape) hitbox.getShape()).getClosestSegmentFromPoint(hitPoint);
+        if (hitbox instanceof SegmentedShape) {
+            return ((SegmentedShape) hitbox).getClosestSegmentFromPoint(hitPoint);
         }
         return null;
     }
@@ -231,28 +222,59 @@ public class SandboxBoard extends Board {
         return sitbox.findPointOnCircumference(orientation);
     }
 
+    public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
+        if (piece.getShape() == CIRCLE) {
+            return piece.hitByLaser(SandboxMode, null, laserShot.getOrientation(), null);
+        }
+
+        LineSegments side = determineHitSide(piece, laserShot);
+        return piece.hitByLaser(SandboxMode, side.getType(), laserShot.getOrientation(), side.getOrientation());
+
+    }
+
+    public boolean isPieceHit(LaserShot shot) {
+        Piece piece = getPiece(shot.getCoordinates());
+
+        boolean isPieceHit = isPieceHitboxHit(shot.getCoordinates());
+        boolean wasPieceJustHit = (piece == shot.getMostRecentlyHitPiece());
+
+        return isPieceHit & !wasPieceJustHit | piece instanceof Area;
+
+    }
+
+
     private static class PieceOnBoard {
         final Point coordinates;
         private Orientation orientation;
         final Piece piece;
-        PieceHitbox hitbox;
+        Shape hitbox;
         Circle sitbox;
 
         public PieceOnBoard(Piece piece, Orientation orientation, Point coordinates) {
             this.coordinates = coordinates;
             this.orientation = orientation;
             this.piece = piece;
-            this.hitbox = new PieceHitbox(piece, coordinates, orientation);
+            this.hitbox = piece.createHitbox(coordinates);
+
+
+            rotateHitbox(orientation);
             this.sitbox = new Circle(coordinates);
         }
 
         void rotatePiecesOnBoard(Orientation orientation) {
             this.orientation = new Orientation(orientation.degrees + this.orientation.degrees);
-            hitbox.rotateHitbox(orientation);
+            rotateHitbox(orientation);
         }
 
+        public void rotateHitbox(Orientation orientation) {
+            hitbox.rotateShape(orientation);
+        }
         public Orientation getOrientation() {
             return orientation;
         }
+
+
+
+
     }
 }

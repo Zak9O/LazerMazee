@@ -1,4 +1,4 @@
-package Main.Pieces;
+package Main.Pieces.Types;
 
 public interface Area {
 

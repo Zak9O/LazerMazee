@@ -2,8 +2,16 @@ package Main.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.*;
-import Main.Shapes.SegmentType;
+import Main.Pieces.Types.NotATokenPiece;
+import Main.Pieces.Types.ReflectivePiece;
+import Main.Point;
+import Main.Shapes.*;
 import com.fasterxml.jackson.annotation.*;
+
+import java.util.List;
+
+import static Main.GameMode.SandboxMode;
+import static Main.Shapes.ShapeType.CIRCLE;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({
@@ -20,7 +28,13 @@ public abstract class Piece {
     @JsonProperty("isRotatable")
     protected boolean isRotatable;
 
-    public GameMode mode;
+    protected GameMode mode;
+    public ShapeType shape;
+    public SegmentType[] sideTypes;
+
+    public ShapeType getShape() {
+        return shape;
+    }
 
     public Piece() {
         this(true, true);
@@ -31,15 +45,45 @@ public abstract class Piece {
                  @JsonProperty("isRotatable") boolean isRotatable) {
         this.isMovable = isMovable;
         this.isRotatable = isRotatable;
+
     }
 
-    public abstract Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation);
-    public abstract Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation);
+
+    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);
+    }
+    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        this.mode = mode;
+        if (mode == SandboxMode) {
+            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
+        }
+        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
+    }
+
+
+    public abstract Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation);
+    public abstract Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation);
+
+    public Shape createHitbox(Point coordinate) {
+
+        if (shape == CIRCLE) return new Circle(coordinate);
+        else {
+
+            SegmentedShape hitbox = new SegmentedShape(shape,coordinate);
+            for (int i = 0; i < sideTypes.length ; i++) {
+
+                hitbox.getSegments()[i].setType(sideTypes[i]);
+
+            }
+
+            return hitbox;
+        }
+
+    }
 
     public boolean getIsMovable() {
         return isMovable;
     }
-
     public boolean getIsRotatable() {
         return isRotatable;
     }

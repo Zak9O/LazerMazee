@@ -142,6 +142,19 @@ public class StandardBoard extends Board {
         return getPositionOfPiece(laserPiece);
     }
 
+    @Override
+    public boolean isPieceHit(LaserShot laserShot) {
+        Piece piece = getPiece(laserShot.getCoordinates());
+        return piece != null;
+    }
+
+    @Override
+    public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
+        return piece.hitByLaser(StandardMode, laserShot.getOrientation(), getOrientationOf(piece));
+
+
+    }
+
 
     @Override
     public String toString() {

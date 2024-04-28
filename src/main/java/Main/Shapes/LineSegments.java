@@ -5,34 +5,18 @@ import Main.Point;
 import static Main.Settings.*;
 
 
-public class LineSegment extends Shape {
+public class LineSegments {
 
     Point startPoint;
     Point endPoint;
     SegmentType type;
     Orientation orientation;
 
-    public LineSegment(Point startPoint, Point endPoint){
+    public LineSegments(Point startPoint, Point endPoint){
         this.startPoint=startPoint;
         this.endPoint=endPoint;
-        this.center = findCenter(startPoint, endPoint);
         this.orientation = new Orientation(calculateOrientation(startPoint,endPoint));
     }
-
-    public LineSegment(Point center) {
-        this.center = center;
-
-        double r = getSettings().SITBOX_RADIUS;
-        Orientation orientation = new Orientation(getSettings().DEFAULT_ORIENTATION_HITBOX);
-
-        Point[] corners = findCornerCoordinatesOfSegment(center, orientation);
-
-        this.startPoint = corners[0];
-        this.endPoint = corners[1];
-        this.orientation = new Orientation(calculateOrientation(startPoint,endPoint));
-
-    }
-
 
 
     private Point findCenter(Point startPoint, Point endPoint) {
@@ -46,7 +30,7 @@ public class LineSegment extends Shape {
 
     public static Point[] findCornerCoordinatesOfSegment(Point center, Orientation orientation) {
 
-        double r = getSettings().getSettings().SITBOX_RADIUS;
+        double r = getSettings().SITBOX_RADIUS;
 
         double x =  (center.x + r * Math.cos(Math.toRadians(orientation.degrees)));
         double y =  (center.y + r * Math.sin(Math.toRadians(orientation.degrees)));
@@ -79,9 +63,8 @@ public class LineSegment extends Shape {
             double deltaX = endPoint.x - startPoint.x;
 
             // Calculate orientation using arctangent function
-            double orientation = Math.toDegrees(Math.atan2(deltaY, deltaX));
 
-            return orientation;
+            return Math.toDegrees(Math.atan2(deltaY, deltaX));
         }
     }
 
@@ -102,10 +85,7 @@ public class LineSegment extends Shape {
 
         return new Point(rotatedX, rotatedY);
     }
-    @Override
-    public void rotateShape(Orientation orientation) {
-        //dormant prob not good
-    }
+
 
     public void rotateSegmentAroundPoint(Orientation orientation, Point point) {
 
@@ -115,32 +95,23 @@ public class LineSegment extends Shape {
         this.orientation = new Orientation(calculateOrientation(startPoint,endPoint));
     }
 
-
-
-    //consider empty the isPointInsideShape dont konw if used
-    @Override
-    public boolean isPointInsideShape(Point point) {
+    public boolean isPointOnSegment(Point point) {
         // Calculate vectors representing the segments
         double v1x = endPoint.x - startPoint.x;
         double v1y = endPoint.y - startPoint.y;
         double v2x = point.x - startPoint.x;
         double v2y = point.y - startPoint.y;
 
-        // Calculate the cross product
+
         double crossProduct = v1x * v2y - v1y * v2x;
 
-        // Check if the point is colinear with the line segment
-        if (Math.abs(crossProduct) > getSettings().TOLERENCE) { // Using epsilon for numerical stability
-            return false; // Point is not colinear with the line segment
+        if (Math.abs(crossProduct) > getSettings().TOLERENCE) {
+            return false;
         }
 
-        // Check if the point is within the x and y bounds of the line segment
         double dotProduct = v1x * v2x + v1y * v2y;
-        if (dotProduct < 0 || dotProduct > v1x * v1x + v1y * v1y) {
-            return false; // Point is not within the x and y bounds of the line segment
-        }
+        return !(dotProduct < 0) && !(dotProduct > v1x * v1x + v1y * v1y); // Point is not within the x and y bounds of the line segment
 
-        return true; // Point is on the line segment
     }
     public double calculateIntersectionX(Point point) {
         return (point.y - startPoint.y) * (endPoint.x - startPoint.x) /

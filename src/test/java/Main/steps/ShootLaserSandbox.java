@@ -111,7 +111,6 @@ public class ShootLaserSandbox {
         assertTrue( (Math.abs(y2Res-parseDouble(y2)))<getSettings().TOLERENCE);
     }
 
-    //TODO SUS
     @Then("the x coordinate will decrease after the flicker is hit s")
     public void theXCoordinateWillDecreaseAfterTheFlickerIsHit() {
 

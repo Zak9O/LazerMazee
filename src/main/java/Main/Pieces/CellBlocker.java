@@ -2,20 +2,29 @@ package Main.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.*;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
 
-public class CellBlocker extends NotATokenPiece {
+import static Main.Shapes.ShapeType.CIRCLE;
+
+public class CellBlocker extends  Piece implements NotATokenPiece {
 
     public CellBlocker(boolean isMovable, boolean isRotatable) {
         super(isMovable, isRotatable);
+        shape = CIRCLE;
+
     }
 
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode, null, laserOrientation,sideOrPieceOrientation);
-    }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    @Override
+    public Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         return new Orientation[]{laserOrientation};
     }
+
+    @Override
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return new Orientation[]{laserOrientation};
+    }
+
     
     @Override
     public boolean equals(Object obj) {

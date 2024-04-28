@@ -2,7 +2,9 @@ package Main.Pieces;
 
 import Main.GameMode;
 import Main.Orientations.*;
+import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -10,61 +12,38 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import static Main.GameMode.SandboxMode;
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
-import static Main.Shapes.SegmentType.REFLEXIVE;
+import static Main.Shapes.SegmentType.*;
 
 public class DoubleMirror extends ReflectivePiece {
     @JsonCreator
     public DoubleMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
+
+        shape = ShapeType.RECTANGLE;
+        sideTypes = new SegmentType[] { REFLEXIVE, CRASH, REFLEXIVE, CRASH};
+
     }
 
-
-
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return hitByLaser(mode,  null, laserOrientation,sideOrPieceOrientation);
-    }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-
-        super.mode = mode;
-        if (mode == SandboxMode) {
-            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
-        }
-        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
-    }
 
     public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
 
         if (segmentType== REFLEXIVE) {
 
-            Orientation[] list = new Orientation[] {Reflect(sideOrientation, laserOrientation)};
-            return list;
+            return new Orientation[] {reflectSandbox(sideOrientation, laserOrientation)};
         }
         return null;
     }
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
+        return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation)};
     }
 
+    public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
 
-    public Orientation Reflect(Orientation sideOrPiece, Orientation laserOrientation) {
-
-        if (mode == SandboxMode) {
-            return ReflectSandbox(sideOrPiece,laserOrientation);
-        }
-        return ReflectStandard(sideOrPiece,laserOrientation);
-
-    }
-
-
-    protected Orientation ReflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
-
-        System.out.println("i reflected");
         double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees- sideOrientation.degrees);
 
         return new Orientation((outGoing + 360) % 360);
     }
-
-    protected Orientation ReflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+    public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
 
         Orientation reflectedOrientation;
