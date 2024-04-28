@@ -26,7 +26,7 @@ public class Checkpoint extends Piece {
         int c1,c2;
         c1 = this.isMovable ? 0 : 1;
         c2 = this.isRotatable ? 0 : 1;
-        result = 37*result* (c1+c2+;
+        result = 37*result* (c1+c2);
         return result;
     }
 
