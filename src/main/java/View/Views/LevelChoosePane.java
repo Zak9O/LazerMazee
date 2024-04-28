@@ -13,7 +13,6 @@ import Main.OnlineGameController;
 import Main.Subscriber.Subscriber;
 import Main.Models.Game;
 import View.Controllers.*;
-import View.GameState;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
 import javafx.animation.KeyValue;
