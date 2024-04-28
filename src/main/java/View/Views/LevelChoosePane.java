@@ -436,6 +436,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         levelButton.setOnMouseClicked(event -> {
             Level level = PredefinedLevels.stringToLevel(levelButton.getText());
             controller.getGameEngine().setLevel(level);
+            controller.getGameEngine().setGameMode(GameModes.SpecificLevelMode);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
