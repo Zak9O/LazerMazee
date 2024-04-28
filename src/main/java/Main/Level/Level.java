@@ -65,10 +65,23 @@ public class Level {
     }
 
     @Override
+    public int hashCode() {
+        int result = 7;
+        int c1,c2,c3,c4,c5;
+        c1 = this.targetsToHit;
+        c2 = this.difficulty.hashCode();
+        c3 = this.id;
+        c4 = this.initialBoard.hashCode();
+        c5 = this.inventory.hashCode();
+        result = 37*result* (c1+c2+c3+c4+c5);
+        return result;
+    }
+
+    @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         Level other = (Level) obj;
-        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty()) && (this.id == other.id);
+        return (this.targetsToHit == other.getTargetsToHit()) && (this.difficulty == other.getDifficulty()) && (this.id == other.id) && (this.inventory.equals(other.getInventory())) && (this.initialBoard.equals(other.getInitialBoard()));
     }
 }

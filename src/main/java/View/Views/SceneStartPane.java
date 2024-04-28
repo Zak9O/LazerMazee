@@ -1,6 +1,7 @@
 package View.Views;
 
 import Main.Models.Player;
+import Main.SaveStatusCodes;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -146,38 +147,63 @@ public class SceneStartPane extends AnchorPane {
     private void createLoadGameSubScene() {
         loadGameSubScene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(loadGameSubScene);
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
-        LaserGameButtons loadCam1 = new LaserGameButtons("Campaign 1");
+        LaserGameButtons loadCam1 = new LaserGameButtons("Slot 1");
         loadCam1.setOnAction(event ->{
-            controller.getGameEngine().loadData("Campaign1");
-            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot1");
+            if (controller.checkLoadStatus(loadVar)) {
+                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            } else {
+                alert.setTitle("Load Error");
+                alert.setContentText("No data loaded to this slot yet!");
+                alert.showAndWait();
+            }
         });
 
         loadCam1.setLayoutX(50);
         loadCam1.setLayoutY(100);
 
-        LaserGameButtons loadCam2 = new LaserGameButtons("Campaign 2");
+        LaserGameButtons loadCam2 = new LaserGameButtons("Slot 2");
         loadCam2.setOnAction(event ->{
-            controller.getGameEngine().loadData("Campaign2");
-            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot2");
+            if (controller.checkLoadStatus(loadVar)) {
+                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            } else {
+                alert.setTitle("Load Error");
+                alert.setContentText("No data loaded to this slot yet!");
+                alert.showAndWait();
+            }
         });
 
         loadCam2.setLayoutX(300);
         loadCam2.setLayoutY(100);
 
-        LaserGameButtons loadLev1 = new LaserGameButtons("Level 1");
+        LaserGameButtons loadLev1 = new LaserGameButtons("Slot 3");
         loadLev1.setOnAction(event ->{
-            controller.getGameEngine().loadData("Level1");
-            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot3");
+            if (controller.checkLoadStatus(loadVar)) {
+                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            } else {
+                alert.setTitle("Load Error");
+                alert.setContentText("No data loaded to this slot yet!");
+                alert.showAndWait();
+            }
         });
 
         loadLev1.setLayoutX(50);
         loadLev1.setLayoutY(300);
 
-        LaserGameButtons loadLev2 = new LaserGameButtons("Level 2");
+        LaserGameButtons loadLev2 = new LaserGameButtons("Slot 4");
         loadLev2.setOnAction(event ->{
-            controller.getGameEngine().loadData("Level2");
-            this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot4");
+            if (controller.checkLoadStatus(loadVar)) {
+                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+            } else {
+                alert.setTitle("Load Error");
+                alert.setContentText("No data loaded to this slot yet!");
+                alert.showAndWait();
+            }
         });
 
         loadLev2.setLayoutX(300);
