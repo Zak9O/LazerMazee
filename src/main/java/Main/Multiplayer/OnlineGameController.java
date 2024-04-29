@@ -21,6 +21,8 @@ public class OnlineGameController {
     // To test the online features you must use two UI instances on the same PC. 
     // You also need to run `mvn spring-boot:run` at the source of the project to start the server locally.
     // ws://localhost:8080/server
+    // Azure link : ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server
+
     private static final String URL = "ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server";
 
     private final WebSocketStompClient stompClient;

@@ -643,7 +643,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.randomOnlineLevel = idOfLevelToBePlayer;
     }
     private void createAlert(Alert.AlertType alertType, String contentText, ImageView graphic) {
-        System.out.println("I came");
         Alert alert = new Alert(alertType);
         alert.setContentText(contentText);
         alert.setGraphic(graphic);
