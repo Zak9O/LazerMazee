@@ -17,6 +17,8 @@ import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import Main.Point;
+
 import java.awt.*;
 import java.io.IOException;
 import java.net.URI;

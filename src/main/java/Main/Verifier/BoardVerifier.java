@@ -1,16 +1,14 @@
 package Main.Verifier;
 
 import Main.Board;
-import Main.Orientation;
+import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import org.springframework.web.servlet.mvc.method.annotation.AsyncTaskMethodReturnValueHandler;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class BoardVerifier {
@@ -122,8 +120,11 @@ public class BoardVerifier {
         for (LaserShot laserShot : laserShots) {
             if (!laserShot.isMoving()) continue;
 
+
             laserShot.moveLaserShot();
             recordHistory(laserShot);
+
+
 
             if (isOutOfBounds(laserShot)) {
                 return VerificationStatusCode.LaserOutOfBounds;

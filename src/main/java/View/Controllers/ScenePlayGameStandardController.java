@@ -2,6 +2,7 @@ package View.Controllers;
 
 import Main.*;
 import Main.Level.Level;
+import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
@@ -13,9 +14,11 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
-import java.awt.*;
+import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
+
+import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 
 public class ScenePlayGameStandardController {
@@ -171,7 +174,10 @@ public class ScenePlayGameStandardController {
 
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
-        switch (board.getOrientationOf(piece)) {
+
+        Orientation orientation = board.getOrientationOf(piece);
+
+        switch (orientationToOrientationENUM(orientation)) {
             case LEFT:
                 imageView.setRotate((imageView.getRotate() + 90) % 360);
                 break;

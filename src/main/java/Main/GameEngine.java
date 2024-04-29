@@ -6,6 +6,8 @@ import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 import SavedGames.GameSaver;
+import jakarta.servlet.ServletOutputStream;
+
 import java.util.List;
 
 import static Main.SaveStatusCodes.GameDataLoaded;

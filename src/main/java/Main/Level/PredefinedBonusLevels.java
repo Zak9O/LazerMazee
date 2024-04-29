@@ -1,12 +1,13 @@
 package Main.Level;
 
-import Main.Orientation;
+import Main.Orientations.Orientation;
 import Main.Pieces.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
 import static Main.Difficulty.*;
+import static Main.Orientations.OrientationENUM.*;
 
 public class PredefinedBonusLevels {
 
@@ -26,9 +27,9 @@ public class PredefinedBonusLevels {
         LevelBuilder builder = new LevelBuilder(2, INSANE, 1);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 3, 4);
-        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, Orientation.DOWN, 0, 4);
-        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, Orientation.DOWN, 0, 2);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.DOWN, 1, 3);
+        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, new Orientation(DOWN.degrees), 0, 4);
+        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, new Orientation(DOWN.degrees), 0, 2);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, new Orientation(DOWN.degrees), 1, 3);
 
         builder.addPieceToInventory(TargetAndMirror.class);
         builder.addPieceToInventory(TargetAndMirror.class);
@@ -44,9 +45,9 @@ public class PredefinedBonusLevels {
         LevelBuilder builder = new LevelBuilder(2, INSANE, 2);
 
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 3, 0);
-        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, Orientation.DOWN, 4, 4);
-        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, Orientation.RIGHT, 2, 4);
-        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, Orientation.DOWN, 3, 3);
+        builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, new Orientation(DOWN.degrees), 4, 4);
+        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, new Orientation(RIGHT.degrees), 2, 4);
+        builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, new Orientation(DOWN.degrees), 3, 3);
 
         builder.addPieceToInventory(TargetAndMirror.class);
         builder.addPieceToInventory(TargetAndMirror.class);
@@ -63,8 +64,8 @@ public class PredefinedBonusLevels {
 
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 1, 1);
         builder.initialBoard.placeRotatablePiece(Checkpoint.class, 3, 2);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 2, 2);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 4, 3);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees), 2, 2);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(DOWN.degrees), 4, 3);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 1);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 3);
 
@@ -81,10 +82,10 @@ public class PredefinedBonusLevels {
 
         builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 1, 2);
         builder.initialBoard.placeRotatablePiece(CellBlocker.class, 3, 3);
-        builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.LEFT, 4, 2);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.RIGHT, 1, 0);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.RIGHT, 2, 1);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees), 4, 3);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(DOWN.degrees), 4, 2);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(RIGHT.degrees), 1, 0);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(RIGHT.degrees), 2, 1);
 
         builder.addPieceToInventory(TargetAndMirror.class);
         builder.addPieceToInventory(Checkpoint.class);
@@ -98,7 +99,7 @@ public class PredefinedBonusLevels {
     private static Level createLevel_5() {
         LevelBuilder builder = new LevelBuilder(3, INSANE, 5);
 
-        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.RIGHT, 1, 2);
+        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(RIGHT.degrees), 1, 2);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 1, 2);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4, 4);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 4, 2);

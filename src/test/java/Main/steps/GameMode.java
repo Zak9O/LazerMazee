@@ -4,12 +4,17 @@ import Main.*;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
+import Main.Verifier.Laser;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
+
+import static Main.Orientations.OrientationENUM.*;
 
 public class GameMode {
     GameEngine gameEngine;
@@ -51,9 +56,9 @@ public class GameMode {
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.UP, 1, 1);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 3);
-        builder.placeNonRotatablePiece(DoubleMirror.class,Orientation.LEFT,1,3);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 1);
+        builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(UP.degrees),1,1);
         Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
@@ -100,7 +105,7 @@ public class GameMode {
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 4);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);

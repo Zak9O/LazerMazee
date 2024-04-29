@@ -1,11 +1,11 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.Orientations.Orientation;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static Main.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientation.Rotate90DegreesClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 
 public class DoubleMirror extends ReflectivePiece {
     @JsonCreator
@@ -20,7 +20,7 @@ public class DoubleMirror extends ReflectivePiece {
 
     @Override
     protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
-        boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation == laserOrientation;
+        boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
 
         Orientation reflectedOrientation;
 

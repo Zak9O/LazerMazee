@@ -1,6 +1,9 @@
 package Main.steps;
 
+
+import Main.Orientations.Orientation;
 import Main.*;
+import Main.Orientations.OrientationFactory;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Verifier.*;
@@ -24,18 +27,18 @@ public class ShootLaser {
         configuration = new Board();
     }
 
-    @And("a laserPiece with orientation = {string} and with position x = {int}, y = {int}")
-    public void aLaserPieceWithOrientationAndWithPositionXY(String str_orientation, int x, int y) {
-        Orientation orientation = Orientation.valueOf(str_orientation);
+    @And("a laserPiece with orientation = {string} and with position x = {string}, y = {string}")
+    public void aLaserPieceWithOrientationAndWithPositionXY(String str_orientation, String x, String y) {
+        Orientation orientation = OrientationFactory.enumStringToOrientation(str_orientation);
         LaserPiece laserPiece = new LaserPiece();
-        configuration.placePiece(laserPiece, orientation, x, y);
+        configuration.placePiece(laserPiece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }
 
-    @And("a TargetAndMirror with orientation = {string}, with position x = {int}, y = {int} and AmITarget = {string}")
-    public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, int x, int y, String bool) {
-        Orientation orientation = Orientation.valueOf(str_orientation);
+    @And("a TargetAndMirror with orientation = {string}, with position x = {string}, y = {string} and AmITarget = {string}")
+    public void aTargetAndMirrorWithOrientationWithPositionXYAndAmITarget(String str_orientation, String x, String y, String bool) {
+        Orientation orientation = OrientationFactory.enumStringToOrientation(str_orientation);
         TargetAndMirror targetAndMirror = new TargetAndMirror(false, true, Boolean.parseBoolean(bool));
-        configuration.placePiece(targetAndMirror, orientation, x, y);
+        configuration.placePiece(targetAndMirror, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }
 
     @When("laserPiece is fired")
@@ -46,14 +49,17 @@ public class ShootLaser {
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
+
+        VerificationStatusCode result1 = result.statusCode;
+
         Assert.assertEquals(VerificationStatusCode.valueOf(arg0), result.statusCode);
     }
 
-    @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
-    public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, int x, int y) {
+    @And("a {string} with orientation = {string} and with position x = {string}, y = {string}")
+    public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, String x, String y) {
         Piece piece = PieceFactory.StringToPiece(pieceStr, false, true, false);
-        Orientation orientation = Orientation.valueOf(orientationStr);
-        configuration.placePiece(piece, orientation, x, y);
+        Orientation orientation = OrientationFactory.enumStringToOrientation(orientationStr);
+        configuration.placePiece(piece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }
 
     @And("a level where {int} targets must be hit")
