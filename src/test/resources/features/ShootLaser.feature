@@ -55,4 +55,26 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a TargetAndMirror with orientation = "DOWN", with position x = 2, y = 0 and AmITarget = "true"
     And a level where 2 targets must be hit
     When laserPiece is fired
-    Then a LaserStatus of "LevelSolved" has been raised
+    Then a LaserStatus of "Ok" has been raised
+    
+  Scenario: Level solved with checkpoint
+    Given an empty board configuration
+    And a "LaserPiece" with orientation = "DOWN" and with position x = 1, y = 4
+    And a "Checkpoint" with orientation = "DOWN" and with position x = 0, y = 3
+    And a TargetAndMirror with orientation = "LEFT", with position x = 1, y = 0 and AmITarget = "false"
+    And a TargetAndMirror with orientation = "UP", with position x = 0, y = 0 and AmITarget = "false"
+    And a TargetAndMirror with orientation = "UP", with position x = 0, y = 4 and AmITarget = "false"
+    And a level where 1 targets must be hit
+    When laserPiece is fired
+    Then a LaserStatus of "Ok" has been raised
+    
+  Scenario: Designated target not hit
+    Given an empty board configuration
+    And a "LaserPiece" with orientation = "DOWN" and with position x = 1, y = 4
+    And a "Checkpoint" with orientation = "DOWN" and with position x = 0, y = 3
+    And a TargetAndMirror with orientation = "LEFT", with position x = 1, y = 0 and AmITarget = "true"
+    And a TargetAndMirror with orientation = "UP", with position x = 0, y = 0 and AmITarget = "false"
+    And a TargetAndMirror with orientation = "UP", with position x = 0, y = 4 and AmITarget = "false"
+    And a level where 1 targets must be hit
+    When laserPiece is fired
+    Then a LaserStatus of "DesignatedTargetNotHit" has been raised
