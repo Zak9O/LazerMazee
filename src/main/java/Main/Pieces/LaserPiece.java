@@ -1,7 +1,5 @@
 package Main.Pieces;
 
-import Main.Orientation;
-
 public class LaserPiece extends NotATokenPiece {
 
     public LaserPiece(boolean isMovable, boolean isRotatable) {

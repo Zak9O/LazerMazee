@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import java.awt.*;
+import Main.Point;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 

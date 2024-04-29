@@ -1,12 +1,10 @@
 package Main.Verifier;
 
-import Main.Orientation;
-
-import java.awt.*;
+import Main.Point;
 
  class LaserShot {
     
-    public LaserShot(int x, int y, int laserFragmentId, Orientation orientation) {
+    public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
         this.y = y;
         this.laserFragmentId = laserFragmentId;
@@ -18,8 +16,8 @@ import java.awt.*;
         this(coordinates.x, coordinates.y, laserFragmentId, orientation);
     }
 
-    private int x;
-    private int y;
+    private double x;
+    private double y;
     private boolean isMoving;
 
      public boolean isMoving() {
@@ -36,11 +34,11 @@ import java.awt.*;
         return new Point(x, y);
     }
 
-    public int getX() {
+    public double getX() {
         return x;
     }
 
-    public int getY() {
+    public double getY() {
         return y;
     }
 
@@ -55,7 +53,7 @@ import java.awt.*;
     }
 
     public void moveLaserShot() {
-        x = x + (int) Math.cos(Math.toRadians(orientation.degrees));
-        y = y + (int) Math.sin(Math.toRadians(orientation.degrees));
+        x = x + (double) Math.cos(Math.toRadians(orientation.degrees));
+        y = y + (double) Math.sin(Math.toRadians(orientation.degrees));
     }
 }
