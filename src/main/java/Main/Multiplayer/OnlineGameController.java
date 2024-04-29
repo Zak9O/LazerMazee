@@ -16,6 +16,12 @@ import java.util.concurrent.CompletableFuture;
 public class OnlineGameController {
     
     private static OnlineGameController instance;
+    
+    // If the online instance of the server acts weird, change the URL to the below value and run the server locally
+    // To test the online features you must use two UI instances on the same PC. 
+    // You also need to run `mvn spring-boot:run` at the source of the project to start the server locally.
+    // ws://localhost:8080/server
+    private static final String URL = "ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server";
 
     private final WebSocketStompClient stompClient;
     private StompSession session;
@@ -40,7 +46,7 @@ public class OnlineGameController {
     }
 
     public CompletableFuture<Void> connectToServer(Player player) {
-        return stompClient.connectAsync("ws://localhost:8080/server", new STOMPController()).thenApply(session -> {
+        return stompClient.connectAsync(URL, new STOMPController()).thenApply(session -> {
             this.session = session;
             subscribeToGame();
             // Allows time for the subscription to be established

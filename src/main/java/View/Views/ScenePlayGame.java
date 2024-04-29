@@ -82,6 +82,7 @@ public class ScenePlayGame {
         primaryStage.show();
 
         return scenePlayGame;
+
     }
     protected void removeLaser() {
         if (laserCanvas != null) {
@@ -224,7 +225,10 @@ public class ScenePlayGame {
         return actions;
     }
     protected LaserGameComboBoxes saveGame() {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        Alert dataAlert = new Alert(Alert.AlertType.CONFIRMATION);
+        ImageView dataAlertImage = new ImageView("backgrounds/goblinLaserMaze.png");
+        scaleAlertImages(dataAlertImage, 200, 200);
+
         ObservableList<String> options =
                 FXCollections.observableArrayList(
                         "Slot1",
@@ -242,11 +246,13 @@ public class ScenePlayGame {
             if (selectedSave != null) {
                 controller.getGameEngine().setConfiguration(controller.getBoard());
                 controller.getGameEngine().saveData(selectedSave);
-                alert.setTitle("Game Saved");
-                alert.setContentText("Data Loaded. Press OK to continue or Cancel to go back to the Game Menu");
-                Optional<ButtonType> result = alert.showAndWait();
+                dataAlert.setGraphic(dataAlertImage);
+                dataAlert.setTitle("Game Stashed");
+                dataAlert.setHeaderText("Game saved, you can return anytime!");
+                dataAlert.setContentText("Data saved, you little goblin! Tap 'OK' to keep going, or hit 'Cancel' to crawl back to the Game Menu!");
+                Optional<ButtonType> result = dataAlert.showAndWait();
                 ButtonType button = result.orElse(ButtonType.CLOSE);
-                if (button == ButtonType.OK) {
+                if (button == ButtonType.CANCEL) {
                     this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
                 } else {
                     controller.resetBoard(laserGameBoard);

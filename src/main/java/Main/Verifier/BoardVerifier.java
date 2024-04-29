@@ -6,12 +6,20 @@ import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
+import org.springframework.web.servlet.mvc.method.annotation.AsyncTaskMethodReturnValueHandler;
 
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class BoardVerifier {
+
+    private final Board configuration;
+    private final int targetsToHit;
+    private final List<LaserShot> laserShots;
+    private final List<LaserFragment> fragments;
+    private final List<Piece> piecesHitByLaser;
+    private int stepCount;
 
     public BoardVerifier(Board configuration, int targetsToHit) {
         this.configuration = configuration;
@@ -22,27 +30,20 @@ public class BoardVerifier {
         stepCount = 0;
     }
 
-    private final Board configuration;
-
-    private final int targetsToHit;
-
-    private final List<LaserShot> laserShots;
-
-    private final List<LaserFragment> fragments;
-
-    private final List<Piece> piecesHitByLaser;
-
-    private int stepCount;
+    private static VerificationStatusCode compareStatusCodes(VerificationStatusCode pathVerificationStatusCode, VerificationStatusCode expandLaserStatusCode) {
+        return pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
+    }
 
     public VerificationResult verifyConfiguration() {
         LaserShot shot = shootLaser();
         if (shot == null) return new VerificationResult(VerificationStatusCode.NoLaserPiece, null);
 
         VerificationStatusCode expandLaserStatusCode = expandLaser(shot);
-        
+
         Laser laser = new Laser(fragments.toArray(new LaserFragment[0]));
-        
-        if (expandLaserStatusCode != VerificationStatusCode.Ok) return new VerificationResult(expandLaserStatusCode, laser);
+
+        if (expandLaserStatusCode != VerificationStatusCode.Ok)
+            return new VerificationResult(expandLaserStatusCode, laser);
 
         VerificationStatusCode pathVerificationStatusCode = verifyPath();
 
@@ -51,19 +52,16 @@ public class BoardVerifier {
         return new VerificationResult(result, laser);
     }
 
-    private static VerificationStatusCode compareStatusCodes(VerificationStatusCode pathVerificationStatusCode, VerificationStatusCode expandLaserStatusCode) {
-        return pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
-    }
-
     private VerificationStatusCode verifyPath() {
         int targetsHit = 0;
 
         List<Piece> pieces = configuration.getPiecesOnBoard();
 
+        if (isDesignatedTargetPieceNotHit(pieces)) return VerificationStatusCode.DesignatedTargetNotHit;
+
         for (Piece piece : pieces) {
             if (piece instanceof TargetAndMirror targetPiece) {
-
-                if (targetPiece.getIsTarget() && targetPiece.isTargetHitByLaser()) {
+                if (targetPiece.isTargetHitByLaser()) {
                     targetsHit += 1;
                 }
                 targetPiece.resetIsTargetHitByLaser();
@@ -75,6 +73,17 @@ public class BoardVerifier {
         if (targetsHit != this.targetsToHit) return VerificationStatusCode.NotAllTargetsHit;
 
         return VerificationStatusCode.Ok;
+    }
+
+    private boolean isDesignatedTargetPieceNotHit(List<Piece> pieces) {
+        return pieces.stream()
+                .filter(
+                        piece -> piece instanceof TargetAndMirror targetAndMirror
+                                && targetAndMirror.getIsTarget())
+                .anyMatch(piece -> {
+                    var target = (TargetAndMirror) piece;
+                    return !target.isTargetHitByLaser();
+                });
     }
 
     private boolean isTokenNotHit(Piece piece) {
