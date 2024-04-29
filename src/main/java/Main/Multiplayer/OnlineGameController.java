@@ -40,7 +40,7 @@ public class OnlineGameController {
     }
 
     public CompletableFuture<Void> connectToServer(Player player) {
-        return stompClient.connectAsync("ws://localhost:8080/server", new STOMPController()).thenApply(session -> {
+        return stompClient.connectAsync("ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server", new STOMPController()).thenApply(session -> {
             this.session = session;
             subscribeToGame();
             // Allows time for the subscription to be established
