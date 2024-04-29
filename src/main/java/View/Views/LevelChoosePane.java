@@ -67,7 +67,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.primaryStage = primaryStage;
 
         buttons = new ArrayList<>();
-        player = new Player();
+        player = KeepTrackOfPlayerController.getInstanceOfPlayer();
         players = new ArrayList<>();
 
         createBackground(this);
@@ -75,26 +75,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createSubsScenes();
         createHeaderLabel();
     }
-
-    public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller, String playerName) {
-
-        this.controller = controller;
-        this.primaryStage = primaryStage;
-
-        buttons = new ArrayList<>();
-        this.player = new Player(playerName);
-
-        players = new ArrayList<>();
-
-        createBackground(this);
-        createButtons();
-        createSubsScenes();
-        createHeaderLabel();
-    }
-
-
-
-
 
     private void createSubsScenes() {
         createCampaignSubScene();
@@ -190,9 +170,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         onlineLabel.setLayoutY(20);
         onlineLabel.setLabelFont(35);
         onlineLabel.setBackGroundForLabel();
-
-
-        InfoLabel onlineLabel2 = new InfoLabel("Hello! " + player.getName() + " Welcome to the online mode! To play with other players, click the button Join Server below.");
 
         TextFlow greetingsPlayer = new TextFlow();
         TextForSubScene textForSubScene = new TextForSubScene(
@@ -595,10 +572,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         timeline.play();
     }
 
-
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
 
     @Override
     public void update(Game state) {
