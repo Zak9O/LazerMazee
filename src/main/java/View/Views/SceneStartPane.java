@@ -102,12 +102,12 @@ public class SceneStartPane extends AnchorPane {
 
         TextForSubScene introCreditsText = new TextForSubScene(
                 "Goblin Laser Maze was created by: \n" +
-                        "Morten (s225181) a.k.a MorLester \n" +
-                        "Casper (s225169) a.k.a Casperges\n" +
-                        "Linus (225224) a.k.a Torvald's protegee or something like that\n" +
-                        "Mathias (s225182) a.k.a Autismo \n" +
-                        "Oscar (s225117) a.k.a Mr. refugee \n" +
-                        "Felipe (s221516) a.k.a Child Slayer\n" +
+                        "Morten (s225181)  \n" +
+                        "Casper (s225169) \n" +
+                        "Linus (225224) \n" +
+                        "Mathias (s225182)  \n" +
+                        "Oscar (s225117)  \n" +
+                        "Felipe (s221516) \n" +
                         "We are never looking back on this project \n\n" +
                         "If you need more help understanding danish spaghetti, visit this link:\n");
 
