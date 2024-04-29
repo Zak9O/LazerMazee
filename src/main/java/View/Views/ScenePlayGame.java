@@ -404,8 +404,8 @@ public class ScenePlayGame {
         }
 
         else if (gameModeStatusCode == GameModeStatusCode.RandomLevelFailed) {
-            alertRandom.setContentText("Goblin oops! The laser missed its mark. Maybe the mirrors were playing tricks? Don't worry, goblins always find a way! " + okAlertMessage);
-            alertRandom.setGraphic(imageAlertSad);
+            alert.setContentText("Goblin oops! The laser missed its mark. Maybe the mirrors were playing tricks? Don't worry, goblins always find a way! " + okAlertMessage);
+            alert.setGraphic(imageAlertSad);
 
             Optional<ButtonType> result = alertRandom.showAndWait();
             ButtonType button = result.orElse(ButtonType.CLOSE);
