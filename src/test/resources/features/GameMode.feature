@@ -64,8 +64,14 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     When the solution is checked
     Then a state of "RandomLevelFailed" has been raised
 
-  Scenario:: Failing a level in specific level mode
+  Scenario: Failing a level in specific level mode
     Given a game in "SpecificLevelMode" on level 1
+    And the game engines configuration is not a valid solution
+    When the solution is checked
+    Then a state of "SpecificLevelFailed" has been raised
+
+  Scenario: Loading a bonus level
+    Given a game in "SpecificLevelMode" on bonus level 1
     And the game engines configuration is not a valid solution
     When the solution is checked
     Then a state of "SpecificLevelFailed" has been raised

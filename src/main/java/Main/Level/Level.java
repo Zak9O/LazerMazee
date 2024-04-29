@@ -44,10 +44,6 @@ public class Level {
         return inventory;
     }
 
-    public void setInventory(List<Piece> inventory) {
-        this.inventory = inventory;
-    }
-
     public void addPieceToInventory(Piece piece) {
         inventory.add(piece);
     }

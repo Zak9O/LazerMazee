@@ -14,7 +14,7 @@ public class LaserPiece extends NotATokenPiece {
 
     @Override
     public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[0];
+        return null;
     }
     @Override
     public int hashCode() {

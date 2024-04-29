@@ -10,6 +10,7 @@ import org.springframework.web.servlet.mvc.method.annotation.AsyncTaskMethodRetu
 
 import java.awt.*;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 public class BoardVerifier {
@@ -76,14 +77,10 @@ public class BoardVerifier {
     }
 
     private boolean isDesignatedTargetPieceNotHit(List<Piece> pieces) {
-        return pieces.stream()
-                .filter(
-                        piece -> piece instanceof TargetAndMirror targetAndMirror
-                                && targetAndMirror.getIsTarget())
-                .anyMatch(piece -> {
-                    var target = (TargetAndMirror) piece;
-                    return !target.isTargetHitByLaser();
-                });
+        return pieces.stream().filter(piece -> piece instanceof TargetAndMirror targetAndMirror && targetAndMirror.getIsTarget()).anyMatch(piece -> {
+            var target = (TargetAndMirror) piece;
+            return !target.isTargetHitByLaser();
+        });
     }
 
     private boolean isTokenNotHit(Piece piece) {

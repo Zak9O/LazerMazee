@@ -2,6 +2,7 @@ package Main.steps;
 
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
+import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.*;
 import io.cucumber.java.en.And;
@@ -146,5 +147,12 @@ public class GameMode {
     @Then("the game engine has loaded level{int}")
     public void theGameEngineHasLoadedLevel(int level) {
         Assert.assertEquals(gameEngine.getLevel(), PredefinedLevels.createNewLevel(level));
+    }
+
+    @Given("a game in {string} on bonus level {int}")
+    public void aGameInOnBonusLevel(String gameMode, int level) {
+        gameEngine = new GameEngine();
+        gameEngine.setGameMode(GameModes.valueOf(gameMode));
+        gameEngine.setLevel(PredefinedBonusLevels.getPredefinedBonusLevels().get(level-1));
     }
 }
