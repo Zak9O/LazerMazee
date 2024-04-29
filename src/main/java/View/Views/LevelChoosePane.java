@@ -129,7 +129,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createStartOnlineGameButton() {
         LaserGameButtons startGameButton = new LaserGameButtons("Start Game");
-        startGameButton.setLayoutX(300);
+        startGameButton.setLayoutX(20);
         startGameButton.setLayoutY(200);
         JoinServerSubScene.getPane().getChildren().add(startGameButton);
 
@@ -144,14 +144,14 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createRefreshServerButton() {
         LaserGameButtons refreshButton = new LaserGameButtons("Refresh");
-        refreshButton.setLayoutX(300);
+        refreshButton.setLayoutX(20);
         refreshButton.setLayoutY(100);
         JoinServerSubScene.getPane().getChildren().add(refreshButton);
 
 
         refreshButton.setOnAction(e -> {
             vb = createListOfPlayersJoined();
-            vb.setLayoutX(200);
+            vb.setLayoutX(300);
             vb.setLayoutY(100);
             JoinServerSubScene.getPane().getChildren().add(vb);
         });
