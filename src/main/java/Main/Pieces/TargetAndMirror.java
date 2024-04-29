@@ -1,11 +1,13 @@
 package Main.Pieces;
 
+import Main.Orientations.Orientation;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static Main.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientation.Rotate90DegreesClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
+import static Main.Settings.getSettings;
 
 public class TargetAndMirror extends ReflectivePiece {
 
@@ -37,9 +39,9 @@ public class TargetAndMirror extends ReflectivePiece {
 
     @Override
     public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        isTargetHitByLaser = pieceOrientation == laserOrientation;
+        isTargetHitByLaser = (Math.abs(pieceOrientation.degrees - laserOrientation.degrees)) < getSettings().TOLERENCE;
         
-        boolean laserHitCrashSite = pieceOrientation.degrees == (laserOrientation.degrees + 90) % 360;
+        boolean laserHitCrashSite = (Math.abs(pieceOrientation.degrees-(laserOrientation.degrees + 90) % 360)) < getSettings().TOLERENCE;
 
         if (laserHitCrashSite) return null;
         

@@ -1,5 +1,6 @@
 package Main;
 
+import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -10,11 +11,14 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static Main.Orientations.OrientationENUM.DOWN;
+import static Main.Settings.getSettings;
+
 public class Board {
 
     private List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
-    public final static Orientation DEFAULT_ORIENTATION = Orientation.DOWN;
+    public final static Orientation DEFAULT_ORIENTATION = new Orientation(DOWN.degrees);
 
     public Board() {
     }
@@ -114,7 +118,10 @@ public class Board {
 
     private PieceOnBoard getPieceOnBoard(double x, double y) {
         for (PieceOnBoard pieceOnBoard : board) {
-            if (pieceOnBoard.x == x && pieceOnBoard.y == y) return pieceOnBoard;
+            if ((Math.abs(pieceOnBoard.x - x)) < getSettings().TOLERENCE && (Math.abs(pieceOnBoard.y-y)) < getSettings().TOLERENCE) {
+                return pieceOnBoard;
+            }
+
         }
         return null;
     }
@@ -217,15 +224,17 @@ public class Board {
             return result;
         }
 
+
         @Override
         public boolean equals(Object obj) {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
             PieceOnBoard other = (PieceOnBoard) obj;
-            return (this.getPosition().equals(other.getPosition()) && (this.orientation == other.getOrientation()) && (this.piece.equals(other.getPiece())));
+            return (this.getPosition().equals(other.getPosition()) && (this.orientation.equals(other.getOrientation()) && (this.piece.equals(other.getPiece()))));
         }
+
+        }
+
+
     }
-
-
-}
 

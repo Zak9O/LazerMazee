@@ -1,6 +1,7 @@
 package Main.Verifier;
 
 import Main.Board;
+import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
@@ -119,8 +120,11 @@ public class BoardVerifier {
         for (LaserShot laserShot : laserShots) {
             if (!laserShot.isMoving()) continue;
 
+
             laserShot.moveLaserShot();
             recordHistory(laserShot);
+
+
 
             if (isOutOfBounds(laserShot)) {
                 return VerificationStatusCode.LaserOutOfBounds;

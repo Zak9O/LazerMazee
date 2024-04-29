@@ -1,5 +1,6 @@
 package Main.Verifier;
 
+import Main.Orientations.Orientation;
 import Main.Point;
 
  class LaserShot {
@@ -53,7 +54,9 @@ import Main.Point;
     }
 
     public void moveLaserShot() {
-        x = x + (double) Math.cos(Math.toRadians(orientation.degrees));
-        y = y + (double) Math.sin(Math.toRadians(orientation.degrees));
+
+        //TODO ADD GAME MODE TYPE
+        x = Math.round(x +  Math.cos(Math.toRadians(orientation.degrees)));
+        y = Math.round(y +  Math.sin(Math.toRadians(orientation.degrees)));
     }
 }

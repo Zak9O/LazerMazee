@@ -74,13 +74,17 @@ public class SaveLoadGame {
             System.err.println("Error reading file: " + e.getMessage());
         }
 
-        Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
-        Assert.assertEquals(gameEngine.getLevel().hashCode(), reader.getGameData().getLevel().hashCode());
         Assert.assertEquals(gameEngine.getInventory(),reader.getGameData().getInventory());
         Assert.assertEquals(gameEngine.getInventory().hashCode(),reader.getGameData().getInventory().hashCode());
+        Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
         Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
         Assert.assertEquals(gameEngine.getGameMode().hashCode(),reader.getGameData().getGameMode().hashCode());
         Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
+
+        int hash1 = gameEngine.getLevel().hashCode();
+        int hash2 = reader.getGameData().getLevel().hashCode();
+
+        Assert.assertEquals(gameEngine.getLevel().hashCode(), reader.getGameData().getLevel().hashCode());
         Assert.assertEquals(gameEngine.getCampaign().hashCode(),reader.getGameData().getCampaign().hashCode());
     }
 }
