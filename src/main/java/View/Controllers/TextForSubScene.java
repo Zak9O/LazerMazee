@@ -14,7 +14,7 @@ public class TextForSubScene extends Text {
     public TextForSubScene(String text) {
         setText(text);
         setTextFont(23);
-        setWrappingWidth(400);
+        setWrappingWidth(380);
         setTextAlignment(TextAlignment.JUSTIFY);
 
     }

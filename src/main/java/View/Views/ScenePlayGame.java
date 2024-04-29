@@ -44,7 +44,7 @@ public class ScenePlayGame {
     private Laser laser;
     private Canvas laserCanvas;
 
-    private List<Player> players;
+    private Player player;
 
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
@@ -420,10 +420,9 @@ public class ScenePlayGame {
         } else if ((gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) && (controller.isOnlineGame())) {
 
             var onlineGameController = OnlineGameController.getInstance();
-
-            for (Player player : players) {
-                onlineGameController.endGame(player);
-            }
+            System.out.println("The winnner should be: " + player.getName());
+            onlineGameController.endGame(player);
+            System.out.println("The winnner should be: " + player.getName());
 
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
             alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);
@@ -509,8 +508,8 @@ public class ScenePlayGame {
         return new Background(backgroundImage);
     }
 
-    public void setPlayers(List<Player> players) {
-        this.players = players;
+    public void setPlayer(Player player) {
+        this.player = player;
     }
 
 

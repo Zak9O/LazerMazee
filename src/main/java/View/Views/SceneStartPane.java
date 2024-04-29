@@ -4,15 +4,15 @@ import Main.Models.Player;
 import Main.SaveStatusCodes;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Hyperlink;
+import javafx.animation.*;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.control.*;
 import javafx.scene.control.Label;
 import javafx.scene.effect.Effect;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
+import javafx.scene.paint.Color;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -49,6 +49,8 @@ public class SceneStartPane extends AnchorPane {
 
 
     public SceneStartPane(Stage primarystage, SceneStartController controller) {
+
+
         this.primarystage = primarystage;
         this.controller = controller;
         buttons = new ArrayList<>();
@@ -67,14 +69,55 @@ public class SceneStartPane extends AnchorPane {
         scoresSubscene = new LaserMazeSubScenes();
         anchorPaneRoot.getChildren().add(scoresSubscene);
 
-
         createHelpSubScene();
 
-        creditsSubScene = new LaserMazeSubScenes();
-        anchorPaneRoot.getChildren().add(creditsSubScene);
+        createCreditsSubscene();
 
         createNewGameSubScene();
         createLoadGameSubScene();
+
+    }
+
+    private void createCreditsSubscene() {
+        creditsSubScene = new LaserMazeSubScenes();
+        anchorPaneRoot.getChildren().add(creditsSubScene);
+
+        InfoLabel creditsLabel = new InfoLabel("CREDITS");
+        creditsLabel.setLayoutX(100);
+        creditsLabel.setLayoutY(25);
+        creditsLabel.setLabelFont(35);
+        creditsLabel.setBackGroundForLabel();
+        creditsSubScene.getPane().getChildren().add(creditsLabel);
+
+        TextFlow creditsText = new TextFlow();
+
+        Hyperlink repo = new Hyperlink("https://gitlab.gbar.dtu.dk/02160-f24/group-15");
+        repo.setOnAction(actionEvent -> {
+            try {
+                Desktop.getDesktop().browse(new URI("https://gitlab.gbar.dtu.dk/02160-f24/group-15"));
+            } catch (IOException | URISyntaxException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        TextForSubScene introCreditsText = new TextForSubScene(
+                "Goblin Laser Maze was created by: \n" +
+                        "Morten (s225181) a.k.a MorLester \n" +
+                        "Casper (s225169) a.k.a Casperges\n" +
+                        "Linus (225224) a.k.a Torvald's protegee or something like that\n" +
+                        "Mathias (s225182) a.k.a Autismo \n" +
+                        "Oscar (s225117) a.k.a Mr. refugee \n" +
+                        "Felipe (s221516) a.k.a Child Slayer\n" +
+                        "We are never looking back on this project \n\n" +
+                        "If you need more help understanding danish spaghetti, visit this link:\n");
+
+        creditsText.getChildren().add(introCreditsText);
+        creditsText.getChildren().add(repo);
+
+        creditsText.setLayoutX(50);
+        creditsText.setLayoutY(100);
+        creditsSubScene.getPane().getChildren().add(creditsText);
+
 
     }
 
@@ -104,8 +147,8 @@ public class SceneStartPane extends AnchorPane {
                 "Hey there! Welcome to Laser Maze, goblin friend!\n" +
                 "Ready to guide the shiny light to its target?\n" +
                 "Use your inventory pieces to bounce that laser beam around.\n" +
-                "Click on them to spin 'em any way you want. Need to take a piece out?\n" +
-                "Just click the button to send it back to the goblin stash.\n" +
+                "Click on them to spin 'em any way you want. Need to take a piece\n" +
+                "out? Just click the button to send it back to the goblin stash.\n" +
                 "Now go on, get that laser where it needs to be!\n" +
                 "May your aim be as true as a goblin's nose for treasure.\n" +
                 "Good luck!\n\n" +
@@ -134,13 +177,18 @@ public class SceneStartPane extends AnchorPane {
 
 
         defineUsername = new DefineUsername();
-        defineUsername.setLayoutX(100);
-        defineUsername.setLayoutY(200);
+        defineUsername.setLayoutX(140);
+        defineUsername.setLayoutY(150);
+        // defineUsername.maxWidthProperty().bind(newGameSubScene.widthProperty().subtract(200));
 
-        LaserGameButtons StartGameButton = createStartGameButton();
-        defineUsername.getPane().getChildren().add(StartGameButton);
+
         newGameSubScene.getPane().getChildren().add(defineUsername);
 
+        LaserGameButtons StartGameButton = createStartGameButton();
+        StartGameButton.setLayoutX(200);
+        StartGameButton.setLayoutY(300);
+
+        newGameSubScene.getPane().getChildren().add(StartGameButton);
 
     }
 
@@ -213,6 +261,7 @@ public class SceneStartPane extends AnchorPane {
         loadGameLabel.setLayoutX(110);
         loadGameLabel.setLayoutY(25);
         loadGameLabel.setLabelFont(35);
+        loadGameLabel.setBackGroundForLabel();
 
         loadGameSubScene.getPane().getChildren().addAll(loadGameLabel, loadCam1, loadCam2, loadLev1, loadLev2);
     }
@@ -221,7 +270,7 @@ public class SceneStartPane extends AnchorPane {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()));
+            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()), defineUsername.getUsernameField().getText());
 
             if (defineUsername.getUsernameField().getText().isEmpty()) {
                 Alert usernameAlert = new Alert(Alert.AlertType.ERROR);
@@ -230,9 +279,11 @@ public class SceneStartPane extends AnchorPane {
                 usernameAlert.showAndWait();
             }
             else {
-                Player player = new Player(defineUsername.getUsernameField().getText());
-                sceneLevel.setPlayer(player);
 
+
+                Player p = new Player(defineUsername.getUsernameField().getText());
+
+                sceneLevel.setPlayer(p);
                 primarystage.getScene().setRoot(sceneLevel);
             }
         });
@@ -330,7 +381,6 @@ public class SceneStartPane extends AnchorPane {
         headerLabel.getStyleClass().add("label-heading");
         headerLabel.getStylesheets().add(getClass().getResource("/HeaderLabel.css").toExternalForm());
         headerLabel.getStyleClass().add("label-header");
-        Effect effect = headerLabel.getEffect();
         AnchorPane.setTopAnchor(headerLabel, 10.0);
         AnchorPane.setLeftAnchor(headerLabel, 0.0);
         AnchorPane.setRightAnchor(headerLabel, 0.0);
@@ -375,5 +425,6 @@ public class SceneStartPane extends AnchorPane {
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
     }
+
 }
 

@@ -66,6 +66,22 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.primaryStage = primaryStage;
 
         buttons = new ArrayList<>();
+        this.player = new Player();
+
+        createBackground(this);
+        createButtons();
+        createSubsScenes();
+        createHeaderLabel();
+    }
+
+    public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller, String playerName) {
+
+        this.controller = controller;
+        this.primaryStage = primaryStage;
+
+        buttons = new ArrayList<>();
+        this.player = new Player(playerName);
+
         players = new ArrayList<>();
 
         createBackground(this);
@@ -73,6 +89,10 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createSubsScenes();
         createHeaderLabel();
     }
+
+
+
+
 
     private void createSubsScenes() {
         createCampaignSubScene();
@@ -146,8 +166,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         List<InfoLabel> playerLabels = new ArrayList<>();
         vb.setSpacing(5);
         for (Player p : players) {
-            System.out.println("Player has joined the game" + p.getName());
-
             InfoLabel iP = new InfoLabel(p.getName());
             iP.setLabelFont(23);
             iP.setAlignment(Pos.CENTER_LEFT);
@@ -163,7 +181,22 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         OnlineModeSubScene = new LaserMazeSubScenes();
         this.getChildren().add(OnlineModeSubScene);
 
-        // InfoLabel onlineLabel = new InfoLabel(player.getName());
+
+
+        InfoLabel onlineLabel = new InfoLabel("Play Multiplayer!");
+        onlineLabel.setLayoutX(110);
+        onlineLabel.setLayoutY(20);
+        onlineLabel.setLabelFont(35);
+        onlineLabel.setBackGroundForLabel();
+
+
+        InfoLabel onlineLabel2 = new InfoLabel("Hello! " + player.getName() + " Welcome to the online mode! To play with other players, click the button Join Server below.");
+        onlineLabel2.setLayoutX(110);
+        onlineLabel2.setLayoutY(60);
+        onlineLabel2.setLabelFont(25);
+
+
+        OnlineModeSubScene.getPane().getChildren().addAll(onlineLabel, onlineLabel2);
 
         createJoinServerButton();
     }
@@ -557,7 +590,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     public void setPlayer(Player player) {
         this.player = player;
-        System.out.println(player.getName());
     }
 
     @Override
@@ -573,7 +605,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
                 controller.getGameEngine().setLevel(PredefinedLevels.createNewLevel(randomOnlineLevel));
 
                 ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW ,true ));
-                scenePlayGame.setPlayers(players);
+                scenePlayGame.setPlayer(player);
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
             });
@@ -581,30 +613,30 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         }
 
         if (state.getStatus() == GameStatus.ENDED) {
+
             Platform.runLater(()->{
-                System.out.println("I reached here");
 
-                state.setWinner(player);
+                System.out.println("The game thinks the winner is: " + state.getWinner().getName());
+                System.out.println("The player is: " + player.getName());
 
-                for (Player p : players) {
-                    if (p.equals(player)) {
-
-                        loserAlert(state.getWinner().getName());
-                        this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-
-                    } else {
-
-                        System.out.println("I reached here as well");
+                    if (player.getName().equals( state.getWinner().getName())) {
+                        System.out.println("test to see if winner is the " + player.getName());
 
                         winnerAlert(state.getWinner().getName());
                         this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+                        onlineGameController.stop();
+                    } else {
 
+                        System.out.println("The losing player is:" + player.getName());
+
+                        loserAlert(state.getWinner().getName());
+                        this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
+                        onlineGameController.stop();
                     }
 
-                }
+                });
+            }
 
-            });
-        }
     }
 
     private void setRandomOnlineLevel(int idOfLevelToBePlayer) {

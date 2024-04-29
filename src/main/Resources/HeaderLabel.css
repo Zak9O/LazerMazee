@@ -2,19 +2,14 @@
     src: url("Font1/TRON.TTF");
 }
 
-
-
 .label-header {
-
     -fx-font-size: 70px;
     -fx-font-weight: bold;
     -fx-alignment: center;
     -fx-border-color: rgba(0, 0, 0, 0);
     -fx-padding: 5;
     -fx-font-family: 'TRON';
-    -fx-effect: dropshadow( gaussian , rgba(0,0,0,0.75) , 4,0,0,1 );
-    -fx-stroke: rgba(0, 0, 0, 0.27);
-    -fx-stroke-width: 1;
-
+    -fx-effect: dropshadow( gaussian , rgba(143, 129, 129, 0.75), 4,0,0,1 );
+    -fx-stroke: rgba(255, 255, 255, 1);
+    -fx-stroke-width: 10;
 }
-
