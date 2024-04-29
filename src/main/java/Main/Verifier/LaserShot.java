@@ -2,8 +2,12 @@ package Main.Verifier;
 
 import Main.Orientations.Orientation;
 import Main.Point;
+import Main.Orientations.*;
 
- class LaserShot {
+import Main.Pieces.Piece;
+import Main.Point;
+
+ public class LaserShot {
     
     public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
@@ -17,6 +21,7 @@ import Main.Point;
         this(coordinates.x, coordinates.y, laserFragmentId, orientation);
     }
 
+    private Piece mostRecentlyHitPiece;
     private double x;
     private double y;
     private boolean isMoving;
@@ -54,9 +59,15 @@ import Main.Point;
     }
 
     public void moveLaserShot() {
-
-        //TODO ADD GAME MODE TYPE
-        x = Math.round(x +  Math.cos(Math.toRadians(orientation.degrees)));
-        y = Math.round(y +  Math.sin(Math.toRadians(orientation.degrees)));
+        x = x +  Math.cos(Math.toRadians(orientation.degrees));
+        y = y +  Math.sin(Math.toRadians(orientation.degrees));
     }
-}
+
+     public Piece getMostRecentlyHitPiece() {
+        return mostRecentlyHitPiece;
+     }
+
+     public void setMostRecentlyHitPiece(Piece piece) {
+        this.mostRecentlyHitPiece = piece;
+     }
+ }

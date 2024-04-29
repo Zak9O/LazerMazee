@@ -13,8 +13,11 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+
 import junit.framework.Assert;
 
+import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
+import static java.lang.Double.parseDouble;
 
 public class ShootLaser {
 
@@ -24,7 +27,7 @@ public class ShootLaser {
 
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
-        configuration = new Board();
+        configuration = new StandardBoard();
     }
 
     @And("a laserPiece with orientation = {string} and with position x = {string}, y = {string}")

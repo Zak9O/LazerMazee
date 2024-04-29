@@ -1,6 +1,10 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
+import Main.Orientations.*;
+import Main.Pieces.Types.ReflectivePiece;
+import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -8,15 +12,39 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 import static Main.Settings.getSettings;
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
+import static Main.Shapes.SegmentType.*;
+
 
 public class TargetAndMirror extends ReflectivePiece {
 
     @JsonProperty("isTarget")
     private boolean isTarget;
 
+
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
+        this(isMovable, isRotatable, false);
+
+    }
+    @JsonCreator
+    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable, @JsonProperty("isTarget") boolean isATarget) {
+        super(isMovable, isRotatable);
+        this.isTarget = isATarget;
+        isTargetHitByLaser = false;
+
+        shape = ShapeType.TRIANGLE;
+        sideTypes = new SegmentType[] { TARGET, CRASH, REFLEXIVE};
+
+    }
+
+
+
+
     public void resetIsTargetHitByLaser() {
         isTargetHitByLaser = false;
     }
+
     @JsonIgnore
     public boolean isTargetHitByLaser() {
         return isTargetHitByLaser;
@@ -28,30 +56,42 @@ public class TargetAndMirror extends ReflectivePiece {
     @JsonIgnore
     private boolean isTargetHitByLaser;
 
-    @JsonCreator
-    public TargetAndMirror(@JsonProperty("isMovable") boolean isMovable,
-                           @JsonProperty("isRotatable") boolean isRotatable,
-                           @JsonProperty("isTarget") boolean isATarget) {
-        super(isMovable, isRotatable);
-        this.isTarget = isATarget;
-        isTargetHitByLaser = false;
-    }
 
-    @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        isTargetHitByLaser = (Math.abs(pieceOrientation.degrees - laserOrientation.degrees)) < getSettings().TOLERENCE;
-        
-        boolean laserHitCrashSite = (Math.abs(pieceOrientation.degrees-(laserOrientation.degrees + 90) % 360)) < getSettings().TOLERENCE;
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+        isTargetHitByLaser = pieceOrientation.equals(laserOrientation);
+
+        boolean laserHitCrashSite = pieceOrientation.degrees == ((laserOrientation.degrees + 90) % 360);
 
         if (laserHitCrashSite) return null;
-        
+
         if (isTargetHitByLaser) return new Orientation[0];
-        
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
+
+        return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation)};
+    }
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+
+        if (segmentType == REFLEXIVE) {
+            return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation)};
+        }
+
+        if (segmentType == TARGET) {
+            this.isTargetHitByLaser = true;
+            return new Orientation[]{};
+        }
+
+        return null;
+
     }
 
-    @Override
-    public Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
+
+
+
+    public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
+        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
+
+        return new Orientation((outGoing + 360) % 360);
+    }
+    public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 
         Orientation orientation;

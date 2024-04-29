@@ -1,8 +1,12 @@
 package View.Controllers;
 
 import Main.*;
+import Main.Boards.*;
+import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientations.Orientation;
+import Main.Orientations.*;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import View.Views.ScenePlayGameStandard;
@@ -23,7 +27,7 @@ import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
-    private Board board;
+    private StandardBoard board;
     private Piece dragPiece;
     private Level level;
     private List<Piece> originalPiecesOnBoard;
@@ -93,7 +97,7 @@ public class ScenePlayGameStandardController {
                     scenePlayGameStandard.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
-                    System.out.println(board.positionOfPiece(pieceToPlace));
+                    System.out.println(board.getPositionOfPiece(pieceToPlace));
                     root.add(imageView, finalCol, finalRow);
                     success = true;
                 }

@@ -1,7 +1,14 @@
-package Main;
+package Main.Boards;
 
+
+import Main.MoveStatusCode;
+import Main.Orientations.Orientation;
+import Main.Orientations.OrientationENUM;
+import Main.Pieces.LaserPiece;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
+import Main.Point;
+import Main.Verifier.LaserShot;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -14,7 +21,11 @@ import java.util.stream.Collectors;
 import static Main.Orientations.OrientationENUM.DOWN;
 import static Main.Settings.getSettings;
 
-public class Board {
+
+import static Main.GameMode.StandardMode;
+import static Main.Settings.getSettings;
+
+public class StandardBoard extends Board {
 
     private List<PieceOnBoard> board = new ArrayList<>();
     private final int size = 5;
@@ -23,12 +34,10 @@ public class Board {
     public Board() {
     }
 
-    public Board(List<PieceOnBoard> configuration) {
-        board = configuration;
-    }
-
     public boolean isOutOfBounds(double x, double y) {
-        return x < 0 || x >= size || y < 0 || y >= size;
+
+        boolean isOutOfBound = x < 0 || x >= size || y < 0 || y >= size;
+        return isOutOfBound;
     }
 
     public boolean isOutOfBounds(Point point) {
@@ -55,7 +64,7 @@ public class Board {
         boolean isPositionOccupied = getPieceOnBoard(x, y) != null;
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
 
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         boolean isPieceOnBoard = (point != null);
 
         if (isPieceOnBoard) {
@@ -71,7 +80,7 @@ public class Board {
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
         if (!piece.getIsRotatable()) return MoveStatusCode.NonRotatablePiece;
 
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         if (point == null) return MoveStatusCode.PieceNotOnBoard;
 
         PieceOnBoard pieceOnBoard = getPieceOnBoard(point);
@@ -84,7 +93,8 @@ public class Board {
         return placePiece(piece, DEFAULT_ORIENTATION, x, y);
     }
 
-    public Point positionOfPiece(Piece piece) {
+
+    public Point getPositionOfPiece(Piece piece) {
         for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) return pieceOnBoard.getPosition();
         }
@@ -98,7 +108,8 @@ public class Board {
         return null;
     }
 
-    private void removePieceAt(Point point) {
+    public void removePieceAt(Point point) {
+
         board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
     }
 
@@ -125,7 +136,7 @@ public class Board {
         }
         return null;
     }
-    //Cannot be deleted, needed for JSON to work
+
     public List<PieceOnBoard> getBoard() {
         return board;
     }
@@ -134,9 +145,29 @@ public class Board {
     }
 
     public Orientation getOrientationOf(Piece piece) {
-        Point point = positionOfPiece(piece);
+        Point point = getPositionOfPiece(piece);
         return getPieceOnBoard(point).orientation;
     }
+
+
+    @Override
+    public Point getLasersFirstPosition(LaserPiece laserPiece) {
+        return getPositionOfPiece(laserPiece);
+    }
+
+    @Override
+    public boolean isPieceHit(LaserShot laserShot) {
+        Piece piece = getPiece(laserShot.getCoordinates());
+        return piece != null;
+    }
+
+    @Override
+    public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
+        return piece.hitByLaser(StandardMode, laserShot.getOrientation(), getOrientationOf(piece));
+
+
+    }
+
 
     @Override
     public String toString() {
@@ -173,7 +204,7 @@ public class Board {
     public boolean equals(Object obj) {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
-        Board other = (Board) obj;
+        StandardBoard other = (StandardBoard) obj;
         return (board.equals(other.board));
     }
 
@@ -231,6 +262,7 @@ public class Board {
             if (obj == null || getClass() != obj.getClass()) return false;
             PieceOnBoard other = (PieceOnBoard) obj;
             return (this.getPosition().equals(other.getPosition()) && (this.orientation.equals(other.getOrientation()) && (this.piece.equals(other.getPiece()))));
+            return (this.getPosition().equals(other.getPosition()) && (this.orientation.equals(other.getOrientation())) && (this.piece.equals(other.getPiece())));
         }
 
         }

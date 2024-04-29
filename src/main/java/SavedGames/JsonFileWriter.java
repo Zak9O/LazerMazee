@@ -1,8 +1,8 @@
 package SavedGames;
-import Main.Board;
+import Main.Boards.*;
 import Main.Campaign.Campaign;
 import Main.GameData;
-import Main.GameModes;
+import Main.GameMode;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -17,8 +17,8 @@ public class JsonFileWriter {
         this.fileName = fileName;
     }
 
-    public void setGameData(Level level, Board configuration, List<Piece> inventory, GameModes gameMode, Campaign campaign) {
-        this.gameData = new GameData(level,configuration,inventory,gameMode,campaign);
+    public void setGameData(Level level, StandardBoard configuration, List<Piece> inventory, GameMode gameMode, Campaign campaign) {
+        this.gameData = new GameData(level, configuration,inventory,gameMode,campaign);
     }
     public void write() throws IOException {
         ObjectMapper objectMapper = new ObjectMapper();

@@ -3,7 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
-import Main.GameModes;
+import Main.GameMode;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
@@ -337,7 +337,9 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
         addMenuButton(onlineModeButton);
 
-        onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
+        onlineModeButton.setOnAction(e -> {
+            showSubScene(OnlineModeSubScene);
+        });
     }
 
     private void createSandBoxButton() {

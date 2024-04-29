@@ -1,5 +1,7 @@
 package Main.Level;
 
+import Main.Difficulty;
+import Main.Orientations.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.*;
 
@@ -22,6 +24,7 @@ public class PredefinedBonusLevels {
 
         return predefinedBonusLevels;
     }
+
 
     private static Level createLevel_1() {
         LevelBuilder builder = new LevelBuilder(2, INSANE, 1);

@@ -16,5 +16,8 @@ public abstract class ReflectivePiece extends Piece {
         super(isMovable, isRotatable);
     }
 
-    protected abstract Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation);
+
+
+    protected abstract Orientation reflectStandard(Orientation SideOrPieceOrientation, Orientation laserOrientation);
+    protected abstract Orientation reflectSandbox(Orientation SideOrPieceOrientation, Orientation laserOrientation);
 }

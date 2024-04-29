@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
@@ -15,15 +17,15 @@ import static Main.SaveStatusCodes.GameDataLoaded;
 public class GameEngine {
 
     private Level level;
-    private Board configuration;
+    private StandardBoard configuration;
     private List<Piece> inventory;
-    private GameModes gameMode;
+    private GameMode gameMode;
     private Campaign campaign;
 
     public GameModeResult checkLevel() {
-        if (gameMode == GameModes.CampaignMode) {
+        if (gameMode == GameMode.CampaignMode) {
             return checkLevelCampaignMode();
-        } else if (gameMode == GameModes.SpecificLevelMode) {
+        } else if (gameMode == GameMode.SpecificLevelMode) {
             return checkLevelSpecificMode();
         } else {
             return checkLevelRandomMode();
@@ -88,7 +90,7 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(Board configuration) {
+    public void setConfiguration(StandardBoard configuration) {
         this.configuration = configuration;
     }
     public Board getConfiguration() {
@@ -98,27 +100,27 @@ public class GameEngine {
         this.level = level;
     }
 
-    public void setGameMode(GameModes gameMode) {
+    public void setGameMode(GameMode gameMode) {
         this.gameMode = gameMode;
     }
 
-    public void selectGameMode(GameModes gameMode, Campaign campaign) {
+    public void selectGameMode(GameMode gameMode, Campaign campaign) {
         this.gameMode = gameMode;
         this.campaign = campaign;
         level = campaign.getLevel(1);
     }
 
-    public void selectGameMode(GameModes gameMode, Level level) {
+    public void selectGameMode(GameMode gameMode, Level level) {
         this.gameMode = gameMode;
         this.level = level;
     }
 
-    public void selectGameMode(GameModes gameMode, Difficulty difficulty) {
+    public void selectGameMode(GameMode gameMode, Difficulty difficulty) {
         this.gameMode = gameMode;
         level = PredefinedLevels.getRandomLevelOfDifficulty(difficulty);
     }
 
-    public GameModes getGameMode() {
+    public GameMode getGameMode() {
         return gameMode;
     }
 

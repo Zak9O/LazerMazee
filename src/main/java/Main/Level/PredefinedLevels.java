@@ -1,6 +1,7 @@
 package Main.Level;
 
 import Main.Difficulty;
+import Main.Orientations.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.*;
 import java.util.ArrayList;
@@ -35,8 +36,8 @@ public class PredefinedLevels {
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(1, EASY,1);
 
-        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 3);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 1);
+        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 3);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT, 3, 1);
 
         builder.addPieceToInventory(DoubleMirror.class);
 
@@ -48,8 +49,8 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 0, 0);
 
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(RIGHT.degrees), 0, 1);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(UP.degrees), 4, 4);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.RIGHT, 0, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(true, Orientation.UP, 4, 4);
 
         builder.addPieceToInventory(TargetAndMirror.class);
 
@@ -62,7 +63,7 @@ public class PredefinedLevels {
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0, 0);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 0,1 );
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 1, 0);
-        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(DOWN.degrees), 4, 1);
+        builder.initialBoard.placeNonRotatableTargetAndMirrorPiece(false, Orientation.DOWN, 4, 1);
 
         builder.addPieceToInventory(LaserPiece.class);
 
@@ -72,9 +73,9 @@ public class PredefinedLevels {
     private static Level createLevel4() {
         LevelBuilder builder = new LevelBuilder(1,EASY,4);
 
-        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 4);
+        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
 
-        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, new Orientation(UP.degrees),0, 3);
+        builder.initialBoard.placeNonRotatablePiece(Checkpoint.class, Orientation.UP,0, 3);
         builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 0, 0);
 
         builder.addPieceToInventory(TargetAndMirror.class);

@@ -4,14 +4,24 @@ import Main.Orientations.Orientation;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-public class CellBlocker extends NotATokenPiece {
+import static Main.Shapes.ShapeType.CIRCLE;
+
+public class CellBlocker extends  Piece implements NotATokenPiece {
+
     @JsonCreator
     public CellBlocker(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
+        shape = CIRCLE;
+
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
+    public Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return new Orientation[]{laserOrientation};
+    }
+
+    @Override
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         return new Orientation[]{laserOrientation};
     }
 

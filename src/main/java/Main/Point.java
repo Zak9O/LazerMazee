@@ -15,6 +15,16 @@ public class Point {
 
     @JsonCreator
     public Point(@JsonProperty("x") double x, @JsonProperty("y") double y) {
+
+
+
+public class Point {
+
+    public double x;
+    public double y;
+
+
+    public Point(double x, double y) {
         this.x = x;
         this.y = y;
     }
@@ -29,6 +39,7 @@ public class Point {
         return (double) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
     }
 
+
     @Override
     public boolean equals(Object obj) {
         if (this == obj) {
@@ -40,6 +51,7 @@ public class Point {
         }
 
         Point other = (Point) obj;
+
         double deltaX = Math.abs(x - other.x);
         double deltaY = Math.abs(y - other.y);
 
@@ -56,7 +68,7 @@ public class Point {
         return result;
     }
 
-
-}
-
+    }
+    }
+    }
 
