@@ -407,12 +407,10 @@ public class ScenePlayGame {
             alert.setContentText("Goblin oops! The laser missed its mark. Maybe the mirrors were playing tricks? Don't worry, goblins always find a way! " + okAlertMessage);
             alert.setGraphic(imageAlertSad);
 
-            Optional<ButtonType> result = alertRandom.showAndWait();
+            Optional<ButtonType> result = alert.showAndWait();
             ButtonType button = result.orElse(ButtonType.CLOSE);
 
             if (button == ButtonType.OK) {
-                this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
-            } else {
                 controller.resetBoard(laserGameBoard);
                 this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
