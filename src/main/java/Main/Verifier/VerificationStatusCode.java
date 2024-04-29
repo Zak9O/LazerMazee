@@ -1,17 +1,13 @@
 package Main.Verifier;
 
 public enum VerificationStatusCode {
-    NoLaserPiece, Ok, LaserOutOfBounds, NotAllTokensHit, NotAllTargetsHit, LaserCrashedIntoPiece;
+    NoLaserPiece, Ok, LaserOutOfBounds, NotAllTokensHit, NotAllTargetsHit, LaserCrashedIntoPiece, DesignatedTargetNotHit;
     public boolean isOk() {
         return this == Ok;
     }
 
     @Override
     public String toString() {
-        if (super.toString().equals("Ok")) {
-            return "I am amazed!";
-        }
-
         String name = super.toString();
         StringBuilder formattedName = new StringBuilder();
 

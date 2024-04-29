@@ -11,9 +11,7 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
 import junit.framework.Assert;
-import org.springframework.cglib.core.MethodWrapper;
 
-import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 
 public class ShootLaser {
 
@@ -48,7 +46,7 @@ public class ShootLaser {
 
     @Then("a LaserStatus of {string} has been raised")
     public void aLaserStatusOfHasBeenRaised(String arg0) {
-        Assert.assertEquals(stringToLaserStatusCode(arg0), result.statusCode);
+        Assert.assertEquals(VerificationStatusCode.valueOf(arg0), result.statusCode);
     }
 
     @And("a {string} with orientation = {string} and with position x = {int}, y = {int}")
