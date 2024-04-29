@@ -25,7 +25,7 @@ Feature: As a player I want to be able to choose a game mode, so that the game l
     And a state of "CampaignLevelSolved" has been raised
 
   Scenario: Finishing the final level in campaign mode
-    Given a game in "CampaignMode" on the final level of campaign1
+    Given a game in "CampaignMode" on the final level of campaign2
     And the game engines configuration is a valid solution to the final level
     When the solution is checked
     Then a state of "CampaignModeCompleted" has been raised
