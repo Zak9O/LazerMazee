@@ -258,7 +258,7 @@ public class PredefinedLevels {
     }
 
     private static Level createLevel15() {
-        LevelBuilder builder = new LevelBuilder(2, EXPERT, 15);
+        LevelBuilder builder = new LevelBuilder(3, EXPERT, 15);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 3, 4);
         builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, Orientation.DOWN, 0, 4);
