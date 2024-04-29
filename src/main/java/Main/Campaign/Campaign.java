@@ -57,7 +57,6 @@ public class Campaign {
     }
 
     public void decreaseLives(int lives) {
-        System.out.println("I AM DECREASING YOUR LIVES");
         this.lives -= lives;
     }
 

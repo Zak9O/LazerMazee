@@ -79,18 +79,18 @@ public class GameMode {
         gameEngine = new GameEngine();
         gameEngine.setGameMode(GameModes.valueOf(mode));
         gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign-1));
-        gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()-1));
+        gameEngine.setLevel(gameEngine.getCampaign().getLevel(gameEngine.getCampaign().getNumberOfLevels()));
     }
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 4, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.RIGHT ,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(true, Orientation.RIGHT,1, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP, 4, 3);
+        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
+        builder.placeNonRotatablePiece(Checkpoint.class, Orientation.DOWN, 0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 0);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP,0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.LEFT ,1, 0);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
