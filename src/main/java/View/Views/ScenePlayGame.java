@@ -46,6 +46,8 @@ public class ScenePlayGame {
 
     private Player player;
 
+    private AnchorPane LevelChoose;
+
     public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
@@ -169,9 +171,16 @@ public class ScenePlayGame {
     protected LaserGameButtons createReturnButton() {
         LaserGameButtons backButton = new LaserGameButtons();
         backButton.setOnAction(event -> {
+            if (controller.isOnlineGame()) {
+                LevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()), player.getName());
+                var onlineGameController = OnlineGameController.getInstance();
+                onlineGameController.stop();
+            }
+            else {
+                LevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()));
+            }
             controller.resetBoard(laserGameBoard);
-            LevelChoosePane sceneLevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()));
-            primaryStage.getScene().setRoot(sceneLevelChoose);
+            primaryStage.getScene().setRoot(LevelChoose);
         });
         return backButton;
     }

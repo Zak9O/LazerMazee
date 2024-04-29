@@ -23,7 +23,7 @@ public class OnlineGameController {
     // ws://localhost:8080/server
     // Azure link : ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server
 
-    private static final String URL = "ws://lazer-server.egdnafcycmb4gha0.swedencentral.azurecontainer.io:8080/server";
+    private static final String URL = "ws://localhost:9000/server";
 
     private final WebSocketStompClient stompClient;
     private StompSession session;
