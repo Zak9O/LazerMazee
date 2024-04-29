@@ -60,3 +60,9 @@ Feature: Player can move the pieces from the board or inventory to the board so 
     And a rotatable "TargetAndMirror" placed at board position x = 1, y = 1 with orientation "DOWN"
     When player rotates the "TargetAndMirror" to orientation "LEFT"
     Then "TargetAndMirror" has orientation "LEFT"
+    
+    Scenario: Removing a piece from the board
+    Given a level with an empty board
+    And a movable "TargetAndMirror" placed at board position x = 1, y = 1
+    When player removes the piece at board position x = 1, y = 1
+    Then The board does not have a piece at position x = 1, y = 1

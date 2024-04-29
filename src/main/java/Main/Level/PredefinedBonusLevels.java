@@ -1,11 +1,10 @@
 package Main.Level;
 
-import Main.Difficulty;
 import Main.Orientation;
 import Main.Pieces.*;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import static Main.Difficulty.*;
 
@@ -20,11 +19,8 @@ public class PredefinedBonusLevels {
         predefinedBonusLevels.add(createLevel_5());
         predefinedBonusLevels.add(createLevel_6());
 
-
-
         return predefinedBonusLevels;
     }
-
 
     private static Level createLevel_1() {
         LevelBuilder builder = new LevelBuilder(2, INSANE, 1);
@@ -104,7 +100,7 @@ public class PredefinedBonusLevels {
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, Orientation.RIGHT, 1, 2);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 1, 2);
-        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4,4);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 4, 4);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 4, 2);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 4, 2);
 
@@ -123,7 +119,7 @@ public class PredefinedBonusLevels {
         builder.initialBoard.placeRotatablePiece(CellBlocker.class, 2, 3);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 3, 3);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 4, 1);
-        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 2,0);
+        builder.initialBoard.placeRotatableTargetAndMirrorPiece(true, 2, 0);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 3, 0);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 4, 0);
         builder.initialBoard.placeRotatableTargetAndMirrorPiece(false, 4, 2);
@@ -136,8 +132,6 @@ public class PredefinedBonusLevels {
 
         return builder.build();
     }
-
-
 
 
     public static Level stringToBonusLevel(String stringLevel) {

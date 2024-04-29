@@ -108,4 +108,9 @@ public class MovePiece {
         Assert.assertEquals(orientation, board.getOrientationOf(piece));
 
     }
+
+    @When("player removes the piece at board position x = {int}, y = {int}")
+    public void playerRemovesThePieceAtBoardPositionXY(int x, int y) {
+        board.removePieceAt(x, y);
+    }
 }

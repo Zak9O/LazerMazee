@@ -107,7 +107,27 @@ public class MultiplayerSteps {
         Assert.assertEquals(game1.getStatus(), status);
         Assert.assertEquals(game2.getStatus(), status);
     }
-    
+
+    @And("client{int} is connected to the server with singleton")
+    public void clientIsConnectedToTheServerWithSingleton(int num) {
+        clients.put(num, OnlineGameController.getInstance());
+        OnlineGameController.getInstance().connectToServer(new Player("Player" + num));
+        OnlineGameController.getInstance().addSubscriber(new Subscriber<Game>() {
+            @Override
+            public void update(Game state) {
+                receivedGames.put(num, state);
+            }
+        });
+        sleepThread();
+    }
+
+    @Then("client{int} receives a game with a status {string}")
+    public void clientReceivesAGameWithAStatus(int num, String status) {
+        Game game = receivedGames.get(num);
+        OnlineGameController.getInstance().stop();
+        Assert.assertEquals(game.getStatus(), GameStatus.valueOf(status));
+    }
+
     private static class TestGameController extends OnlineGameController {
         public TestGameController(Subscriber<Game> subscriber) {
             super();
@@ -115,25 +135,3 @@ public class MultiplayerSteps {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
