@@ -7,9 +7,12 @@ import Main.Point;
 import Main.MoveStatusCode;
 import Main.Verifier.LaserShot;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Board {
+
+
 
 
     //TODO CHANGE 270 TO CONSTANT

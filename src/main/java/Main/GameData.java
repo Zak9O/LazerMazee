@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Level.Level;
 import Main.Pieces.Piece;
@@ -37,7 +39,7 @@ public class GameData {
         return level;
     }
 
-    public Board getConfiguration() {
+    public StandardBoard getConfiguration() {
         return configuration;
     }
 

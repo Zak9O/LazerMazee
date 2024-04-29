@@ -3,7 +3,7 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Difficulty;
-import Main.GameMode;
+import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;

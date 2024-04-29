@@ -1,26 +1,17 @@
 package Main.Verifier;
 
 import Main.Boards.*;
-import Main.Orientations.*;
-import Main.Pieces.*;
-import Main.Board;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 
-import Main.Pieces.Types.Area;
-import Main.Pieces.Types.NotATokenPiece;
 import Main.Point;
-import Main.Shapes.LineSegments;
 
-import Main.Point;
 import java.util.ArrayList;
 import java.util.List;
 
-import static Main.GameMode.SandboxMode;
-import static Main.GameMode.StandardMode;
 import static Main.Verifier.VerificationStatusCode.*;
 
 public class BoardVerifier {
@@ -41,9 +32,6 @@ public class BoardVerifier {
         stepCount = 0;
     }
 
-    private static VerificationStatusCode compareStatusCodes(VerificationStatusCode pathVerificationStatusCode, VerificationStatusCode expandLaserStatusCode) {
-        return pathVerificationStatusCode == VerificationStatusCode.Ok ? expandLaserStatusCode : pathVerificationStatusCode;
-    }
 
     public VerificationResult verifyConfiguration() {
         LaserShot shot = shootLaser();
@@ -54,9 +42,6 @@ public class BoardVerifier {
         Laser laser = new Laser(fragments.toArray(new LaserFragment[0]));
 
         if (expandLaserStatusCode != Ok) return new VerificationResult(expandLaserStatusCode, laser);
-
-        if (expandLaserStatusCode != Ok)
-            return new VerificationResult(expandLaserStatusCode, laser);
 
         VerificationStatusCode pathVerificationStatusCode = verifyPath();
 

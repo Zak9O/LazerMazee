@@ -1,16 +1,12 @@
 package Main.Pieces.Types;
 
 
-import Main.GameMode;
 import Main.Orientations.Orientation;
 import Main.Pieces.*;
-import Main.Shapes.SegmentType;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-import javax.security.auth.login.CredentialNotFoundException;
-
-import static Main.GameMode.SandboxMode;
+import static Main.GameModes.SandboxMode;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({

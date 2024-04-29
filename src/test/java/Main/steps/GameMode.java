@@ -1,6 +1,7 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.Board;
 import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedBonusLevels;
@@ -60,7 +61,7 @@ public class GameMode {
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 1);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(UP.degrees),1,1);
-        Board board = builder.build();
+        StandardBoard board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -92,11 +93,11 @@ public class GameMode {
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
         BoardBuilder builder = new BoardBuilder();
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
-        builder.placeNonRotatablePiece(Checkpoint.class, Orientation.DOWN, 0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 0);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.LEFT ,1, 0);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 4);
+        builder.placeNonRotatablePiece(Checkpoint.class, new Orientation(DOWN.degrees), 0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(UP.degrees) ,0, 0);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees),0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(LEFT.degrees) ,1, 0);
 
         StandardBoard board = builder.build();
         gameEngine.setConfiguration(board);

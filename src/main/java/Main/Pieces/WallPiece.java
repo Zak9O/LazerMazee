@@ -1,13 +1,9 @@
 package Main.Pieces;
 
-import Main.GameMode;
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
-
-import static Main.GameMode.SandboxMode;
-import static Main.Shapes.SegmentType.*;
 
 public class WallPiece extends Piece implements NotATokenPiece {
 

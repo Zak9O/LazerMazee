@@ -1,8 +1,6 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
-import Main.GameMode;
-import Main.Orientations.*;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
@@ -12,9 +10,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 
-import static Main.GameMode.SandboxMode;
-import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 import static Main.Shapes.SegmentType.*;
 
 public class DoubleMirror extends ReflectivePiece {
@@ -28,9 +23,19 @@ public class DoubleMirror extends ReflectivePiece {
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
+    public Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        return new Orientation[]{reflectStandard(sideOrPieceOrientation, laserOrientation)};
     }
+
+    @Override
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+
+        if (segmentType == REFLEXIVE) {
+            return new Orientation[]{reflectSandbox(sideOrPieceOrientation, laserOrientation)};
+        }
+        return new Orientation[]{};
+    }
+
 
     public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
 

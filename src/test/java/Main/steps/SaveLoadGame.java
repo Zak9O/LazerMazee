@@ -2,7 +2,7 @@ package Main.steps;
 
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
-import Main.GameMode;
+import Main.GameModes;
 import Main.Level.PredefinedLevels;
 import SavedGames.JsonFileReader;
 import io.cucumber.java.en.And;
@@ -19,7 +19,7 @@ public class SaveLoadGame {
     @Given("a game with game data")
     public void aGameIn() {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameMode.CampaignMode);
+        gameEngine.setGameMode(GameModes.CampaignMode);
         gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(5));
         gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(2));
         gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(0).getInitialBoard());

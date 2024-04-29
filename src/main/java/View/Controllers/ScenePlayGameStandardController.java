@@ -43,7 +43,7 @@ public class ScenePlayGameStandardController {
         if (loadEnum == LoadEnum.LOADING) {
             board = gameEngine.getConfiguration();
         } else {
-            board = new Board(level.getInitialBoard().getBoard());
+            board = new StandardBoard((level.getInitialBoard().getBoard()));
             gameEngine.setConfiguration(board);
             List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
             gameEngine.setInventory(copiedInventory);
@@ -57,7 +57,7 @@ public class ScenePlayGameStandardController {
         if (loadEnum == LoadEnum.LOADING) {
             board = gameEngine.getConfiguration();
         } else {
-            board = new Board(level.getInitialBoard().getBoard());
+            board = new StandardBoard(level.getInitialBoard().getBoard());
             gameEngine.setConfiguration(board);
             List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
             gameEngine.setInventory(copiedInventory);
@@ -210,7 +210,7 @@ public class ScenePlayGameStandardController {
         return piece instanceof TargetAndMirror;
     }
 
-    public Board getBoard() {
+    public StandardBoard getBoard() {
         return board;
     }
 

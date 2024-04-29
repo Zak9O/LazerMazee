@@ -33,7 +33,7 @@ public class MovePiece {
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         level.addPieceToInventory(piece);
     }
 
@@ -45,19 +45,19 @@ public class MovePiece {
     @Then("The board has the {string} at position x = {string}, y = {string}")
     public void theBoardHasTheAtPositionXY(String pieceKey, String x, String y) {
         Class<? extends Piece> pieceFromBoardType = board.getPiece(Double.parseDouble(x), Double.parseDouble(y)).getClass();
-        Class<? extends Piece> expectedType = PieceFactory.StringToPiece(pieceKey, true, true, true).getClass();
+        Class<? extends Piece> expectedType = PieceFactory.stringToPiece(pieceKey, true, true, true).getClass();
         Assert.assertEquals(expectedType, pieceFromBoardType);
     }
 
     @And("a movable {string} placed at board position x = {string}, y = {string}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, String x, String y) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, Double.parseDouble(x), Double.parseDouble(y));
     }
 
     @And("a non-movable {string} placed at board position x = {string}, y = {string}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, String x, String y) {
-        piece = PieceFactory.StringToPiece(pieceKey, false, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, false, true, true);
         board.placePiece(piece, Double.parseDouble(x), Double.parseDouble(y));
     }
 
@@ -81,7 +81,7 @@ public class MovePiece {
     @And("a non-rotatable {string} with orientation {string} at board position x = {string}, y = {string}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, String x, String y) {
         rotationCode = OrientationFactory.enumStringToOrientation(orientation);
-        piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, false, true);
         board.placePiece(piece, rotationCode, Double.parseDouble(x), Double.parseDouble(y));
     }
 
@@ -94,7 +94,7 @@ public class MovePiece {
     @And("a rotatable {string} placed at board position x = {string}, y = {string} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, String x, String y, String orientationString) {
         Orientation orientation = OrientationFactory.enumStringToOrientation(orientationString);
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }
 

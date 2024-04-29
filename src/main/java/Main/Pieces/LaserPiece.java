@@ -1,13 +1,10 @@
 package Main.Pieces;
 
-import Main.GameMode;
-import Main.Orientations.*;
 import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
 import Main.Orientations.Orientation;
 
-import static Main.GameMode.SandboxMode;
 import static Main.Shapes.SegmentType.CRASH;
 
 public class LaserPiece extends Piece implements NotATokenPiece {

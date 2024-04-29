@@ -1,6 +1,8 @@
 package Main.steps;
 
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
 import Main.*;
 import Main.Orientations.OrientationFactory;
@@ -60,7 +62,7 @@ public class ShootLaser {
 
     @And("a {string} with orientation = {string} and with position x = {string}, y = {string}")
     public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, String x, String y) {
-        Piece piece = PieceFactory.StringToPiece(pieceStr, false, true, false);
+        Piece piece = PieceFactory.stringToPiece(pieceStr, false, true, false);
         Orientation orientation = OrientationFactory.enumStringToOrientation(orientationStr);
         configuration.placePiece(piece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }

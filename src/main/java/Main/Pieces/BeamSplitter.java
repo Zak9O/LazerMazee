@@ -1,8 +1,6 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
-import Main.GameMode;
-import Main.Orientations.*;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
@@ -12,9 +10,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 
-import static Main.GameMode.SandboxMode;
-import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 import static Main.Shapes.SegmentType.CRASH;
 import static Main.Shapes.SegmentType.REFLEXIVE;
 
@@ -42,6 +37,8 @@ public class BeamSplitter extends ReflectivePiece {
         double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
         return new Orientation((outGoing + 360) % 360);
     }
+
+
 
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation), laserOrientation};

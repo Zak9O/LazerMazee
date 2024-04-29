@@ -1,6 +1,7 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
+import Main.Shapes.SegmentType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 

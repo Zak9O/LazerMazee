@@ -1,14 +1,11 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
-import Main.GameMode;
-import Main.Orientations.*;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import static Main.GameMode.SandboxMode;
 import static Main.Shapes.SegmentType.*;
 
 public class Checkpoint extends Piece {

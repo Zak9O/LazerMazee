@@ -14,17 +14,16 @@ import Main.Verifier.LaserShot;
 import java.util.ArrayList;
 import java.util.List;
 
-import static Main.GameMode.SandboxMode;
-import static Main.GameMode.StandardMode;
+import static Main.GameModes.SandboxMode;
 import static Main.Settings.*;
 import static Main.Shapes.ShapeType.CIRCLE;
 
 public class SandboxBoard extends Board {
 
-    private final ArrayList<PieceOnBoard> piecesOnBoard;
+    private final List<SandboxBoard.PieceOnBoard> board;
 
     public SandboxBoard() {
-        this.piecesOnBoard = new ArrayList<>();
+        this.board = new ArrayList<>();
     }
 
     public MoveStatusCode rotatePiece(Piece piece, Orientation orientation) {
@@ -54,7 +53,7 @@ public class SandboxBoard extends Board {
         boolean isPositionOccupied = isOccupied(coordinate);
         if (isPositionOccupied) return MoveStatusCode.OccupiedPosition;
 
-        piecesOnBoard.add(new PieceOnBoard(piece, orientation, coordinate));
+        board.add(new PieceOnBoard(piece, orientation, coordinate));
         return MoveStatusCode.OK;
     }
 
@@ -79,7 +78,7 @@ public class SandboxBoard extends Board {
     }
 
     public Piece findFirstPiece(Class<? extends Piece> pieceType) {
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             Piece piece = pieceOnBoard.piece;
 
             if (piece.getClass() == pieceType) return piece;
@@ -89,7 +88,7 @@ public class SandboxBoard extends Board {
 
     @Override
     protected void removePieceAt(Point point) {
-        piecesOnBoard.remove(getPieceOnBoard(point));
+        board.remove(getPieceOnBoard(point));
     }
 
     @Override
@@ -99,7 +98,7 @@ public class SandboxBoard extends Board {
 
     public List<Piece> getPiecesOnBoard() {
         List<Piece> allPieces = new ArrayList<>();
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             allPieces.add(pieceOnBoard.piece);
         }
         return allPieces;
@@ -107,7 +106,7 @@ public class SandboxBoard extends Board {
 
     public Point getPositionOfPiece(Piece piece) {
 
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.coordinates;
             }
@@ -117,7 +116,7 @@ public class SandboxBoard extends Board {
 
     public Orientation getOrientationOf(Piece piece) {
 
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.getOrientation();
             }
@@ -127,7 +126,7 @@ public class SandboxBoard extends Board {
 
     public Shape getHitboxOf(Piece piece) {
 
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.hitbox;
             }
@@ -139,7 +138,7 @@ public class SandboxBoard extends Board {
         if (piece == null) {
             return null;
         }
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             if (pieceOnBoard.piece == piece) {
                 return pieceOnBoard.sitbox;
             }
@@ -163,7 +162,7 @@ public class SandboxBoard extends Board {
     }
 
     private PieceOnBoard getPieceOnBoard(Point coordinates) {
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             boolean isCoordinatesEqual = (coordinates.equals(pieceOnBoard.coordinates));
             if (isCoordinatesEqual) return pieceOnBoard;
 
@@ -177,7 +176,7 @@ public class SandboxBoard extends Board {
     public boolean isOccupied(Point coordinate) {
         Circle sitbox = new Circle(coordinate);
 
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
             boolean doSitboxesIntersect = sitbox.intersectsOnMoreThanOnePoint(pieceOnBoard.sitbox);
             if (doSitboxesIntersect) return true;
         }
@@ -190,7 +189,7 @@ public class SandboxBoard extends Board {
     }
 
     public boolean isPieceHitboxHit(Point coordinates) {
-        for (PieceOnBoard pieceOnBoard : piecesOnBoard) {
+        for (PieceOnBoard pieceOnBoard : board) {
 
             Shape hitbox = pieceOnBoard.hitbox;
 

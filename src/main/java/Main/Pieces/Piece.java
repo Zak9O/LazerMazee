@@ -1,11 +1,11 @@
 package Main.Pieces;
 
-import Main.Orientation;
+import Main.Orientations.*;
+import Main.Shapes.*;
 import com.fasterxml.jackson.annotation.*;
+import Main.*;
 
-import java.util.List;
-
-import static Main.GameMode.SandboxMode;
+import static Main.GameModes.SandboxMode;
 import static Main.Shapes.ShapeType.CIRCLE;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
@@ -43,10 +43,10 @@ public abstract class Piece {
     }
 
 
-    public Orientation[] hitByLaser(GameMode mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaser(GameModes mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);
     }
-    public Orientation[] hitByLaser(GameMode mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaser(GameModes mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         this.mode = mode;
         if (mode == SandboxMode) {
             return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
