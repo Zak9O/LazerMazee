@@ -175,6 +175,7 @@ public class ScenePlayGame {
                 LevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()), player.getName());
                 var onlineGameController = OnlineGameController.getInstance();
                 onlineGameController.stop();
+                System.out.println("The Player: " + player.getName() + " has left the game");
             }
             else {
                 LevelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()));
