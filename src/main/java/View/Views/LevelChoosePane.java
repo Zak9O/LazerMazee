@@ -28,6 +28,7 @@ import javafx.scene.control.ScrollPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
+import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
@@ -117,7 +118,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
         // players = new ArrayList<>();
         vb = createListOfPlayersJoined();
-        vb.setLayoutX(200);
+        vb.setLayoutX(50);
         vb.setLayoutY(100);
 
         JoinServerSubScene.getPane().getChildren().add(vb);
@@ -128,7 +129,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createStartOnlineGameButton() {
         LaserGameButtons startGameButton = new LaserGameButtons("Start Game");
-        startGameButton.setLayoutX(200);
+        startGameButton.setLayoutX(300);
         startGameButton.setLayoutY(200);
         JoinServerSubScene.getPane().getChildren().add(startGameButton);
 
@@ -143,7 +144,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createRefreshServerButton() {
         LaserGameButtons refreshButton = new LaserGameButtons("Refresh");
-        refreshButton.setLayoutX(20);
+        refreshButton.setLayoutX(300);
         refreshButton.setLayoutY(100);
         JoinServerSubScene.getPane().getChildren().add(refreshButton);
 
@@ -167,7 +168,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         vb.setSpacing(5);
         for (Player p : players) {
             InfoLabel iP = new InfoLabel(p.getName());
-            iP.setLabelFont(23);
+            iP.setLabelFont(28);
             iP.setAlignment(Pos.CENTER_LEFT);
             iP.setUnderline(true);
             playerLabels.add(iP);
@@ -191,12 +192,18 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
 
         InfoLabel onlineLabel2 = new InfoLabel("Hello! " + player.getName() + " Welcome to the online mode! To play with other players, click the button Join Server below.");
-        onlineLabel2.setLayoutX(110);
-        onlineLabel2.setLayoutY(60);
-        onlineLabel2.setLabelFont(25);
 
+        TextFlow greetingsPlayer = new TextFlow();
+        TextForSubScene textForSubScene = new TextForSubScene(
+                "Hello " + player.getName() + "! Welcome to the online mode! To play with \n"
+                + "other players, click the button Join Server below."
+        );
+        textForSubScene.setTextFont(28);
+        greetingsPlayer.getChildren().add(textForSubScene);
 
-        OnlineModeSubScene.getPane().getChildren().addAll(onlineLabel, onlineLabel2);
+        greetingsPlayer.setLayoutY(100);
+        greetingsPlayer.setLayoutX(60);
+        OnlineModeSubScene.getPane().getChildren().addAll(onlineLabel, greetingsPlayer);
 
         createJoinServerButton();
     }
@@ -601,7 +608,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
 
             Platform.runLater(() -> {
-                setRandomOnlineLevel(1);
+                setRandomOnlineLevel(state.getIdOfLevelToBePlayer());
                 controller.getGameEngine().setLevel(PredefinedLevels.createNewLevel(randomOnlineLevel));
 
                 ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW ,true ));
