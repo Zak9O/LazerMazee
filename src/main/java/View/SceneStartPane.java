@@ -87,8 +87,7 @@ public class SceneStartPane extends AnchorPane {
                 + "Mathias (s225182)  \n"
                 + "Oscar (s225117)  \n"
                 + "Felipe (s221516) \n"
-                + "We are never looking back on this project \n\n"
-                + "If you need more help understanding danish spaghetti, visit this link:\n");
+                + "If you want to see the source code visit this link:\n");
 
     creditsText.getChildren().add(introCreditsText);
     creditsText.getChildren().add(repo);
