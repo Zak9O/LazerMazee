@@ -19,7 +19,6 @@ public class GameSaver {
     try {
       writer.write();
     } catch (IOException e) {
-      System.err.println("Error reading file: " + e.getMessage());
       return SaveStatusCodes.SaveError;
     }
     return SaveStatusCodes.GameDataSaved;
@@ -31,7 +30,6 @@ public class GameSaver {
     try {
       reader.read();
     } catch (IOException e) {
-      System.err.println("Error reading file: " + e.getMessage());
       return null;
     }
 

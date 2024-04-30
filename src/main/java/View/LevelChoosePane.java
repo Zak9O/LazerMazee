@@ -561,21 +561,15 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
             if (player.getName().equals(state.getWinner().getName())) {
               multiplayerAlerts.winnerAlert(state.getWinner().getName());
-              this.primaryStage
-                  .getScene()
-                  .setRoot(
-                      new SceneStartPane(primaryStage, new SceneStartController())
-                          .getAnchorPaneRoot());
-              onlineGameController.stop();
             } else {
               multiplayerAlerts.loserAlert(state.getWinner().getName());
+            }
               this.primaryStage
                   .getScene()
                   .setRoot(
                       new SceneStartPane(primaryStage, new SceneStartController())
                           .getAnchorPaneRoot());
               onlineGameController.stop();
-            }
           });
     }
   }

@@ -37,8 +37,6 @@ public class ScenePlayGame {
   private Laser laser;
   private Canvas laserCanvas;
 
-  private Player player;
-
   private AnchorPane levelChoose;
 
   public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
@@ -292,8 +290,7 @@ public class ScenePlayGame {
       livesLabel.setBackGroundForLabel(190, 49);
       return livesLabel;
     } else {
-      InfoLabel emptyLabel = new InfoLabel("");
-      return emptyLabel;
+        return new InfoLabel("");
     }
   }
 
@@ -395,6 +392,5 @@ public class ScenePlayGame {
   }
 
   public void setPlayer(Player player) {
-    this.player = player;
   }
 }

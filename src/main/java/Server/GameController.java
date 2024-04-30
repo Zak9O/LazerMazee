@@ -39,7 +39,7 @@ public class GameController {
 
   @MessageMapping("/endGame")
   @SendTo("/topic/sessions")
-  public Game endGame(Player player) throws Exception {
+  public Game endGame(Player player) {
     Game innerGame = game;
     innerGame.setWinner(player);
     innerGame.setStatus(GameStatus.ENDED);
