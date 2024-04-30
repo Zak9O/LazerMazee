@@ -18,8 +18,8 @@ public class AlertsLaserMaze extends Alert {
     super(alertType);
   }
 
-  private void createAlert(Alert.AlertType alertType, String contentText, ImageView graphic) {
-    Alert alert = new Alert(alertType);
+  private void createAlert(String contentText, ImageView graphic) {
+    Alert alert = new Alert(AlertType.INFORMATION);
     alert.setContentText(contentText);
     alert.setGraphic(graphic);
     alert.showAndWait();
@@ -31,26 +31,26 @@ public class AlertsLaserMaze extends Alert {
     imageView.setPreserveRatio(true); // preserve the aspect ratio
   }
 
-  private ImageView createAndScaleImage(String imagePath, double width, double height) {
+  private ImageView createAndScaleImage(String imagePath) {
     ImageView imageView = new ImageView(imagePath);
-    scaleAlertImages(imageView, width, height);
+    scaleAlertImages(imageView, 200, 200);
     return imageView;
   }
 
   public void loserAlert(String winnerName) {
-    ImageView imageAlertSad = createAndScaleImage("AlertImages/goblin_sad.jpeg", 200, 200);
+    ImageView imageAlertSad = createAndScaleImage("AlertImages/goblin_sad.jpeg");
     String okAndCancelAlertMessage =
         "Press OK to return to the main menu. Press Cancel to try again.";
     String contentText = "Oh no you lost to: " + winnerName + " " + okAndCancelAlertMessage;
-    createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSad);
+    createAlert(contentText, imageAlertSad);
   }
 
   public void winnerAlert(String winnerName) {
-    ImageView imageAlertSmiling = createAndScaleImage("AlertImages/goblin_smiling.jpeg", 200, 200);
+    ImageView imageAlertSmiling = createAndScaleImage("AlertImages/goblin_smiling.jpeg");
     String okAlertMessage = "Press OK to return to the main menu";
     String contentText =
         "Congratulations " + winnerName + " you won against all your rivals!!! " + okAlertMessage;
-    createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSmiling);
+    createAlert(contentText, imageAlertSmiling);
   }
 
   public void actionBasedOnGameModeResult(
