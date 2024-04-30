@@ -399,7 +399,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     bonusLevelButtons.setAlignment(Pos.CENTER_RIGHT);
     bonusLevelButtons.setPrefWidth(70);
 
-    for (int i = -1; i >= -PredefinedBonusLevels.getPredefinedBonusLevels().size(); i--) {
+    for (int i = 1; i < PredefinedBonusLevels.getPredefinedBonusLevels().size(); i++) {
       LaserGameButtons bonusLevelButton = createBonusLevelButton(i);
       bonusLevelButtons.getChildren().add(bonusLevelButton);
     }
