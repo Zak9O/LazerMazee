@@ -6,5 +6,4 @@ public interface Subscriber<T> {
 
   void update(T state);
 
-  void update(Game state);
 }

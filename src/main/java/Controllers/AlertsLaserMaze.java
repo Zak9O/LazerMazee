@@ -205,6 +205,7 @@ public class AlertsLaserMaze extends Alert {
               new LevelChoosePane(
                   primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
     } else if (gameModeStatusCode == GameModeStatusCode.SandboxLevelFailed) {
+      // intentional no-op
     } else {
       alert.setTitle("Easter Egg");
       alert.setContentText(

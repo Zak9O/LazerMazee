@@ -8,7 +8,6 @@ import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 import Main.Pieces.Types.NotATokenPiece;
-import Main.Boards.Point;
 import java.util.ArrayList;
 import java.util.List;
 

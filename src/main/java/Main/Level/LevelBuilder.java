@@ -32,11 +32,6 @@ public class LevelBuilder {
     inventory.add(piece);
   }
 
-  public void addTargetAndMirrorPieceToInventory(Class<? extends Piece> PieceType) {
-    Piece piece = PieceFactory.CreatePieceFromClassType(PieceType, true, true, true);
-    inventory.add(piece);
-  }
-
   public Level build() {
     return new Level(initialBoard.build(), inventory, piecesToHit, difficulty, id);
   }

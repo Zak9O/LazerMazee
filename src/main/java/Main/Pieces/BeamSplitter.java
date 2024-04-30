@@ -33,6 +33,7 @@ public class BeamSplitter extends ReflectivePiece {
     return null;
   }
 
+  @Override
   public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
     double outGoing =
         laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
@@ -46,6 +47,7 @@ public class BeamSplitter extends ReflectivePiece {
     };
   }
 
+  @Override
   public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
     Orientation orientation;
     boolean shouldAntiReflectClockwise =

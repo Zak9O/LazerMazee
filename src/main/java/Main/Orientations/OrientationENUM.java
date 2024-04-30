@@ -14,18 +14,13 @@ public enum OrientationENUM {
 
   static Orientation degreeToOrientationWithSpecificEnum(double degrees) {
 
-    switch ((int) Math.round(degrees)) {
-      case 90:
-        return new Orientation(UP.degrees);
-      case 270:
-        return new Orientation(DOWN.degrees);
-      case 180:
-        return new Orientation(LEFT.degrees);
-      case 0:
-        return new Orientation(RIGHT.degrees);
-      default:
-        throw new IllegalArgumentException("Invalid orientation degrees: " + degrees);
-    }
+      return switch ((int) Math.round(degrees)) {
+          case 90 -> new Orientation(UP.degrees);
+          case 270 -> new Orientation(DOWN.degrees);
+          case 180 -> new Orientation(LEFT.degrees);
+          case 0 -> new Orientation(RIGHT.degrees);
+          default -> throw new IllegalArgumentException("Invalid orientation degrees: " + degrees);
+      };
   }
 
   public static OrientationENUM orientationToOrientationENUM(Orientation orientation) {

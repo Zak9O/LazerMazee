@@ -27,15 +27,6 @@ public class LaserGameButtons extends Button {
     initializeButtonListeners();
   }
 
-  public LaserGameButtons(String text, ButtonColorChooser color) {
-    setText(text);
-    setButtonFont();
-    setPrefWidth(190);
-    setPrefHeight(49);
-    setStyle(BUTTON_FREE_STYLE);
-    initializeButtonListeners();
-  }
-
   public LaserGameButtons() {
     setPrefWidth(70);
     setPrefHeight(55);

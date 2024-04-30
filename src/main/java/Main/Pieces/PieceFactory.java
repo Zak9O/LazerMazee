@@ -26,10 +26,6 @@ public class PieceFactory {
     return stringToPiece(pieceName, true, true, false);
   }
 
-  public static Piece stringToPiece_MustBeHitTrue(String pieceName) {
-    return stringToPiece(pieceName, true, true, true);
-  }
-
   public static Piece stringToPieceNonRotatablePiece(String pieceName) {
     return stringToPiece(pieceName, false, false, false);
   }
