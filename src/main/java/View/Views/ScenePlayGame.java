@@ -288,7 +288,7 @@ public class ScenePlayGame {
     protected LaserGameButtons getShootLaser() {
         LaserGameButtons shootLaser = new LaserGameButtons("Shoot laser!");
         shootLaser.setOnAction(event -> {
-            playLaserSound();
+            GameSounds.playLaserSound();
             if (laserCanvas != null) {
                 laserGameBoard.getChildren().remove(laserCanvas);
             }
@@ -496,12 +496,6 @@ public class ScenePlayGame {
 
     public void setScenePlayGame(Scene scenePlayGame) {
         this.scenePlayGame = scenePlayGame;
-    }
-
-    private void playLaserSound() {
-        AudioClip audio = new AudioClip(new File("src/main/Resources/Sounds/laser-sound.mp3").toURI().toString());
-        audio.setVolume(1);
-        audio.play();
     }
 
     private Background createBackground(String imageUrl) {

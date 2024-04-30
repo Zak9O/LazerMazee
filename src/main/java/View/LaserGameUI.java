@@ -1,5 +1,6 @@
 package View;
 
+import View.Controllers.GameSounds;
 import View.Controllers.SceneStartController;
 import View.Views.SceneStartPane;
 import javafx.application.Application;
@@ -45,34 +46,13 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
-        playSummoningSound();
-        playBackgroundMusic();
+        GameSounds.playSummoningSound();
+        GameSounds.playBackgroundMusic();
 
         primaryStage.show();
     }
 
-    private void playBackgroundMusic() {
-        String musicPath = Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
-        Media media = new Media(musicPath);
-        mediaPlayer = new MediaPlayer(media);
-        mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
-        mediaPlayer.setVolume(0.4);
-        mediaPlayer.play();
-    }
 
-    public void stop() {
-        if (mediaPlayer != null) {
-            mediaPlayer.stop();
-        }
-    }
-
-    public void playSummoningSound() {
-        String musicFile = "src/main/Resources/Sounds/introSound.mp3";
-
-        Media sound = new Media(new File(musicFile).toURI().toString());
-        MediaPlayer mediaPlayer1 = new MediaPlayer(sound);
-        mediaPlayer1.play();
-    }
 
     public static void main(String[] args) {
         launch(args);
