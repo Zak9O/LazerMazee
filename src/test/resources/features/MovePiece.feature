@@ -16,8 +16,8 @@ Feature: Player can move the pieces from the board or inventory to the board so 
 
   Scenario: non-movable piece on board
     Given a level with an empty board
-    And a non-movable "DoubleMirrorPiece" placed at board position x = "1", y = "1"
-    When player tries to place the "DoubleMirrorPiece" at board position x = "0", y = "0"
+    And a non-movable "DoubleMirror" placed at board position x = "1", y = "1"
+    When player tries to place the "DoubleMirror" at board position x = "0", y = "0"
     Then a status of "TriedToMoveFixedPiece" has been raised
 
   Scenario: movable piece on board → out of bounds

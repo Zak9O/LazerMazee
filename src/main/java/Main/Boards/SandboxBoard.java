@@ -9,6 +9,7 @@ import Main.Pieces.Types.Area;
 import Main.Point;
 import Main.Shapes.*;
 import Main.Verifier.LaserShot;
+import javafx.scene.shape.Circle;
 
 
 import java.util.ArrayList;
