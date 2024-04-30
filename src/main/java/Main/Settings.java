@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Orientations.Orientation;
+
 public class Settings {
 
   private static Settings settings;
@@ -9,6 +11,8 @@ public class Settings {
 
   public double DEFAULT_ORIENTATION_HITBOX;
   public double DEFAULT_ORIENTATION_RECTANGULAR_HITBOX;
+  public double UI_RECTANGLE_ORIENTATION;
+
   public double SITBOX_RADIUS;
 
   public double TOLERENCE;
@@ -23,6 +27,7 @@ public class Settings {
     TOLERENCE = 1e-9;
     DEFAULT_ORIENTATION_OF_PIECE = 270;
     LASER_CHECKDISTANCE = 1;
+    UI_RECTANGLE_ORIENTATION = 45+90;
   }
 
   public static Settings getSettings() {
@@ -43,5 +48,6 @@ public class Settings {
     TOLERENCE = 1e-9;
     DEFAULT_ORIENTATION_OF_PIECE = 270;
     LASER_CHECKDISTANCE = 1;
+    UI_RECTANGLE_ORIENTATION = 45;
   }
 }
