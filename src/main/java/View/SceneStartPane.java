@@ -175,6 +175,9 @@ public class SceneStartPane extends AnchorPane {
     Alert alert = new Alert(Alert.AlertType.INFORMATION);
 
     LaserGameButtons loadCam1 = new LaserGameButtons("Slot 1");
+    if (PlayerState.getInstanceOfPlayer() == null ) {
+      PlayerState.setInstanceOfPlayer("User");
+    }
     loadCam1.setOnAction(
         event -> {
           SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot1");

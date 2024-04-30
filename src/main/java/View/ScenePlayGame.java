@@ -47,6 +47,7 @@ public class ScenePlayGame {
     this.laserGameBoard = new StackPane();
     this.laserGameSandbox = new StackPane();
 
+    setPlayer(PlayerState.getInstanceOfPlayer());
     scenePlayGame = createScenePlayGame();
     controller.setOriginalPiecesOnBoard(
         controller.getGameEngine().getLevel().getInitialBoard().getPiecesOnBoard());
