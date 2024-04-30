@@ -236,8 +236,8 @@ public class SandboxBoard extends Board {
   private static class PieceOnBoard {
     final Point coordinates;
     final Piece piece;
-    Shape hitbox;
-    Circle sitbox;
+    final Shape hitbox;
+    final Circle sitbox;
     private Orientation orientation;
 
     public PieceOnBoard(Piece piece, Orientation orientation, Point coordinates) {
