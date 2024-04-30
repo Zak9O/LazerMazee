@@ -14,14 +14,13 @@ import Main.Models.GameStatus;
 import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
-
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
-import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.*;
 import javafx.scene.text.TextFlow;
@@ -35,7 +34,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
   private final Stage primaryStage;
   private final List<LaserGameButtons> buttons;
   private final Player player;
-  List<Player> players;
+  private List<Player> players;
   private LaserMazeSubScenes CampaignSubScene;
   private LaserMazeSubScenes sandboxSubScene;
   private LaserMazeSubScenes RandomLevelSubScene;
@@ -307,7 +306,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     addMenuButton(laserGameButton);
 
     laserGameButton.setOnAction(e -> showSubScene(sandboxSubScene));
-
   }
 
   private void createReturnButton() {
@@ -315,10 +313,13 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     returnButton.setButtonFont(30);
     addMenuButton(returnButton);
 
-    returnButton.setOnAction(e -> this.primaryStage.getScene().setRoot(
-            new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot())
-    );
-
+    returnButton.setOnAction(
+        e ->
+            this.primaryStage
+                .getScene()
+                .setRoot(
+                    new SceneStartPane(primaryStage, new SceneStartController())
+                        .getAnchorPaneRoot()));
   }
 
   public void showSubScene(LaserMazeSubScenes subScene) {
@@ -482,7 +483,10 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
   private LaserGameComboBoxes<Difficulty> createRandomComboBox() {
     LaserGameComboBoxes<Difficulty> difficultyRandomComboBox =
         new LaserGameComboBoxes<Difficulty>("Random");
-    difficultyRandomComboBox.setItems(FXCollections.observableArrayList(Difficulty.values()));
+    // Intentionally remove Insane difficulty from the list
+    difficultyRandomComboBox.setItems(
+        FXCollections.observableArrayList(
+            Arrays.stream(Difficulty.values()).filter(d -> d != Difficulty.Insane).toList()));
     difficultyRandomComboBox.setPromptText("RANDOM");
 
     difficultyRandomComboBox.setOnAction(
@@ -531,12 +535,12 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
             } else {
               multiplayerAlerts.loserAlert(state.getWinner().getName());
             }
-              this.primaryStage
-                  .getScene()
-                  .setRoot(
-                      new SceneStartPane(primaryStage, new SceneStartController())
-                          .getAnchorPaneRoot());
-              onlineGameController.stop();
+            this.primaryStage
+                .getScene()
+                .setRoot(
+                    new SceneStartPane(primaryStage, new SceneStartController())
+                        .getAnchorPaneRoot());
+            onlineGameController.stop();
           });
     }
   }

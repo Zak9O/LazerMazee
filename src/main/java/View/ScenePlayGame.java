@@ -10,7 +10,6 @@ import Main.Multiplayer.OnlineGameController;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-
 import java.util.List;
 import java.util.Optional;
 import javafx.animation.*;
@@ -157,6 +156,8 @@ public class ScenePlayGame {
 
   protected InfoLabel createLevelInfo() {
     int levelNum = controller.getGameEngine().getLevel().getId();
+    // Bonus levels have id > 20, but should be offset to match title
+    if (levelNum > 20) levelNum = levelNum - 20;
     String levelString = "LEVEL " + levelNum;
     InfoLabel levelLabel = new InfoLabel(levelString, Color.BLACK);
     levelLabel.setLabelFont(45);
@@ -199,7 +200,8 @@ public class ScenePlayGame {
         imageView.setFitWidth(maxWidth);
 
         int finalI = i;
-        imageView.setOnDragDetected(event -> controller.pieceMoveFromInventory(imageView, event, finalI));
+        imageView.setOnDragDetected(
+            event -> controller.pieceMoveFromInventory(imageView, event, finalI));
 
         inventory.getChildren().add(imageView);
       }
@@ -215,17 +217,21 @@ public class ScenePlayGame {
 
     LaserGameComboBoxes saveGameButton = saveGame();
     VBox.setMargin(saveGameButton, new Insets(20));
+    
+    // Prevents bonus levels from being able to be saved
+    if (controller.getGameEngine().getLevel().getId() < 20)
+      actions.getChildren().add(saveGameButton);
 
     Button returnToInventory = returnPiecesToInventory();
 
     Button shootLaser = getShootLaser();
-    VBox.setMargin(saveGameButton, new Insets(20));
+    VBox.setMargin(shootLaser, new Insets(20));
 
     InfoLabel currentLivesLabel = currentLivesIfCampaignMode();
-    VBox.setMargin(saveGameButton, new Insets(20));
+    VBox.setMargin(currentLivesLabel, new Insets(20));
 
     actions.setAlignment(Pos.CENTER);
-    actions.getChildren().addAll(saveGameButton, returnToInventory, shootLaser, currentLivesLabel);
+    actions.getChildren().addAll(returnToInventory, shootLaser, currentLivesLabel);
 
     BorderPane.setMargin(actions, new Insets(0, 10, 0, 0));
 
@@ -289,7 +295,7 @@ public class ScenePlayGame {
       livesLabel.setBackGroundForLabel(190, 49);
       return livesLabel;
     } else {
-        return new InfoLabel("");
+      return new InfoLabel("");
     }
   }
 
@@ -341,7 +347,7 @@ public class ScenePlayGame {
   }
 
   private void drawLaserFragment() {
-    if(laser == null) return;
+    if (laser == null) return;
     laserCanvas = new Canvas(getCanvasSizeX(), getCanvasSizeY());
     laserCanvas.setOpacity(1);
     laserGameBoard.getChildren().addAll(laserCanvas);
@@ -387,6 +393,5 @@ public class ScenePlayGame {
     return scenePlayGame;
   }
 
-  public void setPlayer(Player player) {
-  }
+  public void setPlayer(Player player) {}
 }
