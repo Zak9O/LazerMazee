@@ -1,7 +1,6 @@
 package Main;
 
 import Main.Boards.Board;
-import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
