@@ -1,5 +1,3 @@
 package Main.Pieces.Types;
 
-public interface Area {
-
-}
+public interface Area {}

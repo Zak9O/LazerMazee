@@ -1,18 +1,17 @@
 package Main.Shapes;
 
 import Main.Orientations.*;
-import Main.Point;
+import Main.Boards.Point;
 
 public abstract class Shape {
 
-    public Point center;
+  public Point center;
 
-    public abstract void rotateShape(Orientation orientation);
-    public abstract boolean isPointInsideShape(Point point);
+  public abstract void rotateShape(Orientation orientation);
 
-    public Point getCenter() {
-        return center;
-    }
+  public abstract boolean isPointInsideShape(Point point);
 
-
+  public Point getCenter() {
+    return center;
+  }
 }

@@ -5,28 +5,27 @@ import java.util.List;
 
 public abstract class Publisher<T> {
 
-    protected T state;
+  private final List<Subscriber<T>> subscribers = new ArrayList<>();
+  protected T state;
 
-    private final List<Subscriber<T>> subscribers = new ArrayList<>();
+  public void subscribe(Subscriber<T> subscriber) {
+    subscribers.add(subscriber);
+  }
 
-    public void subscribe(Subscriber<T> subscriber) {
-        subscribers.add(subscriber);
+  public void unsubscribe(Subscriber<T> subscriber) {
+    subscribers.remove(subscriber);
+  }
+
+  private void notifySubscribers() {
+    for (Subscriber<T> subscriber : subscribers) {
+      subscriber.update(state);
     }
+  }
 
-    public void unsubscribe(Subscriber<T> subscriber) {
-        subscribers.remove(subscriber);
-    }
+  public void stateChanged(T newState) {
+    state = onStateChanged(newState);
+    notifySubscribers();
+  }
 
-    private void notifySubscribers() {
-        for (Subscriber<T> subscriber : subscribers) {
-            subscriber.update(state);
-        }
-    }
-
-    public void stateChanged(T newState) {
-        state = onStateChanged(newState);
-        notifySubscribers();
-    }
-    
-    protected abstract T onStateChanged(T newState);
+  protected abstract T onStateChanged(T newState);
 }

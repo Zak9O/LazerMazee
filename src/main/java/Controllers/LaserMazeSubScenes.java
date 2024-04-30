@@ -1,0 +1,54 @@
+package Controllers;
+
+import javafx.animation.TranslateTransition;
+import javafx.scene.SubScene;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.layout.*;
+import javafx.util.Duration;
+
+public class LaserMazeSubScenes extends SubScene {
+
+  private static final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
+  private static final String BACKGROUND_PATH = "/SubScene/red_panel.png";
+  private static final int WIDTH = 600;
+  private static final int HEIGHT = 400;
+
+  private boolean isHidden;
+
+  public LaserMazeSubScenes() {
+    super(new AnchorPane(), WIDTH, HEIGHT);
+    this.getRoot().setStyle("-fx-background-color: transparent;");
+    prefWidth(WIDTH);
+    prefHeight(HEIGHT);
+
+    Image image = new Image(BACKGROUND_PATH, WIDTH, HEIGHT, false, true);
+    ImageView backgroundImage = new ImageView(image);
+    backgroundImage.setStyle("-fx-background-color: transparent");
+    AnchorPane root2 = (AnchorPane) this.getRoot();
+    root2.getChildren().add(backgroundImage);
+    backgroundImage.toBack();
+
+    setLayoutX(1024);
+    setLayoutY(180);
+  }
+
+  public AnchorPane getPane() {
+    return (AnchorPane) this.getRoot();
+  }
+
+  public void moveSubScene() {
+    TranslateTransition transition = new TranslateTransition();
+    transition.setDuration(Duration.seconds(0.5));
+    transition.setNode(this);
+
+    if (isHidden) {
+      transition.setToX(1024);
+      isHidden = false;
+    } else {
+      isHidden = true;
+      transition.setToX(-676);
+    }
+    transition.play();
+  }
+}

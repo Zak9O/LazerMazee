@@ -7,19 +7,21 @@ import org.springframework.messaging.simp.stomp.StompSessionHandlerAdapter;
 
 public class STOMPController extends StompSessionHandlerAdapter {
 
+  @Override
+  public void handleException(
+      StompSession session,
+      StompCommand command,
+      StompHeaders headers,
+      byte[] payload,
+      Throwable exception) {}
 
-    @Override
-    public void handleException(StompSession session, StompCommand command, StompHeaders headers, byte[] payload, Throwable exception) {
-        System.out.println(exception.getMessage());
-    }
+  @Override
+  public void handleTransportError(StompSession session, Throwable exception) {
+    System.out.println(exception.getMessage());
+  }
 
-    @Override
-    public void handleTransportError(StompSession session, Throwable exception) {
-        System.out.println(exception.getMessage());
-    }
-
-    @Override
-    public void handleFrame(StompHeaders headers, Object payload) {
-        System.out.println("The STOMP controller just handled a frame!");
-    }
+  @Override
+  public void handleFrame(StompHeaders headers, Object payload) {
+    System.out.println("The STOMP controller just handled a frame!");
+  }
 }
