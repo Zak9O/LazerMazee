@@ -26,18 +26,14 @@ public class LaserGameUI extends Application {
         Scene scene;
         int HEIGHT = 800;
         int WIDTH = 1000;
-        scene = new Scene(new AnchorPane(),
+        AnchorPane root = (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
+        scene = new Scene(root,
                 WIDTH,
                 HEIGHT);
-        AnchorPane root = (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
         scene.setRoot(root);
-        //String style = this.getClass().getResource("/styling.css").toExternalForm();
-
-        //scene.getStylesheets().add(style);
 
         primaryStage.setResizable(false);
 
-        // PRESS ESC TO CLOSE WINDOW
         primaryStage.addEventHandler(KeyEvent.KEY_RELEASED, (KeyEvent event) -> {
             if (KeyCode.ESCAPE == event.getCode()) {
                 primaryStage.close();
@@ -46,6 +42,8 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
+
+
         GameSounds.playSummoningSound();
         GameSounds.playBackgroundMusic();
 
