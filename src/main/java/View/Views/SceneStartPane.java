@@ -5,19 +5,13 @@ import Main.SaveStatusCodes;
 import View.Controllers.*;
 import javafx.animation.Interpolator;
 import javafx.animation.*;
-import javafx.geometry.Insets;
-import javafx.geometry.Pos;
 import javafx.scene.control.*;
 import javafx.scene.control.Label;
-import javafx.scene.effect.Effect;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
-import javafx.scene.paint.Color;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-
-import Main.Point;
 
 import java.awt.*;
 import java.io.IOException;
@@ -280,7 +274,7 @@ public class SceneStartPane extends AnchorPane {
             }
             else {
                 Player p = new Player(defineUsername.getUsernameField().getText());
-                KeepTrackOfPlayerController.setInstanceOfPlayer(p.getName());
+                PlayerState.setInstanceOfPlayer(p.getName());
                 LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()));
                 primarystage.getScene().setRoot(sceneLevel);
             }

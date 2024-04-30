@@ -67,7 +67,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.primaryStage = primaryStage;
 
         buttons = new ArrayList<>();
-        player = KeepTrackOfPlayerController.getInstanceOfPlayer();
+        player = PlayerState.getInstanceOfPlayer();
         players = new ArrayList<>();
 
         createBackground(this);

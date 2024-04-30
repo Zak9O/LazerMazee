@@ -2,7 +2,7 @@ package View.Controllers;
 
 import Main.Models.Player;
 
-public class KeepTrackOfPlayerController {
+public class PlayerState {
 
     private static Player player;
 
