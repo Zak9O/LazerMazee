@@ -9,7 +9,6 @@ import Main.Pieces.Types.Area;
 import Main.Point;
 import Main.Shapes.*;
 import Main.Verifier.LaserShot;
-import javafx.scene.shape.Circle;
 
 
 import java.util.ArrayList;
@@ -224,11 +223,11 @@ public class SandboxBoard extends Board {
 
     public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
         if (piece.getShape() == CIRCLE) {
-            return piece.hitByLaser(SandboxMode, null, laserShot.getOrientation(), null);
+            return piece.hitByLaser(SandboxMode, null,null, laserShot.getOrientation());
         }
 
         LineSegments side = determineHitSide(piece, laserShot);
-        return piece.hitByLaser(SandboxMode, side.getType(), laserShot.getOrientation(), side.getOrientation());
+        return piece.hitByLaser(SandboxMode, side.getType(), side.getOrientation(), laserShot.getOrientation());
 
     }
 

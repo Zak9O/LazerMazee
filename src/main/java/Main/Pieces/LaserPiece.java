@@ -23,7 +23,7 @@ public class LaserPiece extends Piece implements NotATokenPiece {
         return null;
     }
 
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
         return null;
     }
 

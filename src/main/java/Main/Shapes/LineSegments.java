@@ -45,13 +45,13 @@ public class LineSegments {
     }
 
     private double calculateOrientation(Point startPoint, Point endPoint) {
-        if (startPoint.x == endPoint.x) {
+        if (Math.abs(startPoint.x - endPoint.x) < getSettings().TOLERENCE) {
             if (endPoint.y > startPoint.y) {
                 return 90; // Line is vertical and pointing upwards
             } else {
                 return 270; // Line is vertical and pointing downwards
             }
-        } else if (startPoint.y == endPoint.y) {
+        } else if (Math.abs(startPoint.x - endPoint.x) < getSettings().TOLERENCE) {
             if (endPoint.x > startPoint.x) {
                 return 0; // Line is horizontal and pointing to the right
             } else {
@@ -93,6 +93,7 @@ public class LineSegments {
         endPoint = rotatePoint(point,endPoint,orientation);
 
         this.orientation = new Orientation(calculateOrientation(startPoint,endPoint));
+
     }
 
     public boolean isPointOnSegment(Point point) {

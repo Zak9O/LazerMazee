@@ -23,15 +23,15 @@ public class DoubleMirror extends ReflectivePiece {
     }
 
     @Override
-    public Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation) {
-        return new Orientation[]{reflectStandard(sideOrPieceOrientation, laserOrientation)};
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation)};
     }
 
     @Override
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
         if (segmentType == REFLEXIVE) {
-            return new Orientation[]{reflectSandbox(sideOrPieceOrientation, laserOrientation)};
+            return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation)};
         }
         return new Orientation[]{};
     }
@@ -44,16 +44,16 @@ public class DoubleMirror extends ReflectivePiece {
         return new Orientation((outGoing + 360) % 360);
     }
     public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
-        boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
 
-        Orientation reflectedOrientation;
+        Orientation orientation;
+        boolean shouldAntiReflectClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
 
-        if (shouldReflectAntiClockwise)
-            reflectedOrientation = Rotate90DegreesAntiClockWise(laserOrientation);
-        else
-            reflectedOrientation = Rotate90DegreesClockWise(laserOrientation);
-
-        return reflectedOrientation;
+        if (shouldAntiReflectClockwise)
+            orientation = Rotate90DegreesAntiClockWise(laserOrientation);
+        else {
+            orientation = Rotate90DegreesClockWise(laserOrientation);
+        }
+        return orientation;
     }
 
     @Override

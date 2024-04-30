@@ -169,7 +169,7 @@ public class StandardBoard extends Board {
 
     @Override
     public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
-        return piece.hitByLaser(StandardMode, laserShot.getOrientation(), getOrientationOf(piece));
+        return piece.hitByLaser(StandardMode,getOrientationOf(piece), laserShot.getOrientation());
 
 
     }

@@ -1,6 +1,7 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,12 +18,12 @@ public class CellBlocker extends  Piece implements NotATokenPiece {
     }
 
     @Override
-    public Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         return new Orientation[]{laserOrientation};
     }
 
     @Override
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
         return new Orientation[]{laserOrientation};
     }
 

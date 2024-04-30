@@ -25,7 +25,7 @@ public class BeamSplitter extends ReflectivePiece {
 
 
 
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
         if (segmentType == REFLEXIVE) {
             System.out.println("laser was split");
             return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation), laserOrientation};
@@ -45,7 +45,9 @@ public class BeamSplitter extends ReflectivePiece {
     }
     public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         Orientation orientation;
-        if (pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation))
+        boolean shouldAntiReflectClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
+
+        if (shouldAntiReflectClockwise)
             orientation = Rotate90DegreesAntiClockWise(laserOrientation);
         else {
             orientation = Rotate90DegreesClockWise(laserOrientation);

@@ -1,6 +1,8 @@
 package Main.Pieces;
 
 import Main.Orientations.*;
+import Main.Pieces.Types.NotATokenPiece;
+import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.*;
 import com.fasterxml.jackson.annotation.*;
 import Main.*;
@@ -43,20 +45,20 @@ public abstract class Piece {
     }
 
 
-    public Orientation[] hitByLaser(GameModes mode, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+    public Orientation[] hitByLaser(GameModes mode, Orientation sideOrPieceOrientation, Orientation laserOrientation) {
         return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);
     }
     public Orientation[] hitByLaser(GameModes mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         this.mode = mode;
         if (mode == SandboxMode) {
-            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
+            return hitByLaserSandbox(segmentType, sideOrPieceOrientation, laserOrientation);
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
 
 
-    public abstract Orientation[] hitByLaserStandard(Orientation laserOrientation, Orientation sideOrPieceOrientation);
-    public abstract Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation);
+    public abstract Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation);
+    public abstract Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation);
 
     public Shape createHitbox(Point coordinate) {
 

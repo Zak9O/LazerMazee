@@ -29,7 +29,7 @@ public class Checkpoint extends Piece {
 
         return new Orientation[]{laserOrientation};
     }
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
         if (segmentType == AIR) {
             System.out.println("i hit checkpoint");

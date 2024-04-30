@@ -3,7 +3,7 @@ package Main.Verifier;
 import Main.Boards.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
-import Main.Pieces.NotATokenPiece;
+import Main.Pieces.Types.NotATokenPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
 
@@ -69,6 +69,7 @@ public class BoardVerifier {
                 targetPiece.resetIsTargetHitByLaser();
             }
 
+
             if (isTokenNotHit(piece)) return NotAllTokensHit;
         }
 
@@ -133,6 +134,7 @@ public class BoardVerifier {
         for (LaserShot laserShot : laserShots) {
             if (!laserShot.isMoving()) continue;
 
+            System.out.println(laserShot.getX() + " " + laserShot.getY());
             laserShot.moveLaserShot();
             recordHistory(laserShot);
 

@@ -60,7 +60,7 @@ public class TargetAndMirror extends ReflectivePiece {
     public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
         isTargetHitByLaser = pieceOrientation.equals(laserOrientation);
 
-        boolean laserHitCrashSite = pieceOrientation.degrees == ((laserOrientation.degrees + 90) % 360);
+        boolean laserHitCrashSite = Math.abs(pieceOrientation.degrees - ((laserOrientation.degrees + 90) % 360)) < getSettings().TOLERENCE;
 
         if (laserHitCrashSite) return null;
 
@@ -68,7 +68,7 @@ public class TargetAndMirror extends ReflectivePiece {
 
         return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation)};
     }
-    public Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation laserOrientation, Orientation sideOrientation) {
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
         if (segmentType == REFLEXIVE) {
             return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation)};
