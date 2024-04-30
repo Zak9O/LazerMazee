@@ -476,7 +476,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createLevelButton(int levelNumber) {
         LaserGameButtons levelButton = new LaserGameButtons("Level " + levelNumber);
         levelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(levelButton.getText());
+            Level level = PredefinedLevels.getPredefinedLevels().get(levelNumber - 1);
             controller.getGameEngine().setLevel(level);
             controller.getGameEngine().setGameMode(GameModes.SpecificLevelMode);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW));
@@ -499,7 +499,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createSandboxLevelButton(int levelNumber) {
         LaserGameButtons sandBoxLevelButton = new LaserGameButtons("Level " + levelNumber);
         sandBoxLevelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.stringToLevel(sandBoxLevelButton.getText());
+            Level level = PredefinedLevels.getPredefinedLevels().get(levelNumber - 1);
             controller.getGameEngine().setLevel(level);
             ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameSandboxController(controller.getGameEngine()));
             primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
@@ -612,7 +612,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
             Platform.runLater(() -> {
                 setRandomOnlineLevel(state.getIdOfLevelToBePlayer());
-                controller.getGameEngine().setLevel(PredefinedLevels.createNewLevel(randomOnlineLevel));
+                controller.getGameEngine().setLevel(PredefinedLevels.getLevel(randomOnlineLevel));
 
                 ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW ,true ));
                 scenePlayGame.setPlayer(player);

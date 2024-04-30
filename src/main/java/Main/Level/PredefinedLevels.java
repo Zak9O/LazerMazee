@@ -292,51 +292,8 @@ public class PredefinedLevels {
         int randomNumber = random.nextInt(range);
         return levelsOfDifficulty.get(randomNumber);
     }
-
-    public static Level stringToLevel(String stringLevel) {
-        Level level;
-        List<Level> predefinedLevels = getPredefinedLevels();
-
-        level = switch (stringLevel) {
-            default -> null;
-            case "Level 1" -> predefinedLevels.get(0);
-            case "Level 2" -> predefinedLevels.get(1);
-            case "Level 3" -> predefinedLevels.get(2);
-            case "Level 4" -> predefinedLevels.get(3);
-            case "Level 5" -> predefinedLevels.get(4);
-            case "Level 6" -> predefinedLevels.get(5);
-            case "Level 7" -> predefinedLevels.get(6);
-            case "Level 8" -> predefinedLevels.get(7);
-            case "Level 9" -> predefinedLevels.get(8);
-            case "Level 10" -> predefinedLevels.get(9);
-            case "Level 11" -> predefinedLevels.get(10);
-            case "Level 12" -> predefinedLevels.get(11);
-            case "Level 13" -> predefinedLevels.get(12);
-            case "Level 14" -> predefinedLevels.get(13);
-            case "Level 15" -> predefinedLevels.get(14);
-        };
-
-        return level;
-    }
     
-    public static Level createNewLevel(int levelNumber) {
-        return switch (levelNumber) {
-            default -> throw new RuntimeException("Level not found");
-            case 1 -> createLevel1();
-            case 2 -> createLevel2();
-            case 3 -> createLevel3();
-            case 4 -> createLevel4();
-            case 5 -> createLevel5();
-            case 6 -> createLevel6();
-            case 7 -> createLevel7();
-            case 8 -> createLevel8();
-            case 9 -> createLevel9();
-            case 10 -> createLevel10();
-            case 11 -> createLevel11();
-            case 12 -> createLevel12();
-            case 13 -> createLevel13();
-            case 14 -> createLevel14();
-            case 15 -> createLevel15();
-        };
+    public static Level getLevel(int Level) {
+        return getPredefinedLevels().get(Level-1);
     }
 }
