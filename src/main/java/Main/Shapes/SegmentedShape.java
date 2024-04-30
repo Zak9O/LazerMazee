@@ -3,8 +3,8 @@ package Main.Shapes;
 import static Main.Settings.*;
 import static Main.Shapes.LineSegments.findCornerCoordinatesOfSegment;
 
-import Main.Orientations.*;
 import Main.Boards.Point;
+import Main.Orientations.*;
 
 public class SegmentedShape extends Shape {
 
@@ -61,7 +61,7 @@ public class SegmentedShape extends Shape {
     Point A = new Point(cornerPoints[1].x, cornerPoints[0].y);
     Point C = new Point(cornerPoints[0].x, cornerPoints[1].y);
     segments = createSegmentedShapeFromPoints(A, B, C, D);
-    rotateShape(new Orientation(45));
+    rotateShape(new Orientation(135));
   }
 
   public boolean isPointInsideShape(Point point) {

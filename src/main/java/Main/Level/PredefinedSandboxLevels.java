@@ -15,7 +15,28 @@ public class PredefinedSandboxLevels {
     predefinedSandboxLevels.add(createLevel1());
     predefinedSandboxLevels.add(createLevel2());
     predefinedSandboxLevels.add(createLevel3());
+    predefinedSandboxLevels.add(createLevel4());
     return predefinedSandboxLevels;
+  }
+
+  private static Level createLevel4() {
+    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 4);
+    builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
+    builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 500, 200);
+    builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 400, 200);
+    builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 300, 400);
+
+    builder.initialBoard.placeMovableAndRotatablePiece(
+        DoubleMirror.class, new Orientation(0), 200, 200);
+    builder.initialBoard.placeMovableAndRotatablePiece(
+        DoubleMirror.class, new Orientation(0), 100, 200);
+    builder.initialBoard.placeMovableAndRotatablePiece(
+        TargetAndMirror.class, new Orientation(0), 500, 500);
+
+    builder.initialBoard.placeMovableAndRotatablePiece(
+        LaserPiece.class, new Orientation(0), 100, 100);
+
+    return builder.build();
   }
 
   private static Level createLevel1() {
@@ -75,14 +96,5 @@ public class PredefinedSandboxLevels {
           case "Level 6" -> predefinedSandboxLevels.get(5);
         };
     return level;
-  }
-
-  public static Level createNewLevel(int levelNumber) {
-    return switch (levelNumber) {
-      default -> throw new RuntimeException("Level not found");
-      case 1 -> createLevel1();
-      case 2 -> createLevel2();
-      case 3 -> createLevel3();
-    };
   }
 }
