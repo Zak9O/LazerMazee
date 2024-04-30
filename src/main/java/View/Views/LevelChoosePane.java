@@ -15,23 +15,15 @@ import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
 import View.Controllers.*;
-import javafx.animation.Interpolator;
-import javafx.animation.KeyFrame;
-import javafx.animation.KeyValue;
-import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,11 +33,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private static final int MENU_BUTTOM_START_X = 50;
     private static final int MENU_BUTTOM_START_Y = 100;
     private Stage primaryStage;
-    private Scene levelScene;
     private final SceneLevelChooseController controller;
-
     private List<LaserGameButtons> buttons;
-
     private LaserMazeSubScenes CampaignSubScene;
     private LaserMazeSubScenes sandboxSubScene;
     private LaserMazeSubScenes RandomLevelSubScene;
@@ -54,14 +43,9 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserMazeSubScenes OnlineModeSubScene;
     private Player player;
     private LaserMazeSubScenes JoinServerSubScene;
-
     private OnlineGameController onlineGameController;
     List<Player> players;
     private VBox vb;
-
-    private int randomOnlineLevel;
-
-
     public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
 
         this.controller = controller;
@@ -543,7 +527,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
             Platform.runLater(() -> {
 
-                WinnerLoserAlert multiplayerAlerts = new WinnerLoserAlert(Alert.AlertType.INFORMATION);
+                AlertsLaserMaze multiplayerAlerts = new AlertsLaserMaze(Alert.AlertType.INFORMATION);
 
                 if (player.getName().equals(state.getWinner().getName())) {
                     multiplayerAlerts.winnerAlert(state.getWinner().getName());
