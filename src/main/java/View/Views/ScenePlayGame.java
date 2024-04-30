@@ -3,13 +3,11 @@ package View.Views;
 import Main.Campaign.Campaign;
 import Main.GameModeResult;
 import Main.GameModeStatusCode;
-import Main.Models.GameStatus;
 import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
-import Main.Verifier.VerificationResult;
 import View.Controllers.*;
 import javafx.animation.*;
 import javafx.collections.FXCollections;
@@ -23,7 +21,6 @@ import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.layout.*;
 import javafx.scene.media.AudioClip;
-import javafx.scene.media.Media;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.scene.image.ImageView;
@@ -38,7 +35,7 @@ public class ScenePlayGame {
     protected Scene scenePlayGame;
     protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
-    protected ScenePlayGameStandardController controller;
+    protected ScenePlayGameController controller;
     protected final static int width = 1000;
     protected final static int height = 800;
     private Laser laser;
@@ -48,7 +45,7 @@ public class ScenePlayGame {
 
     private AnchorPane LevelChoose;
 
-    public ScenePlayGame(Stage primaryStage, ScenePlayGameStandardController controller) {
+    public ScenePlayGame(Stage primaryStage, ScenePlayGameController controller) {
         this.primaryStage = primaryStage;
         this.controller = controller;
         this.laserGameBoard = new StackPane();
@@ -266,7 +263,7 @@ public class ScenePlayGame {
                     this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
                 } else {
                     controller.resetBoard(laserGameBoard);
-                    this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
+                    this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
                 }
                 }});
         return saves;
@@ -327,14 +324,11 @@ public class ScenePlayGame {
         return returnToInventory;
     }
 
-
-
-
-    private double gridXToPixels(double x) {
+    protected double gridXToPixels(double x) {
         return (50 + 100 * x);
     }
 
-    private double gridYToPixels(double y) {
+    protected double gridYToPixels(double y) {
         return 500 - (50 + 100 * y);
     }
 
@@ -412,7 +406,7 @@ public class ScenePlayGame {
 
             if (button == ButtonType.OK) {
                 controller.resetBoard(laserGameBoard);
-                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
 
         }
@@ -428,7 +422,7 @@ public class ScenePlayGame {
                 this.primaryStage.getScene().setRoot(new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine())));
             } else {
                 controller.resetBoard(laserGameBoard);
-                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
+                this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
             }
 
         } else if ((gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) && (controller.isOnlineGame())) {
@@ -457,7 +451,7 @@ public class ScenePlayGame {
             alert.setContentText("Goblin shine! You aligned the mirrors perfectly! The laser hit its target! Goblins always find the perfect angle! Press OK to go to your next goblin adventure!");
             alert.setGraphic(imageAlertFlex);
             alert.showAndWait();
-            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
+            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(),LoadEnum.NEW)).getScenePlayGame());
         }
 
         else if (gameModeStatusCode ==  GameModeStatusCode.CampaignLevelFailed) {
@@ -465,7 +459,7 @@ public class ScenePlayGame {
             alert.setGraphic(imageAlertMad);
             alert.showAndWait();
             controller.resetBoard(laserGameBoard);
-            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
+            this.primaryStage.setScene(new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW)).getScenePlayGame());
         }
         else if (gameModeStatusCode == GameModeStatusCode.CampaignModeCompleted){
             alert.setContentText("Goblin triumph! You completed the campaign! All the mirrors in the right place and the laser on point. Goblin party time! " + okAlertMessage);

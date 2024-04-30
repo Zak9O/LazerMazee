@@ -1,10 +1,8 @@
 package View.Views;
 
 import Main.Pieces.*;
-import View.Controllers.CustomBackgrounds;
-import View.Controllers.ScenePlayGameStandardController;
+import View.Controllers.ScenePlayGameController;
 import javafx.geometry.HPos;
-import javafx.geometry.Insets;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.effect.DropShadow;
@@ -22,7 +20,7 @@ public class ScenePlayGameStandard extends ScenePlayGame {
 
     private Scene scenePlayGameStandard;
 
-    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameStandardController controller) {
+    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
     }

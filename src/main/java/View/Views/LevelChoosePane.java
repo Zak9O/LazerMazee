@@ -494,7 +494,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createSandboxLevelButton(int levelNumber) {
         LaserGameButtons sandBoxLevelButton = new LaserGameButtons("Level " + levelNumber);
         sandBoxLevelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedLevels.getPredefinedLevels().get(levelNumber - 1);
+            Level level = PredefinedSandboxLevels.getPredefinedSandboxLevels().get(levelNumber - 1);
             controller.getGameEngine().setLevel(level);
             ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameController(controller.getGameEngine(), false));
             primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
