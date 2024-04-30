@@ -6,6 +6,7 @@ import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.Types.Area;
+import Main.Pieces.PieceBuilder;
 import Main.Point;
 import Main.Shapes.*;
 import Main.Verifier.LaserShot;
@@ -252,12 +253,11 @@ public class SandboxBoard extends Board {
         public PieceOnBoard(Piece piece, Orientation orientation, Point coordinates) {
             this.coordinates = coordinates;
             this.orientation = orientation;
+
+            PieceBuilder builder = new PieceBuilder();
             this.piece = piece;
-            this.hitbox = piece.createHitbox(coordinates);
-
-
-            rotateHitbox(orientation);
-            this.sitbox = new Circle(coordinates);
+            this.hitbox = builder.createHitbox(coordinates, piece.getShape(), piece.getSideTypes(), orientation);
+            this.sitbox = builder.createSitbox(coordinates);
         }
 
         void rotatePiecesOnBoard(Orientation orientation) {

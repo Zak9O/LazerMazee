@@ -27,10 +27,14 @@ public abstract class Piece {
 
     protected GameModes mode;
     public ShapeType shape;
-    public SegmentType[] sideTypes;
+    protected SegmentType[] sideTypes;
 
     public ShapeType getShape() {
         return shape;
+    }
+
+    public SegmentType[] getSideTypes() {
+        return sideTypes;
     }
 
     public Piece() {
@@ -60,22 +64,7 @@ public abstract class Piece {
     public abstract Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation);
     public abstract Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation);
 
-    public Shape createHitbox(Point coordinate) {
 
-        if (shape == CIRCLE) return new Circle(coordinate);
-        else {
-
-            SegmentedShape hitbox = new SegmentedShape(shape,coordinate);
-            for (int i = 0; i < sideTypes.length ; i++) {
-
-                hitbox.getSegments()[i].setType(sideTypes[i]);
-
-            }
-
-            return hitbox;
-        }
-
-    }
 
     public boolean getIsMovable() {
         return isMovable;
