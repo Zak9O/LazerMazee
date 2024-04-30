@@ -4,6 +4,7 @@ import Controllers.*;
 import Main.Campaign.Campaign;
 import Main.GameEngine.GameModeResult;
 import Main.GameEngine.GameModeStatusCode;
+import Main.GameEngine.GameModes;
 import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Pieces.*;
@@ -283,7 +284,7 @@ public class ScenePlayGame {
   protected InfoLabel currentLivesIfCampaignMode() {
     Campaign campaign = controller.getGameEngine().getCampaign();
     InfoLabel livesLabel = new InfoLabel("");
-    if (campaign != null) {
+    if (controller.getGameEngine().getGameMode() == GameModes.CampaignMode) {
       int currentLives = campaign.getLives();
       livesLabel = new InfoLabel("Lives: " + currentLives, Color.BLACK, 190, 49);
       livesLabel.setLabelFont(40);
