@@ -5,8 +5,6 @@ import Main.Pieces.*;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
-import static Main.GameModes.SandboxMode;
-
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({
   @JsonSubTypes.Type(value = BeamSplitter.class, name = "BeamSplitter"),

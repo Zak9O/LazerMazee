@@ -2,7 +2,6 @@ package Main.Campaign;
 
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
-
 import java.util.ArrayList;
 import java.util.List;
 

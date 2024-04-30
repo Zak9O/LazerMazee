@@ -5,7 +5,6 @@ import Main.Boards.Board;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
-
 import java.util.ArrayList;
 import java.util.List;
 

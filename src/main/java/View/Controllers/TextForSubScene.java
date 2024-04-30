@@ -8,23 +8,21 @@ import javafx.scene.text.TextAlignment;
 
 public class TextForSubScene extends Text {
 
-    private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
+  private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
 
-    public TextForSubScene(String text) {
-        setText(text);
-        setTextFont(23);
-        setWrappingWidth(380);
-        setTextAlignment(TextAlignment.JUSTIFY);
+  public TextForSubScene(String text) {
+    setText(text);
+    setTextFont(23);
+    setWrappingWidth(380);
+    setTextAlignment(TextAlignment.JUSTIFY);
+  }
 
+  public void setTextFont(int size) {
+    try {
+      setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
+    } catch (FileNotFoundException e) {
+
+      setFont(Font.font("Verdana", size));
     }
-
-    public void setTextFont(int size) {
-        try {
-            setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
-        } catch (FileNotFoundException e) {
-
-            setFont(Font.font("Verdana", size));
-        }
-    }
-
+  }
 }

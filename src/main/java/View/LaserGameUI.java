@@ -12,42 +12,41 @@ import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 public class LaserGameUI extends Application {
-    private MediaPlayer mediaPlayer;
+  private MediaPlayer mediaPlayer;
 
-    private static void playSounds() {
-        GameSounds.playSummoningSound();
-        GameSounds.playBackgroundMusic();
-    }
+  private static void playSounds() {
+    GameSounds.playSummoningSound();
+    GameSounds.playBackgroundMusic();
+  }
 
-    public static void main(String[] args) {
-        launch(args);
-    }
+  public static void main(String[] args) {
+    launch(args);
+  }
 
-    @Override
-    public void start(Stage primaryStage) {
+  @Override
+  public void start(Stage primaryStage) {
 
+    Scene scene;
+    int HEIGHT = 800;
+    int WIDTH = 1000;
+    AnchorPane root =
+        (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
+    scene = new Scene(root, WIDTH, HEIGHT);
+    scene.setRoot(root);
 
+    primaryStage.setResizable(false);
 
-        Scene scene;
-        int HEIGHT = 800;
-        int WIDTH = 1000;
-        AnchorPane root = (new SceneStartPane(primaryStage, new SceneStartController())).getAnchorPaneRoot();
-        scene = new Scene(root,
-                WIDTH,
-                HEIGHT);
-        scene.setRoot(root);
-
-        primaryStage.setResizable(false);
-
-        primaryStage.addEventHandler(KeyEvent.KEY_RELEASED, (KeyEvent event) -> {
-            if (KeyCode.ESCAPE == event.getCode()) {
-                primaryStage.close();
-            }
+    primaryStage.addEventHandler(
+        KeyEvent.KEY_RELEASED,
+        (KeyEvent event) -> {
+          if (KeyCode.ESCAPE == event.getCode()) {
+            primaryStage.close();
+          }
         });
 
-        primaryStage.setScene(scene);
-        primaryStage.setTitle("Laser Maze");
-        playSounds();
-        primaryStage.show();
-    }
+    primaryStage.setScene(scene);
+    primaryStage.setTitle("Laser Maze");
+    playSounds();
+    primaryStage.show();
+  }
 }

@@ -10,82 +10,84 @@ import javafx.stage.Stage;
 
 public class DragAndDrop {
 
+  public static void DragAndDropEvent(
+      Stage stage, GridPane root, Scene scene, ImageView imageView) {
+    ImageView imageViewTarget = new ImageView();
 
+    imageView.setOnDragDetected(
+        new EventHandler<MouseEvent>() {
+          public void handle(MouseEvent event) {
 
-    public static void DragAndDropEvent(Stage stage, GridPane root, Scene scene, ImageView imageView) {
-            ImageView imageViewTarget = new ImageView();
+            Dragboard db = imageView.startDragAndDrop(TransferMode.ANY);
 
-            imageView.setOnDragDetected(new EventHandler <MouseEvent>() {
-                public void handle(MouseEvent event) {
+            ClipboardContent content = new ClipboardContent();
+            content.putImage(imageView.getImage());
+            db.setContent(content);
 
-                    Dragboard db = imageView.startDragAndDrop(TransferMode.ANY);
+            event.consume();
+          }
+        });
 
-                    ClipboardContent content = new ClipboardContent();
-                    content.putImage(imageView.getImage());
-                    db.setContent(content);
+    imageView.setOnDragOver(
+        new EventHandler<DragEvent>() {
+          public void handle(DragEvent event) {
+            if (event.getGestureSource() != imageViewTarget && event.getDragboard().hasString()) {
+              event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
+            }
 
-                    event.consume();
-                }
-            });
+            event.consume();
+          }
+        });
 
-            imageView.setOnDragOver(new EventHandler <DragEvent>() {
-                public void handle(DragEvent event) {
-                    if (event.getGestureSource() != imageViewTarget &&
-                            event.getDragboard().hasString()) {
-                        event.acceptTransferModes(TransferMode.COPY_OR_MOVE);
-                    }
+    imageView.setOnDragEntered(
+        new EventHandler<DragEvent>() {
+          public void handle(DragEvent event) {
+            if (event.getGestureSource() != imageView && event.getDragboard().hasString()) {
+              imageViewTarget.setImage(imageView.getImage());
+            }
 
-                    event.consume();
-                }
-            });
+            event.consume();
+          }
+        });
 
-            imageView.setOnDragEntered(new EventHandler <DragEvent>() {
-                public void handle(DragEvent event) {
-                    if (event.getGestureSource() != imageView &&
-                            event.getDragboard().hasString()) {
-                        imageViewTarget.setImage(imageView.getImage());
-                    }
+    imageViewTarget.setOnDragExited(
+        new EventHandler<DragEvent>() {
+          public void handle(DragEvent event) {
+            imageViewTarget.setImage(imageView.getImage());
 
-                    event.consume();
-                }
-            });
+            event.consume();
+          }
+        });
 
-            imageViewTarget.setOnDragExited(new EventHandler <DragEvent>() {
-                public void handle(DragEvent event) {
-                    imageViewTarget.setImage(imageView.getImage());
+    imageViewTarget.setOnDragDropped(
+        new EventHandler<DragEvent>() {
+          public void handle(DragEvent event) {
+            Dragboard db = event.getDragboard();
+            boolean success = false;
+            if (db.hasString()) {
+              imageViewTarget.setImage(db.getImage());
+              success = true;
+            }
+            event.setDropCompleted(success);
 
-                    event.consume();
-                }
-            });
+            event.consume();
+          }
+        });
 
-            imageViewTarget.setOnDragDropped(new EventHandler <DragEvent>() {
-                public void handle(DragEvent event) {
-                    Dragboard db = event.getDragboard();
-                    boolean success = false;
-                    if (db.hasString()) {
-                        imageViewTarget.setImage(db.getImage());
-                        success = true;
-                    }
-                    event.setDropCompleted(success);
+    imageView.setOnDragDone(
+        new EventHandler<DragEvent>() {
+          public void handle(DragEvent event) {
+            if (event.getTransferMode() == TransferMode.MOVE) {
+              imageView.setImage(new Image(""));
+            }
 
-                    event.consume();
-                }
-            });
+            event.consume();
+          }
+        });
 
-            imageView.setOnDragDone(new EventHandler <DragEvent>() {
-                public void handle(DragEvent event) {
-                    if (event.getTransferMode() == TransferMode.MOVE) {
-                        imageView.setImage(new Image(""));
-                    }
-
-                    event.consume();
-                }
-            });
-
-            root.getChildren().add(imageView);
-            root.getChildren().add(imageViewTarget);
-            stage.setScene(scene);
-            stage.show();
-        }
-
-    }
+    root.getChildren().add(imageView);
+    root.getChildren().add(imageViewTarget);
+    stage.setScene(scene);
+    stage.show();
+  }
+}

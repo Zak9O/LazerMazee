@@ -18,6 +18,7 @@ public class TargetAndMirror extends ReflectivePiece {
 
   @JsonProperty("isTarget")
   private boolean isTarget;
+
   @JsonIgnore private boolean isTargetHitByLaser;
 
   public TargetAndMirror(

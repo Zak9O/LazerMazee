@@ -13,8 +13,7 @@ public class STOMPController extends StompSessionHandlerAdapter {
       StompCommand command,
       StompHeaders headers,
       byte[] payload,
-      Throwable exception) {
-  }
+      Throwable exception) {}
 
   @Override
   public void handleTransportError(StompSession session, Throwable exception) {

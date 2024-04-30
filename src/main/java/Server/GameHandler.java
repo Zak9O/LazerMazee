@@ -8,19 +8,19 @@ import org.springframework.messaging.simp.stomp.StompHeaders;
 
 public class GameHandler implements StompFrameHandler {
 
-    private final GamePublisher gamePublisher;
+  private final GamePublisher gamePublisher;
 
-    public GameHandler(GamePublisher gamePublisher) {
-        this.gamePublisher = gamePublisher;
-    }
+  public GameHandler(GamePublisher gamePublisher) {
+    this.gamePublisher = gamePublisher;
+  }
 
-    @Override
-    public Type getPayloadType(StompHeaders headers) {
-        return Game.class;
-    }
+  @Override
+  public Type getPayloadType(StompHeaders headers) {
+    return Game.class;
+  }
 
-    @Override
-    public void handleFrame(StompHeaders headers, Object payload) {
-        gamePublisher.stateChanged((Game) payload);
-    }
+  @Override
+  public void handleFrame(StompHeaders headers, Object payload) {
+    gamePublisher.stateChanged((Game) payload);
+  }
 }
