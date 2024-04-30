@@ -38,9 +38,7 @@ public class SaveLoadGame {
 
     try {
       reader.read();
-    } catch (IOException e) {
-      System.err.println("Error reading file: " + e.getMessage());
-    }
+    } catch (IOException ignored) {}
 
     Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
     Assert.assertEquals(gameEngine.getInventory(), reader.getGameData().getInventory());
@@ -69,9 +67,7 @@ public class SaveLoadGame {
 
     try {
       reader.read();
-    } catch (IOException e) {
-      System.err.println("Error reading file: " + e.getMessage());
-    }
+    } catch (IOException ignored) {}
 
     Assert.assertEquals(gameEngine.getInventory(), reader.getGameData().getInventory());
     Assert.assertEquals(

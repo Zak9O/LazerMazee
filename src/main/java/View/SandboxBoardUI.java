@@ -20,9 +20,8 @@ import javafx.stage.Stage;
 public class SandboxBoardUI extends ScenePlayGame {
 
   private Scene scenePlayGameSandbox;
-  private GraphicsContext gc;
 
-  public SandboxBoardUI(Stage primaryStage, ScenePlayGameController controller) {
+    public SandboxBoardUI(Stage primaryStage, ScenePlayGameController controller) {
     super(primaryStage, controller);
     scenePlayGameSandbox = createScenePlayGameSandbox();
   }
@@ -98,7 +97,7 @@ public class SandboxBoardUI extends ScenePlayGame {
     int canvasHeight = getCanvasSizeY();
 
     Canvas canvas = new Canvas(canvasWidth, canvasHeight);
-    gc = canvas.getGraphicsContext2D();
+      GraphicsContext gc = canvas.getGraphicsContext2D();
     gc.setFill(Color.WHITE);
     gc.fillRect(0, 0, canvasWidth, canvasHeight);
 

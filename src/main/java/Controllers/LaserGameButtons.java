@@ -13,20 +13,12 @@ import javafx.scene.text.Font;
 public class LaserGameButtons extends Button {
 
   private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
-  private final String BUTTON_PRESSED_STYLE =
-      "-fx-background-color: transparent;"
-          + "                        -fx-background-image: url('Buttons/red_button00.png');"
-          + "-fx-background-size: cover;";
 
-  private final String BUTTON_FREE_STYLE =
+    private final String BUTTON_FREE_STYLE =
       "-fx-background-color: transparent; -fx-background-image: url('Buttons/red_button01.png');"
           + "-fx-background-size: cover;";
 
-  private final String BUTTON_FREE_STYLE_BACK =
-      "-fx-background-color: transparent; -fx-background-image: url('Buttons/red_sliderLeft.png');"
-          + "-fx-background-size: cover;";
-
-  public LaserGameButtons(String text) {
+    public LaserGameButtons(String text) {
     setText(text);
     setButtonFont();
     setPrefWidth(190);
@@ -47,7 +39,9 @@ public class LaserGameButtons extends Button {
   public LaserGameButtons() {
     setPrefWidth(70);
     setPrefHeight(55);
-    setStyle(BUTTON_FREE_STYLE_BACK);
+      String BUTTON_FREE_STYLE_BACK = "-fx-background-color: transparent; -fx-background-image: url('Buttons/red_sliderLeft.png');"
+              + "-fx-background-size: cover;";
+      setStyle(BUTTON_FREE_STYLE_BACK);
     initializeButtonListeners();
   }
 
@@ -68,7 +62,10 @@ public class LaserGameButtons extends Button {
   }
 
   private void setBUTTON_PRESSED_STYLE() {
-    setStyle(BUTTON_PRESSED_STYLE);
+      String BUTTON_PRESSED_STYLE = "-fx-background-color: transparent;"
+              + "                        -fx-background-image: url('Buttons/red_button00.png');"
+              + "-fx-background-size: cover;";
+      setStyle(BUTTON_PRESSED_STYLE);
     setPrefHeight(45);
     setLayoutY(getLayoutY() + 4);
   }

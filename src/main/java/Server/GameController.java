@@ -15,14 +15,14 @@ public class GameController {
 
   @MessageMapping("/triggerUpdate")
   @SendTo("/topic/sessions")
-  public Game triggerUpdate() throws Exception {
+  public Game triggerUpdate() {
     game.setStatus(GameStatus.WAITING);
     return game;
   }
 
   @MessageMapping("/joinGame")
   @SendTo("/topic/sessions")
-  public Game joinSession(Player player) throws Exception {
+  public Game joinSession(Player player) {
     game.getPlayers().add(player);
     game.setStatus(GameStatus.WAITING);
     return game;
@@ -30,17 +30,16 @@ public class GameController {
 
   @MessageMapping("/startGame")
   @SendTo("/topic/sessions")
-  public Game startGame() throws Exception {
+  public Game startGame() {
     int levelNumber = new Random().nextInt(1, 16);
     game.setIdOfLevelToBePlayer(levelNumber);
-    game.setGameRunning(true);
     game.setStatus(GameStatus.RUNNING);
     return game;
   }
 
   @MessageMapping("/endGame")
   @SendTo("/topic/sessions")
-  public Game endGame(Player player) throws Exception {
+  public Game endGame(Player player) {
     Game innerGame = game;
     innerGame.setWinner(player);
     innerGame.setStatus(GameStatus.ENDED);

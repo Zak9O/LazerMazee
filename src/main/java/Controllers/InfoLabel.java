@@ -15,9 +15,8 @@ import javafx.scene.text.Font;
 public class InfoLabel extends Label {
 
   public final String BACKGROUND_PATH = "Buttons/Yellow/yellow_button06.png";
-  private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
 
-  public InfoLabel(String text) {
+    public InfoLabel(String text) {
     setPrefWidth(380);
     setPrefHeight(49);
     setText(text);
@@ -70,7 +69,8 @@ public class InfoLabel extends Label {
 
   public void setLabelFont(int size) {
     try {
-      setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
+        String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
+        setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
     } catch (FileNotFoundException e) {
 
       setFont(Font.font("Verdana", size));
