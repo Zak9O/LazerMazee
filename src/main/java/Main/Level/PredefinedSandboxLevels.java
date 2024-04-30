@@ -19,9 +19,9 @@ public class PredefinedSandboxLevels {
         predefinedSandboxLevels.add(createLevel1());
         predefinedSandboxLevels.add(createLevel2());
         predefinedSandboxLevels.add(createLevel3());
+        predefinedSandboxLevels.add(createLevel4());
         return predefinedSandboxLevels;
     }
-
 
     private static Level createLevel1() {
         LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 1);
@@ -42,7 +42,7 @@ public class PredefinedSandboxLevels {
     }
 
     private static Level createLevel3() {
-        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
+        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 3);
         builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 200, 50);
         builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
         builder.initialBoard.placeMovableAndRotatablePiece(BeamSplitter.class, new Orientation(0), 200, 200);
@@ -51,22 +51,22 @@ public class PredefinedSandboxLevels {
         builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 500, 500);
         builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(true, new Orientation(0), 400, 500);
         return builder.build();
-
     }
 
-    public static Level stringToSandboxLevel(String stringLevel) {
-        Level level;
-        List<Level> predefinedSandboxLevels = getPredefinedSandboxLevels();
-        level = switch (stringLevel) {
-            default -> null;
-            case "Level 1" -> predefinedSandboxLevels.get(0);
-            case "Level 2" -> predefinedSandboxLevels.get(1);
-            case "Level 3" -> predefinedSandboxLevels.get(2);
-            case "Level 4" -> predefinedSandboxLevels.get(3);
-            case "Level 5" -> predefinedSandboxLevels.get(4);
-            case "Level 6" -> predefinedSandboxLevels.get(5);
-        };
-        return level;
+    private static Level createLevel4() {
+        LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 4);
+        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 500, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 400, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 300, 400);
+
+        builder.initialBoard.placeMovableAndRotatablePiece(DoubleMirror.class, new Orientation(0), 200, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(DoubleMirror.class, new Orientation(0), 100, 200);
+        builder.initialBoard.placeMovableAndRotatablePiece(TargetAndMirror.class, new Orientation(0), 500, 500);
+
+        builder.initialBoard.placeMovableAndRotatablePiece(LaserPiece.class, new Orientation(0), 100, 100);
+
+        return builder.build();
     }
 
     public static Level createNewLevel(int levelNumber) {
@@ -75,6 +75,7 @@ public class PredefinedSandboxLevels {
             case 1 -> createLevel1();
             case 2 -> createLevel2();
             case 3 -> createLevel3();
+            case 4 -> createLevel4();
         };
     }
 }
