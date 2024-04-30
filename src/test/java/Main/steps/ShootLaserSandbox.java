@@ -38,7 +38,7 @@ public class ShootLaserSandbox {
   }
 
   @Given(
-      "a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
+      "a {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
   public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientationS(
       String pieceType, String x, String y, String orientation) {
     PIECE_ONE = PieceFactory.stringToPiece(pieceType);
@@ -67,7 +67,7 @@ public class ShootLaserSandbox {
   }
 
   @Given(
-      "a PIECE_TWO that is of type {string} that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
+      "a {string} piece that is placed on the board with position x={string}, y={string} and with orientation = {string} s")
   public void aPIECE_TWOThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientationS(
       String pieceType, String x, String y, String orientation) {
     PIECE_TWO = PieceFactory.stringToPiece(pieceType);
