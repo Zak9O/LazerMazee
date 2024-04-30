@@ -1,6 +1,7 @@
 package Main.steps;
 
-import Main.Board;
+import Main.Boards.StandardBoard;
+import Main.Orientations.*;
 import Main.Level.Level;
 import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
@@ -12,12 +13,14 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
+
 import java.util.ArrayList;
+
 import static Main.Difficulty.EASY;
 
 public class MovePiece {
     private Level level;
-    private Board board;
+    private StandardBoard board;
     private MoveStatusCode response;
 
     private Piece piece;
@@ -26,13 +29,13 @@ public class MovePiece {
 
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
-        board = new Board();
-        level = new Level(board, new ArrayList<>(), 1, EASY,1);
+        board = new StandardBoard();
+        level = new Level(board, new ArrayList<>(), 1, EASY, 1);
     }
 
     @And("a {string} in the inventory")
     public void aInTheInventory(String pieceKey) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         level.addPieceToInventory(piece);
     }
 
@@ -44,19 +47,19 @@ public class MovePiece {
     @Then("The board has the {string} at position x = {string}, y = {string}")
     public void theBoardHasTheAtPositionXY(String pieceKey, String x, String y) {
         Class<? extends Piece> pieceFromBoardType = board.getPiece(Double.parseDouble(x), Double.parseDouble(y)).getClass();
-        Class<? extends Piece> expectedType = PieceFactory.StringToPiece(pieceKey, true, true, true).getClass();
+        Class<? extends Piece> expectedType = PieceFactory.stringToPiece(pieceKey, true, true, true).getClass();
         Assert.assertEquals(expectedType, pieceFromBoardType);
     }
 
     @And("a movable {string} placed at board position x = {string}, y = {string}")
     public void aMovablePlacedAtBoardPositionXY(String pieceKey, String x, String y) {
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, Double.parseDouble(x), Double.parseDouble(y));
     }
 
     @And("a non-movable {string} placed at board position x = {string}, y = {string}")
     public void aNonMovablePlacedAtBoardPositionXY(String pieceKey, String x, String y) {
-        piece = PieceFactory.StringToPiece(pieceKey, false, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, false, true, true);
         board.placePiece(piece, Double.parseDouble(x), Double.parseDouble(y));
     }
 
@@ -80,7 +83,7 @@ public class MovePiece {
     @And("a non-rotatable {string} with orientation {string} at board position x = {string}, y = {string}")
     public void aNonRotatableWithOrientationAtBoardPositionXY(String pieceKey, String orientation, String x, String y) {
         rotationCode = OrientationFactory.enumStringToOrientation(orientation);
-        piece = PieceFactory.StringToPiece(pieceKey, true, false, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, false, true);
         board.placePiece(piece, rotationCode, Double.parseDouble(x), Double.parseDouble(y));
     }
 
@@ -93,7 +96,7 @@ public class MovePiece {
     @And("a rotatable {string} placed at board position x = {string}, y = {string} with orientation {string}")
     public void aRotatablePlacedAtBoardPositionXYWithOrientation(String pieceKey, String x, String y, String orientationString) {
         Orientation orientation = OrientationFactory.enumStringToOrientation(orientationString);
-        piece = PieceFactory.StringToPiece(pieceKey, true, true, true);
+        piece = PieceFactory.stringToPiece(pieceKey, true, true, true);
         board.placePiece(piece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }
 
@@ -113,5 +116,10 @@ public class MovePiece {
     @When("player removes the piece at board position x = {string}, y = {string}")
     public void playerRemovesThePieceAtBoardPositionXY(String x, String y) {
         board.removePieceAt(Double.parseDouble(x), Double.parseDouble(y));
+    }
+
+    @When("player checks if the tile at board position x = {double}, y = {double} is occupied")
+    public void playerChecksIfTheTileAtBoardPositionXYIsOccupied(double x, double y) {
+        if (board.isOccupied(x, y)) response = MoveStatusCode.OccupiedPosition;
     }
 }

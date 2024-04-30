@@ -1,0 +1,27 @@
+package Main.Pieces;
+
+import Main.Orientations.Orientation;
+import Main.Pieces.Types.Area;
+import Main.Pieces.Types.NotATokenPiece;
+import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
+
+public class Flicker extends Piece implements NotATokenPiece,Area {
+
+
+    public Flicker(boolean isMovable, boolean isRotatable) {
+        super(isMovable, isRotatable);
+        shape = ShapeType.CIRCLE;
+    }
+
+    @Override
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[0];
+    }
+
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
+
+        return new Orientation[] {new Orientation(laserOrientation.degrees+1)};
+    }
+
+}

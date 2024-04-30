@@ -1,6 +1,7 @@
 package Main.Level;
 
 import Main.BoardBuilder;
+import Main.Boards.Board;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
@@ -19,9 +20,9 @@ public class LevelBuilder {
     private final int id;
 
 
-    public LevelBuilder(int targetPiecesToHit, Difficulty difficulty, int id) {
+    public LevelBuilder(Class<? extends Board> boardType, int targetPiecesToHit, Difficulty difficulty, int id) {
         this.piecesToHit = targetPiecesToHit;
-        initialBoard = new BoardBuilder();
+        initialBoard = new BoardBuilder(boardType);
         inventory = new ArrayList<>();
         this.difficulty = difficulty;
         this.id = id;
@@ -33,6 +34,10 @@ public class LevelBuilder {
         inventory.add(piece);
     }
 
+    public void addTargetAndMirrorPieceToInventory(Class<? extends Piece> PieceType) {
+        Piece piece = PieceFactory.CreatePieceFromClassType(PieceType, true, true, true);
+        inventory.add(piece);
+    }
 
 
     public Level build() {

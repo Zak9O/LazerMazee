@@ -1,6 +1,7 @@
 package Main.Level;
 
-import Main.Board;
+
+import Main.Boards.Board;
 import Main.Difficulty;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.annotation.JsonCreator;

@@ -15,8 +15,8 @@ public class LaserFragment {
     private final List<Double> trace;
     
     void addLaser(LaserShot shot) {
-        trace.add((double) shot.getX());
-        trace.add((double) shot.getY());
+        trace.add( shot.getX());
+        trace.add( shot.getY());
     }
 
     public List<Double> getTrace() {

@@ -8,7 +8,7 @@ public enum GameModeStatusCode {
     CampaignLevelSolved,
     CampaignModeCompleted,
     SpecificLevelCompleted,
-    SpecificLevelFailed;
+    SpecificLevelFailed, SandboxLevelCompleted, SandboxLevelFailed;
 
     @Override
     public String toString() {

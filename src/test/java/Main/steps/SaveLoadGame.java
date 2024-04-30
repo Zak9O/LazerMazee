@@ -2,7 +2,6 @@ package Main.steps;
 
 import Main.*;
 import Main.Campaign.PredefinedCampaigns;
-import Main.Level.PredefinedLevels;
 import SavedGames.JsonFileReader;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
@@ -14,20 +13,21 @@ import java.io.IOException;
 public class SaveLoadGame {
     GameEngine gameEngine;
     SaveStatusCodes response;
+    GameEngine saveGameEngine;
 
-    @Given("a game with game data")
-    public void aGameIn() {
+    @Given("a game in {string} playing on level{int} of campaign{int}")
+    public void aGameIn(String mode, int level, int campaign) {
         gameEngine = new GameEngine();
-        gameEngine.setGameMode(GameModes.CampaignMode);
-        gameEngine.setLevel(PredefinedLevels.getPredefinedLevels().get(5));
-        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(2));
-        gameEngine.setConfiguration(PredefinedLevels.getPredefinedLevels().get(0).getInitialBoard());
-        gameEngine.setInventory(PredefinedLevels.getPredefinedLevels().get(0).getInventory());
+        gameEngine.setGameMode(GameModes.valueOf(mode));
+        gameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1));
+        gameEngine.setLevel(gameEngine.getCampaign().getLevel(level));
+        gameEngine.setConfiguration(gameEngine.getLevel().getInitialBoard());
+        gameEngine.setInventory(gameEngine.getLevel().getInventory());
     }
 
-    @When("the player tries to save the game with file name {string}")
-    public void thePlayerTriesToSaveTheGameWithFileName(String fileName) {
-        response = gameEngine.saveData(fileName);
+    @When("the player tries to save the game to {string}")
+    public void thePlayerTriesToSaveTheGameWithFileName(String slot) {
+        response = gameEngine.saveData(slot);
     }
 
     @Then("the games data has been saved to a file with file name {string}")
@@ -52,7 +52,7 @@ public class SaveLoadGame {
         Assert.assertEquals(response, SaveStatusCodes.valueOf(statusCode));
     }
 
-    @Given("a game where the game mode is not chosen")
+    @Given("a game where the player is not yet playing on any mode")
     public void aGameWhereTheGameModeIsNotChosen() {
         gameEngine = new GameEngine();
     }
@@ -80,12 +80,23 @@ public class SaveLoadGame {
         Assert.assertEquals(gameEngine.getGameMode(),reader.getGameData().getGameMode());
         Assert.assertEquals(gameEngine.getGameMode().hashCode(),reader.getGameData().getGameMode().hashCode());
         Assert.assertEquals(gameEngine.getCampaign(),reader.getGameData().getCampaign());
-
-        int hash1 = gameEngine.getLevel().hashCode();
-        int hash2 = reader.getGameData().getLevel().hashCode();
-
         Assert.assertEquals(gameEngine.getLevel().hashCode(), reader.getGameData().getLevel().hashCode());
         Assert.assertEquals(gameEngine.getCampaign().hashCode(),reader.getGameData().getCampaign().hashCode());
+    }
+
+    @And("there is a game in {string} playing on level{int} of campaign{int} saved to a file with file name {string}")
+    public void thePlayerHasSavedDataToAFileWithFileName(String mode, int level, int campaign, String slot) {
+        saveGameEngine = new GameEngine();
+        saveGameEngine.setGameMode(GameModes.valueOf(mode));
+        saveGameEngine.setCampaign(PredefinedCampaigns.getPredefinedCampaigns().get(campaign - 1));
+        saveGameEngine.setLevel(saveGameEngine.getCampaign().getLevel(level));
+        saveGameEngine.setConfiguration(saveGameEngine.getLevel().getInitialBoard());
+        saveGameEngine.setInventory(saveGameEngine.getLevel().getInventory());
+        saveGameEngine.saveData(slot);
+    }
+
+    @And("the player has not saved data to a file with file name {string}")
+    public void thePlayerHasNotSavedDataToAFileWithFileName(String slot) {
     }
 }
 

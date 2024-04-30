@@ -197,7 +197,7 @@ public class SceneStartPane extends AnchorPane {
         loadCam1.setOnAction(event ->{
             SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot1");
             if (controller.checkLoadStatus(loadVar)) {
-                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+                this.primarystage.setScene(new StandardBoardUI(primarystage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
                 alert.setContentText("No data loaded to this slot yet!");
@@ -212,7 +212,7 @@ public class SceneStartPane extends AnchorPane {
         loadCam2.setOnAction(event ->{
             SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot2");
             if (controller.checkLoadStatus(loadVar)) {
-                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+                this.primarystage.setScene(new StandardBoardUI(primarystage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
                 alert.setContentText("No data loaded to this slot yet!");
@@ -227,7 +227,7 @@ public class SceneStartPane extends AnchorPane {
         loadLev1.setOnAction(event ->{
             SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot3");
             if (controller.checkLoadStatus(loadVar)) {
-                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+                this.primarystage.setScene(new StandardBoardUI(primarystage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
                 alert.setContentText("No data loaded to this slot yet!");
@@ -242,7 +242,7 @@ public class SceneStartPane extends AnchorPane {
         loadLev2.setOnAction(event ->{
             SaveStatusCodes loadVar = controller.getGameEngine().loadData("Slot4");
             if (controller.checkLoadStatus(loadVar)) {
-                this.primarystage.setScene(new ScenePlayGameStandard(primarystage, new ScenePlayGameStandardController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
+                this.primarystage.setScene(new StandardBoardUI(primarystage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.LOADING)).getScenePlayGame());
             } else {
                 alert.setTitle("Load Error");
                 alert.setContentText("No data loaded to this slot yet!");

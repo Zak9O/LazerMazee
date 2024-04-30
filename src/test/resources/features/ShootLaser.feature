@@ -97,4 +97,3 @@ Feature: As a Player I want to be able to shoot the laser so that I can see if I
     And a level where 0 targets must be hit
     When laserPiece is fired
     Then a LaserStatus of "LaserCrashedIntoPiece" has been raised
-      

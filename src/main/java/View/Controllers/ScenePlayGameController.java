@@ -1,11 +1,13 @@
 package View.Controllers;
 
-import Main.*;
+import Main.Boards.*;
+import Main.GameEngine;
+import Main.GameModeResult;
 import Main.Level.Level;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import View.Views.ScenePlayGameStandard;
+import View.Views.StandardBoardUI;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -15,53 +17,71 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
 import Main.Point;
+
 import java.util.ArrayList;
 import java.util.List;
 
 import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 
-public class ScenePlayGameStandardController {
+public class ScenePlayGameController {
     private GameEngine gameEngine;
     private Board board;
     private Piece dragPiece;
     private Level level;
     private List<Piece> originalPiecesOnBoard;
+    private boolean isStandardGame = true;
 
-    private ScenePlayGameStandard scenePlayGameStandard;
+    private StandardBoardUI standardBoardUI;
 
     private boolean isOnlineGame = false;
 
 
-    public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum) {
+    public ScenePlayGameController(GameEngine gameEngine, LoadEnum loadEnum) {
         this.gameEngine = gameEngine;
-        this.level = new Level(gameEngine.getLevel().getInitialBoard(),gameEngine.getLevel().getInventory(),gameEngine.getLevel().getTargetsToHit(),gameEngine.getLevel().getDifficulty(),gameEngine.getLevel().getId());
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(), gameEngine.getLevel().getInventory(), gameEngine.getLevel().getTargetsToHit(), gameEngine.getLevel().getDifficulty(), gameEngine.getLevel().getId());
         if (loadEnum == LoadEnum.LOADING) {
             board = gameEngine.getConfiguration();
         } else {
-            board = new Board(level.getInitialBoard().getBoard());
+            //TODO OSCAR FIX SAVE
+            // It was this
+//            board = new StandardBoard((level.getInitialBoard().getBoard()));
+            // not it is this
+            board = level.getInitialBoard();
             gameEngine.setConfiguration(board);
             List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
             gameEngine.setInventory(copiedInventory);
         }
     }
 
-    public ScenePlayGameStandardController(GameEngine gameEngine, LoadEnum loadEnum,boolean isOnlineGame) {
+    public ScenePlayGameController(GameEngine gameEngine, LoadEnum loadEnum, boolean isOnlineGame) {
         this.isOnlineGame = isOnlineGame;
         this.gameEngine = gameEngine;
-        this.level = new Level(gameEngine.getLevel().getInitialBoard(),gameEngine.getLevel().getInventory(),gameEngine.getLevel().getTargetsToHit(),gameEngine.getLevel().getDifficulty(),gameEngine.getLevel().getId());
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(), gameEngine.getLevel().getInventory(), gameEngine.getLevel().getTargetsToHit(), gameEngine.getLevel().getDifficulty(), gameEngine.getLevel().getId());
         if (loadEnum == LoadEnum.LOADING) {
             board = gameEngine.getConfiguration();
         } else {
-            board = new Board(level.getInitialBoard().getBoard());
+            //TODO OSCAR FIX SAVE
+            // It was this
+//            board = new StandardBoard((level.getInitialBoard().getBoard()));
+            // not it is this
+            board = level.getInitialBoard();
             gameEngine.setConfiguration(board);
             List<Piece> copiedInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
             gameEngine.setInventory(copiedInventory);
         }
     }
 
-    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
-        this.scenePlayGameStandard = scenePlayGameStandard;
+    public ScenePlayGameController(GameEngine gameEngine, boolean isStandardGame) {
+        this.gameEngine = gameEngine;
+        this.isStandardGame = isStandardGame;
+        this.level = new Level(gameEngine.getLevel().getInitialBoard(), gameEngine.getLevel().getInventory(), gameEngine.getLevel().getTargetsToHit(), gameEngine.getLevel().getDifficulty(), gameEngine.getLevel().getId());
+        this.board = level.getInitialBoard();
+        gameEngine.setConfiguration(board);
+    }
+
+    public void setScenePlayGameStandard(StandardBoardUI standardBoardUI) {
+        this.standardBoardUI = standardBoardUI;
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -88,12 +108,12 @@ public class ScenePlayGameStandardController {
                         rotatePieceOnMouseClick(pieceToPlace, imageView);
                     });
 
-                    scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                    scenePlayGameStandard.alignImageView(imageView);
-                    scenePlayGameStandard.fitImagesToSquares(square, imageView);
+                    standardBoardUI.setBorderForRotatablePiece(imageView);
+                    standardBoardUI.alignImageView(imageView);
+                    standardBoardUI.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
-                    System.out.println(board.positionOfPiece(pieceToPlace));
+                    System.out.println(board.getPositionOfPiece(pieceToPlace));
                     root.add(imageView, finalCol, finalRow);
                     success = true;
                 }
@@ -120,7 +140,7 @@ public class ScenePlayGameStandardController {
         imageView.setOnDragDone(event1 -> {
             if (event1.getTransferMode() == TransferMode.MOVE) {
                 imageView.setImage(null);
-                gameEngine.getInventory().set(finalI,null);
+                gameEngine.getInventory().set(finalI, null);
 
             }
         });
@@ -220,5 +240,53 @@ public class ScenePlayGameStandardController {
 
     public void setOnlineGame(boolean onlineGame) {
         isOnlineGame = onlineGame;
+    }
+
+    public void rotatePieceSandbox(Piece piece, ImageView imageView) {
+        imageView.setOnScroll(scrollEvent -> {
+            board.rotatePiece(piece, new Orientation(scrollEvent.getDeltaY() * 0.15));
+            imageView.setRotate((imageView.getRotate() - scrollEvent.getDeltaY() * 0.15));
+        });
+    }
+
+    private double initialX;
+    private double initialY;
+
+    public void movePieceOnDragSandbox(Piece piece, ImageView imageView) {
+        final double initX = board.getPositionOfPiece(piece).x;
+        final double initY = board.getPositionOfPiece(piece).y;
+
+        imageView.setOnMousePressed(event -> {
+            initialX = event.getSceneX();
+            initialY = event.getSceneY();
+
+            initialX -= imageView.getTranslateX();
+            initialY -= imageView.getTranslateY();
+        });
+
+        imageView.setOnMouseDragged(event -> {
+            double offsetX = event.getSceneX() - initialX;
+            double offsetY = event.getSceneY() - initialY;
+
+            imageView.setTranslateX(offsetX);
+            imageView.setTranslateY(offsetY);
+
+        });
+
+        imageView.setOnMouseReleased(event -> {
+            double newTranslateX = imageView.getTranslateX() + initX;
+            double newTranslateY = imageView.getTranslateY() - initY;
+            double adjustedY = newTranslateY * -1;
+            board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
+        });
+    }
+
+    public void matchPictureWithPieceOrientationSandbox(ImageView imageView, Piece piece) {
+        Orientation orientation = board.getOrientationOf(piece);
+        imageView.setRotate((orientation.degrees - 90) % 360);
+    }
+
+    public boolean isStandardGame() {
+        return isStandardGame;
     }
 }

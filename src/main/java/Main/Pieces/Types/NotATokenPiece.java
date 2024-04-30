@@ -1,6 +1,8 @@
-package Main.Pieces;
+package Main.Pieces.Types;
 
 
+import Main.Pieces.CellBlocker;
+import Main.Pieces.LaserPiece;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
@@ -9,14 +11,6 @@ import com.fasterxml.jackson.annotation.JsonTypeInfo;
         @JsonSubTypes.Type(value = CellBlocker.class, name = "CellBlocker"),
         @JsonSubTypes.Type(value = LaserPiece.class, name = "LaserPiece")}
 )
-public abstract class NotATokenPiece extends Piece {
-    public NotATokenPiece(boolean isMovable, boolean isRotatable) {
-        super(isMovable, isRotatable);
-    }
-
-    public NotATokenPiece() {
-        super();
-    }
-
+public interface NotATokenPiece {
 
 }

@@ -5,34 +5,40 @@ import java.lang.reflect.InvocationTargetException;
 public class PieceFactory {
 
 
-    public static Piece StringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
-        Piece piece;
+    public static Piece stringToPiece(String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
+        Piece piece = switch (PieceName) {
+            default -> null;
+            case "TargetAndMirror" -> new TargetAndMirror(isMovable, isRotatable, MustBeHit);
+            case "BeamSplitter" -> new BeamSplitter(isMovable, isRotatable);
+            case "CellBlocker" -> new CellBlocker(isMovable, isRotatable);
+            case "LaserPiece" -> new LaserPiece(isMovable, isRotatable);
+            case "DoubleMirror" -> new DoubleMirror(isMovable, isRotatable);
+            case "Checkpoint" -> new Checkpoint(isMovable, isRotatable);
+            case "Flicker" -> new Flicker(isMovable, isRotatable);
+            case "Wall" -> new WallPiece(isMovable, isRotatable);
+        };
 
-        switch (PieceName) {
-            default:
-                piece = null;
-                break;
-            case "TargetAndMirror":
-                piece = new TargetAndMirror(isMovable, isRotatable, MustBeHit);
-                break;
-            case "BeamSplitter":
-                piece = new BeamSplitter(isMovable, isRotatable);
-                break;
-            case "CellBlocker":
-                piece = new CellBlocker(isMovable, isRotatable);
-                break;
-            case "LaserPiece":
-                piece = new LaserPiece(isMovable, isRotatable);
-                break;
-            case "DoubleMirrorPiece":
-                piece = new DoubleMirror(isMovable, isRotatable);
-                break;
-            case "Checkpoint":
-                piece = new Checkpoint(isMovable, isRotatable);
-                break;
-        }
         return piece;
     }
+
+    public static Piece stringToPiece(String pieceName) {
+        return stringToPiece(pieceName,true,true,false);
+    }
+
+    public static Piece stringToPiece_MustBeHitTrue(String pieceName) {
+        return stringToPiece(pieceName,true,true,true);
+    }
+
+    public static Piece stringToPieceNonRotatablePiece(String pieceName) {
+        return stringToPiece(pieceName,false,false,false);
+    }
+
+    public static Piece stringToPieceNonMoveablePiece(String pieceName) {
+        return stringToPiece(pieceName,false,false,false);
+    }
+
+
+
 
     public static Piece CreatePieceFromClassType(Class<? extends Piece> PieceType, boolean isMovable, boolean isRotatable, boolean isATarget) {
         try {

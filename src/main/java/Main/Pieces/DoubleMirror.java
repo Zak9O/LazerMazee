@@ -1,35 +1,59 @@
 package Main.Pieces;
 
 import Main.Orientations.Orientation;
+import Main.Pieces.Types.ReflectivePiece;
+import Main.Shapes.SegmentType;
+import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 
+import static Main.Shapes.SegmentType.*;
+
 public class DoubleMirror extends ReflectivePiece {
     @JsonCreator
     public DoubleMirror(@JsonProperty("isMovable") boolean isMovable, @JsonProperty("isRotatable") boolean isRotatable) {
         super(isMovable, isRotatable);
+
+        shape = ShapeType.RECTANGLE;
+        sideTypes = new SegmentType[] { REFLEXIVE, CRASH, REFLEXIVE, CRASH};
+
     }
 
     @Override
-    public Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation) {
-        return new Orientation[]{Reflect(pieceOrientation, laserOrientation)};
+    public Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+        return new Orientation[]{reflectStandard(pieceOrientation, laserOrientation)};
     }
 
     @Override
-    protected Orientation Reflect(Orientation pieceOrientation, Orientation laserOrientation) {
-        boolean shouldReflectAntiClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
+    public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
-        Orientation reflectedOrientation;
+        if (segmentType == REFLEXIVE) {
+            return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation)};
+        }
+        return new Orientation[]{};
+    }
 
-        if (shouldReflectAntiClockwise)
-            reflectedOrientation = Rotate90DegreesAntiClockWise(laserOrientation);
-        else
-            reflectedOrientation = Rotate90DegreesClockWise(laserOrientation);
 
-        return reflectedOrientation;
+    public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
+
+        double outGoing = laserOrientation.degrees - 2 * (laserOrientation.degrees- sideOrientation.degrees);
+
+        return new Orientation((outGoing + 360) % 360);
+    }
+    public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
+
+        Orientation orientation;
+        boolean shouldAntiReflectClockwise = pieceOrientation.isOppositeTo(laserOrientation) | pieceOrientation.equals(laserOrientation);
+
+        if (shouldAntiReflectClockwise)
+            orientation = Rotate90DegreesAntiClockWise(laserOrientation);
+        else {
+            orientation = Rotate90DegreesClockWise(laserOrientation);
+        }
+        return orientation;
     }
 
     @Override

@@ -1,7 +1,14 @@
 package Main.Pieces;
 
-import Main.Orientations.Orientation;
+import Main.Orientations.*;
+import Main.Pieces.Types.NotATokenPiece;
+import Main.Pieces.Types.ReflectivePiece;
+import Main.Shapes.*;
 import com.fasterxml.jackson.annotation.*;
+import Main.*;
+
+import static Main.GameModes.SandboxMode;
+import static Main.Shapes.ShapeType.CIRCLE;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({
@@ -18,6 +25,14 @@ public abstract class Piece {
     @JsonProperty("isRotatable")
     protected boolean isRotatable;
 
+    protected GameModes mode;
+    public ShapeType shape;
+    public SegmentType[] sideTypes;
+
+    public ShapeType getShape() {
+        return shape;
+    }
+
     public Piece() {
         this(true, true);
     }
@@ -29,7 +44,38 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
-    public abstract Orientation[] hitByLaser(Orientation pieceOrientation, Orientation laserOrientation);
+
+    public Orientation[] hitByLaser(GameModes mode, Orientation sideOrPieceOrientation, Orientation laserOrientation) {
+        return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);
+    }
+    public Orientation[] hitByLaser(GameModes mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
+        this.mode = mode;
+        if (mode == SandboxMode) {
+            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
+        }
+        return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
+    }
+
+
+    public abstract Orientation[] hitByLaserStandard(Orientation pieceOrientation, Orientation laserOrientation);
+    public abstract Orientation[] hitByLaserSandbox(SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation);
+
+    public Shape createHitbox(Point coordinate) {
+
+        if (shape == CIRCLE) return new Circle(coordinate);
+        else {
+
+            SegmentedShape hitbox = new SegmentedShape(shape,coordinate);
+            for (int i = 0; i < sideTypes.length ; i++) {
+
+                hitbox.getSegments()[i].setType(sideTypes[i]);
+
+            }
+
+            return hitbox;
+        }
+
+    }
 
     public boolean getIsMovable() {
         return isMovable;

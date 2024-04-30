@@ -1,5 +1,7 @@
 package Main;
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.Campaign;
 import Main.Level.Level;
 import Main.Pieces.Piece;
@@ -39,6 +41,10 @@ public class GameData {
 
     public Board getConfiguration() {
         return configuration;
+    }
+
+    public void setConfiguration(StandardBoard configuration) {
+        this.configuration = configuration;
     }
 
     public List<Piece> getInventory() {

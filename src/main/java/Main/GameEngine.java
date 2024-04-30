@@ -1,12 +1,12 @@
 package Main;
 
+import Main.Boards.Board;
 import Main.Campaign.Campaign;
 import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
 import SavedGames.GameSaver;
-import jakarta.servlet.ServletOutputStream;
 
 import java.util.List;
 
@@ -25,6 +25,8 @@ public class GameEngine {
             return checkLevelCampaignMode();
         } else if (gameMode == GameModes.SpecificLevelMode) {
             return checkLevelSpecificMode();
+        } else if (gameMode == GameModes.SandboxMode) {
+            return checkSandboxLevel();
         } else {
             return checkLevelRandomMode();
         }
@@ -91,9 +93,11 @@ public class GameEngine {
     public void setConfiguration(Board configuration) {
         this.configuration = configuration;
     }
+
     public Board getConfiguration() {
         return configuration;
     }
+
     public void setLevel(Level level) {
         this.level = level;
     }
@@ -144,7 +148,7 @@ public class GameEngine {
 
     public SaveStatusCodes saveData(String fileName) {
         //TODO Take into account if SaveStatusCode is SaveError in UI
-        GameData data = new GameData(PredefinedLevels.getPredefinedLevels().get(level.getId()-1), configuration, inventory, gameMode, campaign);
+        GameData data = new GameData(PredefinedLevels.getPredefinedLevels().get(level.getId() - 1), configuration, inventory, gameMode, campaign);
         return GameSaver.saveGame(fileName, data);
     }
 
@@ -162,6 +166,17 @@ public class GameEngine {
         campaign = data.getCampaign();
         gameMode = data.getGameMode();
         level = data.getLevel();
+    }
+
+    private GameModeResult checkSandboxLevel() {
+        VerificationResult response = checkConfiguration();
+        GameModeStatusCode statusCode;
+        if (response.statusCode == VerificationStatusCode.Ok) {
+            statusCode = GameModeStatusCode.SandboxLevelCompleted;
+        } else {
+            statusCode = GameModeStatusCode.SandboxLevelFailed;
+        }
+        return new GameModeResult(statusCode, response.laser);
     }
 
 }

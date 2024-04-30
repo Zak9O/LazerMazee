@@ -1,6 +1,8 @@
 package Main.steps;
 
 
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
 import Main.*;
 import Main.Orientations.OrientationFactory;
@@ -13,8 +15,11 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
+
 import junit.framework.Assert;
 
+import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
+import static java.lang.Double.parseDouble;
 
 public class ShootLaser {
 
@@ -24,7 +29,7 @@ public class ShootLaser {
 
     @Given("an empty board configuration")
     public void anEmptyBoardConfiguration() {
-        configuration = new Board();
+        configuration = new StandardBoard();
     }
 
     @And("a laserPiece with orientation = {string} and with position x = {string}, y = {string}")
@@ -57,7 +62,7 @@ public class ShootLaser {
 
     @And("a {string} with orientation = {string} and with position x = {string}, y = {string}")
     public void aWithOrientationAndWithPositionXY(String pieceStr, String orientationStr, String x, String y) {
-        Piece piece = PieceFactory.StringToPiece(pieceStr, false, true, false);
+        Piece piece = PieceFactory.stringToPiece(pieceStr, false, true, false);
         Orientation orientation = OrientationFactory.enumStringToOrientation(orientationStr);
         configuration.placePiece(piece, orientation, Double.parseDouble(x), Double.parseDouble(y));
     }

@@ -20,12 +20,15 @@ public class Orientation {
 
 
     public static Orientation Rotate90DegreesAntiClockWise(Orientation orientation) {
+
+
         double rotatedDegrees = (orientation.degrees + 90 + 360) % 360;
         return OrientationENUM.degreeToOrientationWithSpecificEnum(rotatedDegrees);
     }
 
     public static Orientation Rotate90DegreesClockWise(Orientation orientation) {
-        //TODO: check if this somehow return -90 - should not be possible now.
+
+
         double sum = (orientation.degrees - 90 + 360) % 360;
         return OrientationENUM.degreeToOrientationWithSpecificEnum(sum);
     }

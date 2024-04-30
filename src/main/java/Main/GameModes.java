@@ -3,5 +3,9 @@ package Main;
 public enum GameModes {
     RandomLevelMode,
     SpecificLevelMode,
-    CampaignMode
+    CampaignMode,
+
+    SandboxMode,
+
+    StandardMode;
 }

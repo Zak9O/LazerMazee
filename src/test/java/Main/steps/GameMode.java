@@ -1,13 +1,13 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.Board;
+import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 import Main.Orientations.Orientation;
-import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
-import Main.Verifier.Laser;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -55,7 +55,7 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 1);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(UP.degrees),1,1);
@@ -89,13 +89,13 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
-        builder.placeNonRotatablePiece(LaserPiece.class, Orientation.DOWN, 1, 4);
-        builder.placeNonRotatablePiece(Checkpoint.class, Orientation.DOWN, 0, 3);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.UP ,0, 0);
-        builder.placeNonRotatableTargetAndMirrorPiece(false, Orientation.UP,0, 4);
-        builder.placeNonRotatableTargetAndMirrorPiece(false,Orientation.LEFT ,1, 0);
+        builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 4);
+        builder.placeNonRotatablePiece(Checkpoint.class, new Orientation(DOWN.degrees), 0, 3);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(UP.degrees) ,0, 0);
+        builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees),0, 4);
+        builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(LEFT.degrees) ,1, 0);
 
         Board board = builder.build();
         gameEngine.setConfiguration(board);
@@ -103,7 +103,7 @@ public class GameMode {
 
     @And("the game engines configuration is not a valid solution")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 4);
 
@@ -146,12 +146,12 @@ public class GameMode {
 
     @When("{string} is selected with level{int} as level")
     public void isSelectedWithLevelAsLevel(String mode, int level) {
-        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedLevels.createNewLevel(level));
+        gameEngine.selectGameMode(GameModes.valueOf(mode), PredefinedLevels.getLevel(level));
     }
 
     @Then("the game engine has loaded level{int}")
     public void theGameEngineHasLoadedLevel(int level) {
-        Assert.assertEquals(gameEngine.getLevel(), PredefinedLevels.createNewLevel(level));
+        Assert.assertEquals(gameEngine.getLevel(), PredefinedLevels.getLevel(level));
     }
 
     @Given("a game in {string} on bonus level {int}")
