@@ -1,7 +1,9 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.Board;
 import Main.Boards.SandboxBoard;
+import Main.Level.PredefinedSandboxLevels;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
@@ -9,6 +11,7 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
+import junit.framework.Assert;
 
 import static Main.Settings.getSettings;
 import static java.lang.Double.parseDouble;
@@ -16,12 +19,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class MoveAndRotatePiecesSandbox {
 
-    SandboxBoard board;
+    Board board;
     Piece PIECE_ONE;
 
     Piece PIECE_TWO;
     MoveStatusCode status;
-
 
 
     @Given("an empty sandbox board q")
@@ -37,10 +39,8 @@ public class MoveAndRotatePiecesSandbox {
 
     @When("player tries to place PIECE_ONE at board position x={string}, y={string} q")
     public void playerTriesToPlacePIECE_ONEAtBoardPositionXY(String x, String y) {
-        Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
-
+        Point coordinatesExpected = new Point(parseDouble(x), parseDouble(y));
         status = board.placePiece(PIECE_ONE, coordinatesExpected);
-
     }
 
     @Then("a status of {string} has been raised q")
@@ -53,7 +53,7 @@ public class MoveAndRotatePiecesSandbox {
 
     @Then("the board has PIECE_ONE at position x={string}, y={string} q")
     public void theBoardHasPIECE_ONEAtPositionXY(String x, String y) {
-        Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
+        Point coordinatesExpected = new Point(parseDouble(x), parseDouble(y));
 
         Point coordinatesResult = board.getPositionOfPiece(PIECE_ONE);
         assertEquals(coordinatesExpected.x, coordinatesResult.x);
@@ -62,44 +62,43 @@ public class MoveAndRotatePiecesSandbox {
     }
 
 
-
     @And("a PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} q")
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXY(String pieceType, String x, String y) {
-        Point coordinate = new Point(parseDouble(x),parseDouble(y));
+        Point coordinate = new Point(parseDouble(x), parseDouble(y));
         PIECE_ONE = PieceFactory.stringToPiece(pieceType);
-        board.placePiece(PIECE_ONE,coordinate);
+        board.placePiece(PIECE_ONE, coordinate);
 
     }
 
     @Then("the board does not have PIECE_ONE at position x={string}, y={string} q")
     public void theBoardDoesNotHavePIECE_ONEAtPositionXY(String x, String y) {
 
-        Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
+        Point coordinatesExpected = new Point(parseDouble(x), parseDouble(y));
         Point coordinatesResult = board.getPositionOfPiece(PIECE_ONE);
 
-        assertNotEquals(coordinatesResult.x,coordinatesExpected.x);
-        assertNotEquals(coordinatesResult.y,coordinatesExpected.y);
+        assertNotEquals(coordinatesResult.x, coordinatesExpected.x);
+        assertNotEquals(coordinatesResult.y, coordinatesExpected.y);
 
     }
 
     @And("a non-moveable PIECE_ONE that is of type {string} that is placed on the board with position x={string}, y={string} q")
     public void aNonMoveablePIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXY(String pieceType, String x, String y) {
-        Point coordinate = new Point(parseDouble(x),parseDouble(y));
+        Point coordinate = new Point(parseDouble(x), parseDouble(y));
         PIECE_ONE = PieceFactory.stringToPieceNonMoveablePiece(pieceType);
-        status = board.placePiece(PIECE_ONE,coordinate);
+        status = board.placePiece(PIECE_ONE, coordinate);
 
     }
 
     @And("a PIECE_TWO that is a type of {string} on position x={string}, y={string} q")
     public void aPIECE_TWOThatIsATypeOfOnPositionXY(String pieceType, String x, String y) {
-        Point coordinate = new Point(parseDouble(x),parseDouble(y));
+        Point coordinate = new Point(parseDouble(x), parseDouble(y));
         PIECE_TWO = PieceFactory.stringToPiece(pieceType);
         board.placePiece(PIECE_TWO, coordinate);
     }
 
     @Then("the board has PIECE_TWO on position x={string}, y={string} q")
     public void theBoardHasPIECE_TWOOnPositionXY(String x, String y) {
-        Point coordinatesExpected = new Point(parseDouble(x),parseDouble(y));
+        Point coordinatesExpected = new Point(parseDouble(x), parseDouble(y));
 
         Point coordinatesResult = board.getPositionOfPiece(PIECE_TWO);
         assertEquals(coordinatesExpected.x, coordinatesResult.x);
@@ -112,8 +111,8 @@ public class MoveAndRotatePiecesSandbox {
     public void aPIECE_ONEThatIsOfTypeThatIsPlacedOnTheBoardWithPositionXYAndWithOrientation(String pieceType, String x, String y, String orientation) {
 
         PIECE_ONE = PieceFactory.stringToPiece(pieceType);
-        Point coordinate = new Point(parseDouble(x),parseDouble(y));
-        board.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)) ,coordinate);
+        Point coordinate = new Point(parseDouble(x), parseDouble(y));
+        board.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)), coordinate);
 
 
     }
@@ -130,7 +129,7 @@ public class MoveAndRotatePiecesSandbox {
         Orientation orientationResult = board.getOrientationOf(PIECE_ONE);
 
 
-        assertEquals(orientationResult.degrees,orientationExpected.degrees);
+        assertEquals(orientationResult.degrees, orientationExpected.degrees);
 
     }
 
@@ -139,8 +138,8 @@ public class MoveAndRotatePiecesSandbox {
 
 
         PIECE_ONE = PieceFactory.stringToPieceNonRotatablePiece(pieceType);
-        Point coordinate = new Point(parseDouble(x),parseDouble(y));
-        board.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)) ,coordinate);
+        Point coordinate = new Point(parseDouble(x), parseDouble(y));
+        board.placePiece(PIECE_ONE, new Orientation(parseDouble(orientation)), coordinate);
 
 
     }
@@ -151,7 +150,7 @@ public class MoveAndRotatePiecesSandbox {
         Orientation orientationExpected = new Orientation(parseDouble(orientation));
         Orientation orientationResult = board.getOrientationOf(PIECE_ONE);
 
-        assertEquals(orientationResult.degrees,orientationExpected.degrees);
+        assertEquals(orientationResult.degrees, orientationExpected.degrees);
 
     }
 
@@ -175,6 +174,18 @@ public class MoveAndRotatePiecesSandbox {
 
     }
 
+    @Given("predefined level {int}")
+    public void predefinedLevel(int levelNum) {
+        board = PredefinedSandboxLevels.getPredefinedSandboxLevels().get(levelNum - 1).getInitialBoard();
+    }
 
+    @When("player tries to remove the peice at position x={double}, y={double}")
+    public void playerTriesToRemoveThePeiceAtPositionXY(double x, double y) {
+        board.removePieceAt(x, y);
+    }
 
+    @Then("there is no piece at position x={double}, y={double}")
+    public void thereIsNoPieceAtPositionXY(double x, double y) {
+        Assert.assertNull(board.getPiece(x,y));
+    }
 }

@@ -20,8 +20,6 @@ import java.util.List;
 public abstract class Board {
 
 
-
-
     //TODO CHANGE 270 TO CONSTANT
     public final static Orientation DEFAULT_ORIENTATION = new Orientation(270);
 
@@ -36,10 +34,18 @@ public abstract class Board {
     public abstract List<Piece> getPiecesOnBoard();
 
     public abstract MoveStatusCode placePiece(Piece piece, Orientation orientation, double x, double y);
+    
+    public MoveStatusCode placePiece(Piece piece, Orientation orientation, Point point) {
+        return placePiece(piece, orientation, point.x, point.y);
+    }
 
     public abstract MoveStatusCode rotatePiece(Piece piece, Orientation orientation);
 
     public abstract MoveStatusCode placePiece(Piece piece, double x, double y);
+
+    public MoveStatusCode placePiece(Piece piece, Point point) {
+        return placePiece(piece, point.x, point.y);
+    }
 
     public abstract Point getPositionOfPiece(Piece piece);
 

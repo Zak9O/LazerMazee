@@ -68,7 +68,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         this.primaryStage = primaryStage;
 
         buttons = new ArrayList<>();
-        player = new Player();
+        player = PlayerState.getInstanceOfPlayer();
         players = new ArrayList<>();
 
         createBackground(this);
@@ -76,23 +76,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         createSubsScenes();
         createHeaderLabel();
     }
-
-    public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller, String playerName) {
-
-        this.controller = controller;
-        this.primaryStage = primaryStage;
-
-        buttons = new ArrayList<>();
-        this.player = new Player(playerName);
-
-        players = new ArrayList<>();
-
-        createBackground(this);
-        createButtons();
-        createSubsScenes();
-        createHeaderLabel();
-    }
-
 
     private void createSubsScenes() {
         createCampaignSubScene();
@@ -156,6 +139,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         });
 
 
+
+
     }
 
     private VBox createListOfPlayersJoined() {
@@ -186,13 +171,10 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         onlineLabel.setLabelFont(35);
         onlineLabel.setBackGroundForLabel();
 
-
-        InfoLabel onlineLabel2 = new InfoLabel("Hello! " + player.getName() + " Welcome to the online mode! To play with other players, click the button Join Server below.");
-
         TextFlow greetingsPlayer = new TextFlow();
         TextForSubScene textForSubScene = new TextForSubScene(
                 "Hello " + player.getName() + "! Welcome to the online mode! To play with \n"
-                        + "other players, click the button Join Server below."
+                + "other players, click the button Join Server below."
         );
         textForSubScene.setTextFont(28);
         greetingsPlayer.getChildren().add(textForSubScene);
@@ -332,9 +314,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
         addMenuButton(onlineModeButton);
 
-        onlineModeButton.setOnAction(e -> {
-            showSubScene(OnlineModeSubScene);
-        });
+        onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
     }
 
     private void createSandBoxButton() {
@@ -592,10 +572,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         timeline.play();
     }
 
-
-    public void setPlayer(Player player) {
-        this.player = player;
-    }
 
     @Override
     public void update(Game state) {

@@ -27,3 +27,4 @@ Feature: As a player I want to be able to play multiplayer mode, so that I can p
     And client1 is connected to the server with singleton
     When client1 starts a game
     Then client1 receives a game with a status "RUNNING"
+    Then client1 ends the game to clean up

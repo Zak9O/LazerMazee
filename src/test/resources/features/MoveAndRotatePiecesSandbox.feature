@@ -85,7 +85,10 @@ Feature: As a player i want to move and rotate pieces, so i can setup my solutio
     Then a status of "OK" has been raised q
     Then the board has PIECE_TWO on position x="5", y="5" q
 
-
+  Scenario: Remove piece from predefined Level
+    Given predefined level 1
+    When player tries to remove the peice at position x=200.0, y=400.0
+    Then there is no piece at position x=200.0, y=400.0
 
 
 

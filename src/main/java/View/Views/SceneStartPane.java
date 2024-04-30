@@ -266,8 +266,6 @@ public class SceneStartPane extends AnchorPane {
         LaserGameButtons startButton = new LaserGameButtons("Start Game");
 
         startButton.setOnAction(e -> {
-            LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()), defineUsername.getUsernameField().getText());
-
             if (defineUsername.getUsernameField().getText().isEmpty()) {
                 Alert usernameAlert = new Alert(Alert.AlertType.ERROR);
                 usernameAlert.setHeaderText("No username found");
@@ -275,11 +273,9 @@ public class SceneStartPane extends AnchorPane {
                 usernameAlert.showAndWait();
             }
             else {
-
-
                 Player p = new Player(defineUsername.getUsernameField().getText());
-
-                sceneLevel.setPlayer(p);
+                PlayerState.setInstanceOfPlayer(p.getName());
+                LevelChoosePane sceneLevel = new LevelChoosePane(primarystage, new SceneLevelChooseController(controller.getGameEngine()));
                 primarystage.getScene().setRoot(sceneLevel);
             }
         });

@@ -171,7 +171,7 @@ public class ScenePlayGame {
         LaserGameButtons backButton = new LaserGameButtons();
         backButton.setOnAction(event -> {
             if (controller.isOnlineGame()) {
-                levelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()), player.getName());
+                levelChoose = new LevelChoosePane(primaryStage, new SceneLevelChooseController(controller.getGameEngine()));
                 var onlineGameController = OnlineGameController.getInstance();
                 onlineGameController.stop();
             } else {
@@ -517,6 +517,7 @@ public class ScenePlayGame {
     public void setPlayer(Player player) {
         this.player = player;
     }
+
 
 
 }
