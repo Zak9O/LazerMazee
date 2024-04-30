@@ -25,8 +25,6 @@ public abstract class Piece {
 
   @JsonProperty("isRotatable")
   protected boolean isRotatable;
-
-  protected GameModes mode;
   protected SegmentType[] sideTypes;
 
   public Piece() {
@@ -59,7 +57,6 @@ public abstract class Piece {
       SegmentType segmentType,
       Orientation laserOrientation,
       Orientation sideOrPieceOrientation) {
-    this.mode = mode;
     if (mode == SandboxMode) {
       return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
     }

@@ -5,8 +5,7 @@ import java.util.List;
 
 public class Game {
 
-  private List<Player> players = new ArrayList<>();
-  private boolean isGameRunning = false;
+  private final List<Player> players = new ArrayList<>();
   private Player winner;
   private GameStatus status = GameStatus.WAITING;
   private int idOfLevelToBePlayer;
@@ -23,18 +22,6 @@ public class Game {
 
   public List<Player> getPlayers() {
     return players;
-  }
-
-  public void setPlayers(List<Player> players) {
-    this.players = players;
-  }
-
-  public boolean isGameRunning() {
-    return isGameRunning;
-  }
-
-  public void setGameRunning(boolean gameRunning) {
-    isGameRunning = gameRunning;
   }
 
   public Player getWinner() {

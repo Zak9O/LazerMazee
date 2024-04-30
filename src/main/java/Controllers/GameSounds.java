@@ -9,11 +9,9 @@ import javafx.scene.media.MediaPlayer;
 public class GameSounds {
 
   private static MediaPlayer mediaPlayer;
-  private static MediaPlayer mediaPlayer1;
 
-  public static void playBackgroundMusic() {
-    String musicPath =
-        Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
+    public static void playBackgroundMusic() {
+    String musicPath = Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
     Media media = new Media(musicPath);
     mediaPlayer = new MediaPlayer(media);
     mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
@@ -25,7 +23,7 @@ public class GameSounds {
     String musicFile = "src/main/Resources/Sounds/introSound.mp3";
 
     Media sound = new Media(new File(musicFile).toURI().toString());
-    mediaPlayer1 = new MediaPlayer(sound);
+    MediaPlayer mediaPlayer1 = new MediaPlayer(sound);
     mediaPlayer1.play();
   }
 
