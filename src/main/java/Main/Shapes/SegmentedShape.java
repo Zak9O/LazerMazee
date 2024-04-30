@@ -4,7 +4,7 @@ import static Main.Settings.*;
 import static Main.Shapes.LineSegments.findCornerCoordinatesOfSegment;
 
 import Main.Orientations.*;
-import Main.Point;
+import Main.Boards.Point;
 
 public class SegmentedShape extends Shape {
 

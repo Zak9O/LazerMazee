@@ -1,6 +1,6 @@
 package Main.Level;
 
-import static Main.Difficulty.INSANE;
+import static Main.GameEngine.Difficulty.INSANE;
 
 import Main.Boards.SandboxBoard;
 import Main.Orientations.Orientation;

@@ -3,7 +3,7 @@ package Main.Shapes;
 import static Main.Settings.*;
 
 import Main.Orientations.*;
-import Main.Point;
+import Main.Boards.Point;
 
 public class LineSegments {
 

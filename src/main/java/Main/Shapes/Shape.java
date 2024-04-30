@@ -1,7 +1,7 @@
 package Main.Shapes;
 
 import Main.Orientations.*;
-import Main.Point;
+import Main.Boards.Point;
 
 public abstract class Shape {
 

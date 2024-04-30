@@ -1,9 +1,8 @@
 package Main.Verifier;
 
-import Main.Orientations.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
-import Main.Point;
+import Main.Boards.Point;
 
 public class LaserShot {
 

@@ -3,7 +3,7 @@ package Main.Pieces;
 import static Main.Shapes.ShapeType.CIRCLE;
 
 import Main.Orientations.Orientation;
-import Main.Point;
+import Main.Boards.Point;
 import Main.Shapes.*;
 
 public class PieceBuilder {

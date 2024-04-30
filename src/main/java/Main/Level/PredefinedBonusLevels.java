@@ -1,10 +1,9 @@
 package Main.Level;
 
-import static Main.Difficulty.*;
+import static Main.GameEngine.Difficulty.*;
 import static Main.Orientations.OrientationENUM.*;
 
 import Main.Boards.StandardBoard;
-import Main.Orientations.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.*;
 import java.util.ArrayList;

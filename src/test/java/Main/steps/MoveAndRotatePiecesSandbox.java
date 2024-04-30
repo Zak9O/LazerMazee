@@ -4,9 +4,7 @@ import static Main.Settings.getSettings;
 import static java.lang.Double.parseDouble;
 import static org.junit.jupiter.api.Assertions.*;
 
-import Main.*;
-import Main.Boards.Board;
-import Main.Boards.SandboxBoard;
+import Main.Boards.*;
 import Main.Level.PredefinedSandboxLevels;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;

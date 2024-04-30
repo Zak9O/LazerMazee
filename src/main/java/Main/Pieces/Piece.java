@@ -1,8 +1,8 @@
 package Main.Pieces;
 
-import static Main.GameModes.SandboxMode;
+import static Main.GameEngine.GameModes.SandboxMode;
 
-import Main.*;
+import Main.GameEngine.GameModes;
 import Main.Orientations.*;
 import Main.Pieces.Types.NotATokenPiece;
 import Main.Pieces.Types.ReflectivePiece;

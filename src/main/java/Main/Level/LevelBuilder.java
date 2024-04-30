@@ -1,8 +1,8 @@
 package Main.Level;
 
-import Main.BoardBuilder;
+import Main.Boards.BoardBuilder;
 import Main.Boards.Board;
-import Main.Difficulty;
+import Main.GameEngine.Difficulty;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import java.util.ArrayList;

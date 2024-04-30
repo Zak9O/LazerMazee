@@ -1,16 +1,14 @@
 package Main.Boards;
 
-import static Main.GameModes.SandboxMode;
+import static Main.GameEngine.GameModes.SandboxMode;
 import static Main.Settings.*;
 import static Main.Shapes.ShapeType.CIRCLE;
 
-import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceBuilder;
 import Main.Pieces.Types.Area;
-import Main.Point;
 import Main.Shapes.*;
 import Main.Verifier.LaserShot;
 import java.util.ArrayList;

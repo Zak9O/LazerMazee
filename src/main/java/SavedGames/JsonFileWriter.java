@@ -2,8 +2,8 @@ package SavedGames;
 
 import Main.Boards.*;
 import Main.Campaign.Campaign;
-import Main.GameData;
-import Main.GameModes;
+import Main.GameEngine.GameData;
+import Main.GameEngine.GameModes;
 import Main.Level.Level;
 import Main.Pieces.Piece;
 import com.fasterxml.jackson.databind.ObjectMapper;

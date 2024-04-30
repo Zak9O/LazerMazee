@@ -3,7 +3,7 @@ package Main.Shapes;
 import static Main.Settings.getSettings;
 
 import Main.Orientations.*;
-import Main.Point;
+import Main.Boards.Point;
 
 public class Circle extends Shape {
 

@@ -10,7 +10,7 @@ import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
 import Main.Pieces.TargetAndMirror;
-import Main.Point;
+import Main.Boards.Point;
 import Main.Verifier.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

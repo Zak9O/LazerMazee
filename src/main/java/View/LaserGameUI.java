@@ -1,8 +1,7 @@
 package View;
 
-import View.Controllers.GameSounds;
-import View.Controllers.SceneStartController;
-import View.Views.SceneStartPane;
+import Controllers.GameSounds;
+import Controllers.SceneStartController;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;

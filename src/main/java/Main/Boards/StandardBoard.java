@@ -1,14 +1,12 @@
 package Main.Boards;
 
-import static Main.GameModes.StandardMode;
+import static Main.GameEngine.GameModes.StandardMode;
 import static Main.Orientations.OrientationENUM.DOWN;
 import static Main.Settings.getSettings;
 
-import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
-import Main.Point;
 import Main.Verifier.LaserShot;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
