@@ -341,6 +341,7 @@ public class ScenePlayGame {
   }
 
   private void drawLaserFragment() {
+    if(laser == null) return;
     laserCanvas = new Canvas(getCanvasSizeX(), getCanvasSizeY());
     laserCanvas.setOpacity(1);
     laserGameBoard.getChildren().addAll(laserCanvas);
