@@ -42,14 +42,14 @@ public class LaserGameUI extends Application {
 
         primaryStage.setScene(scene);
         primaryStage.setTitle("Laser Maze");
-
-
-        GameSounds.playSummoningSound();
-        GameSounds.playBackgroundMusic();
-
+        playSounds();
         primaryStage.show();
     }
 
+    private static void playSounds() {
+        GameSounds.playSummoningSound();
+        GameSounds.playBackgroundMusic();
+    }
 
 
     public static void main(String[] args) {
