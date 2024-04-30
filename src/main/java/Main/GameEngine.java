@@ -16,7 +16,7 @@ import static Main.SaveStatusCodes.GameDataLoaded;
 public class GameEngine {
 
     private Level level;
-    private StandardBoard configuration;
+    private Board configuration;
     private List<Piece> inventory;
     private GameModes gameMode;
     private Campaign campaign;
@@ -89,10 +89,10 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(StandardBoard configuration) {
+    public void setConfiguration(Board configuration) {
         this.configuration = configuration;
     }
-    public StandardBoard getConfiguration() {
+    public Board getConfiguration() {
         return configuration;
     }
     public void setLevel(Level level) {

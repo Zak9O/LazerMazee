@@ -27,7 +27,7 @@ import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
 
 public class ScenePlayGameStandardController {
     private GameEngine gameEngine;
-    private StandardBoard board;
+    private Board board;
     private Piece dragPiece;
     private Level level;
     private List<Piece> originalPiecesOnBoard;
@@ -210,7 +210,7 @@ public class ScenePlayGameStandardController {
         return piece instanceof TargetAndMirror;
     }
 
-    public StandardBoard getBoard() {
+    public Board getBoard() {
         return board;
     }
 

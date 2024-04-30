@@ -1,15 +1,26 @@
 package Main.Boards;
 
 import Main.Orientations.*;
+import Main.Pieces.Checkpoint;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
+import Main.Pieces.Types.NotATokenPiece;
+import Main.Pieces.Types.ReflectivePiece;
 import Main.Point;
 import Main.MoveStatusCode;
 import Main.Verifier.LaserShot;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 
 import java.util.ArrayList;
 import java.util.List;
 
+
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = StandardBoard.class, name = "StandardBoard"),
+        @JsonSubTypes.Type(value = SandboxBoard.class, name = "SandboxBoard")}
+)
 public abstract class Board {
 
 
