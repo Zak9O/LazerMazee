@@ -92,8 +92,8 @@ public class PredefinedLevels {
 
         builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, new Orientation(UP.degrees),3, 3);
         builder.initialBoard.placeNonRotatablePiece(DoubleMirror.class, new Orientation(UP.degrees),2, 2);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(DOWN.degrees), 1, 2);
-        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(DOWN.degrees), 3,1 );
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(LEFT.degrees), 1, 2);
+        builder.initialBoard.placeNonRotatablePiece(TargetAndMirror.class, new Orientation(LEFT.degrees), 3,1 );
 
         builder.addPieceToInventory(TargetAndMirror.class);
         builder.addPieceToInventory(TargetAndMirror.class);
@@ -227,7 +227,7 @@ public class PredefinedLevels {
     private static Level createLevel13() {
         LevelBuilder builder = new LevelBuilder(StandardBoard.class,2,EXPERT,13);
 
-        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 2);
+        builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(LEFT.degrees), 4, 2);
 
         builder.initialBoard.placeRotatablePiece(TargetAndMirror.class, 4, 3);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class,1, 0);
