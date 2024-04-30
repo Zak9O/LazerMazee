@@ -16,8 +16,8 @@ public class Checkpoint extends Piece {
       @JsonProperty("isRotatable") boolean isRotatable) {
     super(isMovable, isRotatable);
 
-    shape = ShapeType.RECTANGLE;
-    sideTypes = new SegmentType[] {AIR, CRASH, AIR, CRASH};
+    shape = ShapeType.Rectangle;
+    sideTypes = new SegmentType[] {Air, Crash, Air, Crash};
   }
 
   public Orientation[] hitByLaserStandard(
@@ -33,7 +33,7 @@ public class Checkpoint extends Piece {
   public Orientation[] hitByLaserSandbox(
       SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation) {
 
-    if (segmentType == AIR) {
+    if (segmentType == Air) {
       return new Orientation[] {laserOrientation};
     }
     return null;

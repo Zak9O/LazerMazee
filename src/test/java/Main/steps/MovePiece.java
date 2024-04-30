@@ -1,6 +1,6 @@
 package Main.steps;
 
-import static Main.GameEngine.Difficulty.EASY;
+import static Main.GameEngine.Difficulty.Easy;
 
 import Main.Boards.StandardBoard;
 import Main.Level.Level;
@@ -29,7 +29,7 @@ public class MovePiece {
   @Given("a level with an empty board")
   public void aLevelWithAnEmptyBoard() {
     board = new StandardBoard();
-    level = new Level(board, new ArrayList<>(), 1, EASY, 1);
+    level = new Level(board, new ArrayList<>(), 1, Easy, 1);
   }
 
   @And("a {string} in the inventory")

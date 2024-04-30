@@ -2,8 +2,8 @@ package Main.Pieces;
 
 import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
 import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
-import static Main.Shapes.SegmentType.CRASH;
-import static Main.Shapes.SegmentType.REFLEXIVE;
+import static Main.Shapes.SegmentType.Crash;
+import static Main.Shapes.SegmentType.Reflexive;
 
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.ReflectivePiece;
@@ -19,13 +19,13 @@ public class BeamSplitter extends ReflectivePiece {
       @JsonProperty("isRotatable") boolean isRotatable) {
     super(isMovable, isRotatable);
 
-    shape = ShapeType.RECTANGLE;
-    sideTypes = new SegmentType[] {REFLEXIVE, CRASH, REFLEXIVE, CRASH};
+    shape = ShapeType.Rectangle;
+    sideTypes = new SegmentType[] {Reflexive, Crash, Reflexive, Crash};
   }
 
   public Orientation[] hitByLaserSandbox(
       SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation) {
-    if (segmentType == REFLEXIVE) {
+    if (segmentType == Reflexive) {
       return new Orientation[] {
         reflectSandbox(sideOrientation, laserOrientation), laserOrientation
       };

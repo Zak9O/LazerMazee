@@ -2,7 +2,7 @@ package Main.Boards;
 
 import static Main.GameEngine.GameModes.SandboxMode;
 import static Main.Settings.*;
-import static Main.Shapes.ShapeType.CIRCLE;
+import static Main.Shapes.ShapeType.Circle;
 
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
@@ -85,7 +85,7 @@ public class SandboxBoard extends Board {
   }
 
   @Override
-  protected void removePieceAt(Point point) {
+  public void removePieceAt(Point point) {
     board.remove(getPieceOnBoard(point));
   }
 
@@ -218,7 +218,7 @@ public class SandboxBoard extends Board {
   }
 
   public Orientation[] getResultOfHit(Piece piece, LaserShot laserShot) {
-    if (piece.getShape() == CIRCLE) {
+    if (piece.getShape() == Circle) {
       return piece.hitByLaser(SandboxMode, null, null, laserShot.getOrientation());
     }
 
@@ -237,13 +237,13 @@ public class SandboxBoard extends Board {
   }
 
   private static class PieceOnBoard {
-    final Point coordinates;
-    final Piece piece;
-    final Shape hitbox;
-    final Circle sitbox;
+    private final Point coordinates;
+    private final Piece piece;
+    private final Shape hitbox;
+    private final Circle sitbox;
     private Orientation orientation;
 
-    public PieceOnBoard(Piece piece, Orientation orientation, Point coordinates) {
+    PieceOnBoard(Piece piece, Orientation orientation, Point coordinates) {
       this.coordinates = coordinates;
       this.orientation = orientation;
 
@@ -254,7 +254,7 @@ public class SandboxBoard extends Board {
       this.sitbox = builder.createSitbox(coordinates);
     }
 
-    void rotatePiecesOnBoard(Orientation orientation) {
+    private void rotatePiecesOnBoard(Orientation orientation) {
       this.orientation = new Orientation(orientation.degrees + this.orientation.degrees);
       rotateHitbox(orientation);
     }

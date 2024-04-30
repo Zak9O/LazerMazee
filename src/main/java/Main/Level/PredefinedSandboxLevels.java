@@ -1,6 +1,6 @@
 package Main.Level;
 
-import static Main.GameEngine.Difficulty.INSANE;
+import static Main.GameEngine.Difficulty.Insane;
 
 import Main.Boards.SandboxBoard;
 import Main.Orientations.Orientation;
@@ -20,7 +20,7 @@ public class PredefinedSandboxLevels {
   }
 
   private static Level createLevel4() {
-    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 4);
+    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, Insane, 4);
     builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
     builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 500, 200);
     builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 400, 200);
@@ -40,7 +40,7 @@ public class PredefinedSandboxLevels {
   }
 
   private static Level createLevel1() {
-    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 1);
+    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, Insane, 1);
     builder.initialBoard.placeMovableAndRotatablePiece(
         LaserPiece.class, new Orientation(0), 200, 100);
     builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);
@@ -54,7 +54,7 @@ public class PredefinedSandboxLevels {
   }
 
   private static Level createLevel2() {
-    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, INSANE, 2);
+    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 1, Insane, 2);
     builder.initialBoard.placeMovableAndRotatablePiece(
         LaserPiece.class, new Orientation(0), 200, 200);
     builder.initialBoard.placeMovableAndRotatableTargetAndMirrorPiece(
@@ -65,7 +65,7 @@ public class PredefinedSandboxLevels {
   }
 
   private static Level createLevel3() {
-    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, INSANE, 1);
+    LevelBuilder builder = new LevelBuilder(SandboxBoard.class, 2, Insane, 1);
     builder.initialBoard.placeMovableAndRotatablePiece(
         LaserPiece.class, new Orientation(0), 200, 50);
     builder.initialBoard.placeMovableAndRotatablePiece(Flicker.class, new Orientation(0), 600, 200);

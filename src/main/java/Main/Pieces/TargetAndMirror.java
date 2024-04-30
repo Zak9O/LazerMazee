@@ -35,8 +35,8 @@ public class TargetAndMirror extends ReflectivePiece {
     this.isTarget = isATarget;
     isTargetHitByLaser = false;
 
-    shape = ShapeType.TRIANGLE;
-    sideTypes = new SegmentType[] {TARGET, CRASH, REFLEXIVE};
+    shape = ShapeType.Triangle;
+    sideTypes = new SegmentType[] {Target, Crash, Reflexive};
   }
 
   public void resetIsTargetHitByLaser() {
@@ -70,11 +70,11 @@ public class TargetAndMirror extends ReflectivePiece {
   public Orientation[] hitByLaserSandbox(
       SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation) {
 
-    if (segmentType == REFLEXIVE) {
+    if (segmentType == Reflexive) {
       return new Orientation[] {reflectSandbox(sideOrientation, laserOrientation)};
     }
 
-    if (segmentType == TARGET) {
+    if (segmentType == Target) {
       this.isTargetHitByLaser = true;
       return new Orientation[] {};
     }

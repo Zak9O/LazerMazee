@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import static Main.Shapes.SegmentType.CRASH;
+import static Main.Shapes.SegmentType.Crash;
 
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.NotATokenPiece;
@@ -11,8 +11,8 @@ public class LaserPiece extends Piece implements NotATokenPiece {
 
   public LaserPiece(boolean isMovable, boolean isRotatable) {
     super(isMovable, isRotatable);
-    shape = ShapeType.SQUARE;
-    sideTypes = new SegmentType[] {CRASH, CRASH, CRASH, CRASH};
+    shape = ShapeType.Square;
+    sideTypes = new SegmentType[] {Crash, Crash, Crash, Crash};
   }
 
   public LaserPiece() {

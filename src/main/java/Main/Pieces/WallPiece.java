@@ -9,7 +9,7 @@ public class WallPiece extends Piece implements NotATokenPiece {
 
   public WallPiece(boolean isMovable, boolean isRotatable) {
     super(isMovable, isRotatable);
-    shape = ShapeType.SQUARE;
+    shape = ShapeType.Square;
     sideTypes = new SegmentType[] {};
   }
 
