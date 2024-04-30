@@ -137,34 +137,9 @@ public class PredefinedBonusLevels {
         return builder.build();
     }
 
-
-    public static Level stringToBonusLevel(String stringLevel) {
-        Level level;
-        List<Level> predefinedBonusLevels = getPredefinedBonusLevels();
-
-        level = switch (stringLevel) {
-            default -> null;
-            case "Level -1" -> predefinedBonusLevels.get(0);
-            case "Level -2" -> predefinedBonusLevels.get(1);
-            case "Level -3" -> predefinedBonusLevels.get(2);
-            case "Level -4" -> predefinedBonusLevels.get(3);
-            case "Level -5" -> predefinedBonusLevels.get(4);
-            case "Level -6" -> predefinedBonusLevels.get(5);
-        };
-
-        return level;
+    public static Level getLevel(int levelNumber) {
+        return getPredefinedBonusLevels().get(Math.abs(levelNumber) - 1);
     }
 
-    public static Level createNewLevel(int levelNumber) {
-        return switch (levelNumber) {
-            default -> throw new RuntimeException("Level not found");
-            case 1 -> createLevel_1();
-            case 2 -> createLevel_2();
-            case 3 -> createLevel_3();
-            case 4 -> createLevel_4();
-            case 5 -> createLevel_5();
-            case 6 -> createLevel_6();
-        };
-    }
 }
 

@@ -488,7 +488,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     private LaserGameButtons createBonusLevelButton(int levelNumber) {
         LaserGameButtons bonusLevelButton = new LaserGameButtons("Level " + levelNumber);
         bonusLevelButton.setOnMouseClicked(event -> {
-            Level level = PredefinedBonusLevels.stringToBonusLevel(bonusLevelButton.getText());
+            Level level = PredefinedBonusLevels.getLevel(levelNumber);
             controller.getGameEngine().setLevel(level);
             ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameStandardController(controller.getGameEngine(),LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
