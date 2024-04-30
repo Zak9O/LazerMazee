@@ -9,7 +9,6 @@ import javafx.util.Duration;
 
 public class LaserMazeSubScenes extends SubScene {
 
-  private static final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
   private static final String BACKGROUND_PATH = "/SubScene/red_panel.png";
   private static final int WIDTH = 600;
   private static final int HEIGHT = 400;

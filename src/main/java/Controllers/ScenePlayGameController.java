@@ -9,7 +9,6 @@ import Main.Level.Level;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import Main.Boards.Point;
 import View.StandardBoardUI;
 import java.util.ArrayList;
 import java.util.List;
@@ -92,10 +91,6 @@ public class ScenePlayGameController {
     this.standardBoardUI = standardBoardUI;
   }
 
-  public List<Piece> getOriginalPiecesOnBoard() {
-    return originalPiecesOnBoard;
-  }
-
   public void setOriginalPiecesOnBoard(List<Piece> originalPiecesOnBoard) {
     this.originalPiecesOnBoard = originalPiecesOnBoard;
   }
@@ -113,10 +108,7 @@ public class ScenePlayGameController {
               Piece pieceToPlace = dragPiece;
               Image image = db.getImage();
               ImageView imageView = new ImageView(image);
-              imageView.setOnMouseClicked(
-                  event1 -> {
-                    rotatePieceOnMouseClick(pieceToPlace, imageView);
-                  });
+              imageView.setOnMouseClicked(event1 -> rotatePieceOnMouseClick(pieceToPlace, imageView));
 
               standardBoardUI.setBorderForRotatablePiece(imageView);
               standardBoardUI.alignImageView(imageView);
@@ -179,6 +171,7 @@ public class ScenePlayGameController {
       }
     }
 
+    assert pane != null;
     pane.getChildren().removeAll(imagesToRemove);
 
     for (Point position : piecesToRemove) {
@@ -244,10 +237,6 @@ public class ScenePlayGameController {
     return isOnlineGame;
   }
 
-  public void setOnlineGame(boolean onlineGame) {
-    isOnlineGame = onlineGame;
-  }
-
   public void rotatePieceSandbox(Piece piece, ImageView imageView) {
     imageView.setOnScroll(
         scrollEvent -> {
@@ -285,11 +274,6 @@ public class ScenePlayGameController {
           double adjustedY = newTranslateY * -1;
           board.placePiece(piece, board.getOrientationOf(piece), newTranslateX, adjustedY);
         });
-  }
-
-  public void matchPictureWithPieceOrientationSandbox(ImageView imageView, Piece piece) {
-    Orientation orientation = board.getOrientationOf(piece);
-    imageView.setRotate((orientation.degrees - 90) % 360);
   }
 
   public boolean isStandardGame() {

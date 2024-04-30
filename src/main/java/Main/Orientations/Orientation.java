@@ -25,10 +25,6 @@ public class Orientation {
     return OrientationENUM.degreeToOrientationWithSpecificEnum(sum);
   }
 
-  public Orientation addOrientations(Orientation orientation) {
-    return new Orientation(degrees + orientation.degrees);
-  }
-
   @Override
   public int hashCode() {
     int result = 7;

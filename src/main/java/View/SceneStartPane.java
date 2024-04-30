@@ -28,7 +28,6 @@ public class SceneStartPane extends AnchorPane {
   private final AnchorPane anchorPaneRoot;
   private final SceneStartController controller;
   private LaserMazeSubScenes creditsSubScene;
-  private LaserMazeSubScenes scoresSubscene;
   private LaserMazeSubScenes loadGameSubScene;
   private LaserMazeSubScenes helpSubScene;
   private LaserMazeSubScenes subSceneToHide;
@@ -319,49 +318,35 @@ public class SceneStartPane extends AnchorPane {
     LaserGameButtons newGameButton = new LaserGameButtons("New Game");
     addMenuButton(newGameButton);
 
-    newGameButton.setOnMouseClicked(
-        event -> {
-          showSubScene(newGameSubScene);
-        });
+    newGameButton.setOnMouseClicked(event -> showSubScene(newGameSubScene));
   }
 
   private void createLoadGame() {
     LaserGameButtons loadGameButton = new LaserGameButtons("Load Game");
     addMenuButton(loadGameButton);
 
-    loadGameButton.setOnMouseClicked(
-        event -> {
-          showSubScene(loadGameSubScene);
-        });
+    loadGameButton.setOnMouseClicked(event -> showSubScene(loadGameSubScene));
   }
 
   private void createExitButton() {
     LaserGameButtons exitButton = new LaserGameButtons("Exit");
     addMenuButton(exitButton);
-    exitButton.setOnMouseClicked(
-        event -> {
-          primarystage.close();
-        });
+    exitButton.setOnMouseClicked(event -> primarystage.close());
+
   }
 
   private void createHelpButton() {
     LaserGameButtons helpButton = new LaserGameButtons("Help");
     addMenuButton(helpButton);
 
-    helpButton.setOnAction(
-        event -> {
-          showSubScene(helpSubScene);
-        });
+    helpButton.setOnAction(event -> showSubScene(helpSubScene));
   }
 
   private void createCreditsButton() {
     LaserGameButtons creditsButton = new LaserGameButtons("Credits");
     addMenuButton(creditsButton);
 
-    creditsButton.setOnAction(
-        event -> {
-          showSubScene(creditsSubScene);
-        });
+    creditsButton.setOnAction(event -> showSubScene(creditsSubScene));
   }
 
   private void createHeaderLabel() {

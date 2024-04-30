@@ -4,8 +4,6 @@ import javafx.scene.control.ComboBox;
 
 public class LaserGameComboBoxes<T> extends ComboBox {
 
-  private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
-
     private final String COMBOBOX_FREE_STYLE =
       "-fx-background-color: transparent; -fx-background-image: url('Buttons/red_button01.png');"
           + "-fx-background-size: cover;";

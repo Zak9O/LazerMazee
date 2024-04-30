@@ -47,10 +47,6 @@ public class GameData {
     return configuration;
   }
 
-  public void setConfiguration(StandardBoard configuration) {
-    this.configuration = configuration;
-  }
-
   public List<Piece> getInventory() {
     return inventory;
   }

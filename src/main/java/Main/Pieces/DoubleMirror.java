@@ -38,6 +38,7 @@ public class DoubleMirror extends ReflectivePiece {
     return new Orientation[] {};
   }
 
+  @Override
   public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
 
     double outGoing =
@@ -46,6 +47,7 @@ public class DoubleMirror extends ReflectivePiece {
     return new Orientation((outGoing + 360) % 360);
   }
 
+  @Override
   public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
 
     Orientation orientation;

@@ -66,6 +66,7 @@ public class SandboxBoard extends Board {
         piece, new Orientation(getSettings().DEFAULT_ORIENTATION_OF_PIECE), new Point(x, y));
   }
 
+  @Override
   public boolean isOutOfBounds(double x, double y) {
     return x < 0 || x >= getSettings().BOARD_LENGTH || y < 0 || y >= getSettings().BOARD_HEIGHT;
   }
@@ -170,6 +171,7 @@ public class SandboxBoard extends Board {
     return null;
   }
 
+  @Override
   public boolean isOccupied(Point coordinate) {
     Circle sitbox = new Circle(coordinate);
 
@@ -181,6 +183,7 @@ public class SandboxBoard extends Board {
     return false;
   }
 
+  @Override
   public boolean isOccupied(double x, double y) {
     return isOccupied(new Point(x, y));
   }

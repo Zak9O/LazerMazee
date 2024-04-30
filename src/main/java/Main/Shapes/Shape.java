@@ -11,7 +11,4 @@ public abstract class Shape {
 
   public abstract boolean isPointInsideShape(Point point);
 
-  public Point getCenter() {
-    return center;
-  }
 }

@@ -34,9 +34,4 @@ public class GameSounds {
     audio.play();
   }
 
-  public void stop() {
-    if (mediaPlayer != null) {
-      mediaPlayer.stop();
-    }
-  }
 }
