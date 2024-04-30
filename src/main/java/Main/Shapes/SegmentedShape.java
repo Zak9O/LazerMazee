@@ -61,7 +61,7 @@ public class SegmentedShape extends Shape {
     Point A = new Point(cornerPoints[1].x, cornerPoints[0].y);
     Point C = new Point(cornerPoints[0].x, cornerPoints[1].y);
     segments = createSegmentedShapeFromPoints(A, B, C, D);
-    rotateShape(new Orientation(135));
+    rotateShape(new Orientation(getSettings().UI_RECTANGLE_ORIENTATION));
   }
 
   public boolean isPointInsideShape(Point point) {

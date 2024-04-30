@@ -4,6 +4,7 @@ import Controllers.*;
 import Main.Campaign.Campaign;
 import Main.GameEngine.GameModeResult;
 import Main.GameEngine.GameModeStatusCode;
+import Main.GameEngine.GameModes;
 import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Pieces.*;
@@ -36,8 +37,6 @@ public class ScenePlayGame {
   protected ScenePlayGameController controller;
   private Laser laser;
   private Canvas laserCanvas;
-
-  private Player player;
 
   private AnchorPane levelChoose;
 
@@ -283,7 +282,7 @@ public class ScenePlayGame {
   protected InfoLabel currentLivesIfCampaignMode() {
     Campaign campaign = controller.getGameEngine().getCampaign();
     InfoLabel livesLabel = new InfoLabel("");
-    if (campaign != null) {
+    if (controller.getGameEngine().getGameMode() == GameModes.CampaignMode) {
       int currentLives = campaign.getLives();
       livesLabel = new InfoLabel("Lives: " + currentLives, Color.BLACK, 190, 49);
       livesLabel.setLabelFont(40);
@@ -293,8 +292,7 @@ public class ScenePlayGame {
       livesLabel.setBackGroundForLabel(190, 49);
       return livesLabel;
     } else {
-      InfoLabel emptyLabel = new InfoLabel("");
-      return emptyLabel;
+        return new InfoLabel("");
     }
   }
 
@@ -396,6 +394,5 @@ public class ScenePlayGame {
   }
 
   public void setPlayer(Player player) {
-    this.player = player;
   }
 }

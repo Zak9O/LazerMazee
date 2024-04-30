@@ -6,8 +6,8 @@ public class PieceFactory {
 
   public static Piece stringToPiece(
       String PieceName, boolean isMovable, boolean isRotatable, boolean MustBeHit) {
-    Piece piece =
-        switch (PieceName) {
+      Piece piece;
+      piece = switch (PieceName) {
           default -> null;
           case "TargetAndMirror" -> new TargetAndMirror(isMovable, isRotatable, MustBeHit);
           case "BeamSplitter" -> new BeamSplitter(isMovable, isRotatable);
@@ -17,9 +17,9 @@ public class PieceFactory {
           case "Checkpoint" -> new Checkpoint(isMovable, isRotatable);
           case "Flicker" -> new Flicker(isMovable, isRotatable);
           case "Wall" -> new WallPiece(isMovable, isRotatable);
-        };
+      };
 
-    return piece;
+      return piece;
   }
 
   public static Piece stringToPiece(String pieceName) {
