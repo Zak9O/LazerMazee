@@ -31,9 +31,6 @@ public class StandardBoard extends Board {
         board = new ArrayList<>();
 
     }
-    public StandardBoard(List<PieceOnBoard> configuration){
-        this.board  = configuration;
-    }
 
     private final int size = 5;
     public final static Orientation DEFAULT_ORIENTATION = new Orientation(DOWN.degrees);
@@ -42,7 +39,6 @@ public class StandardBoard extends Board {
 
 
     public boolean isOutOfBounds(double x, double y) {
-
         return x < 0 || x >= size || y < 0 || y >= size;
     }
 

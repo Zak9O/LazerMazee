@@ -8,6 +8,7 @@ import Main.Orientations.Orientation;
 import Main.Orientations.OrientationFactory;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
+import Main.Point;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
@@ -120,6 +121,6 @@ public class MovePiece {
 
     @When("player checks if the tile at board position x = {double}, y = {double} is occupied")
     public void playerChecksIfTheTileAtBoardPositionXYIsOccupied(double x, double y) {
-        if (board.isOccupied(x, y)) response = MoveStatusCode.OccupiedPosition;
+        if (board.isOccupied(new Point(x,y))) response = MoveStatusCode.OccupiedPosition;
     }
 }

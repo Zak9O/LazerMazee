@@ -2,6 +2,7 @@ package Main.Verifier;
 
 public enum VerificationStatusCode {
     NoLaserPiece, Ok, LaserOutOfBounds, NotAllTokensHit, NotAllTargetsHit, LaserCrashedIntoPiece, DesignatedTargetNotHit;
+
     public boolean isOk() {
         return this == Ok;
     }
