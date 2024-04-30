@@ -1,6 +1,7 @@
 package Main.steps;
 
 import Main.*;
+import Main.Boards.Board;
 import Main.Boards.StandardBoard;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedBonusLevels;
@@ -54,11 +55,11 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to this level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 3);
         builder.placeNonRotatableTargetAndMirrorPiece(true, new Orientation(RIGHT.degrees), 3, 1);
         builder.placeNonRotatablePiece(DoubleMirror.class,new Orientation(UP.degrees),1,1);
-        StandardBoard board = builder.build();
+        Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
@@ -88,7 +89,7 @@ public class GameMode {
 
     @And("the game engines configuration is a valid solution to the final level")
     public void theGameEnginesBoardIsEqualToTheSolutionBoardOfTheFinalLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 1, 4);
         builder.placeNonRotatablePiece(Checkpoint.class, new Orientation(DOWN.degrees), 0, 3);
@@ -96,17 +97,17 @@ public class GameMode {
         builder.placeNonRotatableTargetAndMirrorPiece(false, new Orientation(UP.degrees),0, 4);
         builder.placeNonRotatableTargetAndMirrorPiece(false,new Orientation(LEFT.degrees) ,1, 0);
 
-        StandardBoard board = builder.build();
+        Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
 
     @And("the game engines configuration is not a valid solution")
     public void theGameEnginesBoardIsNotEqualToTheSolutionBoardOfLevel() {
-        BoardBuilder builder = new BoardBuilder();
+        BoardBuilder builder = new BoardBuilder(StandardBoard.class);
 
         builder.placeNonRotatablePiece(LaserPiece.class, new Orientation(DOWN.degrees), 4, 4);
 
-        StandardBoard board = builder.build();
+        Board board = builder.build();
         gameEngine.setConfiguration(board);
     }
 

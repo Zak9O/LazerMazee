@@ -21,7 +21,7 @@ public class Flicker extends Piece implements NotATokenPiece,Area {
 
     public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
-        return new Orientation[] {new Orientation(laserOrientation.degrees+10)};
+        return new Orientation[] {new Orientation(laserOrientation.degrees+1)};
     }
 
 }
