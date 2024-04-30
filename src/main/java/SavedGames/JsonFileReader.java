@@ -1,6 +1,6 @@
 package SavedGames;
 
-import Main.GameEngine.GameData;
+import Model.GameEngine.GameData;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;

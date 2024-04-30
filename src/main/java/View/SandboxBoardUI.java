@@ -1,8 +1,8 @@
 package View;
 
-import Main.Pieces.Piece;
-import Main.Pieces.classToPNGPiecesFactory;
-import Main.Boards.Point;
+import Model.Pieces.Piece;
+import Model.Pieces.classToPNGPiecesFactory;
+import Model.Boards.Point;
 import Controllers.ScenePlayGameController;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -21,7 +21,7 @@ public class SandboxBoardUI extends ScenePlayGame {
 
   private Scene scenePlayGameSandbox;
 
-    public SandboxBoardUI(Stage primaryStage, ScenePlayGameController controller) {
+  public SandboxBoardUI(Stage primaryStage, ScenePlayGameController controller) {
     super(primaryStage, controller);
     scenePlayGameSandbox = createScenePlayGameSandbox();
   }
@@ -97,7 +97,7 @@ public class SandboxBoardUI extends ScenePlayGame {
     int canvasHeight = getCanvasSizeY();
 
     Canvas canvas = new Canvas(canvasWidth, canvasHeight);
-      GraphicsContext gc = canvas.getGraphicsContext2D();
+    GraphicsContext gc = canvas.getGraphicsContext2D();
     gc.setFill(Color.WHITE);
     gc.fillRect(0, 0, canvasWidth, canvasHeight);
 
@@ -138,5 +138,4 @@ public class SandboxBoardUI extends ScenePlayGame {
     borderEffect.setHeight(30);
     canvas.setEffect(borderEffect);
   }
-
 }

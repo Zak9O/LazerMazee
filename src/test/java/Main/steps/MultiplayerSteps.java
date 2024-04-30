@@ -1,10 +1,10 @@
 package Main.steps;
 
-import Main.Models.Game;
-import Main.Models.GameStatus;
-import Main.Models.Player;
-import Main.Multiplayer.OnlineGameController;
-import Main.Subscriber.Subscriber;
+import Model.Models.Game;
+import Model.Models.GameStatus;
+import Model.Models.Player;
+import Model.Multiplayer.OnlineGameController;
+import Model.Subscriber.Subscriber;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

@@ -1,0 +1,60 @@
+package Model.GameEngine;
+
+import Model.Boards.Board;
+import Model.Campaign.Campaign;
+import Model.Level.Level;
+import Model.Pieces.Piece;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
+
+public class GameData {
+  @JsonProperty("level")
+  private Level level;
+
+  @JsonProperty("configuration")
+  private Board configuration;
+
+  @JsonProperty("inventory")
+  private List<Piece> inventory;
+
+  @JsonProperty("gameMode")
+  private GameModes gameMode;
+
+  @JsonProperty("campaign")
+  private Campaign campaign;
+
+  @JsonCreator
+  public GameData(
+      @JsonProperty("level") Level level,
+      @JsonProperty("configuration") Board configuration,
+      @JsonProperty("inventory") List<Piece> inventory,
+      @JsonProperty("gameMode") GameModes gameMode,
+      @JsonProperty("campaign") Campaign campaign) {
+    this.level = level;
+    this.configuration = configuration;
+    this.inventory = inventory;
+    this.gameMode = gameMode;
+    this.campaign = campaign;
+  }
+
+  public Level getLevel() {
+    return level;
+  }
+
+  public Board getConfiguration() {
+    return configuration;
+  }
+
+  public List<Piece> getInventory() {
+    return inventory;
+  }
+
+  public GameModes getGameMode() {
+    return gameMode;
+  }
+
+  public Campaign getCampaign() {
+    return campaign;
+  }
+}

@@ -4,7 +4,7 @@ import javafx.scene.control.ComboBox;
 
 public class LaserGameComboBoxes<T> extends ComboBox {
 
-    private final String COMBOBOX_FREE_STYLE =
+  private final String COMBOBOX_FREE_STYLE =
       "-fx-background-color: transparent; -fx-background-image: url('Buttons/red_button01.png');"
           + "-fx-background-size: cover;";
 
@@ -17,10 +17,11 @@ public class LaserGameComboBoxes<T> extends ComboBox {
   }
 
   private void setCOMBOBOX_PRESSED_STYLE() {
-      String COMBOBOX_PRESSED_STYLE = "-fx-background-color: transparent;"
-              + "                        -fx-background-image: url('Buttons/red_button00.png');"
-              + "-fx-background-size: cover;";
-      setStyle(COMBOBOX_PRESSED_STYLE);
+    String COMBOBOX_PRESSED_STYLE =
+        "-fx-background-color: transparent;"
+            + "                        -fx-background-image: url('Buttons/red_button00.png');"
+            + "-fx-background-size: cover;";
+    setStyle(COMBOBOX_PRESSED_STYLE);
     setPrefHeight(45);
     setLayoutY(getLayoutY() + 4);
   }

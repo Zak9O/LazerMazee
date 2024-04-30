@@ -1,11 +1,11 @@
 package SavedGames;
 
-import Main.Boards.*;
-import Main.Campaign.Campaign;
-import Main.GameEngine.GameData;
-import Main.GameEngine.GameModes;
-import Main.Level.Level;
-import Main.Pieces.Piece;
+import Model.Boards.*;
+import Model.Campaign.Campaign;
+import Model.GameEngine.GameData;
+import Model.GameEngine.GameModes;
+import Model.Level.Level;
+import Model.Pieces.Piece;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;

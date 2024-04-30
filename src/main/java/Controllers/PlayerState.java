@@ -1,6 +1,6 @@
 package Controllers;
 
-import Main.Models.Player;
+import Model.Models.Player;
 
 public class PlayerState {
 

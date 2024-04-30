@@ -37,5 +37,4 @@ public class DefineUsername extends HBox {
   public TextField getUsernameField() {
     return (TextField) this.getChildren().get(1);
   }
-
 }

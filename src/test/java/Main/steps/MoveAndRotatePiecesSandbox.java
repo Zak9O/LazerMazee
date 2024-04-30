@@ -1,14 +1,14 @@
 package Main.steps;
 
-import static Main.Settings.getSettings;
+import static Model.Settings.getSettings;
 import static java.lang.Double.parseDouble;
 import static org.junit.jupiter.api.Assertions.*;
 
-import Main.Boards.*;
-import Main.Level.PredefinedSandboxLevels;
-import Main.Orientations.Orientation;
-import Main.Pieces.Piece;
-import Main.Pieces.PieceFactory;
+import Model.Boards.*;
+import Model.Level.PredefinedSandboxLevels;
+import Model.Orientations.Orientation;
+import Model.Pieces.Piece;
+import Model.Pieces.PieceFactory;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

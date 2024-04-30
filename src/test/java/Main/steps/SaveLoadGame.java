@@ -1,8 +1,8 @@
 package Main.steps;
 
-import Main.Campaign.PredefinedCampaigns;
-import Main.GameEngine.GameEngine;
-import Main.GameEngine.GameModes;
+import Model.Campaign.PredefinedCampaigns;
+import Model.GameEngine.GameEngine;
+import Model.GameEngine.GameModes;
 import SavedGames.JsonFileReader;
 import SavedGames.SaveStatusCodes;
 import io.cucumber.java.en.And;
@@ -38,7 +38,8 @@ public class SaveLoadGame {
 
     try {
       reader.read();
-    } catch (IOException ignored) {}
+    } catch (IOException ignored) {
+    }
 
     Assert.assertEquals(gameEngine.getLevel(), reader.getGameData().getLevel());
     Assert.assertEquals(gameEngine.getInventory(), reader.getGameData().getInventory());
@@ -67,7 +68,8 @@ public class SaveLoadGame {
 
     try {
       reader.read();
-    } catch (IOException ignored) {}
+    } catch (IOException ignored) {
+    }
 
     Assert.assertEquals(gameEngine.getInventory(), reader.getGameData().getInventory());
     Assert.assertEquals(

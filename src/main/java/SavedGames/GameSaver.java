@@ -1,7 +1,6 @@
 package SavedGames;
 
-import Main.GameEngine.GameData;
-
+import Model.GameEngine.GameData;
 import java.io.IOException;
 
 public class GameSaver {

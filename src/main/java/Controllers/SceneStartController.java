@@ -1,6 +1,6 @@
 package Controllers;
 
-import Main.GameEngine.GameEngine;
+import Model.GameEngine.GameEngine;
 import SavedGames.SaveStatusCodes;
 
 public class SceneStartController {

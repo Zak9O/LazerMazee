@@ -1,14 +1,14 @@
 package Controllers;
 
-import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
+import static Model.Orientations.OrientationENUM.orientationToOrientationENUM;
 
-import Main.Boards.*;
-import Main.GameEngine.GameEngine;
-import Main.GameEngine.GameModeResult;
-import Main.Level.Level;
-import Main.Orientations.Orientation;
-import Main.Pieces.Piece;
-import Main.Pieces.TargetAndMirror;
+import Model.Boards.*;
+import Model.GameEngine.GameEngine;
+import Model.GameEngine.GameModeResult;
+import Model.Level.Level;
+import Model.Orientations.Orientation;
+import Model.Pieces.Piece;
+import Model.Pieces.TargetAndMirror;
 import View.StandardBoardUI;
 import java.util.ArrayList;
 import java.util.List;
@@ -108,7 +108,8 @@ public class ScenePlayGameController {
               Piece pieceToPlace = dragPiece;
               Image image = db.getImage();
               ImageView imageView = new ImageView(image);
-              imageView.setOnMouseClicked(event1 -> rotatePieceOnMouseClick(pieceToPlace, imageView));
+              imageView.setOnMouseClicked(
+                  event1 -> rotatePieceOnMouseClick(pieceToPlace, imageView));
 
               standardBoardUI.setBorderForRotatablePiece(imageView);
               standardBoardUI.alignImageView(imageView);

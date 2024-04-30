@@ -1,19 +1,19 @@
 package Main.steps;
 
-import static Main.Orientations.OrientationENUM.*;
+import static Model.Orientations.OrientationENUM.*;
 
-import Main.Boards.Board;
-import Main.Boards.BoardBuilder;
-import Main.Boards.StandardBoard;
-import Main.Campaign.PredefinedCampaigns;
-import Main.GameEngine.Difficulty;
-import Main.GameEngine.GameEngine;
-import Main.GameEngine.GameModeStatusCode;
-import Main.GameEngine.GameModes;
-import Main.Level.PredefinedBonusLevels;
-import Main.Level.PredefinedLevels;
-import Main.Orientations.Orientation;
-import Main.Pieces.*;
+import Model.Boards.Board;
+import Model.Boards.BoardBuilder;
+import Model.Boards.StandardBoard;
+import Model.Campaign.PredefinedCampaigns;
+import Model.GameEngine.Difficulty;
+import Model.GameEngine.GameEngine;
+import Model.GameEngine.GameModeStatusCode;
+import Model.GameEngine.GameModes;
+import Model.Level.PredefinedBonusLevels;
+import Model.Level.PredefinedLevels;
+import Model.Orientations.Orientation;
+import Model.Pieces.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

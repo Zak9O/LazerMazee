@@ -1,7 +1,7 @@
 package Server;
 
-import Main.Models.Game;
-import Main.Subscriber.GamePublisher;
+import Model.Models.Game;
+import Model.Subscriber.GamePublisher;
 import java.lang.reflect.Type;
 import org.springframework.messaging.simp.stomp.StompFrameHandler;
 import org.springframework.messaging.simp.stomp.StompHeaders;

@@ -8,7 +8,7 @@ import javafx.scene.text.TextAlignment;
 
 public class TextForSubScene extends Text {
 
-    public TextForSubScene(String text) {
+  public TextForSubScene(String text) {
     setText(text);
     setTextFont(23);
     setWrappingWidth(380);
@@ -17,8 +17,8 @@ public class TextForSubScene extends Text {
 
   public void setTextFont(int size) {
     try {
-        String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
-        setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
+      String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";
+      setFont(Font.loadFont(new FileInputStream(FONT_PATH), size));
     } catch (FileNotFoundException e) {
 
       setFont(Font.font("Verdana", size));

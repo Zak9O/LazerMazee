@@ -1,7 +1,7 @@
 package Controllers;
 
-import Main.GameEngine.GameModeStatusCode;
-import Main.Multiplayer.OnlineGameController;
+import Model.GameEngine.GameModeStatusCode;
+import Model.Multiplayer.OnlineGameController;
 import View.LevelChoosePane;
 import View.SceneStartPane;
 import View.StandardBoardUI;

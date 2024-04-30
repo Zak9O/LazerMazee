@@ -10,8 +10,9 @@ public class GameSounds {
 
   private static MediaPlayer mediaPlayer;
 
-    public static void playBackgroundMusic() {
-    String musicPath = Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
+  public static void playBackgroundMusic() {
+    String musicPath =
+        Paths.get("src/main/Resources/Sounds/background-music.mp3").toUri().toString();
     Media media = new Media(musicPath);
     mediaPlayer = new MediaPlayer(media);
     mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);
@@ -33,5 +34,4 @@ public class GameSounds {
     audio.setVolume(1);
     audio.play();
   }
-
 }

@@ -1,14 +1,14 @@
 package Main.steps;
 
-import Main.Boards.Board;
-import Main.Boards.StandardBoard;
-import Main.Orientations.Orientation;
-import Main.Orientations.OrientationFactory;
-import Main.Pieces.LaserPiece;
-import Main.Pieces.Piece;
-import Main.Pieces.PieceFactory;
-import Main.Pieces.TargetAndMirror;
-import Main.Verifier.*;
+import Model.Boards.Board;
+import Model.Boards.StandardBoard;
+import Model.Orientations.Orientation;
+import Model.Orientations.OrientationFactory;
+import Model.Pieces.LaserPiece;
+import Model.Pieces.Piece;
+import Model.Pieces.PieceFactory;
+import Model.Pieces.TargetAndMirror;
+import Model.Verifier.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

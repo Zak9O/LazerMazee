@@ -1,6 +1,6 @@
 package Controllers;
 
-import Main.GameEngine.GameEngine;
+import Model.GameEngine.GameEngine;
 
 public class SceneLevelChooseController {
   private final GameEngine gameEngine;
@@ -12,5 +12,4 @@ public class SceneLevelChooseController {
   public GameEngine getGameEngine() {
     return gameEngine;
   }
-
 }

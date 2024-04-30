@@ -1,8 +1,8 @@
 package Server;
 
-import Main.Models.Game;
-import Main.Models.GameStatus;
-import Main.Models.Player;
+import Model.Models.Game;
+import Model.Models.GameStatus;
+import Model.Models.Player;
 import java.util.Random;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.SendTo;

@@ -1,15 +1,15 @@
 package View;
 
 import Controllers.*;
-import Main.Campaign.Campaign;
-import Main.GameEngine.GameModeResult;
-import Main.GameEngine.GameModeStatusCode;
-import Main.GameEngine.GameModes;
-import Main.Models.Player;
-import Main.Multiplayer.OnlineGameController;
-import Main.Pieces.*;
-import Main.Verifier.Laser;
-import Main.Verifier.LaserFragment;
+import Model.Campaign.Campaign;
+import Model.GameEngine.GameModeResult;
+import Model.GameEngine.GameModeStatusCode;
+import Model.GameEngine.GameModes;
+import Model.Models.Player;
+import Model.Multiplayer.OnlineGameController;
+import Model.Pieces.*;
+import Model.Verifier.Laser;
+import Model.Verifier.LaserFragment;
 import java.util.List;
 import java.util.Optional;
 import javafx.animation.*;
@@ -217,7 +217,7 @@ public class ScenePlayGame {
 
     LaserGameComboBoxes saveGameButton = saveGame();
     VBox.setMargin(saveGameButton, new Insets(20));
-    
+
     // Prevents bonus levels from being able to be saved
     if (controller.getGameEngine().getLevel().getId() < 20)
       actions.getChildren().add(saveGameButton);

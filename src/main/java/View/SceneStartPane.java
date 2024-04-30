@@ -1,16 +1,14 @@
 package View;
 
 import Controllers.*;
-import Main.Models.Player;
+import Model.Models.Player;
 import SavedGames.SaveStatusCodes;
-
 import java.awt.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
-
 import javafx.scene.control.*;
 import javafx.scene.control.Label;
 import javafx.scene.layout.*;

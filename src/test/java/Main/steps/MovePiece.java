@@ -1,15 +1,15 @@
 package Main.steps;
 
-import static Main.GameEngine.Difficulty.Easy;
+import static Model.GameEngine.Difficulty.Easy;
 
-import Main.Boards.StandardBoard;
-import Main.Level.Level;
-import Main.Boards.MoveStatusCode;
-import Main.Orientations.Orientation;
-import Main.Orientations.OrientationFactory;
-import Main.Pieces.Piece;
-import Main.Pieces.PieceFactory;
-import Main.Boards.Point;
+import Model.Boards.MoveStatusCode;
+import Model.Boards.Point;
+import Model.Boards.StandardBoard;
+import Model.Level.Level;
+import Model.Orientations.Orientation;
+import Model.Orientations.OrientationFactory;
+import Model.Pieces.Piece;
+import Model.Pieces.PieceFactory;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;

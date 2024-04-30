@@ -1,17 +1,17 @@
 package Main.steps;
 
-import static Main.Settings.getSettings;
-import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
+import static Model.Settings.getSettings;
+import static Model.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
 import static java.lang.Double.parseDouble;
 import static org.junit.jupiter.api.Assertions.*;
 
-import Main.Boards.SandboxBoard;
-import Main.Orientations.Orientation;
-import Main.Pieces.Piece;
-import Main.Pieces.PieceFactory;
-import Main.Pieces.TargetAndMirror;
-import Main.Boards.Point;
-import Main.Verifier.*;
+import Model.Boards.Point;
+import Model.Boards.SandboxBoard;
+import Model.Orientations.Orientation;
+import Model.Pieces.Piece;
+import Model.Pieces.PieceFactory;
+import Model.Pieces.TargetAndMirror;
+import Model.Verifier.*;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;

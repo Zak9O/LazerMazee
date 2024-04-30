@@ -1,7 +1,7 @@
 package View;
 
-import Main.Pieces.*;
 import Controllers.ScenePlayGameController;
+import Model.Pieces.*;
 import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
@@ -90,7 +90,8 @@ public class StandardBoardUI extends ScenePlayGame {
 
           if (piece.getIsRotatable()) {
             setBorderForRotatablePiece(imageView);
-            imageView.setOnMouseClicked(event -> controller.rotatePieceOnMouseClick(piece, imageView));
+            imageView.setOnMouseClicked(
+                event -> controller.rotatePieceOnMouseClick(piece, imageView));
           }
 
           if (controller.isATargetAndMirrorPiece(piece)) {
