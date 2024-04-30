@@ -9,13 +9,14 @@ import Main.Orientations.*;
 
 import Main.Pieces.Piece;
 import Main.Point;
+import Main.Settings;
 
 import java.lang.module.Configuration;
 
 import static Main.Settings.getSettings;
 
 public class LaserShot {
-    
+
     public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
         this.y = y;
@@ -33,16 +34,16 @@ public class LaserShot {
     private double y;
     private boolean isMoving;
 
-     public boolean isMoving() {
-         return isMoving;
-     }
+    public boolean isMoving() {
+        return isMoving;
+    }
 
-     public void stop() {
-         isMoving = false;
-     }
+    public void stop() {
+        isMoving = false;
+    }
 
-     final int laserFragmentId;
-    
+    final int laserFragmentId;
+
     public Point getCoordinates() {
         return new Point(x, y);
     }
@@ -67,23 +68,27 @@ public class LaserShot {
 
     public void moveLaserShot() {
 
-        x = Math.round(x + Math.cos(Math.toRadians(orientation.degrees)));
-        y = Math.round(y + Math.sin(Math.toRadians(orientation.degrees)));
+        x = (x + Math.cos(Math.toRadians(orientation.degrees))) + 1E-15;
+        y = (y + Math.sin(Math.toRadians(orientation.degrees))) + 1E-15;
 
         //TODO adding value will be wrong at some point.
         // u can fine tune it to one level, but if u flip that whole level, it wont work again.
         // because the errors will impact differently
         // note: full horisontal laser into full vertical
         // then flip that level, and constant will be fårkd
-        //x = x + Math.cos(Math.toRadians(orientation.degrees)) + Double.MIN_VALUE;
-        //y = y + Math.sin(Math.toRadians(orientation.degrees)) + Double.MIN_VALUE;
+//        double deltaX = Math.cos(Math.toRadians(orientation.degrees));
+//        double deltaY = Math.sin(Math.toRadians(orientation.degrees));
+//        if (deltaX < getSettings().TOLERENCE) deltaX = 0;
+//        if (deltaY < getSettings().TOLERENCE) deltaY = 0;
+//        x = x + deltaX;
+//        y = y + deltaY;
     }
 
-     public Piece getMostRecentlyHitPiece() {
+    public Piece getMostRecentlyHitPiece() {
         return mostRecentlyHitPiece;
-     }
+    }
 
-     public void setMostRecentlyHitPiece(Piece piece) {
+    public void setMostRecentlyHitPiece(Piece piece) {
         this.mostRecentlyHitPiece = piece;
-     }
- }
+    }
+}

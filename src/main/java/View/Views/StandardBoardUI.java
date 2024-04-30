@@ -16,11 +16,11 @@ import javafx.scene.image.ImageView;
 
 
 
-public class ScenePlayGameStandard extends ScenePlayGame {
+public class StandardBoardUI extends ScenePlayGame {
 
     private Scene scenePlayGameStandard;
 
-    public ScenePlayGameStandard(Stage primaryStage, ScenePlayGameController controller) {
+    public StandardBoardUI(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
     }

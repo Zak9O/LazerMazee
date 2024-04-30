@@ -7,7 +7,7 @@ import Main.Level.Level;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
-import View.Views.ScenePlayGameStandard;
+import View.Views.StandardBoardUI;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -32,7 +32,7 @@ public class ScenePlayGameController {
     private List<Piece> originalPiecesOnBoard;
     private boolean isStandardGame = true;
 
-    private ScenePlayGameStandard scenePlayGameStandard;
+    private StandardBoardUI standardBoardUI;
 
     private boolean isOnlineGame = false;
 
@@ -80,8 +80,8 @@ public class ScenePlayGameController {
         gameEngine.setConfiguration(board);
     }
 
-    public void setScenePlayGameStandard(ScenePlayGameStandard scenePlayGameStandard) {
-        this.scenePlayGameStandard = scenePlayGameStandard;
+    public void setScenePlayGameStandard(StandardBoardUI standardBoardUI) {
+        this.standardBoardUI = standardBoardUI;
     }
 
     public List<Piece> getOriginalPiecesOnBoard() {
@@ -108,9 +108,9 @@ public class ScenePlayGameController {
                         rotatePieceOnMouseClick(pieceToPlace, imageView);
                     });
 
-                    scenePlayGameStandard.setBorderForRotatablePiece(imageView);
-                    scenePlayGameStandard.alignImageView(imageView);
-                    scenePlayGameStandard.fitImagesToSquares(square, imageView);
+                    standardBoardUI.setBorderForRotatablePiece(imageView);
+                    standardBoardUI.alignImageView(imageView);
+                    standardBoardUI.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
                     System.out.println(board.getPositionOfPiece(pieceToPlace));
@@ -284,5 +284,9 @@ public class ScenePlayGameController {
     public void matchPictureWithPieceOrientationSandbox(ImageView imageView, Piece piece) {
         Orientation orientation = board.getOrientationOf(piece);
         imageView.setRotate((orientation.degrees - 90) % 360);
+    }
+
+    public boolean isStandardGame() {
+        return isStandardGame;
     }
 }

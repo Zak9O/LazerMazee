@@ -18,16 +18,13 @@ import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 
-public class ScenePlayGameSandbox extends ScenePlayGame {
+public class SandboxBoardUI extends ScenePlayGame {
 
     private Scene scenePlayGameSandbox;
     private GraphicsContext gc;
 
-    private ScenePlayGameController sandboxController;
-
-    public ScenePlayGameSandbox(Stage primaryStage, ScenePlayGameController controller) {
+    public SandboxBoardUI(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
-        sandboxController = controller;
         scenePlayGameSandbox = createScenePlayGameSandbox();
     }
 
@@ -41,10 +38,12 @@ public class ScenePlayGameSandbox extends ScenePlayGame {
         return 600 - y;
     }
 
+    @Override
     protected int getCanvasSizeX() {
         return 650;
     }
 
+    @Override
     protected int getCanvasSizeY() {
         return 600;
     }

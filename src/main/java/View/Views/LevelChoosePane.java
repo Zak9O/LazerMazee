@@ -474,7 +474,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
             Level level = PredefinedLevels.getPredefinedLevels().get(levelNumber - 1);
             controller.getGameEngine().setLevel(level);
             controller.getGameEngine().setGameMode(GameModes.SpecificLevelMode);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
+            ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return levelButton;
@@ -485,7 +485,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         bonusLevelButton.setOnMouseClicked(event -> {
             Level level = PredefinedBonusLevels.getLevel(levelNumber);
             controller.getGameEngine().setLevel(level);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
+            ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return bonusLevelButton;
@@ -497,8 +497,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
             Level level = PredefinedSandboxLevels.getPredefinedSandboxLevels().get(levelNumber - 1);
             controller.getGameEngine().setLevel(level);
             controller.getGameEngine().setGameMode(GameModes.SandboxMode);
-            ScenePlayGameSandbox scenePlayGameSandbox = new ScenePlayGameSandbox(primaryStage, new ScenePlayGameController(controller.getGameEngine(), false));
-            primaryStage.setScene(scenePlayGameSandbox.getScenePlayGame());
+            SandboxBoardUI sandboxBoardUI = new SandboxBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), false));
+            primaryStage.setScene(sandboxBoardUI.getScenePlayGame());
         });
         return sandBoxLevelButton;
     }
@@ -522,7 +522,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         campaignComboBox.setOnAction(event -> {
             Campaign selectedCampaign = campaignComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.CampaignMode, selectedCampaign);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
+            ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return campaignComboBox;
@@ -536,7 +536,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         difficultyRandomComboBox.setOnAction(event -> {
             Difficulty selectedDifficulty = difficultyRandomComboBox.getTypedValue();
             controller.getGameEngine().selectGameMode(GameModes.RandomLevelMode, selectedDifficulty);
-            ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
+            ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW));
             primaryStage.setScene(scenePlayGame.getScenePlayGame());
         });
         return difficultyRandomComboBox;
@@ -609,7 +609,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
                 setRandomOnlineLevel(state.getIdOfLevelToBePlayer());
                 controller.getGameEngine().setLevel(PredefinedLevels.getLevel(randomOnlineLevel));
 
-                ScenePlayGame scenePlayGame = new ScenePlayGameStandard(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW, true));
+                ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW, true));
                 scenePlayGame.setPlayer(player);
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
