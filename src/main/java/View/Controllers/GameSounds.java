@@ -1,11 +1,10 @@
 package View.Controllers;
 
+import java.io.File;
+import java.nio.file.Paths;
 import javafx.scene.media.AudioClip;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-
-import java.io.File;
-import java.nio.file.Paths;
 
 public class GameSounds {
 
@@ -20,12 +19,6 @@ public class GameSounds {
         mediaPlayer.play();
     }
 
-    public void stop() {
-        if (mediaPlayer != null) {
-            mediaPlayer.stop();
-        }
-    }
-
     public static void playSummoningSound() {
         String musicFile = "src/main/Resources/Sounds/introSound.mp3";
 
@@ -38,6 +31,12 @@ public class GameSounds {
         AudioClip audio = new AudioClip(new File("src/main/Resources/Sounds/laser-sound.mp3").toURI().toString());
         audio.setVolume(1);
         audio.play();
+    }
+
+    public void stop() {
+        if (mediaPlayer != null) {
+            mediaPlayer.stop();
+        }
     }
 
 

@@ -3,32 +3,28 @@ package View.Views;
 import Main.Models.Player;
 import Main.SaveStatusCodes;
 import View.Controllers.*;
-import javafx.animation.Interpolator;
-import javafx.animation.*;
-import javafx.scene.control.*;
-import javafx.scene.control.Label;
-import javafx.scene.image.Image;
-import javafx.scene.layout.*;
-import javafx.scene.text.TextFlow;
-import javafx.stage.Stage;
-import javafx.util.Duration;
-
 import java.awt.*;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
+import javafx.animation.*;
+import javafx.scene.control.*;
+import javafx.scene.control.Label;
+import javafx.scene.layout.*;
+import javafx.scene.text.TextFlow;
+import javafx.stage.Stage;
 
 public class SceneStartPane extends AnchorPane {
 
     private static final int MENU_BUTTOM_START_X = 50;
     private static final int MENU_BUTTOM_START_Y = 200;
-    private Stage primarystage;
+    private final Stage primarystage;
 
-    private List<LaserGameButtons> buttons;
+    private final List<LaserGameButtons> buttons;
 
-    private AnchorPane anchorPaneRoot;
+    private final AnchorPane anchorPaneRoot;
 
     private LaserMazeSubScenes creditsSubScene;
     private LaserMazeSubScenes scoresSubscene;
@@ -39,7 +35,7 @@ public class SceneStartPane extends AnchorPane {
     private LaserMazeSubScenes newGameSubScene;
 
     private DefineUsername defineUsername;
-    private SceneStartController controller;
+    private final SceneStartController controller;
 
 
 
@@ -159,7 +155,6 @@ public class SceneStartPane extends AnchorPane {
         anchorPaneRoot.getChildren().add(newGameSubScene);
 
         InfoLabel userNameLabel = new InfoLabel("Write Your Username");
-        System.out.println(userNameLabel.getText());
         userNameLabel.setLayoutX(110);
         userNameLabel.setLayoutY(25);
         userNameLabel.setLabelFont(35);
@@ -280,7 +275,6 @@ public class SceneStartPane extends AnchorPane {
 
     public void showSubScene(LaserMazeSubScenes subScene) {
         if (subSceneToHide != null) {
-            System.out.println(subSceneToHide);
             subSceneToHide.moveSubScene();
         }
         subScene.moveSubScene();

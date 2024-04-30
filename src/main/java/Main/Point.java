@@ -1,10 +1,9 @@
 package Main;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.annotation.JsonProperty;
-
 import static Main.Settings.getSettings;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Point {
 
@@ -30,7 +29,7 @@ public class Point {
 
             double deltaX = x - center.x;
             double deltaY = y - center.y;
-            return (double) Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+            return Math.sqrt(deltaX * deltaX + deltaY * deltaY);
         }
 
 

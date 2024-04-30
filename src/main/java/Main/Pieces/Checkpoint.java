@@ -1,12 +1,12 @@
 package Main.Pieces;
 
+import static Main.Shapes.SegmentType.*;
+
 import Main.Orientations.Orientation;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import static Main.Shapes.SegmentType.*;
 
 public class Checkpoint extends Piece {
 
@@ -32,7 +32,6 @@ public class Checkpoint extends Piece {
     public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
 
         if (segmentType == AIR) {
-            System.out.println("i hit checkpoint");
             return new Orientation[] {laserOrientation};
         }
         return null;

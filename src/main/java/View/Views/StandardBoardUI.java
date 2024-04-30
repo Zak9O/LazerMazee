@@ -6,15 +6,13 @@ import javafx.geometry.HPos;
 import javafx.geometry.VPos;
 import javafx.scene.Scene;
 import javafx.scene.effect.DropShadow;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
-
-
 
 public class StandardBoardUI extends ScenePlayGame {
 
@@ -23,6 +21,23 @@ public class StandardBoardUI extends ScenePlayGame {
     public StandardBoardUI(Stage primaryStage, ScenePlayGameController controller) {
         super(primaryStage, controller);
         scenePlayGameStandard = createScenePlayGameStandard();
+    }
+
+    private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
+        StackPane stackPane = new StackPane();
+        Circle redDot = new Circle(10);
+        Circle whiteDot = new Circle(5);
+        redDot.setFill(Color.RED);
+        whiteDot.setFill(Color.WHITE);
+        stackPane.getChildren().addAll(imageView, redDot, whiteDot);
+        return stackPane;
+    }
+
+    private static void styleOfSquaresOnBoard(Rectangle square) {
+        square.setFill(Color.WHITE);
+        square.setStroke(Color.LIGHTGRAY);
+        square.setStrokeWidth(4);
+        square.setEffect(new DropShadow(10, Color.BLACK));
     }
 
     private Scene createScenePlayGameStandard() {
@@ -44,7 +59,6 @@ public class StandardBoardUI extends ScenePlayGame {
 
         return scenePlayGameStandard;
     }
-
 
     private StackPane createCenterPane() {
         GridPane root = new GridPane();
@@ -107,17 +121,6 @@ public class StandardBoardUI extends ScenePlayGame {
         return stackPane;
     }
 
-
-    private static StackPane makeIndicatorForTargetAndMirrorPieces(ImageView imageView) {
-        StackPane stackPane = new StackPane();
-        Circle redDot = new Circle(10);
-        Circle whiteDot = new Circle(5);
-        redDot.setFill(Color.RED);
-        whiteDot.setFill(Color.WHITE);
-        stackPane.getChildren().addAll(imageView, redDot, whiteDot);
-        return stackPane;
-    }
-
     public void fitImagesToSquares(Rectangle square, ImageView imageView) {
         imageView.fitWidthProperty().bind(square.widthProperty().multiply(0.9));
         imageView.fitHeightProperty().bind(square.heightProperty().multiply(0.9));
@@ -131,13 +134,5 @@ public class StandardBoardUI extends ScenePlayGame {
     private void alignStackPane(StackPane stackPane) {
         GridPane.setHalignment(stackPane, HPos.CENTER);
         GridPane.setValignment(stackPane, VPos.CENTER);
-    }
-
-
-    private static void styleOfSquaresOnBoard(Rectangle square) {
-        square.setFill(Color.WHITE);
-        square.setStroke(Color.LIGHTGRAY);
-        square.setStrokeWidth(4);
-        square.setEffect(new DropShadow(10, Color.BLACK));
     }
 }

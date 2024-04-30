@@ -1,8 +1,8 @@
 package Main.Shapes;
 
 public enum SegmentType {
-    TARGET,
-    CRASH,
-    REFLEXIVE,
-    AIR;
+  TARGET,
+  CRASH,
+  REFLEXIVE,
+  AIR
 }

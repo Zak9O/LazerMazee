@@ -1,11 +1,9 @@
 package Main.Shapes;
 
 public enum ShapeType {
+  TRIANGLE,
+  SQUARE,
+  RECTANGLE,
 
-    TRIANGLE,
-    SQUARE,
-    RECTANGLE,
-
-    CIRCLE;
-
+  CIRCLE
 }

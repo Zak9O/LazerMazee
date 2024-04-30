@@ -9,36 +9,30 @@ import Main.Pieces.*;
 import Main.Verifier.Laser;
 import Main.Verifier.LaserFragment;
 import View.Controllers.*;
+import java.util.List;
+import java.util.Optional;
 import javafx.animation.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.control.*;
 import javafx.scene.effect.DropShadow;
-import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.media.AudioClip;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
-import javafx.scene.image.ImageView;
-
-import java.io.File;
-import java.util.List;
-import java.util.Optional;
-
 
 public class ScenePlayGame {
+    protected final static int width = 1000;
+    protected final static int height = 800;
     protected Stage primaryStage;
     protected Scene scenePlayGame;
     protected StackPane laserGameBoard;
     protected StackPane laserGameSandbox;
     protected ScenePlayGameController controller;
-    protected final static int width = 1000;
-    protected final static int height = 800;
     private Laser laser;
     private Canvas laserCanvas;
 
@@ -54,6 +48,25 @@ public class ScenePlayGame {
 
         scenePlayGame = createScenePlayGame();
         controller.setOriginalPiecesOnBoard(controller.getGameEngine().getLevel().getInitialBoard().getPiecesOnBoard());
+    }
+
+    protected static InfoLabel createTimer() {
+        long startTime = System.nanoTime();
+        InfoLabel elapsedTimeLabel = new InfoLabel("", Color.BLACK, 190, 49);
+        AnimationTimer timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                double elapsedTimeSeconds = (now - startTime) / 1000000000.0;
+                elapsedTimeLabel.setText(String.format("%.2f seconds", elapsedTimeSeconds));
+                if (elapsedTimeSeconds > 60) {
+                    elapsedTimeLabel.setTextFill(Color.RED);
+                }
+            }
+        };
+        timer.start();
+
+
+        return elapsedTimeLabel;
     }
 
     protected Scene createScenePlayGame() {
@@ -96,7 +109,6 @@ public class ScenePlayGame {
         primaryStage.setMinHeight(height);
     }
 
-
     public void setBorderForRotatablePiece(ImageView imageView) {
         DropShadow borderEffect = new DropShadow();
         borderEffect.setColor(Color.BLUE);
@@ -136,25 +148,6 @@ public class ScenePlayGame {
         targetsToBeHitLabel.setLabelFont(40);
 
         return targetsToBeHitLabel;
-    }
-
-    protected static InfoLabel createTimer() {
-        long startTime = System.nanoTime();
-        InfoLabel elapsedTimeLabel = new InfoLabel("", Color.BLACK, 190, 49);
-        AnimationTimer timer = new AnimationTimer() {
-            @Override
-            public void handle(long now) {
-                double elapsedTimeSeconds = (now - startTime) / 1000000000.0;
-                elapsedTimeLabel.setText(String.format("%.2f seconds", elapsedTimeSeconds));
-                if (elapsedTimeSeconds > 60) {
-                    elapsedTimeLabel.setTextFill(Color.RED);
-                }
-            }
-        };
-        timer.start();
-
-
-        return elapsedTimeLabel;
     }
 
     protected InfoLabel createLevelInfo() {
@@ -294,7 +287,6 @@ public class ScenePlayGame {
             GameModeResult result = controller.shootLaser();
             laser = result.laser;
             GameModeStatusCode gameModeStatusCode = result.statusCode;
-            controller.getBoard().getPiecesOnBoard().forEach(piece -> System.out.println(piece.getClass() + " " + controller.getBoard().getOrientationOf(piece)));
             drawLaserFragment();
             currentLivesIfCampaignMode();
 

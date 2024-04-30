@@ -1,8 +1,6 @@
 package Main.Pieces;
 
-import Main.Point;
 import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 
 public class classToPNGPiecesFactory {
 

@@ -1,18 +1,16 @@
 package Main.Pieces;
 
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
+import static Main.Shapes.SegmentType.CRASH;
+import static Main.Shapes.SegmentType.REFLEXIVE;
+
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
-
-import static Main.Shapes.SegmentType.CRASH;
-import static Main.Shapes.SegmentType.REFLEXIVE;
-
 
 public class BeamSplitter extends ReflectivePiece {
     @JsonCreator
@@ -27,7 +25,6 @@ public class BeamSplitter extends ReflectivePiece {
 
     public Orientation[] hitByLaserSandbox(SegmentType segmentType,  Orientation sideOrientation, Orientation laserOrientation) {
         if (segmentType == REFLEXIVE) {
-            System.out.println("laser was split");
             return new Orientation[]{reflectSandbox(sideOrientation, laserOrientation), laserOrientation};
         }
         return null;

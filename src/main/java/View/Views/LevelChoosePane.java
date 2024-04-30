@@ -7,7 +7,6 @@ import Main.GameModes;
 import Main.Level.Level;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
-
 import Main.Level.PredefinedSandboxLevels;
 import Main.Models.Game;
 import Main.Models.GameStatus;
@@ -15,6 +14,8 @@ import Main.Models.Player;
 import Main.Multiplayer.OnlineGameController;
 import Main.Subscriber.Subscriber;
 import View.Controllers.*;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.geometry.Pos;
@@ -25,26 +26,23 @@ import javafx.scene.layout.*;
 import javafx.scene.text.TextFlow;
 import javafx.stage.Stage;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private static final int MENU_BUTTOM_START_X = 50;
     private static final int MENU_BUTTOM_START_Y = 100;
-    private Stage primaryStage;
     private final SceneLevelChooseController controller;
-    private List<LaserGameButtons> buttons;
+    List<Player> players;
+    private final Stage primaryStage;
+    private final List<LaserGameButtons> buttons;
     private LaserMazeSubScenes CampaignSubScene;
     private LaserMazeSubScenes sandboxSubScene;
     private LaserMazeSubScenes RandomLevelSubScene;
     private LaserMazeSubScenes specificLevelSubScene;
     private LaserMazeSubScenes subSceneToHide;
     private LaserMazeSubScenes OnlineModeSubScene;
-    private Player player;
+    private final Player player;
     private LaserMazeSubScenes JoinServerSubScene;
     private OnlineGameController onlineGameController;
-    List<Player> players;
     private VBox vb;
     public LevelChoosePane(Stage primaryStage, SceneLevelChooseController controller) {
 
@@ -324,7 +322,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     public void showSubScene(LaserMazeSubScenes subScene) {
         if (subSceneToHide != null) {
-            System.out.println(subSceneToHide);
             subSceneToHide.moveSubScene();
         }
         subScene.moveSubScene();

@@ -1,6 +1,10 @@
 package Main.Boards;
 
 
+import static Main.GameModes.StandardMode;
+import static Main.Orientations.OrientationENUM.DOWN;
+import static Main.Settings.getSettings;
+
 import Main.MoveStatusCode;
 import Main.Orientations.Orientation;
 import Main.Pieces.LaserPiece;
@@ -10,33 +14,20 @@ import Main.Verifier.LaserShot;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import static Main.Orientations.OrientationENUM.DOWN;
-import static Main.Settings.getSettings;
-
-
-import static Main.GameModes.StandardMode;
-
 public class StandardBoard extends Board {
 
 
+    public final static Orientation DEFAULT_ORIENTATION = new Orientation(DOWN.degrees);
     private final List<PieceOnBoard> board;
-
-
+    private final int size = 5;
     public StandardBoard(){
         board = new ArrayList<>();
 
     }
-
-    private final int size = 5;
-    public final static Orientation DEFAULT_ORIENTATION = new Orientation(DOWN.degrees);
-
-
-
 
     public boolean isOutOfBounds(double x, double y) {
         return x < 0 || x >= size || y < 0 || y >= size;
@@ -220,6 +211,14 @@ public class StandardBoard extends Board {
         @JsonProperty("y")
         private double y;
 
+        @JsonCreator
+        private PieceOnBoard(@JsonProperty("x") double x, @JsonProperty("y") double y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
+            this.x = x;
+            this.y = y;
+            this.piece = piece;
+            this.orientation = orientation;
+        }
+
         @JsonIgnore
         public Point getPosition() {
             return new Point(x, y);
@@ -236,14 +235,6 @@ public class StandardBoard extends Board {
         @Override
         public String toString() {
             return "PieceOnBoard: " + piece.getClass();
-        }
-
-        @JsonCreator
-        private PieceOnBoard(@JsonProperty("x") double x, @JsonProperty("y") double y, @JsonProperty("piece") Piece piece, @JsonProperty("orientation") Orientation orientation) {
-            this.x = x;
-            this.y = y;
-            this.piece = piece;
-            this.orientation = orientation;
         }
 
         @Override

@@ -2,13 +2,6 @@ package View.Controllers;
 
 import javafx.scene.control.ComboBox;
 
-import javafx.scene.text.Font;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
-
-
 public class LaserGameComboBoxes<T> extends ComboBox {
 
     private final String FONT_PATH = "src/main/Resources/Fonts/Pixellettersfull.ttf";

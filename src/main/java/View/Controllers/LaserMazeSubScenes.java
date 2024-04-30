@@ -1,18 +1,11 @@
 package View.Controllers;
 
 import javafx.animation.TranslateTransition;
-import javafx.collections.ObservableList;
-import javafx.scene.Node;
 import javafx.scene.SubScene;
-import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
-import javafx.scene.image.Image;
-import javafx.scene.text.Font;
 import javafx.util.Duration;
-
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 public class LaserMazeSubScenes extends SubScene {
 

@@ -1,21 +1,18 @@
 package Main.Verifier;
 
-import Main.Boards.Board;
-import Main.Boards.SandboxBoard;
-import Main.GameModes;
-import Main.Orientations.Orientation;
-import Main.Point;
 import Main.Orientations.*;
-
+import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Point;
-import Main.Settings;
-
-import java.lang.module.Configuration;
-
-import static Main.Settings.getSettings;
 
 public class LaserShot {
+
+    final int laserFragmentId;
+    private Piece mostRecentlyHitPiece;
+    private double x;
+    private double y;
+    private boolean isMoving;
+    private Orientation orientation;
 
     public LaserShot(double x, double y, int laserFragmentId, Orientation orientation) {
         this.x = x;
@@ -29,11 +26,6 @@ public class LaserShot {
         this(coordinates.x, coordinates.y, laserFragmentId, orientation);
     }
 
-    private Piece mostRecentlyHitPiece;
-    private double x;
-    private double y;
-    private boolean isMoving;
-
     public boolean isMoving() {
         return isMoving;
     }
@@ -41,8 +33,6 @@ public class LaserShot {
     public void stop() {
         isMoving = false;
     }
-
-    final int laserFragmentId;
 
     public Point getCoordinates() {
         return new Point(x, y);
@@ -55,8 +45,6 @@ public class LaserShot {
     public double getY() {
         return y;
     }
-
-    private Orientation orientation;
 
     public Orientation getOrientation() {
         return orientation;

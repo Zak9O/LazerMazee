@@ -5,14 +5,13 @@ import Main.Multiplayer.OnlineGameController;
 import View.Views.LevelChoosePane;
 import View.Views.SceneStartPane;
 import View.Views.StandardBoardUI;
-import javafx.scene.Parent;
+import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
-import java.util.Optional;
 public class AlertsLaserMaze extends Alert {
 
 
@@ -47,7 +46,6 @@ public class AlertsLaserMaze extends Alert {
     }
 
     public void winnerAlert(String winnerName) {
-        System.out.println("winner player is " + winnerName);
         ImageView imageAlertSmiling = createAndScaleImage("AlertImages/goblin_smiling.jpeg", 200, 200);
         String okAlertMessage = "Press OK to return to the main menu";
         String contentText = "Congratulations " + winnerName + " you won against all your rivals!!! " + okAlertMessage;
@@ -111,9 +109,7 @@ public class AlertsLaserMaze extends Alert {
         } else if ((gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) && (controller.isOnlineGame())) {
 
             var onlineGameController = OnlineGameController.getInstance();
-            System.out.println("The winnner should be: " + PlayerState.getInstanceOfPlayer());
             onlineGameController.endGame(PlayerState.getInstanceOfPlayer());
-            System.out.println("The winnner should be: " + PlayerState.getInstanceOfPlayer().getName());
 
         } else if (gameModeStatusCode == GameModeStatusCode.RandomLevelCompleted) {
             alert.setContentText("Goblin gleam! You bounced that laser just right! The target is toast! " + okAlertMessage);

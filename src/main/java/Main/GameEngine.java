@@ -1,16 +1,15 @@
 package Main;
 
+import static Main.SaveStatusCodes.GameDataLoaded;
+
 import Main.Boards.Board;
 import Main.Campaign.Campaign;
-import Main.Verifier.*;
 import Main.Level.Level;
 import Main.Level.PredefinedLevels;
 import Main.Pieces.Piece;
+import Main.Verifier.*;
 import SavedGames.GameSaver;
-
 import java.util.List;
-
-import static Main.SaveStatusCodes.GameDataLoaded;
 
 public class GameEngine {
 
@@ -90,20 +89,16 @@ public class GameEngine {
         return level;
     }
 
-    public void setConfiguration(Board configuration) {
-        this.configuration = configuration;
+    public void setLevel(Level level) {
+        this.level = level;
     }
 
     public Board getConfiguration() {
         return configuration;
     }
 
-    public void setLevel(Level level) {
-        this.level = level;
-    }
-
-    public void setGameMode(GameModes gameMode) {
-        this.gameMode = gameMode;
+    public void setConfiguration(Board configuration) {
+        this.configuration = configuration;
     }
 
     public void selectGameMode(GameModes gameMode, Campaign campaign) {
@@ -126,24 +121,28 @@ public class GameEngine {
         return gameMode;
     }
 
-    public void loadNextLevel() {
-        level = campaign.nextLevel();
+    public void setGameMode(GameModes gameMode) {
+        this.gameMode = gameMode;
     }
 
-    public void setCampaign(Campaign campaign) {
-        this.campaign = campaign;
+    public void loadNextLevel() {
+        level = campaign.nextLevel();
     }
 
     public Campaign getCampaign() {
         return campaign;
     }
 
-    public void setInventory(List<Piece> inventory) {
-        this.inventory = inventory;
+    public void setCampaign(Campaign campaign) {
+        this.campaign = campaign;
     }
 
     public List<Piece> getInventory() {
         return inventory;
+    }
+
+    public void setInventory(List<Piece> inventory) {
+        this.inventory = inventory;
     }
 
     public SaveStatusCodes saveData(String fileName) {

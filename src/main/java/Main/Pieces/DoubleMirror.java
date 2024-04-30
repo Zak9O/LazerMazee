@@ -1,16 +1,15 @@
 package Main.Pieces;
 
+import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
+import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
+import static Main.Shapes.SegmentType.*;
+
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import static Main.Orientations.Orientation.Rotate90DegreesAntiClockWise;
-import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
-
-import static Main.Shapes.SegmentType.*;
 
 public class DoubleMirror extends ReflectivePiece {
     @JsonCreator

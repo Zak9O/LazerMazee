@@ -1,15 +1,14 @@
 package View.Controllers;
 
 import View.ColorChooser.ButtonColorChooser;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import javafx.scene.control.Button;
 import javafx.scene.effect.DropShadow;
 import javafx.scene.input.MouseButton;
 import javafx.scene.media.AudioClip;
 import javafx.scene.text.Font;
-
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 public class LaserGameButtons extends Button {
 

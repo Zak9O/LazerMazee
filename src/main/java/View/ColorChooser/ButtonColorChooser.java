@@ -1,7 +1,3 @@
 package View.ColorChooser;
 
-public enum ButtonColorChooser {
-
-
-
-}
+public enum ButtonColorChooser {}

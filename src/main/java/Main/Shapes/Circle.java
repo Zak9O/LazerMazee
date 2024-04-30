@@ -1,12 +1,13 @@
 package Main.Shapes;
 
+import static Main.Settings.getSettings;
+
 import Main.Orientations.*;
 import Main.Point;
 
-import static Main.Settings.getSettings;
-
-
 public class Circle extends Shape {
+
+    private final double radius;
 
     public Circle(Point center) {
         super.center = center;
@@ -24,10 +25,6 @@ public class Circle extends Shape {
     public void rotateShape(Orientation orientation) {
         //Does not make sence for circle :)
     }
-
-    private final double radius;
-
-
 
     public Point findPointOnCircumference(Orientation orientation){
         double x =  (center.x + radius * Math.cos(Math.toRadians(orientation.degrees)));

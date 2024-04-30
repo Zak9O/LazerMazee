@@ -1,16 +1,14 @@
 package Main.Boards;
 
+import Main.MoveStatusCode;
 import Main.Orientations.*;
 import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Point;
-import Main.MoveStatusCode;
 import Main.Verifier.LaserShot;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
-
 import java.util.List;
-
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({

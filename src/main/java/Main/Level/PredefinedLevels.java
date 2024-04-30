@@ -1,5 +1,8 @@
 package Main.Level;
 
+import static Main.Difficulty.*;
+import static Main.Orientations.OrientationENUM.*;
+
 import Main.Boards.StandardBoard;
 import Main.Difficulty;
 import Main.Orientations.*;
@@ -8,9 +11,6 @@ import Main.Pieces.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-
-import static Main.Difficulty.*;
-import static Main.Orientations.OrientationENUM.*;
 
 public class PredefinedLevels {
 

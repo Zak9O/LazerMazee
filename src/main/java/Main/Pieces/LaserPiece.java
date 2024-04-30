@@ -1,11 +1,11 @@
 package Main.Pieces;
 
+import static Main.Shapes.SegmentType.CRASH;
+
+import Main.Orientations.Orientation;
 import Main.Pieces.Types.NotATokenPiece;
 import Main.Shapes.SegmentType;
 import Main.Shapes.ShapeType;
-import Main.Orientations.Orientation;
-
-import static Main.Shapes.SegmentType.CRASH;
 
 public class LaserPiece extends Piece implements NotATokenPiece {
 

@@ -1,5 +1,7 @@
 package View.Controllers;
 
+import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
+
 import Main.Boards.*;
 import Main.GameEngine;
 import Main.GameModeResult;
@@ -7,7 +9,10 @@ import Main.Level.Level;
 import Main.Orientations.Orientation;
 import Main.Pieces.Piece;
 import Main.Pieces.TargetAndMirror;
+import Main.Point;
 import View.Views.StandardBoardUI;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.scene.Node;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
@@ -16,26 +21,19 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.shape.Rectangle;
 
-import Main.Point;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import static Main.Orientations.OrientationENUM.orientationToOrientationENUM;
-
-
 public class ScenePlayGameController {
-    private GameEngine gameEngine;
-    private Board board;
+    private final GameEngine gameEngine;
+    private final Board board;
     private Piece dragPiece;
-    private Level level;
+    private final Level level;
     private List<Piece> originalPiecesOnBoard;
     private boolean isStandardGame = true;
 
     private StandardBoardUI standardBoardUI;
 
     private boolean isOnlineGame = false;
-
+    private double initialX;
+    private double initialY;
 
     public ScenePlayGameController(GameEngine gameEngine, LoadEnum loadEnum) {
         this.gameEngine = gameEngine;
@@ -113,7 +111,6 @@ public class ScenePlayGameController {
                     standardBoardUI.fitImagesToSquares(square, imageView);
 
                     board.placePiece(pieceToPlace, finalCol, 4 - finalRow);
-                    System.out.println(board.getPositionOfPiece(pieceToPlace));
                     root.add(imageView, finalCol, finalRow);
                     success = true;
                 }
@@ -130,7 +127,6 @@ public class ScenePlayGameController {
         });
     }
 
-
     public void pieceMoveFromInventory(ImageView imageView, MouseEvent event, int finalI) {
         Dragboard db = imageView.startDragAndDrop(TransferMode.MOVE);
         ClipboardContent content = new ClipboardContent();
@@ -146,7 +142,6 @@ public class ScenePlayGameController {
         });
         event.consume();
     }
-
 
     public void resetBoard(StackPane laserGameBoard) {
         List<Piece> piecesFromInventory = new ArrayList<>(gameEngine.getLevel().getInventory());
@@ -180,7 +175,6 @@ public class ScenePlayGameController {
         gameEngine.setInventory(piecesFromInventory);
     }
 
-
     public GameModeResult shootLaser() {
         return gameEngine.checkLevel();
     }
@@ -191,7 +185,6 @@ public class ScenePlayGameController {
             imageView.setRotate((imageView.getRotate() - 90) % 360);
         }
     }
-
 
     public void matchPictureWithPieceOrientation(ImageView imageView, Piece piece) {
 
@@ -212,7 +205,6 @@ public class ScenePlayGameController {
                 break;
         }
     }
-
 
     public boolean isThereAPieceAt(int row, int col) {
         return board.getPiece(row, col) != null;
@@ -248,9 +240,6 @@ public class ScenePlayGameController {
             imageView.setRotate((imageView.getRotate() - scrollEvent.getDeltaY() * 0.15));
         });
     }
-
-    private double initialX;
-    private double initialY;
 
     public void movePieceOnDragSandbox(Piece piece, ImageView imageView) {
         final double initX = board.getPositionOfPiece(piece).x;

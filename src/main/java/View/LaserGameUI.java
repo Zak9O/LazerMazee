@@ -11,12 +11,17 @@ import javafx.scene.layout.*;
 import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
-import javafx.scene.media.Media;
-
-import java.nio.file.Paths;
-import java.io.File;
 public class LaserGameUI extends Application {
     private MediaPlayer mediaPlayer;
+
+    private static void playSounds() {
+        GameSounds.playSummoningSound();
+        GameSounds.playBackgroundMusic();
+    }
+
+    public static void main(String[] args) {
+        launch(args);
+    }
 
     @Override
     public void start(Stage primaryStage) {
@@ -44,15 +49,5 @@ public class LaserGameUI extends Application {
         primaryStage.setTitle("Laser Maze");
         playSounds();
         primaryStage.show();
-    }
-
-    private static void playSounds() {
-        GameSounds.playSummoningSound();
-        GameSounds.playBackgroundMusic();
-    }
-
-
-    public static void main(String[] args) {
-        launch(args);
     }
 }

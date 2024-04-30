@@ -7,8 +7,8 @@ import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
-import junit.framework.Assert;
 import java.io.IOException;
+import junit.framework.Assert;
 
 public class SaveLoadGame {
     GameEngine gameEngine;

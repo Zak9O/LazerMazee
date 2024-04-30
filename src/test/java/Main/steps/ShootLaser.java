@@ -1,25 +1,21 @@
 package Main.steps;
 
 
+import Main.*;
 import Main.Boards.Board;
 import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
-import Main.*;
 import Main.Orientations.OrientationFactory;
+import Main.Pieces.LaserPiece;
 import Main.Pieces.Piece;
 import Main.Pieces.PieceFactory;
-import Main.Verifier.*;
-import Main.Pieces.LaserPiece;
 import Main.Pieces.TargetAndMirror;
+import Main.Verifier.*;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
-import io.cucumber.java.en.When;
 import io.cucumber.java.en.Then;
-
+import io.cucumber.java.en.When;
 import junit.framework.Assert;
-
-import static Main.Verifier.VerificationStatusCodeFactory.stringToLaserStatusCode;
-import static java.lang.Double.parseDouble;
 
 public class ShootLaser {
 

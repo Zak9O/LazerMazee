@@ -1,27 +1,14 @@
 package Main.Shapes;
 
-import Main.Orientations.*;
-import Main.Point;
-
-import java.util.ArrayList;
-import java.util.List;
-
 import static Main.Settings.*;
 import static Main.Shapes.LineSegments.findCornerCoordinatesOfSegment;
 
+import Main.Orientations.*;
+import Main.Point;
 
 public class SegmentedShape extends Shape {
 
-    @Override
-    public void rotateShape(Orientation orientation) {
-        for(LineSegments lineSegment:segments) {
-            lineSegment.rotateSegmentAroundPoint(orientation, center);
-        }
-    }
-
     LineSegments[] segments;
-
-
 
     public SegmentedShape(ShapeType type, Point center) {
 
@@ -31,8 +18,15 @@ public class SegmentedShape extends Shape {
             case TRIANGLE -> createTriangle(center);
             case SQUARE -> createSquare(center);
             case RECTANGLE -> createRectangle(center);
-        };
+        }
 
+    }
+
+    @Override
+    public void rotateShape(Orientation orientation) {
+        for(LineSegments lineSegment:segments) {
+            lineSegment.rotateSegmentAroundPoint(orientation, center);
+        }
     }
 
     private void createTriangle(Point center) {

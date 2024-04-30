@@ -3,9 +3,10 @@ import Main.GameData;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.File;
 import java.io.IOException;
+
 public class JsonFileReader {
-    private GameData gameData;
     private final String fileName;
+    private GameData gameData;
     public JsonFileReader(String fileName) {
         this.fileName = fileName;
     }

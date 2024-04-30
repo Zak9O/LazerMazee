@@ -1,10 +1,10 @@
 package Main.Orientations;
 
 
+import static Main.Settings.getSettings;
+
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
-import static Main.Settings.getSettings;
 
 public class Orientation {
     @JsonProperty
@@ -13,11 +13,6 @@ public class Orientation {
     public Orientation(@JsonProperty("degrees") double orientation) {
         this.degrees=(orientation+360) % 360;
     }
-
-    public Orientation addOrientations(Orientation orientation) {
-        return  new Orientation(degrees + orientation.degrees);
-    }
-
 
     public static Orientation Rotate90DegreesAntiClockWise(Orientation orientation) {
 
@@ -33,6 +28,9 @@ public class Orientation {
         return OrientationENUM.degreeToOrientationWithSpecificEnum(sum);
     }
 
+    public Orientation addOrientations(Orientation orientation) {
+        return  new Orientation(degrees + orientation.degrees);
+    }
 
     @Override
     public int hashCode() {

@@ -4,7 +4,6 @@ import Main.Level.Level;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import java.util.List;
 
 public class Campaign {
@@ -12,12 +11,12 @@ public class Campaign {
     private final List<Level> levels;
     @JsonProperty("numberOfLevels")
     private final int numberOfLevels;
+    @JsonProperty("campaignName")
+    private final String campaignName;
     @JsonProperty("currentLevel")
     private int currentLevel = 1;
     @JsonProperty("lives")
     private int lives = 5;
-    @JsonProperty("campaignName")
-    private final String campaignName;
 
 
     public Campaign(List<Level> levels, String campaignName) {
@@ -48,12 +47,12 @@ public class Campaign {
         return levels.get(currentLevel - 1);
     }
 
-    public void setLives(int lives) {
-        this.lives = lives;
-    }
-
     public int getLives() {
         return lives;
+    }
+
+    public void setLives(int lives) {
+        this.lives = lives;
     }
 
     public void decreaseLives(int lives) {

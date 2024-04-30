@@ -1,14 +1,13 @@
 package Main.Pieces;
 
+import static Main.GameModes.SandboxMode;
+
+import Main.*;
 import Main.Orientations.*;
 import Main.Pieces.Types.NotATokenPiece;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.*;
 import com.fasterxml.jackson.annotation.*;
-import Main.*;
-
-import static Main.GameModes.SandboxMode;
-import static Main.Shapes.ShapeType.CIRCLE;
 
 @JsonTypeInfo(use = JsonTypeInfo.Id.NAME)
 @JsonSubTypes({
@@ -19,23 +18,13 @@ import static Main.Shapes.ShapeType.CIRCLE;
 )
 public abstract class Piece {
 
+    public ShapeType shape;
     @JsonProperty("isMovable")
     protected boolean isMovable;
-
     @JsonProperty("isRotatable")
     protected boolean isRotatable;
-
     protected GameModes mode;
-    public ShapeType shape;
     protected SegmentType[] sideTypes;
-
-    public ShapeType getShape() {
-        return shape;
-    }
-
-    public SegmentType[] getSideTypes() {
-        return sideTypes;
-    }
 
     public Piece() {
         this(true, true);
@@ -48,6 +37,13 @@ public abstract class Piece {
         this.isRotatable = isRotatable;
     }
 
+    public ShapeType getShape() {
+        return shape;
+    }
+
+    public SegmentType[] getSideTypes() {
+        return sideTypes;
+    }
 
     public Orientation[] hitByLaser(GameModes mode, Orientation sideOrPieceOrientation, Orientation laserOrientation) {
         return hitByLaser(mode,null,laserOrientation,sideOrPieceOrientation);

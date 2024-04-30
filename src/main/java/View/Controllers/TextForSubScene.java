@@ -1,11 +1,10 @@
 package View.Controllers;
 
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
 import javafx.scene.text.Font;
 import javafx.scene.text.Text;
 import javafx.scene.text.TextAlignment;
-
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 
 public class TextForSubScene extends Text {
 

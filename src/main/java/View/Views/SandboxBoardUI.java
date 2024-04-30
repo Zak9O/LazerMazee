@@ -17,7 +17,6 @@ import javafx.scene.layout.*;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
-
 public class SandboxBoardUI extends ScenePlayGame {
 
     private Scene scenePlayGameSandbox;

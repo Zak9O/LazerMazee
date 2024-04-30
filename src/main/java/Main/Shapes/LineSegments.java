@@ -1,9 +1,9 @@
 package Main.Shapes;
 
-import Main.Orientations.*;
-import Main.Point;
 import static Main.Settings.*;
 
+import Main.Orientations.*;
+import Main.Point;
 
 public class LineSegments {
 
@@ -16,16 +16,6 @@ public class LineSegments {
         this.startPoint=startPoint;
         this.endPoint=endPoint;
         this.orientation = new Orientation(calculateOrientation(startPoint,endPoint));
-    }
-
-
-    private Point findCenter(Point startPoint, Point endPoint) {
-
-        double centerX = (startPoint.x + endPoint.x) / 2;
-        double centerY = (startPoint.y + endPoint.y) / 2;
-
-        return new Point(centerX,centerY);
-
     }
 
     public static Point[] findCornerCoordinatesOfSegment(Point center, Orientation orientation) {
@@ -42,6 +32,15 @@ public class LineSegments {
         Point lower = new Point(x1,y1);
 
         return new Point[]{lower,upper};
+    }
+
+    private Point findCenter(Point startPoint, Point endPoint) {
+
+        double centerX = (startPoint.x + endPoint.x) / 2;
+        double centerY = (startPoint.y + endPoint.y) / 2;
+
+        return new Point(centerX,centerY);
+
     }
 
     private double calculateOrientation(Point startPoint, Point endPoint) {
@@ -119,19 +118,16 @@ public class LineSegments {
                 (endPoint.y - startPoint.y) + startPoint.x;
     }
 
-
-
-
-    public void setType(SegmentType type) {
-        this.type = type;
-    }
-
     public Orientation getOrientation() {
         return orientation;
     }
 
     public SegmentType getType() {
         return type;
+    }
+
+    public void setType(SegmentType type) {
+        this.type = type;
     }
 
     public Point getstartPoint() {
