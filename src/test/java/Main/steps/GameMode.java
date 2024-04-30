@@ -1,16 +1,12 @@
 package Main.steps;
 
 import Main.*;
-import Main.Boards.Board;
 import Main.Boards.StandardBoard;
-import Main.Campaign.Campaign;
 import Main.Campaign.PredefinedCampaigns;
 import Main.Level.PredefinedBonusLevels;
 import Main.Level.PredefinedLevels;
 import Main.Orientations.Orientation;
-import Main.Orientations.OrientationENUM;
 import Main.Pieces.*;
-import Main.Verifier.Laser;
 import io.cucumber.java.en.And;
 import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
