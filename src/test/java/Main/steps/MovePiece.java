@@ -13,7 +13,9 @@ import io.cucumber.java.en.Given;
 import io.cucumber.java.en.Then;
 import io.cucumber.java.en.When;
 import junit.framework.Assert;
+
 import java.util.ArrayList;
+
 import static Main.Difficulty.EASY;
 
 public class MovePiece {
@@ -28,7 +30,7 @@ public class MovePiece {
     @Given("a level with an empty board")
     public void aLevelWithAnEmptyBoard() {
         board = new StandardBoard();
-        level = new Level(board, new ArrayList<>(), 1, EASY,1);
+        level = new Level(board, new ArrayList<>(), 1, EASY, 1);
     }
 
     @And("a {string} in the inventory")
@@ -114,5 +116,10 @@ public class MovePiece {
     @When("player removes the piece at board position x = {string}, y = {string}")
     public void playerRemovesThePieceAtBoardPositionXY(String x, String y) {
         board.removePieceAt(Double.parseDouble(x), Double.parseDouble(y));
+    }
+
+    @When("player checks if the tile at board position x = {double}, y = {double} is occupied")
+    public void playerChecksIfTheTileAtBoardPositionXYIsOccupied(double x, double y) {
+        if (board.isOccupied(x, y)) response = MoveStatusCode.OccupiedPosition;
     }
 }
