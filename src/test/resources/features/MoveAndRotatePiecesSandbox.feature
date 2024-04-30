@@ -1,4 +1,4 @@
-Feature: As a player I want to be able to place pieces freely on a board, so that I can construct more dynamic board configurations.
+Feature: As a player I want to be able to place pieces freely on a continuous board, so that I can construct more dynamic board configurations.
 
 
   Scenario: Place piece on empty board
