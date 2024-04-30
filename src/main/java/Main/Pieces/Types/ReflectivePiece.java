@@ -21,14 +21,6 @@ public abstract class ReflectivePiece extends Piece {
         super(isMovable, isRotatable);
     }
 
-    public Orientation reflect (Orientation sideOrPieceOrientation, Orientation laserOrientation){
-
-        if (mode == SandboxMode) {
-            return reflectSandbox(sideOrPieceOrientation, laserOrientation);
-        }
-        return reflectStandard(sideOrPieceOrientation, laserOrientation);
-    }
-
     public abstract Orientation reflectSandbox(Orientation sideOrPieceOrientation, Orientation laserOrientation);
     public abstract Orientation reflectStandard(Orientation sideOrPieceOrientation, Orientation laserOrientation);
 
