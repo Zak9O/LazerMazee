@@ -128,6 +128,11 @@ public class MultiplayerSteps {
         Assert.assertEquals(game.getStatus(), GameStatus.valueOf(status));
     }
 
+    @Then("client{int} ends the game to clean up")
+    public void clientEndsTheGameToCleanUp(int arg0) {
+        clients.get(arg0).endGame(players.get(arg0));
+    }
+
     private static class TestGameController extends OnlineGameController {
         public TestGameController(Subscriber<Game> subscriber) {
             super();
