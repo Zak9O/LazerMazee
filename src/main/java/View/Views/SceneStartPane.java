@@ -62,13 +62,8 @@ public class SceneStartPane extends AnchorPane {
 
     private void createSubsScenes() {
 
-        scoresSubscene = new LaserMazeSubScenes();
-        anchorPaneRoot.getChildren().add(scoresSubscene);
-
         createHelpSubScene();
-
         createCreditsSubscene();
-
         createNewGameSubScene();
         createLoadGameSubScene();
 
@@ -295,7 +290,7 @@ public class SceneStartPane extends AnchorPane {
 
     private void addMenuButton(LaserGameButtons button) {
         button.setLayoutX(MENU_BUTTOM_START_X);
-        button.setLayoutY(MENU_BUTTOM_START_Y + buttons.size() * 100);
+        button.setLayoutY(MENU_BUTTOM_START_Y + buttons.size() * 120);
         buttons.add(button);
         anchorPaneRoot.getChildren().add(button);
     }
@@ -303,7 +298,6 @@ public class SceneStartPane extends AnchorPane {
     private void createButtons() {
         createNewButton();
         createLoadGame();
-        createScoresButton();
         createHelpButton();
         createCreditsButton();
         createExitButton();
@@ -358,16 +352,6 @@ public class SceneStartPane extends AnchorPane {
 
     }
 
-    private void createScoresButton() {
-        LaserGameButtons scoresButton = new LaserGameButtons("Scores");
-        addMenuButton(scoresButton);
-
-        scoresButton.setOnAction(event -> {
-            showSubScene(scoresSubscene);
-        });
-    }
-
-
     private void createHeaderLabel() {
         Label headerLabel = new Label("LASER GAME");
         headerLabel.getStyleClass().add("label-heading");
@@ -385,38 +369,6 @@ public class SceneStartPane extends AnchorPane {
         return anchorPaneRoot;
     }
 
-    public void createBackground(AnchorPane root) {
-
-        Image image = new Image("backgrounds/goblinLaserMaze.png");
-
-        BackgroundImage bgImage = new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
-
-        Region region1 = new Region();
-        region1.setPrefSize(image.getWidth(), image.getHeight());
-        region1.setBackground(new Background(bgImage));
-
-        Region region2 = new Region();
-        region2.setPrefSize(image.getWidth(), image.getHeight());
-        region2.setBackground(new Background(bgImage));
-        region2.setTranslateY(image.getHeight());
-
-        root.getChildren().addAll(region1, region2);
-        region1.toBack();
-        region2.toBack();
-
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(region1.translateYProperty(), 0, Interpolator.LINEAR),
-                        new KeyValue(region2.translateYProperty(), image.getHeight(), Interpolator.LINEAR)
-                ),
-                new KeyFrame(Duration.seconds(15),
-                        new KeyValue(region1.translateYProperty(), -image.getHeight(), Interpolator.LINEAR),
-                        new KeyValue(region2.translateYProperty(), 0, Interpolator.LINEAR)
-                )
-        );
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
-    }
 
 }
 

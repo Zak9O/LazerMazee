@@ -296,6 +296,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createOnlineModeButton() {
         LaserGameButtons onlineModeButton = new LaserGameButtons("Online Mode");
+        onlineModeButton.setButtonFont(30);
         addMenuButton(onlineModeButton);
 
         onlineModeButton.setOnAction(e -> showSubScene(OnlineModeSubScene));
@@ -303,6 +304,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createSandBoxButton() {
         LaserGameButtons laserGameButton = new LaserGameButtons("Sandbox Mode");
+        laserGameButton.setButtonFont(30);
         addMenuButton(laserGameButton);
 
         laserGameButton.setOnAction(e -> {
@@ -312,6 +314,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createReturnButton() {
         LaserGameButtons returnButton = new LaserGameButtons("Return");
+        returnButton.setButtonFont(30);
         addMenuButton(returnButton);
 
         returnButton.setOnAction(e -> {
@@ -339,6 +342,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createSpecificLevelButton() {
         LaserGameButtons specificLevelButton = new LaserGameButtons("Specific Level");
+        specificLevelButton.setButtonFont(30);
         addMenuButton(specificLevelButton);
 
         specificLevelButton.setOnAction(e -> {
@@ -350,6 +354,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createRandomButton() {
         LaserGameButtons randomButton = new LaserGameButtons("Random Level");
+        randomButton.setButtonFont(30);
         addMenuButton(randomButton);
 
         randomButton.setOnAction(e -> {
@@ -360,6 +365,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     private void createCampaignButton() {
         LaserGameButtons campaignButton = new LaserGameButtons("Campaign");
+        campaignButton.setButtonFont(30);
         addMenuButton(campaignButton);
 
         campaignButton.setOnAction(e -> {
