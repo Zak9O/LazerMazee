@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import static Main.Shapes.ShapeType.CIRCLE;
+import static Main.Shapes.ShapeType.Circle;
 
 import Main.Orientations.Orientation;
 import Main.Boards.Point;
@@ -13,7 +13,7 @@ public class PieceBuilder {
       Point coordinate, ShapeType shape, SegmentType[] sideTypes, Orientation orientation) {
     Shape hitbox;
 
-    if (shape == CIRCLE) hitbox = new Circle(coordinate);
+    if (shape == Circle) hitbox = new Circle(coordinate);
     else {
       SegmentedShape segmentedShape = new SegmentedShape(shape, coordinate);
       for (int i = 0; i < sideTypes.length; i++) {

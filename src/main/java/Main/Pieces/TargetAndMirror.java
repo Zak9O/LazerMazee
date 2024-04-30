@@ -5,7 +5,6 @@ import static Main.Orientations.Orientation.Rotate90DegreesClockWise;
 import static Main.Settings.getSettings;
 import static Main.Shapes.SegmentType.*;
 
-import Main.Orientations.*;
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.ReflectivePiece;
 import Main.Shapes.SegmentType;
@@ -36,8 +35,8 @@ public class TargetAndMirror extends ReflectivePiece {
     this.isTarget = isATarget;
     isTargetHitByLaser = false;
 
-    shape = ShapeType.TRIANGLE;
-    sideTypes = new SegmentType[] {TARGET, CRASH, REFLEXIVE};
+    shape = ShapeType.Triangle;
+    sideTypes = new SegmentType[] {Target, Crash, Reflexive};
   }
 
   public void resetIsTargetHitByLaser() {
@@ -71,11 +70,11 @@ public class TargetAndMirror extends ReflectivePiece {
   public Orientation[] hitByLaserSandbox(
       SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation) {
 
-    if (segmentType == REFLEXIVE) {
+    if (segmentType == Reflexive) {
       return new Orientation[] {reflectSandbox(sideOrientation, laserOrientation)};
     }
 
-    if (segmentType == TARGET) {
+    if (segmentType == Target) {
       this.isTargetHitByLaser = true;
       return new Orientation[] {};
     }
@@ -83,6 +82,7 @@ public class TargetAndMirror extends ReflectivePiece {
     return null;
   }
 
+  @Override
   public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
     double outGoing =
         laserOrientation.degrees - 2 * (laserOrientation.degrees - sideOrientation.degrees);
@@ -90,6 +90,7 @@ public class TargetAndMirror extends ReflectivePiece {
     return new Orientation((outGoing + 360) % 360);
   }
 
+  @Override
   public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
     boolean rotateAntiClockWise = pieceOrientation.isOppositeTo(laserOrientation);
 

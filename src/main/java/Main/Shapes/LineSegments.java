@@ -34,14 +34,6 @@ public class LineSegments {
     return new Point[] {lower, upper};
   }
 
-  private Point findCenter(Point startPoint, Point endPoint) {
-
-    double centerX = (startPoint.x + endPoint.x) / 2;
-    double centerY = (startPoint.y + endPoint.y) / 2;
-
-    return new Point(centerX, centerY);
-  }
-
   private double calculateOrientation(Point startPoint, Point endPoint) {
     if (Math.abs(startPoint.x - endPoint.x) < getSettings().TOLERENCE) {
       if (endPoint.y > startPoint.y) {

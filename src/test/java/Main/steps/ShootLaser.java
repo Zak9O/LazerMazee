@@ -1,6 +1,5 @@
 package Main.steps;
 
-import Main.*;
 import Main.Boards.Board;
 import Main.Boards.StandardBoard;
 import Main.Orientations.Orientation;
@@ -53,9 +52,6 @@ public class ShootLaser {
 
   @Then("a LaserStatus of {string} has been raised")
   public void aLaserStatusOfHasBeenRaised(String arg0) {
-
-    VerificationStatusCode result1 = result.statusCode;
-
     Assert.assertEquals(VerificationStatusCode.valueOf(arg0), result.statusCode);
   }
 

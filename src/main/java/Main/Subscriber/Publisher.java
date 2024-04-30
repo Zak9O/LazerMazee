@@ -12,10 +12,6 @@ public abstract class Publisher<T> {
     subscribers.add(subscriber);
   }
 
-  public void unsubscribe(Subscriber<T> subscriber) {
-    subscribers.remove(subscriber);
-  }
-
   private void notifySubscribers() {
     for (Subscriber<T> subscriber : subscribers) {
       subscriber.update(state);

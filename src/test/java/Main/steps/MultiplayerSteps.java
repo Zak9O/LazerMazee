@@ -31,7 +31,7 @@ public class MultiplayerSteps {
   public void aRunningServer() {
     // You must write `mvn spring-boot:run` in the terminal in the root of the project to start the
     // server
-    // If the server have no been started, the remaining tests will fail
+    // If the server have not been started, the remaining tests will fail
   }
 
   @And("client{int} is connected to the server")

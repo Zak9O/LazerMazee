@@ -1,6 +1,6 @@
 package Main.Pieces;
 
-import static Main.Shapes.ShapeType.CIRCLE;
+import static Main.Shapes.ShapeType.Circle;
 
 import Main.Orientations.Orientation;
 import Main.Pieces.Types.NotATokenPiece;
@@ -15,7 +15,7 @@ public class CellBlocker extends Piece implements NotATokenPiece {
       @JsonProperty("isMovable") boolean isMovable,
       @JsonProperty("isRotatable") boolean isRotatable) {
     super(isMovable, isRotatable);
-    shape = CIRCLE;
+    shape = Circle;
   }
 
   @Override

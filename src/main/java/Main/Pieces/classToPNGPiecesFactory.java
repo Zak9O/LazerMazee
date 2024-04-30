@@ -17,8 +17,6 @@ public class classToPNGPiecesFactory {
 
     String imagePath;
 
-    Image image;
-
     imagePath =
         switch (piece.getSimpleName()) {
           case "TargetAndMirror" -> targetAndMirrorPath;

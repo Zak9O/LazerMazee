@@ -199,10 +199,7 @@ public class ScenePlayGame {
         imageView.setFitWidth(maxWidth);
 
         int finalI = i;
-        imageView.setOnDragDetected(
-            event -> {
-              controller.pieceMoveFromInventory(imageView, event, finalI);
-            });
+        imageView.setOnDragDetected(event -> controller.pieceMoveFromInventory(imageView, event, finalI));
 
         inventory.getChildren().add(imageView);
       }
@@ -281,7 +278,7 @@ public class ScenePlayGame {
 
   protected InfoLabel currentLivesIfCampaignMode() {
     Campaign campaign = controller.getGameEngine().getCampaign();
-    InfoLabel livesLabel = new InfoLabel("");
+    InfoLabel livesLabel;
     if (controller.getGameEngine().getGameMode() == GameModes.CampaignMode) {
       int currentLives = campaign.getLives();
       livesLabel = new InfoLabel("Lives: " + currentLives, Color.BLACK, 190, 49);
@@ -344,6 +341,7 @@ public class ScenePlayGame {
   }
 
   private void drawLaserFragment() {
+    if(laser == null) return;
     laserCanvas = new Canvas(getCanvasSizeX(), getCanvasSizeY());
     laserCanvas.setOpacity(1);
     laserGameBoard.getChildren().addAll(laserCanvas);
@@ -387,10 +385,6 @@ public class ScenePlayGame {
 
   public Scene getScenePlayGame() {
     return scenePlayGame;
-  }
-
-  public void setScenePlayGame(Scene scenePlayGame) {
-    this.scenePlayGame = scenePlayGame;
   }
 
   public void setPlayer(Player player) {

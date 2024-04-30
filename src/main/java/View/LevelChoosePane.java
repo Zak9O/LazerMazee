@@ -306,10 +306,8 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     laserGameButton.setButtonFont(30);
     addMenuButton(laserGameButton);
 
-    laserGameButton.setOnAction(
-        e -> {
-          showSubScene(sandboxSubScene);
-        });
+    laserGameButton.setOnAction(e -> showSubScene(sandboxSubScene));
+
   }
 
   private void createReturnButton() {
@@ -317,13 +315,10 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     returnButton.setButtonFont(30);
     addMenuButton(returnButton);
 
-    returnButton.setOnAction(
-        e -> {
-          this.primaryStage
-              .getScene()
-              .setRoot(
-                  new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
-        });
+    returnButton.setOnAction(e -> this.primaryStage.getScene().setRoot(
+            new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot())
+    );
+
   }
 
   public void showSubScene(LaserMazeSubScenes subScene) {
@@ -346,10 +341,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     specificLevelButton.setButtonFont(30);
     addMenuButton(specificLevelButton);
 
-    specificLevelButton.setOnAction(
-        e -> {
-          showSubScene(specificLevelSubScene);
-        });
+    specificLevelButton.setOnAction(e -> showSubScene(specificLevelSubScene));
   }
 
   private void createRandomButton() {
@@ -357,10 +349,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     randomButton.setButtonFont(30);
     addMenuButton(randomButton);
 
-    randomButton.setOnAction(
-        e -> {
-          showSubScene(RandomLevelSubScene);
-        });
+    randomButton.setOnAction(e -> showSubScene(RandomLevelSubScene));
   }
 
   private void createCampaignButton() {
@@ -368,29 +357,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
     campaignButton.setButtonFont(30);
     addMenuButton(campaignButton);
 
-    campaignButton.setOnAction(
-        e -> {
-          showSubScene(CampaignSubScene);
-        });
-  }
-
-  public GridPane createLevelScene() {
-    GridPane grid = createGridPane();
-    Label headerLabel = createHeaderLabel();
-    VBox levelButtons = createLevelButtons();
-    ScrollPane levelScrollPane = createScrollPane(levelButtons);
-
-    grid.add(headerLabel, 0, 0, GridPane.REMAINING, 1); // Add the header label at the top
-    grid.add(levelScrollPane, 0, 2); // Add the scroll pane below the mode buttons
-    return grid;
-  }
-
-  private GridPane createGridPane() {
-    GridPane grid = new GridPane();
-    grid.setHgap(10);
-    grid.setVgap(10);
-    grid.setAlignment(Pos.CENTER);
-    return grid;
+    campaignButton.setOnAction(e -> showSubScene(CampaignSubScene));
   }
 
   private InfoLabel createHeaderLabel() {

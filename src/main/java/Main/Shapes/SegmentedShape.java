@@ -15,9 +15,9 @@ public class SegmentedShape extends Shape {
     this.center = center;
 
     switch (type) {
-      case TRIANGLE -> createTriangle(center);
-      case SQUARE -> createSquare(center);
-      case RECTANGLE -> createRectangle(center);
+      case Triangle -> createTriangle(center);
+      case Square -> createSquare(center);
+      case Rectangle -> createRectangle(center);
     }
   }
 

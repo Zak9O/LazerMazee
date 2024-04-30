@@ -10,7 +10,7 @@ public class Flicker extends Piece implements NotATokenPiece, Area {
 
   public Flicker(boolean isMovable, boolean isRotatable) {
     super(isMovable, isRotatable);
-    shape = ShapeType.CIRCLE;
+    shape = ShapeType.Circle;
   }
 
   @Override

@@ -139,7 +139,4 @@ public class SandboxBoardUI extends ScenePlayGame {
     canvas.setEffect(borderEffect);
   }
 
-  public Scene getScenePlayGameSandbox() {
-    return scenePlayGameSandbox;
-  }
 }

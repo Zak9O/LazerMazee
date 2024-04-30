@@ -17,11 +17,11 @@ public abstract class Board {
 
   public static final Orientation DEFAULT_ORIENTATION = new Orientation(270);
 
-  protected abstract boolean isOutOfBounds(double x, double y);
+  public abstract boolean isOutOfBounds(double x, double y);
 
   public abstract boolean isOutOfBounds(Point point);
 
-  protected abstract boolean isOccupied(double x, double y);
+  public abstract boolean isOccupied(double x, double y);
 
   public abstract boolean isOccupied(Point point);
 
@@ -46,7 +46,7 @@ public abstract class Board {
 
   public abstract Piece findFirstPiece(Class<? extends Piece> pieceType);
 
-  protected abstract void removePieceAt(Point point);
+  public abstract void removePieceAt(Point point);
 
   public abstract void removePieceAt(double x, double y);
 

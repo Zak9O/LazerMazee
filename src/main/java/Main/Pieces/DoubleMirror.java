@@ -18,8 +18,8 @@ public class DoubleMirror extends ReflectivePiece {
       @JsonProperty("isRotatable") boolean isRotatable) {
     super(isMovable, isRotatable);
 
-    shape = ShapeType.RECTANGLE;
-    sideTypes = new SegmentType[] {REFLEXIVE, CRASH, REFLEXIVE, CRASH};
+    shape = ShapeType.Rectangle;
+    sideTypes = new SegmentType[] {Reflexive, Crash, Reflexive, Crash};
   }
 
   @Override
@@ -32,12 +32,13 @@ public class DoubleMirror extends ReflectivePiece {
   public Orientation[] hitByLaserSandbox(
       SegmentType segmentType, Orientation sideOrientation, Orientation laserOrientation) {
 
-    if (segmentType == REFLEXIVE) {
+    if (segmentType == Reflexive) {
       return new Orientation[] {reflectSandbox(sideOrientation, laserOrientation)};
     }
     return new Orientation[] {};
   }
 
+  @Override
   public Orientation reflectSandbox(Orientation sideOrientation, Orientation laserOrientation) {
 
     double outGoing =
@@ -46,6 +47,7 @@ public class DoubleMirror extends ReflectivePiece {
     return new Orientation((outGoing + 360) % 360);
   }
 
+  @Override
   public Orientation reflectStandard(Orientation pieceOrientation, Orientation laserOrientation) {
 
     Orientation orientation;

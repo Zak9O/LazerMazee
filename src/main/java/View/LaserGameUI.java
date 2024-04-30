@@ -11,7 +11,6 @@ import javafx.scene.media.MediaPlayer;
 import javafx.stage.Stage;
 
 public class LaserGameUI extends Application {
-  private MediaPlayer mediaPlayer;
 
   private static void playSounds() {
     GameSounds.playSummoningSound();

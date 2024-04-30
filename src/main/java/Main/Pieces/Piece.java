@@ -25,6 +25,7 @@ public abstract class Piece {
 
   @JsonProperty("isRotatable")
   protected boolean isRotatable;
+
   protected SegmentType[] sideTypes;
 
   public Piece() {

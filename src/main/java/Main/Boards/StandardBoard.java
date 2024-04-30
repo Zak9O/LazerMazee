@@ -25,6 +25,7 @@ public class StandardBoard extends Board {
     board = new ArrayList<>();
   }
 
+  @Override
   public boolean isOutOfBounds(double x, double y) {
     return x < 0 || x >= size || y < 0 || y >= size;
   }
@@ -33,10 +34,12 @@ public class StandardBoard extends Board {
     return isOutOfBounds(point.x, point.y);
   }
 
+  @Override
   public boolean isOccupied(double x, double y) {
     return getPieceOnBoard(x, y) != null;
   }
 
+  @Override
   public boolean isOccupied(Point point) {
     return isOccupied(point.x, point.y);
   }
@@ -96,6 +99,7 @@ public class StandardBoard extends Board {
     return null;
   }
 
+  @Override
   public void removePieceAt(Point point) {
 
     board.removeIf(pieceOnBoard -> pieceOnBoard.getPosition().equals(point));
