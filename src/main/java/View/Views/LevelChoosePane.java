@@ -71,7 +71,7 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         player = PlayerState.getInstanceOfPlayer();
         players = new ArrayList<>();
 
-        createBackground(this);
+        CustomBackgrounds.createGoblinBackground(this);
         createButtons();
         createSubsScenes();
         createHeaderLabel();
@@ -521,58 +521,6 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
         });
         return difficultyRandomComboBox;
     }
-
-    public Scene getLevelScene() {
-        return levelScene;
-    }
-
-    public void setLevelScene(Scene levelScene) {
-        this.levelScene = levelScene;
-    }
-
-    public Stage getPrimaryStage() {
-        return primaryStage;
-    }
-
-    public void setPrimaryStage(Stage primaryStage) {
-        this.primaryStage = primaryStage;
-    }
-
-
-    public void createBackground(AnchorPane root) {
-
-        Image image = new Image("backgrounds/goblinLaserMaze.png");
-
-        BackgroundImage bgImage = new BackgroundImage(image, BackgroundRepeat.NO_REPEAT, BackgroundRepeat.NO_REPEAT, BackgroundPosition.DEFAULT, BackgroundSize.DEFAULT);
-
-        Region region1 = new Region();
-        region1.setPrefSize(image.getWidth(), image.getHeight());
-        region1.setBackground(new Background(bgImage));
-
-        Region region2 = new Region();
-        region2.setPrefSize(image.getWidth(), image.getHeight());
-        region2.setBackground(new Background(bgImage));
-        region2.setTranslateY(image.getHeight());
-
-        root.getChildren().addAll(region1, region2);
-        region1.toBack();
-        region2.toBack();
-
-        Timeline timeline = new Timeline(
-                new KeyFrame(Duration.ZERO,
-                        new KeyValue(region1.translateYProperty(), 0, Interpolator.LINEAR),
-                        new KeyValue(region2.translateYProperty(), image.getHeight(), Interpolator.LINEAR)
-                ),
-                new KeyFrame(Duration.seconds(15),
-                        new KeyValue(region1.translateYProperty(), -image.getHeight(), Interpolator.LINEAR),
-                        new KeyValue(region2.translateYProperty(), 0, Interpolator.LINEAR)
-                )
-        );
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
-    }
-
-
     @Override
     public void update(Game state) {
         players = state.getPlayers();
@@ -582,35 +530,27 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
 
             Platform.runLater(() -> {
-                setRandomOnlineLevel(state.getIdOfLevelToBePlayer());
-                controller.getGameEngine().setLevel(PredefinedLevels.getLevel(randomOnlineLevel));
+                controller.getGameEngine().setLevel(PredefinedLevels.getLevel(state.getIdOfLevelToBePlayer()));
 
                 ScenePlayGame scenePlayGame = new StandardBoardUI(primaryStage, new ScenePlayGameController(controller.getGameEngine(), LoadEnum.NEW, true));
                 scenePlayGame.setPlayer(player);
                 primaryStage.setScene(scenePlayGame.getScenePlayGame());
 
             });
-
         }
 
         if (state.getStatus() == GameStatus.ENDED) {
 
             Platform.runLater(() -> {
 
-                System.out.println("The game thinks the winner is: " + state.getWinner().getName());
-                System.out.println("The player is: " + player.getName());
+                WinnerLoserAlert multiplayerAlerts = new WinnerLoserAlert(Alert.AlertType.INFORMATION);
 
                 if (player.getName().equals(state.getWinner().getName())) {
-                    System.out.println("test to see if winner is the " + player.getName());
-
-                    winnerAlert(state.getWinner().getName());
+                    multiplayerAlerts.winnerAlert(state.getWinner().getName());
                     this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
                     onlineGameController.stop();
                 } else {
-
-                    System.out.println("The losing player is:" + player.getName());
-
-                    loserAlert(state.getWinner().getName());
+                    multiplayerAlerts.loserAlert(state.getWinner().getName());
                     this.primaryStage.getScene().setRoot(new SceneStartPane(primaryStage, new SceneStartController()).getAnchorPaneRoot());
                     onlineGameController.stop();
                 }
@@ -620,42 +560,5 @@ public class LevelChoosePane extends AnchorPane implements Subscriber<Game> {
 
     }
 
-    private void setRandomOnlineLevel(int idOfLevelToBePlayer) {
-        this.randomOnlineLevel = idOfLevelToBePlayer;
-    }
-
-    private void createAlert(Alert.AlertType alertType, String contentText, ImageView graphic) {
-        Alert alert = new Alert(alertType);
-        alert.setContentText(contentText);
-        alert.setGraphic(graphic);
-        alert.showAndWait();
-    }
-
-    private void scaleAlertImages(ImageView imageView, double width, double height) {
-        imageView.setFitWidth(width); // set the desired width
-        imageView.setFitHeight(height); // set the desired height
-        imageView.setPreserveRatio(true); // preserve the aspect ratio
-    }
-
-    private ImageView createAndScaleImage(String imagePath, double width, double height) {
-        ImageView imageView = new ImageView(imagePath);
-        scaleAlertImages(imageView, width, height);
-        return imageView;
-    }
-
-    private void loserAlert(String winnerName) {
-        ImageView imageAlertSad = createAndScaleImage("AlertImages/goblin_sad.jpeg", 200, 200);
-        String okAndCancelAlertMessage = "Press OK to return to the main menu. Press Cancel to try again.";
-        String contentText = "Oh no you lost to: " + winnerName + " " + okAndCancelAlertMessage;
-        createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSad);
-    }
-
-    private void winnerAlert(String winnerName) {
-        System.out.println("winner player is " + winnerName);
-        ImageView imageAlertSmiling = createAndScaleImage("AlertImages/goblin_smiling.jpeg", 200, 200);
-        String okAlertMessage = "Press OK to return to the main menu";
-        String contentText = "Congratulations " + winnerName + " you won against all your rivals!!! " + okAlertMessage;
-        createAlert(Alert.AlertType.INFORMATION, contentText, imageAlertSmiling);
-    }
-
 }
+
