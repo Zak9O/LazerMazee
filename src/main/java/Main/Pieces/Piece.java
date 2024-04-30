@@ -51,7 +51,7 @@ public abstract class Piece {
     public Orientation[] hitByLaser(GameModes mode, SegmentType segmentType, Orientation laserOrientation, Orientation sideOrPieceOrientation) {
         this.mode = mode;
         if (mode == SandboxMode) {
-            return hitByLaserSandbox(segmentType, sideOrPieceOrientation, laserOrientation);
+            return hitByLaserSandbox(segmentType, laserOrientation, sideOrPieceOrientation);
         }
         return hitByLaserStandard(sideOrPieceOrientation, laserOrientation);
     }
