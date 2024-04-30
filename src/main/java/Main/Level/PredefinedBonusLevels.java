@@ -1,5 +1,6 @@
 package Main.Level;
 
+import Main.Boards.StandardBoard;
 import Main.Difficulty;
 import Main.Orientations.*;
 import Main.Orientations.Orientation;
@@ -27,7 +28,7 @@ public class PredefinedBonusLevels {
 
 
     private static Level createLevel_1() {
-        LevelBuilder builder = new LevelBuilder(2, INSANE, 1);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,2, INSANE, 1);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 3, 4);
         builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, new Orientation(DOWN.degrees), 0, 4);
@@ -45,7 +46,7 @@ public class PredefinedBonusLevels {
     }
 
     private static Level createLevel_2() {
-        LevelBuilder builder = new LevelBuilder(2, INSANE, 2);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,2, INSANE, 2);
 
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 3, 0);
         builder.initialBoard.placeNonRotatablePiece(CellBlocker.class, new Orientation(DOWN.degrees), 4, 4);
@@ -63,7 +64,7 @@ public class PredefinedBonusLevels {
     }
 
     private static Level createLevel_3() {
-        LevelBuilder builder = new LevelBuilder(3, INSANE, 3);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,3, INSANE, 3);
 
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 1, 1);
         builder.initialBoard.placeRotatablePiece(Checkpoint.class, 3, 2);
@@ -81,7 +82,7 @@ public class PredefinedBonusLevels {
     }
 
     private static Level createLevel_4() {
-        LevelBuilder builder = new LevelBuilder(3, INSANE, 4);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,3, INSANE, 4);
 
         builder.initialBoard.placeRotatablePiece(DoubleMirror.class, 1, 2);
         builder.initialBoard.placeRotatablePiece(CellBlocker.class, 3, 3);
@@ -100,7 +101,7 @@ public class PredefinedBonusLevels {
     }
 
     private static Level createLevel_5() {
-        LevelBuilder builder = new LevelBuilder(3, INSANE, 5);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,3, INSANE, 5);
 
         builder.initialBoard.placeNonRotatablePiece(LaserPiece.class, new Orientation(RIGHT.degrees), 1, 2);
         builder.initialBoard.placeRotatablePiece(BeamSplitter.class, 1, 2);
@@ -117,7 +118,7 @@ public class PredefinedBonusLevels {
     }
 
     private static Level createLevel_6() {
-        LevelBuilder builder = new LevelBuilder(3, INSANE, 6);
+        LevelBuilder builder = new LevelBuilder(StandardBoard.class,3, INSANE, 6);
 
         builder.initialBoard.placeRotatablePiece(LaserPiece.class, 1, 3);
         builder.initialBoard.placeRotatablePiece(CellBlocker.class, 2, 3);
